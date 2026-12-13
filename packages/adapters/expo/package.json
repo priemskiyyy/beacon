@@ -20,7 +20,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/expo-updates"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -65,7 +66,8 @@
     "release",
     "typescript",
     "beacon",
-    "adapter"
+    "adapter",
+    "tanstack-intent"
   ],
   "peerDependenciesMeta": {
     "expo-application": {

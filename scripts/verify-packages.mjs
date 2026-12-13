@@ -166,6 +166,9 @@ const LIMITS = { packed: 400 * 1024, unpacked: 2 * 1024 * 1024 };
 // Whatever else `files` lets through is a mistake.
 const TARBALL_FILES = ["package.json", "README.md", "LICENSE"];
 
+// The TanStack Intent skills a package lists in `files`, markdown only.
+const SKILL_FILE = /^skills\/[\w-]+\/(?:SKILL|references\/[\w-]+)\.md$/;
+
 // A tarball ships no test, fixture, contract, source or tooling file.
 const NEVER_SHIPPED =
   /(?:^|\/)(?:src|test|tests|__tests__|node_modules|\.git)\/|\.(?:test|spec|fixture|contracts)\.|(?:^|\/)(?:tsconfig[^/]*\.json|tsdown\.config\.[cm]?[jt]s|vite\.config\.[cm]?[jt]s|\.npmrc|\.env[^/]*)$/;
@@ -362,8 +365,10 @@ const checkContents = (packed, directory, files, manifest) => {
 
   for (const file of files) {
     assert(
-      TARBALL_FILES.includes(file) || file.startsWith("dist/"),
-      `${name} ships ${file}, which is neither dist nor a metadata file.`,
+      TARBALL_FILES.includes(file) ||
+        file.startsWith("dist/") ||
+        SKILL_FILE.test(file),
+      `${name} ships ${file}, which is neither dist, a skill nor a metadata file.`,
     );
     assert(!NEVER_SHIPPED.test(file), `${name} ships ${file}.`);
   }

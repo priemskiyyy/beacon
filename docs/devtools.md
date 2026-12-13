@@ -1,5 +1,5 @@
 ---
-description: "The Beacon devtools, for the web: an inspector for the session, the routes, what runs, support, the journal and the diagnostic events, with a React wrapper."
+description: "The Beacon devtools, for the web: an inspector for the session, the routes, what runs, support, the journal and the diagnostic events, with a React wrapper and a TanStack Devtools plugin."
 ---
 
 # Devtools
@@ -42,7 +42,7 @@ const Root = ({
 );
 ```
 
-Render it only in development. The inspector is not part of the release awareness your users rely on, and it costs about 18 KB gzipped, its own copy of Solid included.
+Render it only in development. The inspector is not part of the release awareness your users rely on, and it costs about 19 KB gzipped, its own copy of Solid included.
 
 ## Without a framework
 
@@ -63,6 +63,34 @@ devtools.mount(document.body.appendChild(document.createElement("div")));
 | `maxEvents`     | `200`   | Events kept in memory, clamped to 1 to 1000.                                  |
 
 The class has `mount(element)`, `unmount()`, `setBeacon(beacon)` for an application that replaces its Beacon, and `setMaxEvents(count)`. Mounting twice throws a `BeaconError`, unmounting twice does nothing, and the recorded events survive an unmount and appear again on the next mount.
+
+## TanStack Devtools
+
+If the application already renders [TanStack Devtools](https://tanstack.com/devtools), add Beacon to it as a plugin instead of a second panel. The plugin shows the same inspector in a TanStack pane, without the launcher, the dock or the resize handle, and follows the shell's light or dark theme. It takes the Beacon itself, since the shell is often rendered outside the `BeaconProvider`. Create it once, as below, and not on every render: the plugin holds the inspector and the events it recorded.
+
+```tsx
+import { beaconDevtoolsPlugin } from "@priemskiyyy/beacon-devtools/react";
+import { TanStackDevtools } from "@tanstack/react-devtools";
+
+const plugins = [beaconDevtoolsPlugin({ beacon })];
+
+export const Devtools = () => <TanStackDevtools plugins={plugins} />;
+```
+
+Without React, pass the plugin from the package root to `TanStackDevtoolsCore`, which works with any framework:
+
+```ts
+import { beaconDevtoolsPlugin } from "@priemskiyyy/beacon-devtools";
+import { TanStackDevtoolsCore } from "@tanstack/devtools";
+
+new TanStackDevtoolsCore({
+  plugins: [beaconDevtoolsPlugin({ beacon, maxEvents: 500 })],
+}).mount(document.body.appendChild(document.createElement("div")));
+```
+
+The plugin's id is `beacon`. Spread it and add `defaultOpen: true` to open the Beacon tab first. Closing the tab unmounts the inspector, and reopening it shows the events recorded before.
+
+To place the inspector in a page of your own, mount `BeaconDevtoolsPanel` from the package root. It fills its element, has no launcher, close button, dock or resize handle, and takes an optional `theme` of `"light"` or `"dark"`, following the system without one. Calling `mount` again on the same element applies a new theme in place, and calling it with another element moves the panel there. React has the same as a `BeaconDevtoolsPanel` component, which reads the Beacon from the provider and takes `maxEvents` and `theme`.
 
 ## What it shows
 

@@ -594,17 +594,25 @@ See [Svelte](svelte.md).
 
 See [Devtools](devtools.md). They are for the web. The root exports the inspector for any framework that renders a DOM.
 
-| Export                  | Kind  | What it is                                             |
-| ----------------------- | ----- | ------------------------------------------------------ |
-| `BeaconDevtools`        | class | mounts the inspector into an element                   |
-| `BeaconDevtoolsOptions` | type  | the Beacon to inspect, `initialIsOpen` and `maxEvents` |
-| `BeaconDevtoolsProps`   | type  | the options without the Beacon, for a wrapper          |
+| Export                       | Kind     | What it is                                                                      |
+| ---------------------------- | -------- | ------------------------------------------------------------------------------- |
+| `BeaconDevtools`             | class    | mounts the inspector into an element                                            |
+| `BeaconDevtoolsPanel`        | class    | embeds the inspector in an element, which it fills, with a light or dark theme  |
+| `beaconDevtoolsPlugin`       | function | the embedded inspector as a TanStack Devtools plugin for `TanStackDevtoolsCore` |
+| `BeaconDevtoolsOptions`      | type     | the Beacon to inspect, `initialIsOpen` and `maxEvents`                          |
+| `BeaconDevtoolsPanelOptions` | type     | the Beacon to inspect and `maxEvents`                                           |
+| `BeaconDevtoolsProps`        | type     | the options without the Beacon, for a wrapper                                   |
+| `BeaconDevtoolsPanelProps`   | type     | the panel's options without the Beacon, and `theme`, for a wrapper              |
+| `BeaconDevtoolsTheme`        | type     | `"light"` or `"dark"`                                                           |
 
 ## @priemskiyyy/beacon-devtools/react
 
-The wrapper for React, which reads the Beacon from the nearest `BeaconProvider`.
+The React components, which read the Beacon from the nearest `BeaconProvider`, and the plugin for `@tanstack/react-devtools`, which takes the Beacon as an option.
 
-| Export                | Kind      | What it is                                     |
-| --------------------- | --------- | ---------------------------------------------- |
-| `BeaconDevtools`      | component | mounts the inspector for the provider's Beacon |
-| `BeaconDevtoolsProps` | type      | `initialIsOpen` and `maxEvents`                |
+| Export                     | Kind      | What it is                                                                                    |
+| -------------------------- | --------- | --------------------------------------------------------------------------------------------- |
+| `BeaconDevtools`           | component | mounts the inspector for the provider's Beacon                                                |
+| `BeaconDevtoolsPanel`      | component | embeds the inspector for the provider's Beacon, filling its element                           |
+| `beaconDevtoolsPlugin`     | function  | the embedded inspector as a plugin of `@tanstack/react-devtools`, for the Beacon it is passed |
+| `BeaconDevtoolsProps`      | type      | `initialIsOpen` and `maxEvents`                                                               |
+| `BeaconDevtoolsPanelProps` | type      | `maxEvents` and `theme`                                                                       |

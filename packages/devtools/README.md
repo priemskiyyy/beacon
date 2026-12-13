@@ -44,6 +44,19 @@ const devtools = new BeaconDevtools({ beacon });
 devtools.mount(document.body.appendChild(document.createElement("div")));
 ```
 
+In an app that already renders TanStack Devtools, add the inspector as a plugin. It shows in a TanStack pane, follows the shell's theme, and takes the Beacon itself, since the shell is often outside the provider:
+
+```tsx
+import { beaconDevtoolsPlugin } from "@priemskiyyy/beacon-devtools/react";
+import { TanStackDevtools } from "@tanstack/react-devtools";
+
+const plugins = [beaconDevtoolsPlugin({ beacon })];
+
+const Devtools = () => <TanStackDevtools plugins={plugins} />;
+```
+
+`beaconDevtoolsPlugin` from the package root does the same for `TanStackDevtoolsCore` in any framework, and `BeaconDevtoolsPanel` embeds the inspector in an element of your own, without the launcher.
+
 ## Options
 
 | Option          | Default | Meaning                                                                       |
@@ -56,4 +69,4 @@ It never starts a session and never calls a command: its only action is `beacon.
 
 ## Learn more
 
-[The devtools guide](../../docs/devtools.md) has what each part shows, what it never does and its limits: it costs about 18 KB gzipped, so render it in development only.
+[The devtools guide](../../docs/devtools.md) has what each part shows, what it never does and its limits: it costs about 19 KB gzipped, so render it in development only.

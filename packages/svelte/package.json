@@ -22,7 +22,8 @@
     "!dist/**/*.fixture.*",
     "!dist/**/*.contracts.*",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/svelte-beacon"
   ],
   "types": "./dist/index.d.ts",
   "svelte": "./dist/index.js",
@@ -53,7 +54,8 @@
     "release",
     "update",
     "typescript",
-    "beacon"
+    "beacon",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/beacon/"
 }

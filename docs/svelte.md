@@ -4,7 +4,7 @@ description: "Use Beacon from Svelte 5: register your Beacon, publish it with Be
 
 # Svelte
 
-`@priemskiyyy/beacon-svelte` is a provider and a set of utilities for Svelte 5. Each utility returns an object whose `current` property holds the value. The provider holds the observation session while it is mounted, and reading never starts one, checks a route or requests a command. Checks and commands stay explicit, so a component that reads a route can be rendered anywhere without a side effect.
+`@priemskiyyy/beacon-svelte` is a provider and a set of utilities for Svelte 5. Each reading utility returns an object whose `current` property holds the value. The provider holds the observation session while it is mounted, and reading never starts one, checks a route or requests a command. Checks and commands stay explicit, so a component that reads a route can be rendered anywhere without a side effect.
 
 ```sh
 pnpm add @priemskiyyy/beacon @priemskiyyy/beacon-svelte

@@ -129,7 +129,7 @@ export const App = () => (
 
 ## The primitives
 
-Every primitive returns an accessor. Read it by calling it, and Solid tracks the read.
+Every reading primitive returns an accessor. Read it by calling it, and Solid tracks the read.
 
 | Primitive         | Reads                                                                                                              |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------ |

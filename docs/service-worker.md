@@ -53,14 +53,14 @@ The registration is yours. The route finds a registration you make after the ses
 
 A check asks the browser to fetch the worker script again, then reads the workers.
 
-| What the page has                                                            | Route observation                                             |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| a container with no registration                                             | `none`, detail `no-registration`                              |
-| first worker installing or waiting                                           | `none`, detail `installing` or `first-install`                |
-| a waiting worker next to an active one                                       | `available`: an update is ready, with the release unknown     |
-| a newer worker installing                                                    | `none`, detail `installing`                                   |
-| the worker that was active has been replaced                                 | `prepared` is ready: the new worker controls, the page is old |
-| no service workers on the page, as in a server render or an insecure context | `unknown`, an environment that cannot check, never `none`     |
+| What the page has                                                            | Route observation                                            |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| a container with no registration                                             | `none`, detail `no-registration`                             |
+| first worker installing or waiting                                           | `none`, detail `installing` or `first-install`               |
+| a waiting worker next to an active one                                       | `available`: an update is ready, with the release unknown    |
+| a newer worker installing                                                    | `none`, detail `installing`                                  |
+| the worker that was active has been replaced                                 | `prepared` is ready: a new worker is active, the page is old |
+| no service workers on the page, as in a server render or an insecure context | `unknown`, an environment that cannot check, never `none`    |
 
 The first installation of a page is not an update. The route treats the first worker it sees active as the baseline, and `prepared` becomes ready only when that worker has been replaced, because a skip-waiting request alone proves no activation.
 

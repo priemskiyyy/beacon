@@ -220,7 +220,7 @@ export const UpdateBanner = () => {
 };
 ```
 
-`useBeacon` returns the provider's Beacon, typed by the one you registered. It throws a `BeaconError` with `INVALID_CONFIGURATION` when no provider is above it, as every hook does, and the message names the hook you called and the package that has the provider: `useRoute needs a BeaconProvider (from @priemskiyyy/beacon-react) above it.`
+`useBeacon` returns the provider's Beacon, typed by the one you registered. It throws a `BeaconError` with `INVALID_CONFIGURATION` when no provider is above it, as every hook that reads the provider's Beacon does, and the message names the hook you called and the package that has the provider: `useRoute needs a BeaconProvider (from @priemskiyyy/beacon-react) above it.`
 
 ### Other observables
 

@@ -185,7 +185,7 @@ if (prepared.status === "ready") {
 
 `Updates.reloadAsync()` replaces the JavaScript runtime and selects the update the SDK downloaded most recently, not necessarily the one the user was shown. Everything of the old runtime goes with it: `AppState` listeners, timers, module variables and the Beacon with its observations. What stays is the journal's record, in the storage you gave it, which is why a reload of an application that wants to know what it reached needs a journal; [React Native](react-native.md#what-a-reload-keeps) has the wiring. A rollback to the embedded update names no identity, so a journal can only call it `inconclusive`.
 
-`prepared` starts at `unknown` and becomes `ready` only through a `download` of this session. Autonomous downloads that `expo-updates` runs on its own are not observed.
+`prepared` starts at `unknown` and becomes `ready` only through a `download` run through Beacon. Autonomous downloads that `expo-updates` runs on its own are not observed.
 
 ## The installed binary
 

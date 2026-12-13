@@ -136,7 +136,7 @@ useStartupCheck();
 
 ## The composables
 
-Every composable returns a read-only `ComputedRef`. Read `.value` in a script. A template unwraps the ref.
+Every reading composable returns a read-only `ComputedRef`. Read `.value` in a script. A template unwraps the ref.
 
 | Composable        | Reads                                                                                                                  |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------- |

@@ -274,4 +274,4 @@ if (observation.status === "available") {
 }
 ```
 
-Before the provider is asked, an abort settles as `cancelled`, releases every reservation and asks nobody. After the provider was asked, it settles as `indeterminate` with the reason `aborted-after-dispatch`, never as `cancelled`: an abort ends a wait, and is never proof that the provider stopped. A later provider result still releases or holds the route as it reports.
+Before the provider is asked, an abort settles as `cancelled` and releases every reservation it took, and the provider is never asked. After the provider was asked, it settles as `indeterminate` with the reason `aborted-after-dispatch`, never as `cancelled`: an abort ends a wait, and is never proof that the provider stopped. A later provider result still releases or holds the route as it reports.

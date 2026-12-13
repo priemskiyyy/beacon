@@ -73,7 +73,7 @@ Both listen to the global `window`, reached when a session opens and never when 
 
 ## The triggers
 
-`checkOn(beacon, { triggers })` subscribes to the Beacon's `status` and to nothing else. Nothing is subscribed or armed before you call it, and none of it while no session is open: each time a session opens, the triggers are installed, and each time it ends, they are taken back. Every trigger only offers a reason, and the gate decides.
+`checkOn(beacon, { triggers })` subscribes to the Beacon's `status`, with [`onExpiry`](#advanced) to each route's state, and to nothing else. Nothing is subscribed or armed before you call it, and none of it while no session is open: each time a session opens, the triggers are installed, and each time it ends, they are taken back. Every trigger only offers a reason, and the gate decides.
 
 | Trigger                                 | Subscribes to                             | Offers a check when                                                | Reason         |
 | --------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------ | -------------- |

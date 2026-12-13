@@ -20,7 +20,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/web-reload"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -52,6 +53,7 @@
     "update",
     "typescript",
     "beacon",
-    "adapter"
+    "adapter",
+    "tanstack-intent"
   ]
 }

@@ -1,0 +1,827 @@
+library:
+  name: beacon-workspace
+  version: 0.1.0
+  repository: https://github.com/priemskiyyy/beacon
+  description: "Release awareness and update coordination for React and React Native: one Beacon compares what runs with what an authority wants, with framework bindings and adapters for update providers."
+  primary_framework: framework-agnostic
+domains:
+  - name: "Modelling releases"
+    slug: release-model
+    description: "Scopes, running readers, feed and driver routes, sources and comparable identities."
+  - name: "Running a Beacon"
+    slug: runtime
+    description: "The session lifecycle, observables, checks, triggers, scopes, diagnostics and the transition journal."
+  - name: "Acting on offers"
+    slug: commands
+    description: "Typed commands, their outcomes, disruption participants and acknowledging unresolved operations."
+  - name: "Deciding support"
+    slug: support
+    description: "Support policies, minimum builds, remediation and version strategies."
+  - name: "Reading Beacon in components"
+    slug: framework-bindings
+    description: "The React, Vue, Solid and Svelte bindings over one Beacon."
+  - name: "Connecting providers"
+    slug: providers
+    description: "Release sources, mechanisms, drivers and readers, shipped or written for a provider."
+  - name: "Testing"
+    slug: testing
+    description: "Tests over the mock source, the test clock and provider fakes."
+  - name: "Inspecting a Beacon"
+    slug: tooling
+    description: "Seeing a Beacon's state and events during development."
+skills:
+  - name: declare-beacon
+    slug: declare-beacon
+    domain: release-model
+    description: "Use when setting up release awareness or update checks with Beacon (@priemskiyyy/beacon): new Beacon({ scope, running, routes, policy, journal }), choosing targetRoute for a deployment, newerRoute for a store or release feed, or a driver route an adapter returns, one source per authority with source.select, running readers per subject (web, native, bundle), release identities and domains, writing a source with createReleaseSource, and the Register augmentation that types route names. Not for starting, checking or reading state (beacon-runtime) or calling commands (route-commands)."
+    packages:
+      - "@priemskiyyy/beacon"
+    tasks:
+      - "Create one Beacon with a scope, running readers and routes"
+      - "Choose targetRoute, newerRoute or a driver route"
+      - "Share one source per authority through select"
+    covers: []
+    failure_modes:
+      - mistake: "Reading what runs from the manifest"
+        mechanism: "`running: { web: webBuild({ id: import.meta.env.VITE_BUILD_ID }) }`. A reader that copies the authority's answer makes every check say `same-identity`, so nothing is ever offered. The running build is the id the bundler wrote into the code."
+        source: "docs/mental-model.md#running-facts, docs/browser.md#what-the-running-fact-must-say"
+        priority: HIGH
+        status: active
+      - mistake: "Comparing version strings yourself"
+        mechanism: "`if (manifest.version !== APP_VERSION) showBanner()`. It offers on an unknown or empty version, cannot tell another authority's id from a newer one, and has no evidence lifetime. Declare a route and read its observation: `available` is the only status with an offer, and `inconclusive` says why it cannot tell."
+        source: "README.md#why-not-just-compare-two-version-strings"
+        priority: HIGH
+        status: active
+      - mistake: "`newerRoute` for a deployment that rolls back"
+        mechanism: "A deployment that moves back to an older build answers `none` with `older-than-current` under `newerRoute`, so users keep the bad build. A deployment that names what should run is a `targetRoute`, where a rollback is an ordinary offer."
+        source: "docs/routes.md#targetroute"
+        priority: HIGH
+        status: active
+      - mistake: "A feed route with no reader for its subject"
+        mechanism: "`new Beacon({ routes: { web: targetRoute({ source, mechanism: browserReload() }) } })` without `running.web` throws `INVALID_CONFIGURATION` when constructed. Pass the reader under the subject the mechanism names."
+        source: "docs/troubleshooting.md#the-beacon-throws-that-a-route-has-no-reader"
+        priority: HIGH
+        status: active
+      - mistake: "A source that answers `none` when the request fails"
+        mechanism: 'Returning `{ kind: "none", reason: "error" }` from a `catch` tells every route the authority has no release, which hides outages as "up to date". Let the read reject: the check says `failed` and the last observation stays.'
+        source: "docs/routes.md#sources"
+        priority: HIGH
+        status: active
+      - mistake: "A Beacon per render or per call site"
+        mechanism: "`new Beacon(...)` inside a component, or in two modules, makes Beacons that never share a session; a second one opening the same native module fails with `DRIVER_FAILED`. Export one from `src/beacon.ts`."
+        source: "docs/troubleshooting.md#driver-failed-when-opening"
+        priority: HIGH
+        status: active
+      - mistake: "Mismatched identity words"
+        mechanism: "A reader under `web-artifact` and a source under `git-sha` are `incomparable-identity`, and the route says `inconclusive` with both words in `detail`. Use the same authority and domain on both sides."
+        source: "docs/routes.md#the-observation"
+        priority: MEDIUM
+        status: active
+      - mistake: "A token in `partition`"
+        mechanism: "The partition reaches your client as part of the scope and is written in plain text into the journal key. Use an opaque account id."
+        source: "docs/scopes.md#partitions"
+        priority: MEDIUM
+        status: active
+  - name: beacon-runtime
+    slug: beacon-runtime
+    domain: runtime
+    description: "Use when starting, stopping or disposing a Beacon (@priemskiyyy/beacon), reading route state, running facts or support through observables (get, getInitial, subscribe), checking with beacon.check or route.check and reading the CheckReport, interpreting observation statuses and reasons (unknown, none, available, inconclusive), evidence freshness, replaceScope on an account switch, route.native, beacon.diagnostics and BeaconError codes. Covers polling instead of subscribing, expecting subscribe to replay, treating a succeeded check as up to date and disposing in a component."
+    packages:
+      - "@priemskiyyy/beacon"
+    tasks:
+      - "Own the session lifecycle"
+      - "Observe route state through subscriptions"
+      - "Check and read the observation"
+      - "Replace the scope on an account switch"
+      - "Read diagnostics and errors"
+    covers: []
+    failure_modes:
+      - mistake: "Polling `get()` instead of subscribing"
+        mechanism: "Polling `get()` neither checks nor wakes anything; it only rereads the same object. Subscribe, and schedule checks with `checkOn`."
+        source: "src/types/ObservableValue.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting `subscribe` to replay the current value"
+        mechanism: "A listener that only runs on change misses the state that existed when it subscribed. Read `get()` once after `subscribe`, as `render()` does above."
+        source: "src/types/ObservableValue.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Copying a snapshot into module state"
+        mechanism: '`const observation = beacon.route("web").state.get().observation` at module scope is frozen at the moment it ran and is `unknown` before the first check. Read `get()` where you need it, or subscribe.'
+        source: "src/types/ObservableValue.ts"
+        priority: HIGH
+        status: active
+      - mistake: 'Treating a succeeded check as "up to date"'
+        mechanism: '`succeeded` means the authority answered. Read the observation: only `none` says nothing is on offer, and `inconclusive` must never show "You are on the latest version".'
+        source: "docs/routes.md#checking"
+        priority: HIGH
+        status: active
+      - mistake: "Wrapping `check()` in try/catch for failures"
+        mechanism: '`check()` and every command resolve; a network failure is `{ status: "failed", error }` in the report. A `catch` around them never runs for a failed read.'
+        source: "docs/sessions.md#what-throws"
+        priority: HIGH
+        status: active
+      - mistake: "Disposing on unmount or after one use"
+        mechanism: "`dispose()` is final: a later `start()` throws `DISPOSED`, so Strict Mode remounts and route changes break the Beacon. Stop the session (the framework providers do) and dispose only when the application ends."
+        source: "docs/sessions.md#dispose"
+        priority: HIGH
+        status: active
+      - mistake: "Calling `route.native` methods directly"
+        mechanism: "`route.native.get()` is the provider handle of the open session, or `null` while none is open, and calling it bypasses admission, participants and the journal. Use the route's commands (route-commands)."
+        source: "src/types/RouteHandle.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Forwarding `event.cause` to telemetry"
+        mechanism: "The `cause` of `read-failed`, `route-failed`, `running-failed`, `policy-failed`, `journal-failed` and failed `command-settled` events is the raw thrown value and can contain a URL or provider payload. Forward `type`, `route`, `reason` and counters only."
+        source: "docs/troubleshooting.md#diagnostics"
+        priority: MEDIUM
+        status: active
+  - name: route-commands
+    slug: route-commands
+    domain: commands
+    description: "Use when acting on a Beacon (@priemskiyyy/beacon) offer: calling a route's typed command methods (reload, download, activate, update, restart, openStore) with { offer } or { prepared }, handling all seven CommandOutcome statuses (accepted, blocked, stale, unsupported, cancelled, failed, indeterminate), reading capabilities (impacts, binding), registering disruption participants that guard unsaved work with beacon.disruptions.register, aborting with a signal, and route.acknowledge() after a reload that left the operation indeterminate. Covers retry loops, queuing blocked commands, copied references and treating accepted as installed."
+    packages:
+      - "@priemskiyyy/beacon"
+    tasks:
+      - "Call a typed command with the offer or prepared target"
+      - "Handle all seven outcomes"
+      - "Register a participant that guards unsaved work"
+      - "Acknowledge an unresolved operation"
+    covers: []
+    failure_modes:
+      - mistake: "Treating `accepted` as installed"
+        mechanism: '`if (outcome.status === "accepted") showToast("Updated!")`. An accepted `reload` is `reload-requested`, an accepted Play `download` is `update-downloaded`, an accepted `openStore` is a handoff. Say what the receipt says; "updated" belongs to the journal''s next-boot outcome (transition-journal).'
+        source: "docs/commands.md"
+        priority: CRITICAL
+        status: active
+      - mistake: "Retrying or queueing a blocked command"
+        mechanism: "keep the offer, show the participant's code, and call again when the user saves (a participant's state change is your trigger). A blocked command is refused, never remembered or retried by Beacon, and the loop spins while the draft stays unsaved. If the offer expired meanwhile the call settles as `stale` with `expired`: check again."
+        source: "docs/disruptions.md#blocked-and-deferred"
+        priority: HIGH
+        status: active
+      - mistake: "Retrying an `indeterminate` command"
+        mechanism: "`indeterminate` means it may have taken effect. Calling again is `blocked` with `operation-indeterminate` anyway. Read the state and call `route.acknowledge()` once you decide to continue here."
+        source: "docs/commands.md#sharing-a-route"
+        priority: HIGH
+        status: active
+      - mistake: "Storing an offer and acting on it later"
+        mechanism: "An offer a later check replaced with another release settles as `stale` with `replaced` (the same release keeps its reference), and one whose evidence lapsed with `expired`. Read the observation from `state.get()` at the moment of the call."
+        source: "docs/troubleshooting.md#a-command-settles-as-stale"
+        priority: HIGH
+        status: active
+      - mistake: "Passing the offer where `prepared` is asked"
+        mechanism: '`reload({ offer })` on an Expo or service-worker route does not compile, and building a prepared value by hand is refused as stale. Wait for `state.prepared.status === "ready"` and pass `{ prepared: prepared.value }`.'
+        source: "docs/commands.md#offers-and-prepared-references"
+        priority: HIGH
+        status: active
+      - mistake: "Unregistering the participant when the view unmounts mid-command"
+        mechanism: "The reservation is released when the command ends, not when a component does. A participant that unregisters during settlement changes the safety context and blocks the command with `safety-changed`."
+        source: "docs/disruptions.md#register-a-participant"
+        priority: MEDIUM
+        status: active
+      - mistake: '`impacts: []` to mean "ask me about everything"'
+        mechanism: "An empty list throws `INVALID_CONFIGURATION` at registration. Omit `impacts` for the default set."
+        source: "docs/disruptions.md#register-a-participant"
+        priority: MEDIUM
+        status: active
+      - mistake: "Calling the provider SDK directly"
+        mechanism: "`route.native.get()` or the SDK itself skips admission, participants and the journal, so nothing guards unsaved work and the journal never learns about the reload. Use the route's command."
+        source: "src/types/RouteHandle.ts"
+        priority: MEDIUM
+        status: active
+  - name: check-triggers
+    slug: check-triggers
+    domain: runtime
+    description: "Use when deciding when a Beacon (@priemskiyyy/beacon) checks: checkOn from @priemskiyyy/beacon/triggers with foreground (AppState), reconnect (NetInfo), interval, pulseForeground, reachReconnect, invalidation (push), the browser foreground and reconnect from @priemskiyyy/beacon/triggers/browser, startup checks, minInterval, backoff, whileFresh and onExpiry, and writing a trigger. Covers hand-written AppState and setInterval polling, checking on every AppState change, and calling checkOn per render."
+    packages:
+      - "@priemskiyyy/beacon"
+    tasks:
+      - "Check on startup and on return from the background"
+      - "Check on reconnect, an interval or a push"
+      - "Tune the gate: minInterval, backoff, freshness"
+    covers: []
+    failure_modes:
+      - mistake: "Hand-written AppState listeners"
+        mechanism: "Every `active` checks on each iOS permission dialog and control-center swipe, and the listener runs while no session is open, where the check settles as `failed` with `NOT_STARTED`."
+        source: "docs/triggers.md#foreground"
+        priority: HIGH
+        status: active
+      - mistake: "`setInterval` around `beacon.check()`"
+        mechanism: "A raw timer keeps firing while the app is backgrounded or no session is open, never backs off, and checks again right after a foreground check. `interval({ every })` restarts from each settled gate check and pauses while a trigger reports the app away."
+        source: "docs/triggers.md#interval"
+        priority: HIGH
+        status: active
+      - mistake: "Calling `checkOn` without keeping its stop"
+        mechanism: "`checkOn` inside a render, or in an effect that does not return its result, installs another gate each time; the earlier gates keep their listeners and timers, and each one starts its own checks. Return it from `useEffect`, or call it once at module scope."
+        source: "docs/triggers.md#stopping"
+        priority: HIGH
+        status: active
+      - mistake: "Checking at startup by hand as well"
+        mechanism: "`checkOn` already checks once with reason `startup` at every session open. A `beacon.check()` after `start()` is redundant: it joins the startup read while that is in flight, or reads the authority again once it settled; pass `startup: false` if the first check really belongs elsewhere."
+        source: "docs/triggers.md#the-triggers"
+        priority: MEDIUM
+        status: active
+      - mistake: "Relying on `interval` alone"
+        mechanism: "Timers of a backgrounded app or hidden tab are throttled or suspended. Keep `foreground` beside `interval`."
+        source: "docs/triggers.md#what-it-does-not-do"
+        priority: MEDIUM
+        status: active
+      - mistake: "Expecting `Retry-After` or reachability"
+        mechanism: "A `429` fails like any read and the gate never reads `Retry-After`; set `backoff`. A reconnect says the device has a network, not that the authority answers."
+        source: "docs/triggers.md#what-it-does-not-do"
+        priority: MEDIUM
+        status: active
+  - name: support-policy
+    slug: support-policy
+    domain: support
+    description: "Use when deciding whether the running build is still acceptable with Beacon (@priemskiyyy/beacon): a forced upgrade with minimumBuild and an appStore or playStore route, a support policy of your own with supportPolicy({ source, evaluate }), reading beacon.support (status, reason, evaluation, remediation usable, error), unknown versus unsupported, and ordering versions with semver, integer or custom from @priemskiyyy/beacon/versions. Covers locking users out on unknown, endless store redirects, fetching inside evaluate and treating support as an update check."
+    packages:
+      - "@priemskiyyy/beacon"
+    tasks:
+      - "Write a support policy over a source and the running facts"
+      - "Force an upgrade below a minimum native build"
+      - "Order versions with semver, integer or custom"
+    covers: []
+    failure_modes:
+      - mistake: "Locking users out on `unknown`"
+        mechanism: '`if (support.status !== "supported") return <ForcedUpgrade />`. Support is `unknown` before the first check, while the build is unread, in Expo Go (another application''s build), and when the policy lapsed. Gate only on `unsupported`; a grace period for a lapsed `unknown` is your own decision.'
+        source: "docs/support.md#when-support-ends"
+        priority: CRITICAL
+        status: active
+      - mistake: "An endless redirect to the store"
+        mechanism: "Opening the store on every render or app start, or with no way back, traps users whose store has not published the build yet. Show the state, offer the remediation only when `usable`, and give a retry."
+        source: "docs/support.md#when-support-ends"
+        priority: HIGH
+        status: active
+      - mistake: "Fetching or reading `Date.now()` inside `evaluate`"
+        mechanism: "`evaluate` is synchronous and pure; a fetch cannot be awaited and a clock read makes the verdict change without new evidence. Read data through the policy's `source`, and put time limits in the source's `expiresAt`."
+        source: "docs/support.md#a-policy"
+        priority: HIGH
+        status: active
+      - mistake: "Treating a subject that is not `known` as old"
+        mechanism: '`running.native.state === "pending"` is not build 0. Return `unknown` with a reason, as `minimumBuild` does with `native-build-not-read`.'
+        source: "docs/support.md#a-policy"
+        priority: HIGH
+        status: active
+      - mistake: "Comparing the marketing version with a build minimum"
+        mechanism: '`"2.4.1"` from the App Store is not a build number, and a dotted minimum fails `minimumBuild` with `INVALID_VERSION`. Keep minimums as build numbers (`CFBundleVersion`, `versionCode`).'
+        source: "docs/support.md#a-minimum-native-build"
+        priority: HIGH
+        status: active
+      - mistake: "Using support as an update check"
+        mechanism: "`supported` says nothing about whether a newer release exists, and `unsupported` does not mean one is on offer. Read route observations for updates."
+        source: "docs/support.md"
+        priority: MEDIUM
+        status: active
+  - name: transition-journal
+    slug: transition-journal
+    domain: runtime
+    description: '''Use when a Beacon (@priemskiyyy/beacon) app needs to know on the next boot what a reload or restart led to: turning on the journal option with a storage (AsyncStorage, expo-sqlite/kv-store, MMKV, browserStorage, keyValueJournalStorage) and mode best-effort or required, reading beacon.transitions (journal, latest outcome, judgedHere, attempts, exhausted, dropped, checkpoints), showing "Updated" once, reportReady checkpoints, clearJournal on sign-out, budget and retention. Covers SecureStore, flags in localStorage instead of the journal, and treating target-running as proof of a working build.'''
+    packages:
+      - "@priemskiyyy/beacon"
+    tasks:
+      - "Choose a journal storage and mode"
+      - "Say Updated once on the next boot"
+      - "Report readiness checkpoints and clear the journal"
+    covers: []
+    failure_modes:
+      - mistake: "A `localStorage` flag instead of the journal"
+        mechanism: 'turn the journal on and read `latest.judgedHere && latest.outcome === "target-running"`. The flag says a reload was requested, not that the new build runs: a reload that landed on the same build (cache, a deploy rolled back) still shows "Updated", and the flag is never judged against an identity.'
+        source: "docs/journal.md#saying-updated-once"
+        priority: HIGH
+        status: active
+      - mistake: "SecureStore or keychain as the journal storage"
+        mechanism: "SecureStore keys must match `[\\w.-]+`, which the journal's keys do not, iOS rejects large values, and keychain entries outlive an uninstall. Use AsyncStorage, `expo-sqlite/kv-store` or MMKV."
+        source: "docs/journal.md#choosing-a-storage"
+        priority: HIGH
+        status: active
+      - mistake: "`required` mode with storage that can fail silently"
+        mechanism: "`required` stops every reload with `JOURNAL_FAILED` when a write fails or the record could not be read. Keep `best-effort` unless an update without a record is worse than no update, and do not pass `{ verify: false }` to a store you have not proven with `testJournalStorage`."
+        source: "docs/journal.md#when-a-write-fails"
+        priority: HIGH
+        status: active
+      - mistake: 'Reading `target-running` as "the update works"'
+        mechanism: 'It says the comparable target runs, not that it does not crash or that stored data migrated. Use `reportReady` checkpoints for "reached the primary screen".'
+        source: "docs/journal.md#advanced-checkpoints"
+        priority: MEDIUM
+        status: active
+      - mistake: "An email or token as the partition"
+        mechanism: "The partition is written in plain text into the storage key. Use an opaque id, and clear the journal before `replaceScope` on sign-out."
+        source: "docs/journal.md#what-to-know"
+        priority: MEDIUM
+        status: active
+      - mistake: "Expecting an intent for a download"
+        mechanism: "Only commands that replace the realm write an intent. An Expo or Play `download` (`may-activate-on-next-start`) writes nothing."
+        source: "docs/journal.md#what-is-written-and-when"
+        priority: MEDIUM
+        status: active
+  - name: write-adapter
+    slug: write-adapter
+    domain: providers
+    description: '''Use when connecting a provider Beacon (@priemskiyyy/beacon) has no package for: a release source over your own API with createReleaseSource, an update mechanism with createUpdateMechanism for a feed route, a release driver with createReleaseDriver for a provider that checks, prepares and acts itself (open, check, reconcile, emit, exclusive, prepares), a running reader, ProviderResult receipts, imports from @priemskiyyy/beacon/adapter, and the conformance suites testReleaseSource, testUpdateMechanism, testReleaseDriver, testRunningReader, testJournalStorage and testVersionStrategy from @priemskiyyy/beacon/testing. Covers configuring the SDK in the factory, unannotated run results, emitting ready on a returned command and known identities of "undefined".'''
+    packages:
+      - "@priemskiyyy/beacon"
+    tasks:
+      - "Write a release source, mechanism or driver"
+      - "Run the conformance suites"
+    covers: []
+    failure_modes:
+      - mistake: "Configuring or importing the SDK in the factory"
+        mechanism: "take the client the application made as a parameter typed structurally (`otaDriver(sdk)` above), touch it first in `open`, and leave configuration to the application. A factory that reads or configures at import breaks server renders, tests and hosts without the module."
+        source: "docs/custom-adapters.md#rules"
+        priority: HIGH
+        status: active
+      - mistake: "Leaving `run`'s return type to inference"
+        mechanism: "Without `Promise<ProviderResult<RelaunchReceipt>>`, TypeScript widens `kind` to `string` and callers can no longer tell receipts apart. Annotate every `run`."
+        source: "docs/custom-adapters.md#a-mechanism"
+        priority: HIGH
+        status: active
+      - mistake: "Emitting `ready` because a command returned"
+        mechanism: "A download that resolved is not a prepared bundle. Emit `prepared: ready` only from the provider's own confirmation (an event, or `reconcile` reading local state)."
+        source: "docs/custom-adapters.md#a-driver"
+        priority: HIGH
+        status: active
+      - mistake: "A known identity built from missing data"
+        mechanism: '`{ status: "known", value: String(sdk.updateId) }` becomes `"undefined"` and compares as a real release. Return `{ status: "unknown", reason: "update-id-missing" }` instead.'
+        source: "docs/custom-adapters.md#rules"
+        priority: HIGH
+        status: active
+      - mistake: "Dispatching after the session ended"
+        mechanism: "A `run` that awaits something and then calls the provider can start a restart for a wait nobody has anymore. Check `signal.aborted` immediately before the irreversible call."
+        source: "docs/custom-adapters.md#rules"
+        priority: MEDIUM
+        status: active
+      - mistake: "Removing every listener on dispose"
+        mechanism: "The SDK is borrowed; `removeAllListeners()` breaks the application's own subscriptions. Keep and call the unsubscribe of what you added."
+        source: "docs/custom-adapters.md#rules"
+        priority: MEDIUM
+        status: active
+  - name: test-beacon
+    slug: test-beacon
+    domain: testing
+    description: "Use when writing tests for code that uses Beacon (@priemskiyyy/beacon): createMockSource (answer, hold, resolve, reject, stats, contexts), createTestClock (advance, suspend, setNow, pendingTimers) instead of fake timers, createMockJournalStorage, createGate and settle from @priemskiyyy/beacon/mock, browserReload({ target }) as a reload counter, a fake fetch for standardManifestSource, createFakeUpdates from @priemskiyyy/beacon-expo/mock, framework bindings under BeaconProvider, and Jest with jest-expo transformIgnorePatterns. Covers vi.useFakeTimers, sleeps, mocking hooks and stubbing the Beacon."
+    packages:
+      - "@priemskiyyy/beacon"
+    tasks:
+      - "Test checks and commands with the mock source and test clock"
+      - "Fake a provider and hold its answers"
+      - "Run Beacon under Jest in an Expo app"
+    covers: []
+    failure_modes:
+      - mistake: "`vi.useFakeTimers()` for Beacon"
+        mechanism: "Pass `createTestClock()` as `clock` instead: Beacon then reads no other time source, and `advance` runs each timer that falls due at its own time. Code that schedules beside the Beacon reads `beacon.clock`, so the same clock moves it."
+        source: "docs/testing.md#the-test-clock"
+        priority: HIGH
+        status: active
+      - mistake: "Sleeping until a read finishes"
+        mechanism: "`await new Promise((r) => setTimeout(r, 100))` races the read. Hold it, wait for `mock.stats().held`, then `resolve` or `reject`."
+        source: "docs/testing.md#held-reads"
+        priority: HIGH
+        status: active
+      - mistake: "Mocking the hooks or the Beacon"
+        mechanism: '`vi.mock("@priemskiyyy/beacon-react")` or a hand-written `{ route: () => ... }` tests nothing Beacon does: selection, stale references, participants. Build a real Beacon over the mock source and render the real provider.'
+        source: "docs/testing.md#the-framework-bindings"
+        priority: HIGH
+        status: active
+      - mistake: "Forgetting `start()`"
+        mechanism: "A check or command before `start()` settles as `failed` with `NOT_STARTED`. Start the Beacon in the test (or render it under `BeaconProvider`)."
+        source: "docs/sessions.md#inert-until-started"
+        priority: MEDIUM
+        status: active
+      - mistake: "Sharing one Beacon across tests"
+        mechanism: "A Beacon keeps accepted documents, operations and the journal's state between checks. Create one per test with the helper."
+        source: "docs/testing.md#a-fixture"
+        priority: MEDIUM
+        status: active
+      - mistake: "Jest without the transform pattern"
+        mechanism: "Without `@priemskiyyy` in `transformIgnorePatterns`, imports fail with `SyntaxError: Cannot use import statement outside a module`."
+        source: "docs/testing.md#testing-in-an-expo-app"
+        priority: MEDIUM
+        status: active
+  - name: react-beacon
+    slug: react-beacon
+    domain: framework-bindings
+    description: "Use when reading a Beacon in React or React Native with @priemskiyyy/beacon-react: BeaconProvider (start in a layout effect, start={false}, never disposes), the Register augmentation, useRoute, useRunning, useSupport, useTransitions, useBeaconStatus, useObservable with selectors and { isEqual }, useBeacon for commands and checks in event handlers, useDisruption to guard unsaved input, Strict Mode, server rendering and hydration through getInitial. Covers useState copies of route state, useEffect subscriptions, object selectors without isEqual, commands in render, and a Beacon created per component or per request on the client."
+    packages:
+      - "@priemskiyyy/beacon-react"
+    tasks:
+      - "Publish the Beacon with BeaconProvider"
+      - "Read routes and running facts with hooks and selectors"
+      - "Run commands from event handlers and guard unsaved input"
+    covers: []
+    failure_modes:
+      - mistake: "Copying route state into `useState` with a `useEffect` subscription"
+        mechanism: "The copy misses an offer that was already there when the effect ran, because `subscribe` never replays, and renders once more for every change. The hooks subscribe through `useSyncExternalStore` and read `get()` themselves."
+        source: "docs/react.md#selectors"
+        priority: HIGH
+        status: active
+      - mistake: "An object selector without `isEqual`"
+        mechanism: '`useRoute("web", ({ observation }) => ({ status: observation.status }))` builds a new object on every snapshot change and re-renders each time. Select a primitive, or pass `{ isEqual }`.'
+        source: "docs/react.md#selectors"
+        priority: HIGH
+        status: active
+      - mistake: "Creating or disposing the Beacon in a component"
+        mechanism: "`useMemo(() => new Beacon(...))` makes a Beacon per mount, and `useEffect(() => () => beacon.dispose())` kills it on the first Strict Mode cleanup; a later `start()` throws `DISPOSED`. Create it at module scope and let the provider start and stop the session."
+        source: "docs/react.md#beaconprovider"
+        priority: HIGH
+        status: active
+      - mistake: "Starting a check or command during render"
+        mechanism: "Commands and checks are actions: call them from handlers or effects. A command in render dispatches on every render; a check in render runs before the provider's layout effect starts the session and fails with `NOT_STARTED`."
+        source: "docs/react.md#commands-and-checks"
+        priority: HIGH
+        status: active
+      - mistake: "Calling `beacon.start()` beside the provider"
+        mechanism: "The provider already starts it, and the first of two owners to stop ends the session for both. Use `start={false}` if something else owns the session."
+        source: "docs/react.md#beaconprovider"
+        priority: MEDIUM
+        status: active
+      - mistake: "A `type` alias for `Register`"
+        mechanism: '`type Register = { beacon: typeof beacon }` cannot merge into the package''s interface (`Duplicate identifier ''Register''`), so the Beacon stays unregistered: `useRoute("web")` expects the type `"Register your Beacon: ..."` and `useBeacon().route` does not exist on `UnregisteredBeacon`. Use `interface Register` inside `declare module "@priemskiyyy/beacon-react"`.'
+        source: "docs/troubleshooting.md#types"
+        priority: MEDIUM
+        status: active
+  - name: vue-beacon
+    slug: vue-beacon
+    domain: framework-bindings
+    description: '''Use when reading a Beacon in Vue 3.5+ with @priemskiyyy/beacon-vue: BeaconProvider (start prop, :start="false", withDefaults for a forwarded start, shallowRef for a swapped Beacon), the Register augmentation, composables useRoute, useRunning, useSupport, useTransitions, useBeaconStatus, useObservable returning read-only ComputedRef with selectors and { isEqual }, useBeacon().value for commands, useDisruption, what is read once (route name, selector), testing with nextTick and server rendering. Covers refs as route names, reading .value once in setup, composables called in handlers, and deep refs around the Beacon.'''
+    packages:
+      - "@priemskiyyy/beacon-vue"
+    tasks:
+      - "Publish the Beacon with BeaconProvider"
+      - "Read routes and running facts with composables"
+      - "Run commands from event handlers and guard unsaved input"
+    covers: []
+    failure_modes:
+      - mistake: "Reading `.value` once in `setup`"
+        mechanism: '`const isAvailable = useRoute("web", ({ observation }) => observation.status === "available")` and use it in the template. In `setup` the ref still holds the snapshot from before any session, so the copy is `false` forever.'
+        source: "docs/vue.md#what-is-read-once"
+        priority: HIGH
+        status: active
+      - mistake: "A ref as the route name or inside the selector"
+        mechanism: "`useRoute(routeName)` with a `Ref<string>`, or a selector that reads a ref, is read once and never follows the ref. Pass a literal name and combine your refs in a `computed`."
+        source: "docs/vue.md#what-is-read-once"
+        priority: HIGH
+        status: active
+      - mistake: "Calling `useBeacon` in a handler or timer"
+        mechanism: "Outside `setup` Vue has no component, so it finds no provider and throws `INVALID_CONFIGURATION`. Take `const beacon = useBeacon()` in `setup` and use `beacon.value` in the handler."
+        source: "docs/vue.md#commands-and-checks"
+        priority: HIGH
+        status: active
+      - mistake: "A deep `ref` around the Beacon"
+        mechanism: "`ref(beacon)` wraps it in a reactive proxy. Keep a Beacon you swap in a `shallowRef`."
+        source: "docs/vue.md#beaconprovider"
+        priority: MEDIUM
+        status: active
+      - mistake: "Forwarding `start` without a default"
+        mechanism: "Vue reads an absent boolean prop as `false`, so a wrapper with `defineProps<{ start?: boolean }>()` turns the session off. Use `withDefaults(defineProps<{ start?: boolean }>(), { start: true })`."
+        source: "docs/vue.md#beaconprovider"
+        priority: MEDIUM
+        status: active
+      - mistake: "An object selector without `isEqual`"
+        mechanism: "It changes the ref on every snapshot change and re-runs every watcher. Select primitives or pass `{ isEqual }`."
+        source: "docs/vue.md#selectors"
+        priority: MEDIUM
+        status: active
+  - name: solid-beacon
+    slug: solid-beacon
+    domain: framework-bindings
+    description: "Use when reading a Beacon in Solid 1.9+ with @priemskiyyy/beacon-solid: BeaconProvider (start prop, start={false}), the Register augmentation, primitives useRoute, useRunning, useSupport, useTransitions, useBeaconStatus, useObservable returning accessors with untracked selectors and { isEqual }, useBeacon() accessor for commands, Show with an offer, useDisruption, effect ordering when the provider's Beacon changes, and server rendering. Covers destructuring accessors, signals as route names or inside selectors, primitives called in handlers, and acting from an effect created before the primitive."
+    packages:
+      - "@priemskiyyy/beacon-solid"
+    tasks:
+      - "Publish the Beacon with BeaconProvider"
+      - "Read routes and running facts with primitives"
+      - "Run commands from event handlers and guard unsaved input"
+    covers: []
+    failure_modes:
+      - mistake: "Destructuring or reading an accessor once"
+        mechanism: "A component body runs once and, before mount, sees the snapshot from before any session; reading the accessor there freezes it. Read accessors inside JSX, `Show`, memos or effects."
+        source: "docs/solid.md#what-is-read-once"
+        priority: HIGH
+        status: active
+      - mistake: "A signal as the route name or inside the selector"
+        mechanism: "Both are read once or untracked, so the primitive never follows the signal. Pass a literal name and combine signals in `createMemo`."
+        source: "docs/solid.md#what-is-read-once"
+        priority: HIGH
+        status: active
+      - mistake: "Calling a primitive in an event handler"
+        mechanism: "Outside a running component there is no owner or provider context, so it throws `INVALID_CONFIGURATION`. Take `const beacon = useBeacon()` in the component body and call `beacon()` in the handler."
+        source: "docs/solid.md#the-primitives"
+        priority: HIGH
+        status: active
+      - mistake: "Acting from an effect created before the primitive"
+        mechanism: "When the provider's Beacon changes, an effect created before the primitive runs once with the new Beacon and the old selection. Call primitives first and create acting effects after them, or read only one of the two."
+        source: "docs/solid.md#when-the-provider-s-beacon-changes"
+        priority: MEDIUM
+        status: active
+      - mistake: "An object selector without `isEqual`"
+        mechanism: "Everything reading it re-runs on every snapshot change. Select primitives or pass `{ isEqual }`."
+        source: "docs/solid.md#selectors"
+        priority: MEDIUM
+        status: active
+  - name: svelte-beacon
+    slug: svelte-beacon
+    domain: framework-bindings
+    description: "Use when reading a Beacon in Svelte 5.7+ or SvelteKit with @priemskiyyy/beacon-svelte: BeaconProvider (start prop, children), the Register augmentation, utilities useRoute, useRunning, useSupport, useTransitions, useBeaconStatus, useObservable returning a ReadableValue read through .current, selectors with { isEqual }, useBeacon().current for commands, useDisruption, {#key} for a changing route name, effect ordering, and server rendering with a Beacon per request. Covers destructuring .current in the script, utilities called in handlers or effects, $state inside selectors and stores-era $ syntax."
+    packages:
+      - "@priemskiyyy/beacon-svelte"
+    tasks:
+      - "Publish the Beacon with BeaconProvider"
+      - "Read routes and running facts with utilities"
+      - "Run commands from event handlers and guard unsaved input"
+    covers: []
+    failure_modes:
+      - mistake: "Destructuring `current` in the script"
+        mechanism: "keep the object and read `observation.current.status` in markup, `$derived` or `$effect`. Destructuring reads `current` once at initialization, before mount, when it is still the snapshot from before any session."
+        source: "docs/svelte.md#what-is-read-once"
+        priority: HIGH
+        status: active
+      - mistake: "Calling a utility in a handler or `$effect`"
+        mechanism: "Utilities that read the provider use Svelte's `getContext`, which only works while a component initializes, so a call from a handler or an effect throws. Call them at the top of the component script (here, `const update = useUpdate()`) and use `beacon.current` in handlers."
+        source: "docs/svelte.md#the-utilities"
+        priority: HIGH
+        status: active
+      - mistake: "A changing route name"
+        mechanism: "The name is read once, so `useRoute(props.name)` keeps the first route. Key the component: `{#key name}<RouteStatus {name} />{/key}`."
+        source: "docs/svelte.md#what-is-read-once"
+        priority: HIGH
+        status: active
+      - mistake: "`$state` inside a selector"
+        mechanism: "The selector is untracked, so it never re-runs when that state changes. Select from Beacon's value only and combine in `$derived`."
+        source: "docs/svelte.md#what-is-read-once"
+        priority: MEDIUM
+        status: active
+      - mistake: "Store syntax"
+        mechanism: "The utilities return objects with a `current` getter, not Svelte stores, so `$observation` is a type error. Read `.current`."
+        source: "docs/svelte.md#the-utilities"
+        priority: MEDIUM
+        status: active
+      - mistake: "Acting from an `$effect` written before the utility"
+        mechanism: "When the provider's Beacon changes it runs once with the new Beacon and the old value. Call utilities first, write effects after."
+        source: "docs/svelte.md#when-the-provider-s-beacon-changes"
+        priority: MEDIUM
+        status: active
+  - name: release-manifest
+    slug: release-manifest
+    domain: providers
+    description: "Use when a Beacon (@priemskiyyy/beacon) reads release decisions over HTTP with @priemskiyyy/beacon-http: standardManifestSource({ url, routes, fetch, headers, name, limits }) for a releases.json a build writes, the standard manifest schema (schemaVersion 1, target and candidate routes, identity text or long form, support facts, decisionRevision, expiresAt), serving it with Cache-Control no-cache and an ETag, http({ name, fetch }) for your own client with HttpAnswer (document, validator, not-modified, expiresAt, holdsFor), readStandardManifest and parseStandardManifest. Covers precached or CDN-cached manifests, redirects, catching errors into none, and parsing JSON by hand."
+    packages:
+      - "@priemskiyyy/beacon-http"
+    tasks:
+      - "Publish and read the standard manifest"
+      - "Make your own client a release source with http"
+    covers: []
+    failure_modes:
+      - mistake: 'Catching a failed request into "no release"'
+        mechanism: "let the error propagate (or throw on a non-2xx status) and validate the body instead of casting. A `none` from a `catch` tells every route the authority has nothing on offer, hiding outages; a rejection fails the check and keeps the last accepted observation."
+        source: "docs/http.md#your-own-client"
+        priority: HIGH
+        status: active
+      - mistake: "A manifest cached by a CDN or precached by a service worker"
+        mechanism: 'A cached file offers the build that was current when it was cached, and the client''s `cache: "no-cache"` does not reach a CDN or a worker. Serve `Cache-Control: no-cache` with an `ETag` and exclude the manifest from precaching.'
+        source: "docs/http.md#serve-it-so-that-it-is-fresh"
+        priority: HIGH
+        status: active
+      - mistake: "Two sources for one manifest"
+        mechanism: "Calling `standardManifestSource` once for the route and again for the policy makes two reads that can see two deploys. Create one and `select` a view for each consumer."
+        source: "docs/routes.md#sources"
+        priority: HIGH
+        status: active
+      - mistake: "A redirecting URL"
+        mechanism: "`/releases.json` that 301s to a CDN fails with `SOURCE_FAILED`. Point `url` at the final same-origin address. React Native's own `fetch` cannot report redirects; compare `response.url` in a `fetch` you pass."
+        source: "docs/http.md#redirects-on-react-native"
+        priority: MEDIUM
+        status: active
+      - mistake: "Expecting `Retry-After` to be honored"
+        mechanism: "A `429` fails the read like any failure. Configure `backoff` on `checkOn` (check-triggers)."
+        source: "docs/http.md#not-included"
+        priority: MEDIUM
+        status: active
+  - name: web-reload
+    slug: web-reload
+    domain: providers
+    description: "Use when a web app updates by reloading into a new deployment with @priemskiyyy/beacon-browser: browserReload({ target }) as the mechanism of a targetRoute, webBuild({ id }) reading the bundler-injected build id (VITE_BUILD_ID, NEXT_PUBLIC_BUILD_ID), webRelease for a version file, browserStorage for the journal, acknowledging a reload a beforeunload prompt cancelled, and a page restored from the back-forward cache. Covers location.reload() called directly, reading the running build from the manifest, an undefined build id, and reloading under a precaching service worker."
+    packages:
+      - "@priemskiyyy/beacon-browser"
+    tasks:
+      - "Reload the page into a new deployment"
+      - "Read the running web build from the injected id"
+      - "Keep the journal in web storage"
+    covers: []
+    failure_modes:
+      - mistake: "A precaching service worker"
+        mechanism: "With Workbox or `vite-plugin-pwa` precaching the app shell, `reload` is accepted and the worker serves the old build again: the banner returns and the journal says `target-not-running`. Use the service-worker route instead (service-worker-updates skill), and keep the manifest out of the precache."
+        source: "docs/browser.md#create-a-route"
+        priority: CRITICAL
+        status: active
+      - mistake: "Calling `location.reload()` yourself"
+        mechanism: 'It skips participants, so unsaved drafts are lost, and the journal never records the intent, so the next boot cannot say "Updated". Call `route.reload({ offer })`.'
+        source: "docs/browser.md#commands"
+        priority: HIGH
+        status: active
+      - mistake: "Reading the running build from the manifest"
+        mechanism: "A reader that returns the manifest's id always matches, so nothing is offered. `webBuild({ id })` must read the constant compiled into this bundle."
+        source: "docs/browser.md#what-the-running-fact-must-say"
+        priority: HIGH
+        status: active
+      - mistake: "A build id that is never injected"
+        mechanism: "An unset `import.meta.env.VITE_BUILD_ID` makes the identity unknown with `build-id-not-injected`, and the route says `inconclusive` with that `detail`. Define it at build time (and in `ImportMetaEnv` for types)."
+        source: "docs/browser.md#what-the-running-fact-must-say"
+        priority: HIGH
+        status: active
+      - mistake: "Showing the banner again after a reload that was cancelled"
+        mechanism: 'Without `acknowledge()` after a "Stay" answer, the route stays `indeterminate`, participants stay reserved (drafts locked) and the next `reload` is `blocked` with `operation-indeterminate`.'
+        source: "docs/browser.md#a-reload-the-page-cancels"
+        priority: HIGH
+        status: active
+      - mistake: "Telling the user they are updated after `accepted`"
+        mechanism: "`reload-requested` says a navigation was asked for. The next boot's journal (`target-running`) is the only evidence of the new build."
+        source: "docs/browser.md#what-an-accepted-reload-means"
+        priority: MEDIUM
+        status: active
+  - name: expo-updates
+    slug: expo-updates
+    domain: providers
+    description: "Use when an Expo or React Native app runs over-the-air updates or reads its installed binary through Beacon with @priemskiyyy/beacon-expo: expoUpdates({ updates }) as a driver route on the bundle subject, applyUpdate(route) for an Update button, the download ({ offer }) and reload ({ prepared }) commands and receipts (update-prepared, rollback-prepared, no-new-preparation, offered same/different/unknown), expoBundle, expoApplication as the native reader for store routes, the journal and minimumBuild, unsupported-environment in Expo Go and development clients, runtime versions and channels, and createFakeUpdates from @priemskiyyy/beacon-expo/mock. Covers calling Updates.fetchUpdateAsync or reloadAsync directly, two Beacons on one module, and reading the binary from expo-constants."
+    packages:
+      - "@priemskiyyy/beacon-expo"
+    tasks:
+      - "Make Expo Updates a route and apply an update"
+      - "Read the installed binary for a forced upgrade"
+      - "See the banner in Expo Go with the fake module"
+    covers: []
+    failure_modes:
+      - mistake: "Calling `Updates.fetchUpdateAsync()` and `reloadAsync()` directly"
+        mechanism: '`await applyUpdate(beacon.route("ota"))`. Direct calls skip participants (an unsaved form is lost in the restart), write no journal intent (the next boot cannot say "Updated") and leave the route''s observation and prepared state stale.'
+        source: "docs/expo.md#apply-an-update"
+        priority: HIGH
+        status: active
+      - mistake: "Two Beacons over one `expo-updates` module"
+        mechanism: "A second Beacon, often created by Fast Refresh re-running a module that calls `start()` at module scope, fails to open with `DRIVER_FAILED` because the module is exclusive. Keep the Beacon in its own module and let `BeaconProvider` start it, which ends the old session first."
+        source: "docs/troubleshooting.md#driver-failed-when-opening"
+        priority: HIGH
+        status: active
+      - mistake: 'Treating `unknown` in Expo Go or a dev client as "up to date"'
+        mechanism: "`unsupported-environment` means the SDK cannot check here. Hide the update UI, or use `createFakeUpdates` to develop it; test real updates in a release build with a channel."
+        source: "docs/expo.md#where-updates-cannot-run"
+        priority: HIGH
+        status: active
+      - mistake: 'Saying "Updated" after an accepted download or reload'
+        mechanism: "`update-prepared` says the SDK downloaded something; `reload-requested` says a restart was posted. `reloadAsync` picks the most recently downloaded update, not necessarily the one shown. Only the next boot's journal (`target-running`) says what runs (transition-journal)."
+        source: "docs/expo.md#reload"
+        priority: HIGH
+        status: active
+      - mistake: "Reading the binary from `expo-constants`"
+        mechanism: "Manifest values there can come from an update. Read the binary with `expoApplication`, which uses the native build number the store adapters compare."
+        source: "docs/expo.md#the-installed-binary"
+        priority: MEDIUM
+        status: active
+      - mistake: "Passing a reader for `running.bundle` without need"
+        mechanism: "`expoUpdates` already supplies `expoBundle`; a reader you pass wins and can disagree with the route's module. Pass `expoBundle` only for an app without an `expoUpdates` route."
+        source: "docs/expo.md#the-running-bundle"
+        priority: MEDIUM
+        status: active
+  - name: service-worker-updates
+    slug: service-worker-updates
+    domain: providers
+    description: "Use when a PWA or a web app with a service worker (Workbox, vite-plugin-pwa) updates through Beacon with @priemskiyyy/beacon-service-worker: serviceWorker({ registration, container, target, message }) as a driver route, a waiting worker as an available offer with an unknown release, activate({ offer }) then reload({ prepared }) once the new worker is active, the SKIP_WAITING message handler and clients.claim in the worker, every tab being taken over, and the back-forward cache. Covers reloading right after activate, browserReload under a precaching worker, wb.messageSkipWaiting called directly and claiming which version the worker is."
+    packages:
+      - "@priemskiyyy/beacon-service-worker"
+    tasks:
+      - "Offer a waiting worker as an update"
+      - "Activate it and reload once it is active"
+    covers: []
+    failure_modes:
+      - mistake: "`browserReload` under a precaching worker"
+        mechanism: "A reload is answered from the worker's cache, so the page comes back on the old build, the banner returns and the journal says `target-not-running`. An app whose worker precaches the shell uses this route, not a manifest route with `browserReload`."
+        source: "docs/browser.md#create-a-route"
+        priority: CRITICAL
+        status: active
+      - mistake: "Reloading right after `activate`"
+        mechanism: 'wait for `state.prepared.status === "ready"` and call `route.reload({ prepared })`. An accepted activation proves nothing; reloading before the takeover loads the old worker''s document, and `location.reload()` skips participants and the journal.'
+        source: "docs/service-worker.md#commands"
+        priority: HIGH
+        status: active
+      - mistake: "A worker without the `SKIP_WAITING` handler"
+        mechanism: "Without `self.skipWaiting()` on the message, the waiting worker never activates and `prepared` never becomes ready; `clients.claim()` on activate lets the new worker control the open pages. Pass `message` if your worker expects another payload."
+        source: "docs/service-worker.md#what-the-worker-must-do"
+        priority: HIGH
+        status: active
+      - mistake: "Showing a version number for the waiting worker"
+        mechanism: 'The adapter has no identity for it, so any number shown is a guess. Say "An update is ready".'
+        source: "docs/service-worker.md#what-a-check-reports"
+        priority: MEDIUM
+        status: active
+      - mistake: "Assuming a participant guards every tab"
+        mechanism: "Activation takes over every tab of the scope; a participant in this tab blocks only this tab's command."
+        source: "docs/service-worker.md#every-tab"
+        priority: MEDIUM
+        status: active
+  - name: beacon-devtools
+    slug: beacon-devtools
+    domain: tooling
+    description: "Use when inspecting a Beacon during web development with @priemskiyyy/beacon-devtools: the BeaconDevtools React wrapper from @priemskiyyy/beacon-devtools/react under a BeaconProvider (React 19.2+), the framework-free BeaconDevtools class (mount, unmount, setBeacon, setMaxEvents), BeaconDevtoolsPanel for a page of your own, and beaconDevtoolsPlugin for TanStack Devtools (id beacon). Covers shipping it to production, mounting it in React Native, passing a beacon prop to the React wrapper, mounting twice, and expecting it to start sessions or run commands."
+    packages:
+      - "@priemskiyyy/beacon-devtools"
+    tasks:
+      - "Mount the inspector in development"
+      - "Add Beacon to TanStack Devtools"
+    covers: []
+    failure_modes:
+      - mistake: "Shipping it to production"
+        mechanism: 'The inspector is about 19 KB gzipped and is not part of what users rely on. Render or mount it behind a development check (`import.meta.env.DEV`, `process.env.NODE_ENV !== "production"`) and keep the package in `devDependencies`.'
+        source: "docs/devtools.md#with-react"
+        priority: HIGH
+        status: active
+      - mistake: "Mounting it in React Native"
+        mechanism: "There is no DOM to mount into. In React Native, log `beacon.diagnostics.events` in development instead (beacon-runtime)."
+        source: "docs/devtools.md"
+        priority: HIGH
+        status: active
+      - mistake: "Rendering the React wrapper outside `BeaconProvider`"
+        mechanism: "`<BeaconDevtools />` reads the Beacon from the provider and has no `beacon` prop. Render it inside the provider, or use `beaconDevtoolsPlugin({ beacon })` when the devtools shell lives outside it."
+        source: "docs/devtools.md#with-react"
+        priority: MEDIUM
+        status: active
+      - mistake: "Calling `mount` again on a mounted inspector"
+        mechanism: "`BeaconDevtools.mount` throws a `BeaconError` the second time. Keep one instance, `unmount()` before mounting elsewhere, and use `setBeacon` when the Beacon is replaced."
+        source: "docs/devtools.md#without-a-framework"
+        priority: MEDIUM
+        status: active
+      - mistake: "Expecting it to start the session"
+        mechanism: "Mounting it changes nothing about the Beacon: a Beacon that nobody started stays idle and Check now is unavailable. Start it through the binding's provider or `beacon.start()`."
+        source: "docs/devtools.md#what-it-never-does"
+        priority: MEDIUM
+        status: active
+gaps:
+  - skill: app-store-handoff
+    question: "Write the app-store-handoff skill."
+    context: "Planned in skill_tree.yaml; the adapter's page in docs/ covers it until then."
+    status: open
+  - skill: google-play-updates
+    question: "Write the google-play-updates skill."
+    context: "Planned in skill_tree.yaml; the adapter's page in docs/ covers it until then."
+    status: open
+  - skill: code-push-updates
+    question: "Write the code-push-updates skill."
+    context: "Planned in skill_tree.yaml; the adapter's page in docs/ covers it until then."
+    status: open
+  - skill: device-info-reader
+    question: "Write the device-info-reader skill."
+    context: "Planned in skill_tree.yaml; the adapter's page in docs/ covers it until then."
+    status: open
+  - skill: remote-config-minimum-build
+    question: "Write the remote-config-minimum-build skill."
+    context: "Planned in skill_tree.yaml; the adapter's page in docs/ covers it until then."
+    status: open
+tensions:
+  - name: "Accepted is not updated"
+    skills:
+      - route-commands
+      - transition-journal
+      - web-reload
+      - expo-updates
+    description: "Commands settle as accepted when the provider took the request, and only the next boot's journal says which release runs."
+    implication: "Code that thanks the user on an accepted command tells them about an update that may never run."
+  - name: "Unknown is not a verdict"
+    skills:
+      - support-policy
+      - expo-updates
+      - beacon-runtime
+    description: "Support, observations and running facts start unknown and stay unknown wherever a provider cannot run, such as Expo Go."
+    implication: "A gate on anything but unsupported or available locks users out or hides real updates in development builds."
+  - name: "Reload against a precaching worker"
+    skills:
+      - web-reload
+      - service-worker-updates
+    description: "browserReload replaces the document, and a precaching service worker answers that navigation from its cache."
+    implication: "An app with a precaching worker that uses a manifest route loops on the same update banner; it must use the service-worker route."
+  - name: "Read once, followed by the provider"
+    skills:
+      - vue-beacon
+      - solid-beacon
+      - svelte-beacon
+    description: "Route names and selectors are read once and selectors run untracked, while the provider's Beacon is followed."
+    implication: "Passing a ref, signal or state as the route name or reading it inside a selector silently stops following it."
+cross_references:
+  - from: declare-beacon
+    to: support-policy
+    reason: "A policy selects from the same source as the routes, so one read feeds both."
+  - from: beacon-runtime
+    to: check-triggers
+    reason: "The runtime never checks by itself; checkOn is where checks are scheduled."
+  - from: route-commands
+    to: transition-journal
+    reason: "A realm-replacing command writes the intent the next boot judges."
+  - from: write-adapter
+    to: test-beacon
+    reason: "A new adapter is proved with the conformance suites and exercised with the mock source and test clock."
+  - from: web-reload
+    to: service-worker-updates
+    reason: "A precaching worker turns a browser reload into a reload of the cached build."
+  - from: expo-updates
+    to: support-policy
+    reason: "The installed binary expoApplication reads is what minimumBuild compares."
+  - from: beacon-runtime
+    to: beacon-devtools
+    reason: "The inspector shows the observables and diagnostic events the runtime publishes."

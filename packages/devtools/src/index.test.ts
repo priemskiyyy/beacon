@@ -9,5 +9,9 @@ test("every entry exports exactly its public runtime names", () => {
     "BeaconDevtoolsPanel",
     "beaconDevtoolsPlugin",
   ]);
-  expect(Object.keys(react)).toEqual(["BeaconDevtools"]);
+  expect(Object.keys(react)).toEqual([
+    "BeaconDevtools",
+    "BeaconDevtoolsPanel",
+    "beaconDevtoolsPlugin",
+  ]);
 });

@@ -2,18 +2,40 @@ import { BeaconError } from "@priemskiyyy/beacon";
 import { settle } from "@priemskiyyy/beacon/mock";
 import { BeaconProvider } from "@priemskiyyy/beacon-react";
 import { fireEvent, within } from "@testing-library/dom";
-import { cleanup, render } from "@testing-library/react";
+import { TanStackDevtools } from "@tanstack/react-devtools";
+import type { TanStackDevtoolsReactPlugin } from "@tanstack/react-devtools";
+import { act, cleanup, render } from "@testing-library/react";
 import { StrictMode, createElement } from "react";
-import { afterEach, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 import { createLabBeacon } from "src/beacon.fixture";
 import type { LabBeacon } from "src/beacon.fixture";
-import { BeaconDevtools } from "src/react";
+import { getPanelHost, waitForPluginPane } from "src/panelHost.fixture";
+import {
+  BeaconDevtools,
+  BeaconDevtoolsPanel,
+  beaconDevtoolsPlugin,
+} from "src/react";
 import { spyOnBeacon } from "src/spyOnBeacon.fixture";
+import type { BeaconDevtoolsPanelProps } from "src/types/BeaconDevtoolsPanelProps";
 import type { BeaconDevtoolsProps } from "src/types/BeaconDevtoolsProps";
+
+// The TanStack shell measures its panes, which jsdom cannot.
+beforeEach(() => {
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
+});
 
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
+  document.body.replaceChildren();
   localStorage.clear();
   vi.restoreAllMocks();
 });
@@ -168,4 +190,139 @@ test("outside a BeaconProvider the wrapper says so with a BeaconError", () => {
 
   expect(() => render(createElement(BeaconDevtools))).toThrow(BeaconError);
   expect(() => render(createElement(BeaconDevtools))).toThrow(/BeaconProvider/);
+});
+
+const panelTree = (beacon: LabBeacon, props: BeaconDevtoolsPanelProps = {}) =>
+  createElement(
+    StrictMode,
+    null,
+    createElement(
+      BeaconProvider,
+      { beacon },
+      createElement(BeaconDevtoolsPanel, props),
+    ),
+  );
+
+test("Strict Mode embeds one panel for the provider's Beacon, a new theme restyles the same host, and unmounting removes it with every listener", () => {
+  const { beacon } = createLabBeacon();
+  const spy = spyOnBeacon(beacon);
+  const view = render(panelTree(spy.beacon, { theme: "dark" }));
+  const { host } = getPanelHost(view.container);
+
+  expect(
+    view.container.querySelectorAll("[data-beacon-devtools]"),
+  ).toHaveLength(1);
+  expect(host.getAttribute("data-theme")).toBe("dark");
+  expect(spy.live).toMatchObject({ status: 1, events: 1, diagnostics: 1 });
+
+  view.rerender(panelTree(spy.beacon, { theme: "light" }));
+  expect(getPanelHost(view.container).host).toBe(host);
+  expect(host.getAttribute("data-theme")).toBe("light");
+
+  view.rerender(panelTree(spy.beacon));
+  expect(getPanelHost(view.container).host).toBe(host);
+  expect(host.hasAttribute("data-theme")).toBe(false);
+
+  view.unmount();
+  expect(host.isConnected).toBe(false);
+  expect(spy.subscriptions()).toBe(0);
+});
+
+test("the panel follows a Beacon the provider replaces and a new maxEvents", async () => {
+  const first = createLabBeacon();
+  const second = createLabBeacon();
+  const firstSpy = spyOnBeacon(first.beacon);
+  const secondSpy = spyOnBeacon(second.beacon);
+  const view = render(panelTree(firstSpy.beacon));
+
+  first.beacon.start();
+  await settle();
+
+  const rows = () =>
+    getPanelHost(view.container)
+      .view.getByLabelText("Event timeline")
+      .querySelectorAll(".event").length;
+
+  expect(rows()).toBeGreaterThan(1);
+  view.rerender(panelTree(firstSpy.beacon, { maxEvents: 1 }));
+  await settle();
+  expect(rows()).toBe(1);
+
+  view.rerender(panelTree(secondSpy.beacon, { maxEvents: 1 }));
+  expect(firstSpy.subscriptions()).toBe(0);
+  expect(secondSpy.live).toMatchObject({ status: 1, events: 1 });
+  view.unmount();
+  expect(secondSpy.subscriptions()).toBe(0);
+});
+
+test("the plugin renders the panel in a pane of the TanStack shell with the shell's theme, and unmounting the shell releases it", async () => {
+  const { beacon } = createLabBeacon();
+  const spy = spyOnBeacon(beacon);
+
+  const plugin: TanStackDevtoolsReactPlugin = beaconDevtoolsPlugin({
+    beacon: spy.beacon,
+  });
+
+  const view = render(
+    createElement(TanStackDevtools, {
+      config: { defaultOpen: true, theme: "dark" },
+      plugins: [{ ...plugin, defaultOpen: true }],
+    }),
+  );
+
+  const pane = await waitForPluginPane("beacon");
+
+  expect(pane.host.getAttribute("data-theme")).toBe("dark");
+  expect(document.querySelectorAll("[data-beacon-devtools]")).toHaveLength(1);
+
+  beacon.start();
+  await settle();
+  expect(pane.view.getByRole("banner").textContent).toContain(
+    "running, session 1",
+  );
+
+  view.unmount();
+  expect(pane.host.isConnected).toBe(false);
+  expect(spy.subscriptions()).toBe(0);
+});
+
+test("closing the plugin's tab unmounts the panel, although the shell keeps its component, and reopening it mounts the panel again", async () => {
+  const { beacon } = createLabBeacon();
+  const spy = spyOnBeacon(beacon);
+
+  render(
+    createElement(TanStackDevtools, {
+      config: { defaultOpen: true },
+      plugins: [
+        { ...beaconDevtoolsPlugin({ beacon: spy.beacon }), defaultOpen: true },
+      ],
+    }),
+  );
+
+  const { host } = await waitForPluginPane("beacon");
+  const close = document.querySelector('button[aria-label="Close Beacon"]');
+
+  if (!(close instanceof HTMLButtonElement)) {
+    throw new Error("Expected the button that closes the Beacon tab");
+  }
+
+  await act(async () => close.click());
+  expect(host.isConnected).toBe(false);
+  expect(spy.subscriptions()).toBe(0);
+
+  const reopen = Array.from(document.querySelectorAll("button")).find(
+    (button) => button.textContent === "Beacon",
+  );
+
+  if (reopen === undefined) {
+    throw new Error("Expected the button that opens the Beacon tab");
+  }
+
+  await act(async () => reopen.click());
+
+  const reopened = await waitForPluginPane("beacon");
+
+  expect(reopened.host).not.toBe(host);
+  expect(document.querySelectorAll("[data-beacon-devtools]")).toHaveLength(1);
+  expect(spy.live).toMatchObject({ status: 1, events: 1, diagnostics: 1 });
 });

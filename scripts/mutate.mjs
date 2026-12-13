@@ -1283,6 +1283,14 @@ const MUTANTS = [
     describes: "a TanStack Devtools pane closed without unmounting the panel",
   },
   {
+    file: `${devtools}/react.ts`,
+    find: "    destroy: () => {\n      panel.unmount();\n    },",
+    replace: "    destroy: () => {},",
+    project: "devtools",
+    describes:
+      "a React TanStack Devtools tab closed without unmounting the panel, whose component the shell keeps",
+  },
+  {
     file: "packages/adapters/app-store/src/appStoreLookup.ts",
     find: "if (scope.distribution !== APP_STORE_DISTRIBUTION) {",
     replace: "if (false) {",

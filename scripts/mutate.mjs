@@ -1291,6 +1291,14 @@ const MUTANTS = [
       "a React TanStack Devtools tab closed without unmounting the panel, whose component the shell keeps",
   },
   {
+    file: `${devtools}/utils/internal/getPluginPanel.ts`,
+    find: "panels.get(options.beacon) ?? new Panel(options)",
+    replace: "new Panel(options)",
+    project: "devtools",
+    describes:
+      "a TanStack Devtools plugin created again that mounts a second panel for its Beacon",
+  },
+  {
     file: "packages/adapters/app-store/src/appStoreLookup.ts",
     find: "if (scope.distribution !== APP_STORE_DISTRIBUTION) {",
     replace: "if (false) {",

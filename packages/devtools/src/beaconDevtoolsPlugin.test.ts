@@ -55,3 +55,27 @@ test("the plugin renders the panel in a pane of the TanStack shell with the shel
   expect(host.isConnected).toBe(false);
   expect(spy.subscriptions()).toBe(0);
 });
+
+test("a plugin created again for the same Beacon keeps one panel in the pane", async () => {
+  const { beacon } = createLabBeacon();
+
+  const shell = new TanStackDevtoolsCore({
+    config: { defaultOpen: true },
+    plugins: [{ ...beaconDevtoolsPlugin({ beacon }), defaultOpen: true }],
+  });
+
+  shell.mount(document.body.appendChild(document.createElement("div")));
+
+  const { host } = await waitForPluginPane("beacon");
+  const next = beaconDevtoolsPlugin({ beacon });
+  const render = vi.spyOn(next, "render");
+
+  shell.setConfig({ plugins: [{ ...next, defaultOpen: true }] });
+  await vi.waitFor(() => expect(render).toHaveBeenCalled());
+
+  const { pane } = await waitForPluginPane("beacon");
+
+  expect([...pane.querySelectorAll("[data-beacon-devtools]")]).toEqual([host]);
+
+  shell.unmount();
+});

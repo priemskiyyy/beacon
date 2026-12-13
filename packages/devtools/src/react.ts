@@ -10,6 +10,7 @@ import type { BeaconDevtoolsPanelProps } from "src/types/BeaconDevtoolsPanelProp
 import type { BeaconDevtoolsProps } from "src/types/BeaconDevtoolsProps";
 import type { BeaconDevtoolsTheme } from "src/types/BeaconDevtoolsTheme";
 import { DEFAULT_MAX_EVENTS } from "src/utils/constants/defaults";
+import { getPluginPanel } from "src/utils/internal/getPluginPanel";
 
 export type { BeaconDevtoolsPanelProps } from "src/types/BeaconDevtoolsPanelProps";
 export type { BeaconDevtoolsProps } from "src/types/BeaconDevtoolsProps";
@@ -62,7 +63,7 @@ export const BeaconDevtools = ({
 };
 
 type PanelHostProps = {
-  panel: DevtoolsPanel;
+  panel: Pick<DevtoolsPanel, "mount" | "unmount">;
   theme: BeaconDevtoolsTheme | undefined;
 };
 
@@ -127,7 +128,7 @@ export const BeaconDevtoolsPanel = ({
  */
 export const beaconDevtoolsPlugin = (options: BeaconDevtoolsPanelOptions) => {
   // One panel for the plugin's life: the shell keeps a closed pane's component mounted and only calls destroy.
-  const panel = new DevtoolsPanel(options);
+  const panel = getPluginPanel(options, DevtoolsPanel);
 
   return {
     id: "beacon",

@@ -286,6 +286,25 @@ test("the plugin renders the panel in a pane of the TanStack shell with the shel
   expect(spy.subscriptions()).toBe(0);
 });
 
+test("a plugin created again on every render keeps its panel", async () => {
+  const { beacon } = createLabBeacon();
+
+  const Shell = () =>
+    createElement(TanStackDevtools, {
+      config: { defaultOpen: true },
+      plugins: [{ ...beaconDevtoolsPlugin({ beacon }), defaultOpen: true }],
+    });
+
+  const view = render(createElement(Shell));
+  const { host } = await waitForPluginPane("beacon");
+
+  view.rerender(createElement(Shell));
+  await act(async () => {});
+
+  expect(host.isConnected).toBe(true);
+  expect((await waitForPluginPane("beacon")).host).toBe(host);
+});
+
 test("closing the plugin's tab unmounts the panel, although the shell keeps its component, and reopening it mounts the panel again", async () => {
   const { beacon } = createLabBeacon();
   const spy = spyOnBeacon(beacon);

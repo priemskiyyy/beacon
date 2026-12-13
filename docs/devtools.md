@@ -66,7 +66,7 @@ The class has `mount(element)`, `unmount()`, `setBeacon(beacon)` for an applicat
 
 ## TanStack Devtools
 
-If the application already renders [TanStack Devtools](https://tanstack.com/devtools), add Beacon to it as a plugin instead of a second panel. The plugin shows the same inspector in a TanStack pane, without the launcher, the dock or the resize handle, and follows the shell's light or dark theme. It takes the Beacon itself, since the shell is often rendered outside the `BeaconProvider`. Create it once, as below, and not on every render: the plugin holds the inspector and the events it recorded.
+If the application already renders [TanStack Devtools](https://tanstack.com/devtools), add Beacon to it as a plugin instead of a second panel. The plugin shows the same inspector in a TanStack pane, without the launcher, the dock or the resize handle, and follows the shell's light or dark theme. It takes the Beacon itself, since the shell is often rendered outside the `BeaconProvider`. A plugin created again for the same Beacon, inline in JSX or in a new configuration, keeps its inspector and the events it recorded.
 
 ```tsx
 import { beaconDevtoolsPlugin } from "@priemskiyyy/beacon-devtools/react";

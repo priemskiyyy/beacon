@@ -77,7 +77,7 @@ const ENTRIES = [
   {
     name: "devtools react",
     files: ["devtools/dist/react.js"],
-    budget: 512,
+    budget: 640,
   },
   { name: "mock", files: ["core/dist/mock.js"], budget: null },
   { name: "testing", files: ["core/dist/testing.js"], budget: null },

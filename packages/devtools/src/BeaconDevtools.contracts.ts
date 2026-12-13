@@ -6,6 +6,7 @@ import { expectTypeOf } from "vitest";
 
 import type { LabBeacon } from "src/beacon.fixture";
 import { BeaconDevtools } from "src/BeaconDevtools";
+import { BeaconDevtoolsPanel } from "src/BeaconDevtoolsPanel";
 import type { ObservedBeacon } from "src/types/internal/ObservedBeacon";
 import type { ObservedRoute } from "src/types/internal/ObservedRoute";
 import type { RUNNING_SUBJECTS } from "src/utils/constants/subjects";
@@ -81,4 +82,29 @@ export const withTextForACount = new BeaconDevtools({
 export const withoutAnElement = () => {
   // @ts-expect-error -- the panel mounts into an element.
   forABeaconOfItsOwnRoutes.mount("#root");
+};
+
+export const embedded = new BeaconDevtoolsPanel({
+  beacon: widest,
+  maxEvents: 500,
+});
+
+export const embeddedSwapped = () => {
+  embedded.setBeacon(lab);
+  embedded.setMaxEvents(50);
+  embedded.mount(element);
+  embedded.mount(element, { theme: "light" });
+  embedded.mount(element, { theme: undefined });
+  embedded.unmount();
+};
+
+export const embeddedAndOpen = new BeaconDevtoolsPanel({
+  beacon: lab,
+  // @ts-expect-error -- the embedded panel is always open.
+  initialIsOpen: true,
+});
+
+export const withAnotherTheme = () => {
+  // @ts-expect-error -- the theme is light or dark.
+  embedded.mount(element, { theme: "blue" });
 };

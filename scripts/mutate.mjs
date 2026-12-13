@@ -1254,6 +1254,28 @@ const MUTANTS = [
     describes: "a provider's handle shown while raw values are off",
   },
   {
+    file: `${devtools}/BeaconDevtoolsPanel.ts`,
+    find: "if (this.#mounted?.container === container) {",
+    replace: "if (false) {",
+    project: "devtools",
+    describes:
+      "an embedded panel remounted, losing what it shows, when only its theme changed",
+  },
+  {
+    file: `${devtools}/BeaconDevtoolsPanel.ts`,
+    find: "this.#mounted.host.remove();",
+    replace: "",
+    project: "devtools",
+    describes: "an unmounted embedded panel that leaves its host behind",
+  },
+  {
+    file: `${devtools}/styles.ts`,
+    find: ':host(:not([data-theme="dark"])) {${LIGHT_PALETTE}}',
+    replace: ":host {${LIGHT_PALETTE}}",
+    project: "devtools",
+    describes: "a panel themed dark that turns light with the system",
+  },
+  {
     file: "packages/adapters/app-store/src/appStoreLookup.ts",
     find: "if (scope.distribution !== APP_STORE_DISTRIBUTION) {",
     replace: "if (false) {",

@@ -1,16 +1,11 @@
-import {
-  createEffect,
-  createMemo,
-  createSignal,
-  on,
-  onCleanup,
-} from "solid-js";
+import { createEffect, createMemo, createSignal, on } from "solid-js";
 import type { Accessor } from "solid-js";
 
 import { Launcher } from "src/components/Launcher";
 import { DevtoolsPanel } from "src/components/Panel/DevtoolsPanel";
 import { useObservableValue } from "src/hooks/useObservableValue";
 import { usePreferences } from "src/hooks/usePreferences";
+import { useRecording } from "src/hooks/useRecording";
 import { styles } from "src/styles";
 import type { ObservedBeacon } from "src/types/internal/ObservedBeacon";
 import type { PanelState } from "src/types/internal/PanelState";
@@ -37,7 +32,11 @@ export const Devtools = (props: DevtoolsProps) => {
       : { status: "closed", autoFocus: false, closedAfter: 0 },
   );
 
-  const [isPaused, setIsPaused] = createSignal(false);
+  const { isPaused, togglePause } = useRecording(
+    () => props.beacon(),
+    props.log,
+  );
+
   // Never stored: a reveal of raw values must not outlive the page that asked for it.
   const [showRaw, setShowRaw] = createSignal(false);
   const status = useObservableValue(() => props.beacon().status);
@@ -65,15 +64,6 @@ export const Devtools = (props: DevtoolsProps) => {
       closedAfter: props.log.getLastId(),
     });
   };
-
-  // Recording runs while mounted, also while collapsed, and stops while paused.
-  createEffect(() => {
-    if (isPaused()) {
-      return;
-    }
-
-    onCleanup(props.beacon().diagnostics.events.subscribe(props.log.add));
-  });
 
   // Written when the panel opens or closes, not on mount, so a page that never touches the devtools stores nothing.
   createEffect(
@@ -105,7 +95,7 @@ export const Devtools = (props: DevtoolsProps) => {
               size={size()}
               onSizeChange={(next) => update({ [SIZE_KEY[position()]]: next })}
               onDock={() => update({ position: OPPOSITE_POSITION[position()] })}
-              onTogglePause={() => setIsPaused((paused) => !paused)}
+              onTogglePause={togglePause}
               onShowRawChange={setShowRaw}
               onClose={closePanel}
             />

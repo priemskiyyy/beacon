@@ -187,19 +187,19 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "3fc225c6e76dfbd02884559feef7a16c7680c57f540b4e7f8425306f3481ce54",
+      "fingerprint": "6565b810f92a27b4897736ec2f6f054e76a4705ddcc64ea6e05f9d6f32d3ffac",
       "snapshot": {
-        "CONTRIBUTING.md": "b512d4ef4a4c35c04d6fddce3fb492b6275c110a786e06f618b19d843bd0eccb",
+        "CONTRIBUTING.md": "5e9a287c80a98e55a6aa45ba7104ee40638ffbed28670fe7704a9ac9230330b7",
         "docs/custom-adapters.md": "50bd3361e766797fe11c62e5d5496e4c4c84c3ba8166b556a4f24cb682bf05e1",
         "packages/core/skills/write-adapter/SKILL.md": "033439bb9a932d55a0edc3474866f7dd7cfd7805bad67cef4d5f5476cdae54c7",
         "packages/core/src/adapter.ts": "abf09f5138c03ae6f4e83ca5794bdf0fa7ff864e4f3f7e93d817bbf88d8f9b6b",
         "packages/core/src/testing.ts": "91233a7942089f72d5580eec5c4dcc49ee64df5248a4100bd57737c6376410d3"
       },
-      "head": "f04656ac0d7c0062f211d1e5efc45e7a68e7a126",
-      "outcome": "updated",
-      "reason": "First batch: 17 skills authored and checked against the package sources",
+      "head": "aa86f728968a76e5f4a2c083654ef9e1048275dc",
+      "outcome": "no-change",
+      "reason": "Contributor guide and check script only; no skill teaches them",
       "evidence": [
-        "Changed: packages/core/skills/write-adapter/SKILL.md at f04656ac0d7c0062f211d1e5efc45e7a68e7a126"
+        "Changed: CONTRIBUTING.md at aa86f728968a76e5f4a2c083654ef9e1048275dc"
       ]
     },
     "skill:packages/devtools/skills/beacon-devtools/SKILL.md": {
@@ -276,9 +276,9 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "3ee621a4b0fd9add49b5aae6a40c4de9da51baec046355d8b1f7fb7c904588e0",
+      "fingerprint": "4793953456e79b5df989aec038e6c3007bf7b6cc8e487237bceb9be4392d8307",
       "snapshot": {
-        "CONTRIBUTING.md": "b512d4ef4a4c35c04d6fddce3fb492b6275c110a786e06f618b19d843bd0eccb",
+        "CONTRIBUTING.md": "5e9a287c80a98e55a6aa45ba7104ee40638ffbed28670fe7704a9ac9230330b7",
         "_artifacts/domain_map.yaml": "56d53075388026a0fefef02b7fce1a32c926b0418f89eb8c0917c84bf7ff6b6f",
         "_artifacts/skill_spec.md": "2abb55e207fdfeefb5cb5df9ecae7a4026c1fd88bfb986cd35cf772fee7f648a",
         "_artifacts/skill_tree.yaml": "c6bb038219e9edf87e8b89047388d6d60bcf96f094275c07afe040962bb3bd6b",
@@ -364,11 +364,11 @@
         "packages/vue/skills/vue-beacon/SKILL.md": "f014813d4136558c7416a368f1a1fa14ccbad6316e10c646dc999293fdc177d3",
         "packages/vue/src/index.ts": "eebf43922f35f7676dfb7e068b9db4318933ca8dd80ab281376b3750c2babd47"
       },
-      "head": "f04656ac0d7c0062f211d1e5efc45e7a68e7a126",
-      "outcome": "updated",
-      "reason": "First batch: 17 skills authored and checked against the package sources",
+      "head": "aa86f728968a76e5f4a2c083654ef9e1048275dc",
+      "outcome": "no-change",
+      "reason": "Contributor guide and check script only; no skill teaches them",
       "evidence": [
-        "Changed: _artifacts/skill_spec.md at f04656ac0d7c0062f211d1e5efc45e7a68e7a126"
+        "Changed: CONTRIBUTING.md at aa86f728968a76e5f4a2c083654ef9e1048275dc"
       ]
     },
     "source:scripts/verify-packages.mjs": {

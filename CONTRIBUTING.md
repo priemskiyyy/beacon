@@ -41,6 +41,10 @@ The packages a React Native app runs also run under a Hermes-like environment, b
 
 Everything runs against fakes. What a device or a real browser still has to verify is in [the decision record](docs/decisions.md).
 
+## Skills
+
+Each package's `skills/` folder ships in its npm package and teaches coding agents to use it, through [TanStack Intent](https://tanstack.com/intent). `pnpm check` validates the skills and type-checks their examples against the sources. A change to an API or behavior a skill describes updates that skill in the same commit. Record the outcome with `pnpm exec intent maintainer review --updated "<what changed>"`, or `--unchanged "<why>"` when no skill needed a change, so `pnpm exec intent maintainer check` passes.
+
 ## Commits
 
 Commit in small, atomic steps with short conventional messages, such as `feat(expo): map the whole check result`. Use concise prose and plain punctuation.

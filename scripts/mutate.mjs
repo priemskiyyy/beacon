@@ -1299,6 +1299,14 @@ const MUTANTS = [
       "a TanStack Devtools plugin created again that mounts a second panel for its Beacon",
   },
   {
+    file: `${devtools}/utils/internal/mountPluginPanel.ts`,
+    find: "    mounted?.unmount();\n",
+    replace: "",
+    project: "devtools",
+    describes:
+      "a TanStack Devtools pane that keeps the previous Beacon's panel next to the next one",
+  },
+  {
     file: "packages/adapters/app-store/src/appStoreLookup.ts",
     find: "if (scope.distribution !== APP_STORE_DISTRIBUTION) {",
     replace: "if (false) {",

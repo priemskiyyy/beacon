@@ -305,6 +305,29 @@ test("a plugin created again on every render keeps its panel", async () => {
   expect((await waitForPluginPane("beacon")).host).toBe(host);
 });
 
+test("a plugin for another Beacon replaces the panel", async () => {
+  const first = createLabBeacon();
+  const second = createLabBeacon();
+
+  const Shell = ({ beacon }: { beacon: LabBeacon }) =>
+    createElement(TanStackDevtools, {
+      config: { defaultOpen: true },
+      plugins: [{ ...beaconDevtoolsPlugin({ beacon }), defaultOpen: true }],
+    });
+
+  const view = render(createElement(Shell, { beacon: first.beacon }));
+  const { host } = await waitForPluginPane("beacon");
+
+  view.rerender(createElement(Shell, { beacon: second.beacon }));
+
+  await vi.waitFor(async () => {
+    const { pane } = await waitForPluginPane("beacon");
+
+    expect(host.isConnected).toBe(false);
+    expect(pane.querySelectorAll("[data-beacon-devtools]")).toHaveLength(1);
+  });
+});
+
 test("closing the plugin's tab unmounts the panel, although the shell keeps its component, and reopening it mounts the panel again", async () => {
   const { beacon } = createLabBeacon();
   const spy = spyOnBeacon(beacon);

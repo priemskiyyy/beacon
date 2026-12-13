@@ -2,6 +2,7 @@ import { BeaconDevtoolsPanel } from "src/BeaconDevtoolsPanel";
 import type { BeaconDevtoolsPanelOptions } from "src/types/BeaconDevtoolsPanelOptions";
 import type { BeaconDevtoolsTheme } from "src/types/BeaconDevtoolsTheme";
 import { getPluginPanel } from "src/utils/internal/getPluginPanel";
+import { mountPluginPanel } from "src/utils/internal/mountPluginPanel";
 
 /**
  * The inspector as a plugin of TanStack Devtools, for `TanStackDevtoolsCore`
@@ -25,7 +26,7 @@ export const beaconDevtoolsPlugin = (options: BeaconDevtoolsPanelOptions) => {
       element: HTMLElement,
       { theme }: { theme: BeaconDevtoolsTheme },
     ) => {
-      panel.mount(element, { theme });
+      mountPluginPanel(element, panel, theme);
     },
     destroy: () => {
       panel.unmount();

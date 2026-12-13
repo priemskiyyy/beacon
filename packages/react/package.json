@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/react-beacon"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -52,7 +53,8 @@
     "release",
     "update",
     "typescript",
-    "beacon"
+    "beacon",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/beacon/"
 }

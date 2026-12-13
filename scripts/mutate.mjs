@@ -1276,6 +1276,13 @@ const MUTANTS = [
     describes: "a panel themed dark that turns light with the system",
   },
   {
+    file: `${devtools}/beaconDevtoolsPlugin.ts`,
+    find: "panel.unmount();",
+    replace: "",
+    project: "devtools",
+    describes: "a TanStack Devtools pane closed without unmounting the panel",
+  },
+  {
     file: "packages/adapters/app-store/src/appStoreLookup.ts",
     find: "if (scope.distribution !== APP_STORE_DISTRIBUTION) {",
     replace: "if (false) {",

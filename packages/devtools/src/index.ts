@@ -1,5 +1,6 @@
 export { BeaconDevtools } from "src/BeaconDevtools";
 export { BeaconDevtoolsPanel } from "src/BeaconDevtoolsPanel";
+export { beaconDevtoolsPlugin } from "src/beaconDevtoolsPlugin";
 
 export type { BeaconDevtoolsOptions } from "src/types/BeaconDevtoolsOptions";
 export type { BeaconDevtoolsPanelOptions } from "src/types/BeaconDevtoolsPanelOptions";

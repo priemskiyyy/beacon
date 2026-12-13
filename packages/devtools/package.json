@@ -1,7 +1,7 @@
 {
   "name": "@priemskiyyy/beacon-devtools",
   "version": "0.1.0",
-  "description": "Devtools for Beacon: a framework-independent inspector for a Beacon's session, routes, running facts, support, journal and diagnostic events, with a React wrapper.",
+  "description": "Devtools for Beacon: a framework-independent inspector for a Beacon's session, routes, running facts, support, journal and diagnostic events, with a React wrapper and a TanStack Devtools plugin.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -58,12 +58,15 @@
   "devDependencies": {
     "@priemskiyyy/beacon": "workspace:*",
     "@priemskiyyy/beacon-react": "workspace:*",
+    "@tanstack/devtools": "0.17.0",
+    "@tanstack/react-devtools": "0.10.15",
     "solid-js": "1.9.15"
   },
   "keywords": [
     "release",
     "update",
     "devtools",
+    "tanstack-devtools",
     "inspector",
     "debugging",
     "react",

@@ -20,7 +20,15 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/declare-beacon",
+    "skills/beacon-runtime",
+    "skills/route-commands",
+    "skills/check-triggers",
+    "skills/support-policy",
+    "skills/transition-journal",
+    "skills/write-adapter",
+    "skills/test-beacon"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -80,7 +88,8 @@
     "check-on-foreground",
     "typescript",
     "react-native",
-    "beacon"
+    "beacon",
+    "tanstack-intent"
   ],
   "peerDependencies": {
     "vitest": ">=4"

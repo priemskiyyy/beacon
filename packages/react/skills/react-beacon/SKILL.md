@@ -167,7 +167,13 @@ export const Status = () => {
 Use `useBeacon()` when a button runs a command or a check.
 
 ```tsx
+import type { CommandOutcome } from "@priemskiyyy/beacon";
+import type { BrowserReloadReceipt } from "@priemskiyyy/beacon-browser";
 import { useBeacon, useRoute } from "@priemskiyyy/beacon-react";
+
+declare const explain: (
+  outcome: CommandOutcome<BrowserReloadReceipt>,
+) => string;
 
 export const UpdateBanner = () => {
   const beacon = useBeacon();
@@ -182,9 +188,7 @@ export const UpdateBanner = () => {
       .route("web")
       .reload({ offer: observation.offer });
 
-    if (outcome.status === "blocked") {
-      console.info(outcome.reasons.map(({ code }) => code));
-    }
+    console.info(explain(outcome));
   };
 
   return <button onClick={update}>Update</button>;
@@ -192,6 +196,7 @@ export const UpdateBanner = () => {
 ```
 
 - Commands never reject: a failure is their outcome, so the handler needs no `catch`.
+- `explain` is route-commands' exhaustive wording of every outcome, so no `failed` or `indeterminate` goes unreported.
 - Every hook that reads the provider's Beacon throws `BeaconError` with `INVALID_CONFIGURATION` outside a provider, and the message names the hook: `useRoute needs a BeaconProvider (from @priemskiyyy/beacon-react) above it.`
 - `useObservable` needs no provider.
 

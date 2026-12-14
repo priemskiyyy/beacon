@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseline": "f04656ac0d7c0062f211d1e5efc45e7a68e7a126",
+  "baseline": "432093a514a6e5c8f0562d901950954521d7071a",
   "items": {
     "skill:packages/adapters/browser/skills/web-reload/SKILL.md": {
       "fingerprint": "12b7e6f09f8efc51c8262e959ddb6b39553acdb830bf06dc33b24bc0af6fe281",
@@ -13,7 +13,7 @@
         "packages/adapters/browser/src/webBuild.ts": "407573c9f3c531717023b95510c174bb156807a1602e76c4c5993a4366ab1958",
         "packages/adapters/browser/src/webRelease.ts": "31fc4d04f8e1c38f2c208f4f373dbb2057792de275cfeda3fc19b0ddd0d1241e"
       },
-      "head": "6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4",
+      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -31,7 +31,7 @@
         "packages/adapters/expo/src/expoUpdates.ts": "a3686b5ca301dbf261d51d3a9872ef3307aea269e90ef6dac617c7e2e6cc0cb1",
         "packages/adapters/expo/src/mock.ts": "84489d73cd9f4ee04a08a9fc4b94cda24edeec4e4e0b4a7833cbf2fc65ba8fdd"
       },
-      "head": "6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4",
+      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -47,7 +47,7 @@
         "packages/adapters/http/src/readStandardManifest.ts": "4ba94107fab5407a86e74dd5a8e10ed122224d4920ec3d49ccdfc091337d6ddd",
         "packages/adapters/http/src/standardManifestSource.ts": "fc6fe04abc9fc55278944662b95c207f8f128b2e3ffc54852283eac9c21f1649"
       },
-      "head": "6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4",
+      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -61,7 +61,7 @@
         "packages/adapters/service-worker/skills/service-worker-updates/SKILL.md": "ed78bf32612e4307a6f2883c388e87b93e60197ae69c5719feb15a5f10d19098",
         "packages/adapters/service-worker/src/serviceWorker.ts": "5a55e1dbf28675a8d223086bf4b466bf06518dff703c85013642dfc8057cf5dd"
       },
-      "head": "6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4",
+      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -79,7 +79,7 @@
         "packages/core/src/types/ObservableValue.ts": "8078314bddc3ad4f5a2364d560505bb58d75b629a1501acc29c4aa67a98a8dba",
         "packages/core/src/utils/Beacon.ts": "0d222d06655946aca34e779a5fc6d7747013b6b7193a2ccdc66ec15399ba5bb2"
       },
-      "head": "6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4",
+      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -95,7 +95,7 @@
         "packages/core/src/triggers/checkOn.ts": "4eec315bb4e00844597b72591b65d7c60f1f9eac0c31917180d0937a724d47be",
         "packages/core/src/triggers/foreground.ts": "46f57b43aa1ff9e18fbcec1dd0d09286722e7affe18d51b4174b9d4762282a4d"
       },
-      "head": "6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4",
+      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -115,7 +115,7 @@
         "packages/core/src/utils/newerRoute.ts": "3bb31cbb1fa347d0c56b6c7d93a1d6797d1e9bd239e3d1035c8ad29a1afed600",
         "packages/core/src/utils/targetRoute.ts": "4ed2172d379109662d0adf6fd2cb979b4d283feb282bef9447e2824d1f9c99e1"
       },
-      "head": "6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4",
+      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -134,7 +134,7 @@
         "packages/core/src/types/DisruptionParticipant.ts": "e1e3785d16e7a3d6f3d2e071c4893362f8936e118ab29f8d5a9de2097c97b413",
         "packages/core/src/types/RouteHandle.ts": "294c69743d3a463955e0b993cafafafdcb9cf8df99706bfc3ff20ae796430507"
       },
-      "head": "6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4",
+      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -152,7 +152,7 @@
         "packages/core/src/utils/supportPolicy.ts": "6bee36f05a096cf3cee0a47062b20f49828d30571d4ad9244d9736b2db78dc46",
         "packages/core/src/versions.ts": "ce518519acd6683f1a21cf42b7f3906529ea9ee2d59bff9e38a18d644b01c6d7"
       },
-      "head": "6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4",
+      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -166,7 +166,7 @@
         "packages/core/skills/test-beacon/SKILL.md": "41b7c98badb49bef3471ac738383bee75c89c414d046fea4872b6c17a487a291",
         "packages/core/src/mock.ts": "5e711fab31d2c5779464ec504ead42324433d45e2c08c2a7024f132354d98e8f"
       },
-      "head": "6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4",
+      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -182,7 +182,7 @@
         "packages/core/src/types/TransitionState.ts": "e15e9df4083aca706cd0a91af5d2fb95418e5131e597de57d81921f9f4377743",
         "packages/core/src/utils/keyValueJournalStorage.ts": "8c7c6759551653b9267418e30de5ea9bb9a96ab474cb4e0dce554e19849039bd"
       },
-      "head": "6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4",
+      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -198,7 +198,7 @@
         "packages/core/src/adapter.ts": "abf09f5138c03ae6f4e83ca5794bdf0fa7ff864e4f3f7e93d817bbf88d8f9b6b",
         "packages/core/src/testing.ts": "91233a7942089f72d5580eec5c4dcc49ee64df5248a4100bd57737c6376410d3"
       },
-      "head": "6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4",
+      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -213,7 +213,7 @@
         "packages/devtools/src/index.ts": "e7495dfb3f28ee8776cd9a023ad53a8aa8593dea4502f024ea65238c012e3c7e",
         "packages/devtools/src/react.ts": "cdc5eab187169c3681dad144eb8d5aaf1b5df308d97460b3cc3eee4e5846557a"
       },
-      "head": "6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4",
+      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -229,7 +229,7 @@
         "packages/react/src/hooks/useRoute.ts": "dbb16ab762144006eb653e62e6c89c69246a2eaaefeb8d6144cafdc38a95fbb8",
         "packages/react/src/index.ts": "167b6bb91c74a5be0933fb38992b55332848c0197b97ed1f0008eed63d0bcbfb"
       },
-      "head": "6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4",
+      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -243,7 +243,7 @@
         "packages/solid/skills/solid-beacon/SKILL.md": "e47788bee5db16b3bca6b981562cd6cfefcba046580b5f2eea953ab04b0f6992",
         "packages/solid/src/index.ts": "c8ee5b925a176ef3b4f30dde889f29d72d5cc95e47160c43b7c94be96782de84"
       },
-      "head": "6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4",
+      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -257,7 +257,7 @@
         "packages/svelte/skills/svelte-beacon/SKILL.md": "8cf5117d149dc61419a6b8f6b894c423fa8f25184f5965adf0a6bb4c8a4ed61c",
         "packages/svelte/src/index.ts": "7512545a2e02af0239cfb6c83f160dfe67ea01a057cd9e6bc155f36fc6cf0463"
       },
-      "head": "6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4",
+      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -271,7 +271,7 @@
         "packages/vue/skills/vue-beacon/SKILL.md": "8496654380cb39014d5c6b57db20041358612571f2c7c0ec5294fe0135ccc487",
         "packages/vue/src/index.ts": "eebf43922f35f7676dfb7e068b9db4318933ca8dd80ab281376b3750c2babd47"
       },
-      "head": "6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4",
+      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -370,7 +370,7 @@
         "packages/vue/skills/vue-beacon/SKILL.md": "8496654380cb39014d5c6b57db20041358612571f2c7c0ec5294fe0135ccc487",
         "packages/vue/src/index.ts": "eebf43922f35f7676dfb7e068b9db4318933ca8dd80ab281376b3750c2babd47"
       },
-      "head": "6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4",
+      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -442,7 +442,7 @@
       "snapshot": {
         "CHANGELOG.md": "f0a992d84ab8a5e8b6b3723b33f84bf5f36c9ee4b11f42eda1a20e704aa43eec"
       },
-      "head": "cb1b8b4ebf4773c5ad7f8dec4184a0039d06dd89",
+      "head": "08f758dee6510280ebcd4d96900a1d9e2dfd3961",
       "outcome": "no-change",
       "reason": "Release preparation: versions and changelog only",
       "evidence": [

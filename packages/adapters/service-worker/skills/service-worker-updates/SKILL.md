@@ -55,7 +55,7 @@ declare const self: ServiceWorkerGlobalScope;
 
 self.addEventListener("message", (event) => {
   if (event.data?.type === "SKIP_WAITING") {
-    void self.skipWaiting();
+    event.waitUntil(self.skipWaiting());
   }
 });
 
@@ -105,7 +105,7 @@ export const WorkerUpdate = () => {
 
   if (prepared.status === "ready") {
     return (
-      <button onClick={() => void worker.reload({ prepared: prepared.value })}>
+      <button onClick={() => worker.reload({ prepared: prepared.value })}>
         Restart to update
       </button>
     );
@@ -113,9 +113,7 @@ export const WorkerUpdate = () => {
 
   if (observation.status === "available") {
     return (
-      <button
-        onClick={() => void worker.activate({ offer: observation.offer })}
-      >
+      <button onClick={() => worker.activate({ offer: observation.offer })}>
         Update
       </button>
     );
@@ -125,7 +123,7 @@ export const WorkerUpdate = () => {
 };
 ```
 
-An accepted `activate` says the worker was asked to skip waiting. `prepared` becomes `ready` only when the route sees the old active worker replaced. To reload automatically once that happens, subscribe:
+Commands never reject (a failure is their outcome), so the handlers call them as they are. An accepted `activate` says the worker was asked to skip waiting. `prepared` becomes `ready` only when the route sees the old active worker replaced. To reload automatically once that happens, subscribe:
 
 ```ts
 import { beacon } from "src/beacon";
@@ -140,7 +138,7 @@ export const reloadAfterTakeover = () => {
     }
 
     stop();
-    void route.reload({ prepared: prepared.value });
+    route.reload({ prepared: prepared.value });
   });
 
   return stop;

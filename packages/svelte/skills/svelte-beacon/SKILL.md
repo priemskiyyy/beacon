@@ -165,6 +165,15 @@ Use the `useBeacon()` value when a button runs a command or a check.
 
 ```svelte
 <!-- src/UpdateBanner.svelte -->
+<script module lang="ts">
+  import type { CommandOutcome } from "@priemskiyyy/beacon";
+  import type { BrowserReloadReceipt } from "@priemskiyyy/beacon-browser";
+
+  declare const explain: (
+    outcome: CommandOutcome<BrowserReloadReceipt>,
+  ) => string;
+</script>
+
 <script lang="ts">
   import { useBeacon, useRoute } from "@priemskiyyy/beacon-svelte";
 
@@ -180,9 +189,7 @@ Use the `useBeacon()` value when a button runs a command or a check.
       .route("web")
       .reload({ offer: observation.current.offer });
 
-    if (outcome.status === "blocked") {
-      console.info(outcome.reasons.map((reason) => reason.code));
-    }
+    console.info(explain(outcome));
   };
 </script>
 
@@ -192,8 +199,8 @@ Use the `useBeacon()` value when a button runs a command or a check.
 ```
 
 - `useBeacon()` returns the provider's Beacon through `current`.
-- `useBeacon` and every utility that reads the provider's Beacon throw `BeaconError` with `INVALID_CONFIGURATION` without a provider.
-- The message names the utility: `useRoute needs a BeaconProvider (from @priemskiyyy/beacon-svelte) above it.`
+- `explain` is route-commands' exhaustive wording of every outcome, so no `failed` or `indeterminate` goes unreported.
+- `useBeacon` and every utility that reads the provider's Beacon throw `BeaconError` with `INVALID_CONFIGURATION` without a provider. The message names the utility: `useRoute needs a BeaconProvider (from @priemskiyyy/beacon-svelte) above it.`
 - `useObservable` needs no provider.
 
 ### Guard unsaved input with `useDisruption`

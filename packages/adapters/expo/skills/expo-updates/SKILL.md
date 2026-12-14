@@ -61,7 +61,9 @@ import { BeaconProvider } from "@priemskiyyy/beacon-react";
 import type { PropsWithChildren } from "react";
 import { beacon } from "src/beacon";
 
-export const App = ({ children }: PropsWithChildren) => (
+type AppProps = PropsWithChildren;
+
+export const App = ({ children }: AppProps) => (
   <BeaconProvider beacon={beacon}>{children}</BeaconProvider>
 );
 ```
@@ -84,22 +86,21 @@ import { beacon } from "src/beacon";
 export const update = async () => {
   const applied = await applyUpdate(beacon.route("ota"));
 
-  switch (applied.step) {
-    case "none":
-      return "Nothing to install.";
-    case "download":
-      return applied.outcome.status === "accepted"
-        ? "Nothing new was prepared."
-        : "The update could not be downloaded.";
-    case "reload":
-      if (applied.outcome.status === "blocked") {
-        return "Save your work, then update.";
-      }
-
-      return applied.outcome.status === "accepted"
-        ? "Restarting."
-        : "Try again.";
+  if (applied.step === "none") {
+    return "Nothing to install.";
   }
+
+  if (applied.step === "download") {
+    return applied.outcome.status === "accepted"
+      ? "Nothing new was prepared."
+      : "The update could not be downloaded.";
+  }
+
+  if (applied.outcome.status === "blocked") {
+    return "Save your work, then update.";
+  }
+
+  return applied.outcome.status === "accepted" ? "Restarting." : "Try again.";
 };
 ```
 

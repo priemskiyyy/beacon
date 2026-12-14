@@ -64,22 +64,17 @@ declare module "@priemskiyyy/beacon-react" {
 import { checkOn } from "@priemskiyyy/beacon/triggers";
 import { foreground } from "@priemskiyyy/beacon/triggers/browser";
 import { BeaconProvider } from "@priemskiyyy/beacon-react";
-import { useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { beacon } from "src/beacon";
 
-const App = () => {
-  useEffect(() => checkOn(beacon, { triggers: [foreground()] }), []);
-
-  return <main />;
-};
+checkOn(beacon, { triggers: [foreground()] });
 
 const container = document.getElementById("root");
 
 if (container !== null) {
   createRoot(container).render(
     <BeaconProvider beacon={beacon}>
-      <App />
+      <main />
     </BeaconProvider>,
   );
 }
@@ -87,7 +82,7 @@ if (container !== null) {
 
 The `Register` block types every route name and offer the hooks read. Without it the provider and the hooks that take no route name still work, and a route-name hook fails to compile with the fix as its expected type. `Register` must be an `interface`.
 
-`BeaconProvider` calls `beacon.start()` in a layout effect and returns its stop as cleanup, so a child's `useEffect` finds the session running (a child's `useLayoutEffect` does not). It never disposes and never checks. `start={false}` publishes the Beacon and leaves the session to you. Mount one provider per Beacon.
+`BeaconProvider` calls `beacon.start()` in a layout effect and returns its stop as cleanup, so a child's `useEffect` finds the session running (a child's `useLayoutEffect` does not). It never disposes and never checks. `start={false}` publishes the Beacon and leaves the session to you. Mount one provider per Beacon. Checks belong to the whole app, so `checkOn` (check-triggers) runs once at the entry, outside React: it installs its triggers whenever a session opens, before or after the provider mounts.
 
 ## Core Patterns
 
@@ -162,11 +157,11 @@ export const UpdateBanner = () => {
     }
   };
 
-  return <button onClick={() => void update()}>Update</button>;
+  return <button onClick={update}>Update</button>;
 };
 ```
 
-Every hook that reads the provider's Beacon throws `BeaconError` with `INVALID_CONFIGURATION` outside a provider, naming the hook (`useObservable` needs no provider): `useRoute needs a BeaconProvider (from @priemskiyyy/beacon-react) above it.`
+Commands never reject (a failure is their outcome), so the handler needs no `catch`. Every hook that reads the provider's Beacon throws `BeaconError` with `INVALID_CONFIGURATION` outside a provider, naming the hook (`useObservable` needs no provider): `useRoute needs a BeaconProvider (from @priemskiyyy/beacon-react) above it.`
 
 ### Guard unsaved input with `useDisruption`
 
@@ -249,6 +244,43 @@ export const Banner = () => {
 
 The copy misses an offer that was already there when the effect ran, because `subscribe` never replays, and renders once more for every change. The hooks subscribe through `useSyncExternalStore` and read `get()` themselves. Source: docs/react.md#selectors.
 
+### HIGH: Acting on a selected value in an effect
+
+Wrong:
+
+```tsx
+import { useBeacon, useRoute } from "@priemskiyyy/beacon-react";
+import { useEffect } from "react";
+
+export const RetryFailedCheck = () => {
+  const beacon = useBeacon();
+  const failed = useRoute("web", ({ check }) => check.state === "failed");
+
+  useEffect(() => {
+    if (failed) {
+      beacon.check({ reason: "retry" });
+    }
+  }, [beacon, failed]);
+
+  return null;
+};
+```
+
+Correct:
+
+```ts
+import { checkOn } from "@priemskiyyy/beacon/triggers";
+import { foreground } from "@priemskiyyy/beacon/triggers/browser";
+import { beacon } from "src/beacon";
+
+checkOn(beacon, {
+  triggers: [foreground()],
+  backoff: { first: 10_000, max: 15 * 60_000 },
+});
+```
+
+The effect acts a render after the failure, retries at once and again after every failure (a server that is down gets a check as fast as it answers), retries once per mounted copy and never after the component unmounts. A reaction of the whole app subscribes once at its entry, outside React: here the entry's one `checkOn` call takes a `backoff`, which retries through the gate with a growing wait. A reaction of one component subscribes in one effect, `useEffect(() => beacon.route("web").state.subscribe(onChange), [beacon, onChange])`, and reads `get()` in the listener; on React 19.2, wrap `onChange` in `useEffectEvent` and leave it out of the dependencies. Reading a value to render it stays a hook. Source: docs/triggers.md#backoff.
+
 ### HIGH: An object selector without `isEqual`
 
 `useRoute("web", ({ observation }) => ({ status: observation.status }))` builds a new object on every snapshot change and re-renders each time. Select a primitive, or pass `{ isEqual }`. Source: docs/react.md#selectors.
@@ -259,7 +291,7 @@ The copy misses an offer that was already there when the effect ran, because `su
 
 ### HIGH: Starting a check or command during render
 
-Commands and checks are actions: call them from handlers or effects. A command in render dispatches on every render; a check in render runs before the provider's layout effect starts the session and fails with `NOT_STARTED`. Source: docs/react.md#commands-and-checks.
+Commands and checks are actions: call them from handlers, and leave scheduled checks to `checkOn`. A command in render dispatches on every render; a check in render runs before the provider's layout effect starts the session and fails with `NOT_STARTED`. Source: docs/react.md#commands-and-checks.
 
 ### MEDIUM: Calling `beacon.start()` beside the provider
 
@@ -274,3 +306,4 @@ The provider already starts it, and the first of two owners to stop ends the ses
 - One `BeaconProvider` per Beacon near the root; the Beacon lives at module scope and is registered.
 - Components read through hooks with primitive selectors or an `isEqual`; no `useState` mirrors Beacon state.
 - Commands run from handlers and handle their outcomes (route-commands); unsaved input is guarded by `useDisruption` or a service participant.
+- No effect watches a selected value to act on it; `checkOn` and other app-wide reactions run once at the entry, outside React.

@@ -67,9 +67,9 @@ declare module "@priemskiyyy/beacon-svelte" {
   import type { RegisteredBeacon } from "@priemskiyyy/beacon-svelte";
   import type { Snippet } from "svelte";
 
-  type Props = { beacon: RegisteredBeacon; children: Snippet };
+  type RootProps = { beacon: RegisteredBeacon; children: Snippet };
 
-  const { beacon, children }: Props = $props();
+  const { beacon, children }: RootProps = $props();
 </script>
 
 <BeaconProvider {beacon}>
@@ -124,9 +124,9 @@ The route name, observable, selector and options are read once at initialization
 <script lang="ts">
   import { useRoute } from "@priemskiyyy/beacon-svelte";
 
-  type Props = { prefix: string };
+  type LabelProps = { prefix: string };
 
-  const { prefix }: Props = $props();
+  const { prefix }: LabelProps = $props();
 
   const status = useRoute("web", ({ observation }) => observation.status);
   const label = $derived(`${prefix}: ${status.current}`);
@@ -275,9 +275,9 @@ The selector is untracked, so it never re-runs when that state changes. Select f
 
 The utilities return objects with a `current` getter, not Svelte stores, so `$observation` is a type error. Read `.current`. Source: docs/svelte.md#the-utilities.
 
-### MEDIUM: Acting from an `$effect` written before the utility
+### MEDIUM: An `$effect` written before the utility
 
-When the provider's Beacon changes it runs once with the new Beacon and the old value. Call utilities first, write effects after. Source: docs/svelte.md#when-the-provider-s-beacon-changes.
+When the provider's Beacon changes it runs once with the new Beacon and the old value. Call utilities first, write effects after. To act on a change, subscribe to the route's state (beacon-runtime) instead of reading `current` in an `$effect`. Source: docs/svelte.md#when-the-provider-s-beacon-changes.
 
 ## Completion
 

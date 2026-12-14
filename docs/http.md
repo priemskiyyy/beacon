@@ -137,6 +137,8 @@ An answer that claims no expiry of its own, which is what a standard manifest wi
 ```ts
 import { http } from "@priemskiyyy/beacon-http";
 
+declare const parseVersionFile: (input: unknown) => { build: string };
+
 export const versionFile = http<{ build: string }>({
   fetch: async ({ signal, validator, clock }) => {
     const response = await fetch("/version.json", {
@@ -151,7 +153,7 @@ export const versionFile = http<{ build: string }>({
     const etag = response.headers.get("etag");
 
     return {
-      document: await response.json(),
+      document: parseVersionFile(await response.json()),
       expiresAt: clock.now() + 600_000,
       holdsFor: 600_000,
       ...(etag === null ? {} : { validator: etag }),

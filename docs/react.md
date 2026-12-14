@@ -65,11 +65,15 @@ Publish the Beacon once, near the root. The provider starts the session and ends
 
 ```tsx
 // src/main.tsx
+import { checkOn } from "@priemskiyyy/beacon/triggers";
+import { foreground } from "@priemskiyyy/beacon/triggers/browser";
 import { BeaconProvider } from "@priemskiyyy/beacon-react";
 import { createRoot } from "react-dom/client";
 
 import { App } from "src/App";
 import { beacon } from "src/beacon";
+
+checkOn(beacon, { triggers: [foreground()] });
 
 const container = document.getElementById("root");
 
@@ -93,29 +97,20 @@ The provider owns the session. A layout effect calls `beacon.start()` and return
 
 Pass `start={false}` when something else owns the session, such as a service of yours that calls `beacon.start()` itself: the provider then publishes the Beacon and starts and stops nothing. Mount one provider per Beacon. `start()` while a session is open answers the same stop, so a second provider on the same Beacon shares that session, and the first of them to unmount ends it for both.
 
-Checks are yours, and the provider makes none. [`checkOn`](triggers.md) checks when a session opens and on the moments you name. It installs its triggers only while the provider holds a session open, so an effect that calls it and returns its stop works above the provider or below it:
+Checks are yours, and the provider makes none. [`checkOn`](triggers.md) checks when a session opens and on the moments you name. It installs its triggers only while the provider holds a session open, so `main.tsx` above calls it once at the app entry, outside React, before the provider mounts. Checking belongs to the whole app: from a component it would run once per mounted copy and stop when that copy unmounts. The components stay free of scheduling:
 
 ```tsx
 // src/App.tsx
-import { checkOn } from "@priemskiyyy/beacon/triggers";
-import { foreground } from "@priemskiyyy/beacon/triggers/browser";
-import { useEffect } from "react";
-
-import { beacon } from "src/beacon";
 import { UpdateBanner } from "src/UpdateBanner";
 
-export const App = () => {
-  useEffect(() => checkOn(beacon, { triggers: [foreground()] }), []);
-
-  return (
-    <main>
-      <UpdateBanner />
-    </main>
-  );
-};
+export const App = () => (
+  <main>
+    <UpdateBanner />
+  </main>
+);
 ```
 
-A `beacon.check()` of your own in an effect works too: a component's `useEffect` finds the session running.
+A check of your own belongs in a handler, such as a "Check for updates" button: a component's handler finds the session running.
 
 ## The hooks
 

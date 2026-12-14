@@ -31,10 +31,9 @@ declare module "@priemskiyyy/beacon-react" {
   }
 }
 
-const Root = ({
-  children,
-  isDevelopment,
-}: PropsWithChildren<{ isDevelopment: boolean }>) => (
+type RootProps = PropsWithChildren<{ isDevelopment: boolean }>;
+
+const Root = ({ children, isDevelopment }: RootProps) => (
   <BeaconProvider beacon={beacon}>
     {children}
     {isDevelopment ? <BeaconDevtools initialIsOpen /> : null}

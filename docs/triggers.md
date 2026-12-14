@@ -15,7 +15,7 @@ It is a subpath of the core package, so there is nothing else to install, and an
 ## React Native
 
 ```ts
-// src/useChecks.native.ts
+// src/checks.native.ts
 import {
   checkOn,
   foreground,
@@ -23,48 +23,34 @@ import {
   reconnect,
 } from "@priemskiyyy/beacon/triggers";
 import NetInfo from "@react-native-community/netinfo";
-import { useEffect } from "react";
 import { AppState } from "react-native";
 
-export const useChecks = () => {
-  useEffect(
-    () =>
-      checkOn(beacon, {
-        triggers: [
-          foreground({ appState: AppState, minAway: 30_000 }),
-          reconnect({ netInfo: NetInfo }),
-          interval({ every: 30 * 60_000, jitter: 0.2 }),
-        ],
-        backoff: { first: 10_000, max: 15 * 60_000 },
-      }),
-    [],
-  );
-};
+export const stopChecks = checkOn(beacon, {
+  triggers: [
+    foreground({ appState: AppState, minAway: 30_000 }),
+    reconnect({ netInfo: NetInfo }),
+    interval({ every: 30 * 60_000, jitter: 0.2 }),
+  ],
+  backoff: { first: 10_000, max: 15 * 60_000 },
+});
 ```
 
 `checkOn` checks once each time a session opens, with no trigger to list for it, and then on the moments its triggers name. `foreground` alone is the smallest useful set: `checkOn(beacon, { triggers: [foreground({ appState: AppState })] })`.
 
-`checkOn` installs its triggers only while a session is open, and takes them back when it ends, so the order of the provider and the effect does not matter, and the hook may sit above the provider or below it. It answers its stop, which is what a `useEffect` wants back as a cleanup: under Strict Mode the effect runs, stops and runs again, and one set of listeners is left. Outside a component, such as a plain module, one call at module level does the same, and is never stopped. [React Native](react-native.md#when-to-check) has the wiring of the whole app, and `@react-native-community/netinfo` is yours to install if you use `reconnect`.
+`checkOn` installs its triggers only while a session is open, and takes them back when it ends, so it may run before the provider mounts or after. Checking belongs to the whole app, not to a component, so call it once at the app entry, outside React: in a component it would run once per mounted copy and stop checking when that copy unmounts. It answers its stop, for a test or a teardown of your own. [React Native](react-native.md#when-to-check) has the wiring of the whole app, and `@react-native-community/netinfo` is yours to install if you use `reconnect`.
 
 ## On the web
 
 The `@priemskiyyy/beacon/triggers/browser` subpath has the same two triggers over the page's own events, under the same names and with the same reasons, so nothing has to be written by hand:
 
 ```ts
-// src/useChecks.web.ts
+// src/checks.web.ts
 import { checkOn, interval } from "@priemskiyyy/beacon/triggers";
 import { foreground, reconnect } from "@priemskiyyy/beacon/triggers/browser";
-import { useEffect } from "react";
 
-export const useChecks = () => {
-  useEffect(
-    () =>
-      checkOn(beacon, {
-        triggers: [foreground(), reconnect(), interval({ every: 10 * 60_000 })],
-      }),
-    [],
-  );
-};
+export const stopChecks = checkOn(beacon, {
+  triggers: [foreground(), reconnect(), interval({ every: 10 * 60_000 })],
+});
 ```
 
 `foreground({ target?, minAway? })` listens to the document's `visibilitychange` and the window's `pageshow`. A tab that is hidden and shown again is a return, a page the browser restores from the back-forward cache is one too, and a page that was never hidden is not. It also tells the gate where the page is, so `interval` pauses while the tab is hidden, where a browser throttles its timers, and waits its full delay again after the return. `reconnect({ target? })` listens to the window's `online` event, which fires only on a change, so a page that loads online is not a reconnect and nothing is checked at startup.

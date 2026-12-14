@@ -71,9 +71,9 @@ Publish the Beacon once, near the root. The provider is a component. It takes th
 
   import App from "src/App.svelte";
 
-  type Props = { beacon: RegisteredBeacon };
+  type RootProps = { beacon: RegisteredBeacon };
 
-  const { beacon }: Props = $props();
+  const { beacon }: RootProps = $props();
 </script>
 
 <BeaconProvider {beacon}>
@@ -221,9 +221,9 @@ The selector runs when Beacon reports a change, and it runs untracked. A `$state
 <script lang="ts">
   import { useRoute } from "@priemskiyyy/beacon-svelte";
 
-  type Props = { prefix: string };
+  type LabelProps = { prefix: string };
 
-  const { prefix }: Props = $props();
+  const { prefix }: LabelProps = $props();
 
   const status = useRoute("web", ({ observation }) => observation.status);
   const label = $derived(`${prefix}: ${status.current}`);
@@ -344,9 +344,9 @@ The observable is read once, so it does not follow a provider that publishes ano
 <script lang="ts">
   import { useDisruption } from "@priemskiyyy/beacon-svelte";
 
-  type Props = { save: (text: string) => Promise<boolean> };
+  type DraftEditorProps = { save: (text: string) => Promise<boolean> };
 
-  const { save }: Props = $props();
+  const { save }: DraftEditorProps = $props();
 
   let text = $state("");
   let saved = $state("");

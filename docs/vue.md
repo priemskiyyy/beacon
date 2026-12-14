@@ -71,7 +71,9 @@ import type { RegisteredBeacon } from "@priemskiyyy/beacon-vue";
 
 import App from "src/App.vue";
 
-defineProps<{ beacon: RegisteredBeacon }>();
+type RootProps = { beacon: RegisteredBeacon };
+
+defineProps<RootProps>();
 </script>
 
 <template>
@@ -299,7 +301,9 @@ The observable is read once, so it does not follow a provider that publishes ano
 import { useDisruption } from "@priemskiyyy/beacon-vue";
 import { ref } from "vue";
 
-const props = defineProps<{ save: (text: string) => Promise<boolean> }>();
+type DraftEditorProps = { save: (text: string) => Promise<boolean> };
+
+const props = defineProps<DraftEditorProps>();
 
 const text = ref("");
 const saved = ref("");

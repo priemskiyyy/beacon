@@ -140,11 +140,13 @@ import { targetRoute } from "@priemskiyyy/beacon";
 import { browserReload, webRelease } from "@priemskiyyy/beacon-browser";
 import { http } from "@priemskiyyy/beacon-http";
 
-const versionFile = http<{ build: string }>({
+declare const parseVersionFile: (input: unknown) => { build: string };
+
+const versionFile = http({
   fetch: async ({ signal }) => {
     const response = await fetch("/version.json", { signal });
 
-    return { document: await response.json() };
+    return { document: parseVersionFile(await response.json()) };
   },
 });
 

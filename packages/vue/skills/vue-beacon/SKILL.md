@@ -165,7 +165,13 @@ Use the `useBeacon()` ref when a button runs a command or a check.
 ```vue
 <!-- src/UpdateBanner.vue -->
 <script setup lang="ts">
+import type { CommandOutcome } from "@priemskiyyy/beacon";
+import type { BrowserReloadReceipt } from "@priemskiyyy/beacon-browser";
 import { useBeacon, useRoute } from "@priemskiyyy/beacon-vue";
+
+declare const explain: (
+  outcome: CommandOutcome<BrowserReloadReceipt>,
+) => string;
 
 const beacon = useBeacon();
 const observation = useRoute("web", (snapshot) => snapshot.observation);
@@ -179,9 +185,7 @@ const update = async () => {
     .route("web")
     .reload({ offer: observation.value.offer });
 
-  if (outcome.status === "blocked") {
-    console.info(outcome.reasons.map((reason) => reason.code));
-  }
+  console.info(explain(outcome));
 };
 </script>
 
@@ -193,8 +197,8 @@ const update = async () => {
 ```
 
 - `useBeacon()` is a `ComputedRef` of the provider's Beacon, so use `beacon.value`.
-- `useBeacon` and every composable that reads the provider's Beacon throw `BeaconError` with `INVALID_CONFIGURATION` without a provider.
-- The message names the composable: `useRoute needs a BeaconProvider (from @priemskiyyy/beacon-vue) above it.`
+- `explain` is route-commands' exhaustive wording of every outcome, so no `failed` or `indeterminate` goes unreported.
+- `useBeacon` and every composable that reads the provider's Beacon throw `BeaconError` with `INVALID_CONFIGURATION` without a provider. The message names the composable: `useRoute needs a BeaconProvider (from @priemskiyyy/beacon-vue) above it.`
 - `useObservable` needs no provider.
 
 ### Guard unsaved input with `useDisruption`

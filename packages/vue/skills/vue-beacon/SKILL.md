@@ -66,7 +66,9 @@ declare module "@priemskiyyy/beacon-vue" {
 import { BeaconProvider } from "@priemskiyyy/beacon-vue";
 import type { RegisteredBeacon } from "@priemskiyyy/beacon-vue";
 
-defineProps<{ beacon: RegisteredBeacon }>();
+type RootProps = { beacon: RegisteredBeacon };
+
+defineProps<RootProps>();
 </script>
 
 <template>
@@ -131,7 +133,7 @@ export const useLabel = (prefix: Ref<string>) => {
 };
 ```
 
-The provider's Beacon is the one thing followed: a new `beacon` prop moves every composable below it. In `setup`, a ref still holds the value from before any session and switches to the live value when the component mounts, so decide in a `watch`, a `computed` or the template.
+The provider's Beacon is the one thing followed: a new `beacon` prop moves every composable below it. In `setup`, a ref still holds the value from before any session and switches to the live value when the component mounts, so derive in a `computed` or the template. To act on a change, subscribe to the route's state (beacon-runtime) instead of watching a composable's ref.
 
 ### Run commands from handlers
 
@@ -244,5 +246,5 @@ It changes the ref on every snapshot change and re-runs every watcher. Select pr
 ## Completion
 
 - One `BeaconProvider` per Beacon at the root, the Beacon at module scope and registered with `interface Register`.
-- Composables are called in `setup` with literal route names; decisions live in templates, `computed` or `watch`.
+- Composables are called in `setup` with literal route names; derived values live in templates or `computed`, and no `watch` acts on a composable's ref.
 - Commands run in handlers through the `useBeacon()` ref taken in `setup`.

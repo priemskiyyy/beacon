@@ -27,7 +27,9 @@ import { BeaconProvider } from "@priemskiyyy/beacon-react";
 import type { PropsWithChildren } from "react";
 import { beacon } from "src/beacon";
 
-export const Root = ({ children }: PropsWithChildren) => (
+type RootProps = PropsWithChildren;
+
+export const Root = ({ children }: RootProps) => (
   <BeaconProvider beacon={beacon}>
     {children}
     {import.meta.env.DEV ? <BeaconDevtools initialIsOpen /> : null}

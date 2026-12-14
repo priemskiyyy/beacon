@@ -1,6 +1,6 @@
 ---
 name: solid-beacon
-description: "Use when reading a Beacon in Solid 1.9+ with @priemskiyyy/beacon-solid: BeaconProvider (start prop, start={false}), the Register augmentation, primitives useRoute, useRunning, useSupport, useTransitions, useBeaconStatus, useObservable returning accessors with untracked selectors and { isEqual }, useBeacon() accessor for commands, Show with an offer, useDisruption, effect ordering when the provider's Beacon changes, and server rendering. Covers destructuring accessors, signals as route names or inside selectors, primitives called in handlers, and acting from an effect created before the primitive."
+description: "Use when showing update state from a Beacon in a Solid 1.9 or later app with @priemskiyyy/beacon-solid: putting the Beacon into the component tree, rendering a banner or status from a route, running an update from a button, keeping unsaved input from being lost to a reload, and rendering on the server. Not for scheduling checks (check-triggers), explaining command outcomes (route-commands) or declaring the Beacon (declare-beacon)."
 metadata:
   purpose: "Teach the Solid binding over one Beacon: the provider owns the session, primitives return accessors fed by untracked selectors, and commands run from handlers with the Beacon accessor taken while the component runs."
   type: framework
@@ -18,7 +18,17 @@ requires:
 
 # Beacon in Solid
 
-Read declare-beacon, beacon-runtime and route-commands first. The Beacon is created once at module scope; `BeaconProvider` holds its session while mounted and the primitives subscribe to it. Requires `solid-js` 1.9 or later. Every reading primitive returns an accessor (`useDisruption` returns nothing): call it to read, and Solid tracks the read.
+Read declare-beacon, beacon-runtime and route-commands first. This binding requires `solid-js` 1.9 or later.
+
+## Rules
+
+- Create the Beacon once at module scope, register it, and mount one `BeaconProvider` for it at the root (Setup).
+- Call primitives while the component body runs, with a literal route name (Read state through primitives).
+- Read an accessor inside JSX, `Show`, a memo or an effect, never once in the body (Common Mistakes: Destructuring or reading an accessor once).
+- Combine a selection with your own signals in `createMemo` (Combine a selection with your own signals).
+- Run commands from handlers through the `useBeacon()` accessor you took in the body (Run commands from handlers).
+- Act on a change by subscribing to the route's state, never by reading an accessor in an effect (Common Mistakes: An effect created before the primitive).
+- Guard unsaved input with `useDisruption` (Guard unsaved input with useDisruption).
 
 ## Setup
 
@@ -81,11 +91,19 @@ if (container !== null) {
 }
 ```
 
-The examples carry `/** @jsxImportSource solid-js */` so they type-check outside a Solid project; a Solid project sets `"jsxImportSource": "solid-js"` in its tsconfig and needs no pragma. The provider's effect calls `beacon.start()` (untracked) and returns its stop as cleanup; it runs before any child's `onMount`, so a check there finds the session running. It never disposes and never checks. `start={false}` leaves the session to you. Without `Register`, route-name primitives fail to compile; `Register` must be an `interface`.
+The examples carry `/** @jsxImportSource solid-js */` so they type-check outside a Solid project. A Solid project sets `"jsxImportSource": "solid-js"` in its tsconfig and needs no pragma.
+
+- The provider's effect calls `beacon.start()` untracked and returns the stop as its cleanup.
+- That effect runs before any child's `onMount`, so a check there finds the session running.
+- The provider never disposes the Beacon and never checks.
+- `start={false}` leaves the session to you.
+- Without `Register`, primitives that take a route name fail to compile. `Register` must be an `interface`.
 
 ## Core Patterns
 
-### Read through primitives
+### Read state through primitives
+
+Use a reading primitive whenever a component renders something from the Beacon.
 
 ```tsx
 /** @jsxImportSource solid-js */
@@ -116,11 +134,14 @@ export const Status = () => {
 };
 ```
 
-`isEqual` (default `Object.is`) is the `equals` of the signal behind the accessor, so a selector that builds an object needs one. `useObservable(observable, selector?, options?)` reads any other observable, such as `beacon().route("web").native`. Call primitives while a component runs, never in an event handler.
+- Every reading primitive returns an accessor. Call it to read, and Solid tracks the read. `useDisruption` returns nothing.
+- `isEqual` is the `equals` of the signal behind the accessor, and it defaults to `Object.is`. A selector that builds an object needs one.
+- `useObservable(observable, selector?, options?)` reads any other observable, such as `beacon().route("web").native`.
+- Call primitives while a component runs, never in an event handler.
 
-### Know what is read once and what is untracked
+### Combine a selection with your own signals
 
-The route name and observable are fixed when the primitive is called; pass a plain string, not a signal. The selector runs untracked: a signal it reads neither re-runs it nor becomes a dependency. Combine your own signals in a memo:
+Use `createMemo` when a value depends on Beacon and on your own state.
 
 ```tsx
 /** @jsxImportSource solid-js */
@@ -137,9 +158,14 @@ export const Label = (props: LabelProps) => {
 };
 ```
 
-While the component body runs, an accessor holds the value from before any session; it reads the live value on mount. The provider's Beacon is followed: `useBeacon()` returns a new one at once, and each primitive's value follows in an effect created when the primitive was called. Create your own effects after calling the primitives, so they see the new Beacon and its selection together.
+- The route name and the observable are fixed when the primitive is called. Pass a plain string, not a signal.
+- The selector runs untracked, so a signal it reads neither runs it again nor becomes a dependency.
+- While the component body runs, an accessor holds the value from before any session. It reads the live value on mount.
+- The provider's Beacon is followed. `useBeacon()` returns a new one at once, and each primitive's value follows in an effect created when the primitive was called. Create your own effects after calling the primitives, so they see the new Beacon and its selection together.
 
 ### Run commands from handlers
+
+Use the `useBeacon()` accessor when a button runs a command or a check.
 
 ```tsx
 /** @jsxImportSource solid-js */
@@ -174,9 +200,14 @@ export const UpdateBanner = () => {
 };
 ```
 
-`useBeacon()` is an accessor: call `beacon()`. It and every primitive that reads the provider's Beacon throw `BeaconError` with `INVALID_CONFIGURATION` without a provider, naming the primitive: `useRoute needs a BeaconProvider (from @priemskiyyy/beacon-solid) above it.` `useObservable` needs no provider.
+- `useBeacon()` is an accessor, so call `beacon()`.
+- `useBeacon` and every primitive that reads the provider's Beacon throw `BeaconError` with `INVALID_CONFIGURATION` without a provider.
+- The message names the primitive: `useRoute needs a BeaconProvider (from @priemskiyyy/beacon-solid) above it.`
+- `useObservable` needs no provider.
 
 ### Guard unsaved input with `useDisruption`
+
+Use it while a component holds input that a reload would lose.
 
 ```tsx
 /** @jsxImportSource solid-js */
@@ -207,11 +238,40 @@ export const Draft = () => {
 };
 ```
 
-It registers once when the component mounts and unregisters when the owner is disposed; Beacon calls its closures, which read the signals at that moment. A reservation outlives the owner until the command ends, so work that must survive the view belongs in a service participant.
+- It registers once when the component mounts and unregisters when the owner is disposed.
+- Beacon calls its closures, which read the signals at that moment.
+- A reservation outlives the owner until the command ends. Work that must survive the view belongs in a service participant.
 
-### Render on the server
+### Render on the server and hydrate
 
-Server and hydrating renders read `getInitial()` (`unknown`, `pending`); render nothing until `available`. Create a Beacon per request for `renderToString` and never start it there; hydrate with the module Beacon and let the provider start it.
+Use a Beacon per request for `renderToString` and the module Beacon to hydrate.
+
+```tsx
+/** @jsxImportSource solid-js */
+import { BeaconProvider } from "@priemskiyyy/beacon-solid";
+import { hydrate, renderToString } from "solid-js/web";
+import { beacon, createBeacon } from "src/beacon";
+
+export const renderOnTheServer = () =>
+  renderToString(() => (
+    <BeaconProvider beacon={createBeacon()}>
+      <main />
+    </BeaconProvider>
+  ));
+
+export const hydrateOnTheClient = (container: HTMLElement) =>
+  hydrate(
+    () => (
+      <BeaconProvider beacon={beacon}>
+        <main />
+      </BeaconProvider>
+    ),
+    container,
+  );
+```
+
+- Server and hydrating renders read `getInitial()`, where routes are `unknown` and running facts are `pending`. Render nothing until a route is `available`.
+- Never start the Beacon on the server. In the browser, let the provider start the module Beacon.
 
 ## Common Mistakes
 
@@ -251,15 +311,79 @@ export const Banner = () => {
 };
 ```
 
-A component body runs once and, before mount, sees the snapshot from before any session; reading the accessor there freezes it. Read accessors inside JSX, `Show`, memos or effects. Source: docs/solid.md#what-is-read-once.
+A component body runs once, and before mount it sees the snapshot from before any session, so reading the accessor there freezes it. Read accessors inside JSX, `Show`, memos or effects. Source: docs/solid.md#what-is-read-once.
 
 ### HIGH: A signal as the route name or inside the selector
 
-Both are read once or untracked, so the primitive never follows the signal. Pass a literal name and combine signals in `createMemo`. Source: docs/solid.md#what-is-read-once.
+Wrong:
+
+```tsx
+/** @jsxImportSource solid-js */
+import { useRoute } from "@priemskiyyy/beacon-solid";
+import { createSignal } from "solid-js";
+
+export const RouteLabel = () => {
+  const [prefix] = createSignal("Update");
+  const label = useRoute(
+    "web",
+    ({ observation }) => `${prefix()}: ${observation.status}`,
+  );
+
+  return <span>{label()}</span>;
+};
+```
+
+Correct:
+
+```tsx
+/** @jsxImportSource solid-js */
+import { useRoute } from "@priemskiyyy/beacon-solid";
+import { createMemo, createSignal } from "solid-js";
+
+export const RouteLabel = () => {
+  const [prefix] = createSignal("Update");
+  const status = useRoute("web", ({ observation }) => observation.status);
+  const label = createMemo(() => `${prefix()}: ${status()}`);
+
+  return <span>{label()}</span>;
+};
+```
+
+The route name is read once and the selector runs untracked, so the primitive never follows the signal. Pass a literal name and combine signals in `createMemo`. Source: docs/solid.md#what-is-read-once.
 
 ### HIGH: Calling a primitive in an event handler
 
-Outside a running component there is no owner or provider context, so it throws `INVALID_CONFIGURATION`. Take `const beacon = useBeacon()` in the component body and call `beacon()` in the handler. Source: docs/solid.md#the-primitives.
+Wrong:
+
+```tsx
+/** @jsxImportSource solid-js */
+import { useBeacon } from "@priemskiyyy/beacon-solid";
+
+export const CheckButton = () => (
+  <button onClick={() => useBeacon()().check({ reason: "manual" })}>
+    Check for updates
+  </button>
+);
+```
+
+Correct:
+
+```tsx
+/** @jsxImportSource solid-js */
+import { useBeacon } from "@priemskiyyy/beacon-solid";
+
+export const CheckButton = () => {
+  const beacon = useBeacon();
+
+  return (
+    <button onClick={() => beacon().check({ reason: "manual" })}>
+      Check for updates
+    </button>
+  );
+};
+```
+
+Outside a running component there is no owner and no provider context, so the primitive throws `INVALID_CONFIGURATION`. Take the accessor in the component body and call `beacon()` in the handler. Source: docs/solid.md#the-primitives.
 
 ### MEDIUM: An effect created before the primitive
 
@@ -267,10 +391,13 @@ When the provider's Beacon changes, an effect created before the primitive runs 
 
 ### MEDIUM: An object selector without `isEqual`
 
-Everything reading it re-runs on every snapshot change. Select primitives or pass `{ isEqual }`. Source: docs/solid.md#selectors.
+Everything that reads it runs again on every snapshot change. Select a primitive, or pass `{ isEqual }`. Source: docs/solid.md#selectors.
 
 ## Completion
 
-- One `BeaconProvider` per Beacon at the root; the Beacon at module scope, registered with `interface Register`.
-- Accessors are called inside JSX, `Show`, memos or effects, never destructured in the body.
-- Commands run in handlers through the `useBeacon()` accessor taken in the component body.
+- `tsc` passes and `useRoute("` autocompletes the route names. If it does not, add `interface Register` inside `declare module "@priemskiyyy/beacon-solid"`.
+- A search for `new Beacon(` finds one call, in `src/beacon.ts`. One `BeaconProvider` wraps the app at the root. Move any other Beacon to module scope.
+- No component body destructures an accessor or reads it outside JSX, `Show`, a memo or an effect. Replace such a read with a selector read in JSX.
+- A search for `useBeacon(` and `useRoute(` finds calls only in component bodies, each with a literal route name. Move a call out of a handler into the body.
+- No `createEffect` reads an accessor to act on it. Replace it with a subscription to the route's state.
+- Clicking the update button runs the command through `beacon()` in its handler. If it throws `INVALID_CONFIGURATION`, mount the component under `BeaconProvider`.

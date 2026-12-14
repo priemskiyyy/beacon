@@ -150,8 +150,58 @@ updates.fetchUpdateAsync = async () => {
 Use this for an Update button that downloads and restarts in one press.
 
 ```ts
+import type { CommandOutcome } from "@priemskiyyy/beacon";
 import { applyUpdate } from "@priemskiyyy/beacon-expo";
+import type {
+  ExpoDownloadReceipt,
+  ExpoReloadReceipt,
+} from "@priemskiyyy/beacon-expo";
 import { beacon } from "src/beacon";
+
+type Receipt = ExpoDownloadReceipt | ExpoReloadReceipt;
+
+const accepted = {
+  "update-prepared": "The update was downloaded.",
+  "rollback-prepared": "A return to the built-in version was prepared.",
+  "no-new-preparation": "Nothing new was prepared.",
+  "reload-requested": "Restarting.",
+} satisfies Record<Receipt["kind"], string>;
+
+const assertNever = (value: { status: never }): never => {
+  throw new Error(`Unhandled: ${JSON.stringify(value)}`);
+};
+
+const explain = (outcome: CommandOutcome<Receipt>) => {
+  if (outcome.status === "accepted") {
+    return accepted[outcome.receipt.kind];
+  }
+
+  if (outcome.status === "blocked") {
+    return `Not now: ${outcome.reasons.map(({ code }) => code).join(", ")}.`;
+  }
+
+  if (outcome.status === "stale") {
+    return `That update changed (${outcome.reason}). Check again.`;
+  }
+
+  if (outcome.status === "unsupported") {
+    return `Updates cannot run here (${outcome.reason}).`;
+  }
+
+  if (outcome.status === "cancelled") {
+    return `Stopped at ${outcome.stage}.`;
+  }
+
+  if (outcome.status === "failed") {
+    return `It failed (${outcome.error.code}).`;
+  }
+
+  if (outcome.status === "indeterminate") {
+    return `It may have started (${outcome.reason}).`;
+  }
+
+  return assertNever(outcome);
+};
 
 export const update = async () => {
   const applied = await applyUpdate(beacon.route("ota"));
@@ -160,22 +210,12 @@ export const update = async () => {
     return "Nothing to install.";
   }
 
-  if (applied.step === "download") {
-    return applied.outcome.status === "accepted"
-      ? "Nothing new was prepared."
-      : "The update could not be downloaded.";
-  }
-
-  if (applied.outcome.status === "blocked") {
-    return "Save your work, then update.";
-  }
-
-  return applied.outcome.status === "accepted" ? "Restarting." : "Try again.";
+  return explain(applied.outcome);
 };
 ```
 
 - `applyUpdate(route)` never throws. It downloads what is on offer, then reloads what is prepared, through every participant and the journal.
-- It answers where it stopped, as `none`, `download` or `reload`, with that command's outcome.
+- It answers where it stopped, as `none`, `download` or `reload`, with that command's outcome. Word every outcome as route-commands does: an `indeterminate` one may have taken effect, so never answer it with "try again".
 - An update that an earlier download prepared is reloaded even when nothing is on offer any more.
 - An accepted reload leaves the route unresolved until `route.acknowledge()`. No code after it is guaranteed to run.
 
@@ -194,29 +234,23 @@ export const download = async () => {
     return null;
   }
 
-  const outcome = await route.download({ offer: observation.offer });
-
-  if (
-    outcome.status === "accepted" &&
-    outcome.receipt.kind !== "no-new-preparation"
-  ) {
-    return outcome.receipt.offered;
-  }
-
-  return null;
+  return route.download({ offer: observation.offer });
 };
 
 export const restart = async () => {
   const route = beacon.route("ota");
   const { prepared } = route.state.get();
 
-  return prepared.status === "ready"
-    ? route.reload({ prepared: prepared.value })
-    : null;
+  if (prepared.status !== "ready") {
+    return null;
+  }
+
+  return route.reload({ prepared: prepared.value });
 };
 ```
 
-- `download` fetches the SDK's current selection, which may differ from the offer. The receipt's `offered` says how the two relate:
+- Word both outcomes with `explain` from "Apply an update from a button".
+- `download` fetches the SDK's current selection, which may differ from the offer. The `offered` of an `update-prepared` or `rollback-prepared` receipt says how the two relate:
   - `same`: it prepared the update the user was shown;
   - `different`: it prepared another update, which gets its own prepared reference;
   - `unknown`: Beacon cannot tell.
@@ -227,25 +261,28 @@ export const restart = async () => {
 Use this to word the update UI from the observation.
 
 ```tsx
+import type { Observation, RouteBody } from "@priemskiyyy/beacon";
 import { useRoute } from "@priemskiyyy/beacon-react";
 import { Text } from "react-native";
 
-export const UpdateStatus = () => {
-  const status = useRoute("ota", ({ observation }) => observation.status);
+const messages = {
+  unknown: null,
+  none: "You are up to date.",
+  available: "An update is available.",
+  inconclusive: "Cannot tell whether an update is available.",
+} satisfies Record<Observation<string, RouteBody>["status"], string | null>;
 
-  if (status === "unknown") {
+export const UpdateStatus = () => {
+  const message = useRoute(
+    "ota",
+    ({ observation }) => messages[observation.status],
+  );
+
+  if (message === null) {
     return null;
   }
 
-  if (status === "available") {
-    return <Text>An update is available.</Text>;
-  }
-
-  return status === "none" ? (
-    <Text>You are up to date.</Text>
-  ) : (
-    <Text>Could not check for updates.</Text>
-  );
+  return <Text>{message}</Text>;
 };
 ```
 
@@ -357,21 +394,28 @@ export const UpdateStatus = () => {
 Correct:
 
 ```tsx
+import type { Observation, RouteBody } from "@priemskiyyy/beacon";
 import { useRoute } from "@priemskiyyy/beacon-react";
 import { Text } from "react-native";
 
-export const UpdateStatus = () => {
-  const status = useRoute("ota", ({ observation }) => observation.status);
+const messages = {
+  unknown: null,
+  none: "You are up to date.",
+  available: "An update is available.",
+  inconclusive: "Cannot tell whether an update is available.",
+} satisfies Record<Observation<string, RouteBody>["status"], string | null>;
 
-  if (status === "unknown") {
+export const UpdateStatus = () => {
+  const message = useRoute(
+    "ota",
+    ({ observation }) => messages[observation.status],
+  );
+
+  if (message === null) {
     return null;
   }
 
-  return status === "available" ? (
-    <Text>An update is available.</Text>
-  ) : (
-    <Text>You are up to date.</Text>
-  );
+  return <Text>{message}</Text>;
 };
 ```
 

@@ -127,7 +127,9 @@ The route name and observable are fixed when the primitive is called; pass a pla
 import { useRoute } from "@priemskiyyy/beacon-solid";
 import { createMemo } from "solid-js";
 
-export const Label = (props: { prefix: string }) => {
+type LabelProps = { prefix: string };
+
+export const Label = (props: LabelProps) => {
   const status = useRoute("web", ({ observation }) => observation.status);
   const label = createMemo(() => `${props.prefix}: ${status()}`);
 
@@ -259,9 +261,9 @@ Both are read once or untracked, so the primitive never follows the signal. Pass
 
 Outside a running component there is no owner or provider context, so it throws `INVALID_CONFIGURATION`. Take `const beacon = useBeacon()` in the component body and call `beacon()` in the handler. Source: docs/solid.md#the-primitives.
 
-### MEDIUM: Acting from an effect created before the primitive
+### MEDIUM: An effect created before the primitive
 
-When the provider's Beacon changes, an effect created before the primitive runs once with the new Beacon and the old selection. Call primitives first and create acting effects after them, or read only one of the two. Source: docs/solid.md#when-the-provider-s-beacon-changes.
+When the provider's Beacon changes, an effect created before the primitive runs once with the new Beacon and the old selection. Call primitives first and create effects after them, or read only one of the two. To act on a change, subscribe to the route's state (beacon-runtime) instead of reading an accessor in an effect. Source: docs/solid.md#when-the-provider-s-beacon-changes.
 
 ### MEDIUM: An object selector without `isEqual`
 

@@ -10,15 +10,12 @@ skills:
     package: packages/core
     path: skills/declare-beacon/SKILL.md
     description:
-      "Use when setting up release awareness or update checks with Beacon
-      (@priemskiyyy/beacon): new Beacon({ scope, running, routes, policy,
-      journal }), choosing targetRoute for a deployment, newerRoute for a store
-      or release feed, or a driver route an adapter returns, one source per
-      authority with source.select, running readers per subject (web, native,
-      bundle), release identities and domains, writing a source with
-      createReleaseSource, and the Register augmentation that types route names.
-      Not for starting, checking or reading state (beacon-runtime) or calling
-      commands (route-commands)."
+      "Use when adding update checks or release awareness to an app with
+      @priemskiyyy/beacon: creating the one Beacon, choosing a route for a web
+      deployment, an app store or a release feed, telling Beacon which build is
+      running, connecting a release manifest or your own release API, or typing
+      route names for a framework binding. Not for starting, checking or reading
+      state (beacon-runtime), or calling commands (route-commands)."
     sources:
       - "src/utils/Beacon.ts"
       - "src/utils/targetRoute.ts"
@@ -33,20 +30,20 @@ skills:
       wants with what a local reader says is running, so update decisions come
       from typed routes and comparable identities instead of hand-written
       version comparisons."
+    references:
+      - "references/newer-route.md"
   - name: beacon-runtime
     slug: beacon-runtime
     domain: runtime
     package: packages/core
     path: skills/beacon-runtime/SKILL.md
-    description: "Use when starting, stopping or disposing a Beacon
-      (@priemskiyyy/beacon), reading route state, running facts or support
-      through observables (get, getInitial, subscribe), checking with
-      beacon.check or route.check and reading the CheckReport, interpreting
-      observation statuses and reasons (unknown, none, available, inconclusive),
-      evidence freshness, replaceScope on an account switch, route.native,
-      beacon.diagnostics and BeaconError codes. Covers polling instead of
-      subscribing, expecting subscribe to replay, treating a succeeded check as
-      up to date and disposing in a component."
+    description:
+      "Use when starting, stopping or disposing a Beacon, reading update state
+      as it changes, running a check and telling the user what it found,
+      switching the account a Beacon reads for, or sending Beacon diagnostics to
+      telemetry, with @priemskiyyy/beacon. Not for declaring routes and sources
+      (declare-beacon), acting on an offer (route-commands) or scheduling checks
+      (check-triggers)."
     sources:
       - "src/utils/Beacon.ts"
       - "src/types/ObservableValue.ts"
@@ -67,16 +64,12 @@ skills:
     package: packages/core
     path: skills/route-commands/SKILL.md
     description:
-      "Use when acting on a Beacon (@priemskiyyy/beacon) offer: calling a
-      route's typed command methods (reload, download, activate, update,
-      restart, openStore) with { offer } or { prepared }, handling all seven
-      CommandOutcome statuses (accepted, blocked, stale, unsupported, cancelled,
-      failed, indeterminate), reading capabilities (impacts, binding),
-      registering disruption participants that guard unsaved work with
-      beacon.disruptions.register, aborting with a signal, and
-      route.acknowledge() after a reload that left the operation indeterminate.
-      Covers retry loops, queuing blocked commands, copied references and
-      treating accepted as installed."
+      "Use when installing or applying an update from a route (reload, download,
+      activate, update, restart, open the store), telling the user what a
+      command did, protecting unsaved work from a reload, or recovering when a
+      reload may not have happened, with @priemskiyyy/beacon. Not for running
+      checks or reading route state (beacon-runtime), or declaring routes
+      (declare-beacon)."
     sources:
       - "src/types/CommandOutcome.ts"
       - "src/types/DisruptionParticipant.ts"
@@ -90,19 +83,21 @@ skills:
       outcomes, one operation per route, participants that reserve before a
       disruptive command, and acknowledging what a realm-replacing command left
       unresolved."
+    references:
+      - "references/aborting.md"
+      - "references/capabilities.md"
   - name: check-triggers
     slug: check-triggers
     domain: runtime
     package: packages/core
     path: skills/check-triggers/SKILL.md
-    description: "Use when deciding when a Beacon (@priemskiyyy/beacon) checks:
-      checkOn from @priemskiyyy/beacon/triggers with foreground (AppState),
-      reconnect (NetInfo), interval, pulseForeground, reachReconnect,
-      invalidation (push), the browser foreground and reconnect from
-      @priemskiyyy/beacon/triggers/browser, startup checks, minInterval,
-      backoff, whileFresh and onExpiry, and writing a trigger. Covers
-      hand-written AppState and setInterval polling, checking on every AppState
-      change, and calling checkOn per render."
+    description: "Use when deciding when a Beacon checks for updates with
+      @priemskiyyy/beacon: at startup, when the app or tab comes back to the
+      foreground, when the network returns, on a timer or when a push says
+      something changed, and when tuning throttling, backoff and expiry checks.
+      Also use to replace hand-written AppState, visibilitychange or setInterval
+      checks. Not for reading or acting on what a check found (beacon-runtime,
+      route-commands)."
     sources:
       - "src/triggers/checkOn.ts"
       - "src/triggers/foreground.ts"
@@ -119,15 +114,12 @@ skills:
     package: packages/core
     path: skills/support-policy/SKILL.md
     description:
-      "Use when deciding whether the running build is still acceptable
-      with Beacon (@priemskiyyy/beacon): a forced upgrade with minimumBuild and
-      an appStore or playStore route, a support policy of your own with
-      supportPolicy({ source, evaluate }), reading beacon.support (status,
-      reason, evaluation, remediation usable, error), unknown versus
-      unsupported, and ordering versions with semver, integer or custom from
-      @priemskiyyy/beacon/versions. Covers locking users out on unknown, endless
-      store redirects, fetching inside evaluate and treating support as an
-      update check."
+      "Use when forcing users to upgrade an old app build, blocking a release
+      you no longer accept, showing an unsupported-version screen with a store
+      button, writing your own rule for which builds are still acceptable, or
+      comparing build numbers and versions, with @priemskiyyy/beacon. Not for
+      finding out whether a newer release exists (beacon-runtime) or opening the
+      store from an offer (route-commands)."
     sources:
       - "src/utils/supportPolicy.ts"
       - "src/utils/minimumBuild.ts"
@@ -145,16 +137,7 @@ skills:
     domain: runtime
     package: packages/core
     path: skills/transition-journal/SKILL.md
-    description:
-      'Use when a Beacon (@priemskiyyy/beacon) app needs to know on the
-      next boot what a reload or restart led to: turning on the journal option
-      with a storage (AsyncStorage, expo-sqlite/kv-store, MMKV, browserStorage,
-      keyValueJournalStorage) and mode best-effort or required, reading
-      beacon.transitions (journal, latest outcome, judgedHere, attempts,
-      exhausted, dropped, checkpoints), showing "Updated" once, reportReady
-      checkpoints, clearJournal on sign-out, budget and retention. Covers
-      SecureStore, flags in localStorage instead of the journal, and treating
-      target-running as proof of a working build.'
+    description: 'Use when an app using @priemskiyyy/beacon must learn on the next boot what a reload or restart led to: turn on the journal and pick its storage, show "Updated" once, stop an automatic reload that keeps failing, report that the new build reached a screen, and clear the record on sign-out. Not for scheduling checks (check-triggers) or running the reload itself (route-commands).'
     sources:
       - "src/utils/keyValueJournalStorage.ts"
       - "src/types/JournalOptions.ts"
@@ -172,18 +155,12 @@ skills:
     domain: providers
     package: packages/core
     path: skills/write-adapter/SKILL.md
-    description:
-      'Use when connecting a provider Beacon (@priemskiyyy/beacon) has no
-      package for: a release source over your own API with createReleaseSource,
-      an update mechanism with createUpdateMechanism for a feed route, a release
-      driver with createReleaseDriver for a provider that checks, prepares and
-      acts itself (open, check, reconcile, emit, exclusive, prepares), a running
-      reader, ProviderResult receipts, imports from @priemskiyyy/beacon/adapter,
-      and the conformance suites testReleaseSource, testUpdateMechanism,
-      testReleaseDriver, testRunningReader, testJournalStorage and
-      testVersionStrategy from @priemskiyyy/beacon/testing. Covers configuring
-      the SDK in the factory, unannotated run results, emitting ready on a
-      returned command and known identities of "undefined".'
+    description: "Use when connecting an update provider or release API that
+      @priemskiyyy/beacon has no package for: reading your own release API as a
+      source, wrapping a platform action that installs an update, writing a
+      driver for an SDK that checks, downloads and restarts by itself, reading
+      which build runs, and proving the adapter with the conformance suites. Not
+      for declaring routes with the shipped adapters (declare-beacon)."
     sources:
       - "src/adapter.ts"
       - "src/testing.ts"
@@ -201,15 +178,13 @@ skills:
     domain: testing
     package: packages/core
     path: skills/test-beacon/SKILL.md
-    description: "Use when writing tests for code that uses Beacon
-      (@priemskiyyy/beacon): createMockSource (answer, hold, resolve, reject,
-      stats, contexts), createTestClock (advance, suspend, setNow,
-      pendingTimers) instead of fake timers, createMockJournalStorage,
-      createGate and settle from @priemskiyyy/beacon/mock, browserReload({
-      target }) as a reload counter, a fake fetch for standardManifestSource,
-      createFakeUpdates from @priemskiyyy/beacon-expo/mock, framework bindings
-      under BeaconProvider, and Jest with jest-expo transformIgnorePatterns.
-      Covers vi.useFakeTimers, sleeps, mocking hooks and stubbing the Beacon."
+    description:
+      "Use when writing tests for code that uses @priemskiyyy/beacon: answering
+      and holding update reads, moving time without fake timers, counting
+      reloads, faking expo-updates or a manifest fetch, rendering components
+      under the real provider, and running Beacon under Jest in an Expo app. Not
+      for testing an adapter you wrote with the conformance suites
+      (write-adapter)."
     sources:
       - "src/mock.ts"
       - "priemskiyyy/beacon:docs/testing.md"
@@ -223,16 +198,14 @@ skills:
     domain: framework-bindings
     package: packages/react
     path: skills/react-beacon/SKILL.md
-    description: "Use when reading a Beacon in React or React Native with
-      @priemskiyyy/beacon-react: BeaconProvider (start in a layout effect,
-      start={false}, never disposes), the Register augmentation, useRoute,
-      useRunning, useSupport, useTransitions, useBeaconStatus, useObservable
-      with selectors and { isEqual }, useBeacon for commands and checks in event
-      handlers, useDisruption to guard unsaved input, Strict Mode, server
-      rendering and hydration through getInitial. Covers useState copies of
-      route state, useEffect subscriptions, object selectors without isEqual,
-      commands in render, and a Beacon created per component or per request on
-      the client."
+    description:
+      "Use when showing update state from a Beacon in a React or React Native
+      app with @priemskiyyy/beacon-react: putting the Beacon into the component
+      tree, rendering a banner or status from a route, running an update or a
+      check from a button, keeping unsaved input from being lost to a reload,
+      and rendering on the server. Not for scheduling checks (check-triggers),
+      explaining command outcomes (route-commands) or declaring the Beacon
+      (declare-beacon)."
     sources:
       - "src/index.ts"
       - "src/context/BeaconProvider.tsx"
@@ -251,16 +224,14 @@ skills:
     domain: framework-bindings
     package: packages/vue
     path: skills/vue-beacon/SKILL.md
-    description: 'Use when reading a Beacon in Vue 3.5+ with
-      @priemskiyyy/beacon-vue: BeaconProvider (start prop, :start="false",
-      withDefaults for a forwarded start, shallowRef for a swapped Beacon), the
-      Register augmentation, composables useRoute, useRunning, useSupport,
-      useTransitions, useBeaconStatus, useObservable returning read-only
-      ComputedRef with selectors and { isEqual }, useBeacon().value for
-      commands, useDisruption, what is read once (route name, selector), testing
-      with nextTick and server rendering. Covers refs as route names, reading
-      .value once in setup, composables called in handlers, and deep refs around
-      the Beacon.'
+    description:
+      "Use when showing update state from a Beacon in a Vue 3.5 or later app
+      with @priemskiyyy/beacon-vue: putting the Beacon into the app, rendering a
+      banner or status from a route, running an update from a button, keeping
+      unsaved input from being lost to a reload, testing components and
+      rendering on the server. Not for scheduling checks (check-triggers),
+      explaining command outcomes (route-commands) or declaring the Beacon
+      (declare-beacon)."
     sources:
       - "src/index.ts"
       - "priemskiyyy/beacon:docs/vue.md"
@@ -278,15 +249,14 @@ skills:
     domain: framework-bindings
     package: packages/solid
     path: skills/solid-beacon/SKILL.md
-    description: "Use when reading a Beacon in Solid 1.9+ with
-      @priemskiyyy/beacon-solid: BeaconProvider (start prop, start={false}), the
-      Register augmentation, primitives useRoute, useRunning, useSupport,
-      useTransitions, useBeaconStatus, useObservable returning accessors with
-      untracked selectors and { isEqual }, useBeacon() accessor for commands,
-      Show with an offer, useDisruption, effect ordering when the provider's
-      Beacon changes, and server rendering. Covers destructuring accessors,
-      signals as route names or inside selectors, primitives called in handlers,
-      and acting from an effect created before the primitive."
+    description:
+      "Use when showing update state from a Beacon in a Solid 1.9 or later app
+      with @priemskiyyy/beacon-solid: putting the Beacon into the component
+      tree, rendering a banner or status from a route, running an update from a
+      button, keeping unsaved input from being lost to a reload, and rendering
+      on the server. Not for scheduling checks (check-triggers), explaining
+      command outcomes (route-commands) or declaring the Beacon
+      (declare-beacon)."
     sources:
       - "src/index.ts"
       - "priemskiyyy/beacon:docs/solid.md"
@@ -303,15 +273,14 @@ skills:
     domain: framework-bindings
     package: packages/svelte
     path: skills/svelte-beacon/SKILL.md
-    description: "Use when reading a Beacon in Svelte 5.7+ or SvelteKit with
-      @priemskiyyy/beacon-svelte: BeaconProvider (start prop, children), the
-      Register augmentation, utilities useRoute, useRunning, useSupport,
-      useTransitions, useBeaconStatus, useObservable returning a ReadableValue
-      read through .current, selectors with { isEqual }, useBeacon().current for
-      commands, useDisruption, {#key} for a changing route name, effect
-      ordering, and server rendering with a Beacon per request. Covers
-      destructuring .current in the script, utilities called in handlers or
-      effects, $state inside selectors and stores-era $ syntax."
+    description:
+      "Use when showing update state from a Beacon in a Svelte 5.7 or later or
+      SvelteKit app with @priemskiyyy/beacon-svelte: putting the Beacon into the
+      component tree, rendering a banner or status from a route, running an
+      update from a button, keeping unsaved input from being lost to a reload,
+      and rendering on the server. Not for scheduling checks (check-triggers),
+      explaining command outcomes (route-commands) or declaring the Beacon
+      (declare-beacon)."
     sources:
       - "src/index.ts"
       - "priemskiyyy/beacon:docs/svelte.md"
@@ -329,17 +298,12 @@ skills:
     package: packages/adapters/http
     path: skills/release-manifest/SKILL.md
     description:
-      "Use when a Beacon (@priemskiyyy/beacon) reads release decisions
-      over HTTP with @priemskiyyy/beacon-http: standardManifestSource({ url,
-      routes, fetch, headers, name, limits }) for a releases.json a build
-      writes, the standard manifest schema (schemaVersion 1, target and
-      candidate routes, identity text or long form, support facts,
-      decisionRevision, expiresAt), serving it with Cache-Control no-cache and
-      an ETag, http({ name, fetch }) for your own client with HttpAnswer
-      (document, validator, not-modified, expiresAt, holdsFor),
-      readStandardManifest and parseStandardManifest. Covers precached or
-      CDN-cached manifests, redirects, catching errors into none, and parsing
-      JSON by hand."
+      "Use when a Beacon (@priemskiyyy/beacon) should learn about new releases
+      from a JSON file or a release API with @priemskiyyy/beacon-http: writing a
+      releases.json at build time, serving it so clients never see a stale copy,
+      offering newer store builds from it, adding expiry, revisions and scope
+      from a release service, or wrapping an HTTP client you already have. Not
+      for reloading the page into the new build (web-reload)."
     sources:
       - "src/standardManifestSource.ts"
       - "src/http.ts"
@@ -358,15 +322,12 @@ skills:
     package: packages/adapters/browser
     path: skills/web-reload/SKILL.md
     description:
-      "Use when a web app updates by reloading into a new deployment with
-      @priemskiyyy/beacon-browser: browserReload({ target }) as the mechanism of
-      a targetRoute, webBuild({ id }) reading the bundler-injected build id
-      (VITE_BUILD_ID, NEXT_PUBLIC_BUILD_ID), webRelease for a version file,
-      browserStorage for the journal, acknowledging a reload a beforeunload
-      prompt cancelled, and a page restored from the back-forward cache. Covers
-      location.reload() called directly, reading the running build from the
-      manifest, an undefined build id, and reloading under a precaching service
-      worker."
+      "Use when a web app should offer a newly deployed build and reload into it
+      with @priemskiyyy/beacon-browser: naming the running build from the id the
+      bundler injects, reloading without losing unsaved work, recovering a
+      reload the user cancelled or a page restored from the back-forward cache,
+      and keeping the update record across the reload. Not for an app whose
+      service worker precaches the shell (service-worker-updates)."
     sources:
       - "src/browserReload.ts"
       - "src/webBuild.ts"
@@ -386,19 +347,7 @@ skills:
     domain: providers
     package: packages/adapters/expo
     path: skills/expo-updates/SKILL.md
-    description:
-      "Use when an Expo or React Native app runs over-the-air updates or
-      reads its installed binary through Beacon with @priemskiyyy/beacon-expo:
-      expoUpdates({ updates }) as a driver route on the bundle subject,
-      applyUpdate(route) for an Update button, the download ({ offer }) and
-      reload ({ prepared }) commands and receipts (update-prepared,
-      rollback-prepared, no-new-preparation, offered same/different/unknown),
-      expoBundle, expoApplication as the native reader for store routes, the
-      journal and minimumBuild, unsupported-environment in Expo Go and
-      development clients, runtime versions and channels, and createFakeUpdates
-      from @priemskiyyy/beacon-expo/mock. Covers calling
-      Updates.fetchUpdateAsync or reloadAsync directly, two Beacons on one
-      module, and reading the binary from expo-constants."
+    description: 'Use when an Expo or React Native app should offer over-the-air updates with @priemskiyyy/beacon-expo: adding an Update button that downloads and restarts without losing unsaved work, asking before a download, telling the user what a check found, developing the update UI in Expo Go with a fake, and reading the installed build number for store routes. Not for deciding when to check (check-triggers) or saying "Updated" after the restart (transition-journal).'
     sources:
       - "src/expoUpdates.ts"
       - "src/applyUpdate.ts"
@@ -419,16 +368,15 @@ skills:
     domain: providers
     package: packages/adapters/service-worker
     path: skills/service-worker-updates/SKILL.md
-    description: "Use when a PWA or a web app with a service worker (Workbox,
-      vite-plugin-pwa) updates through Beacon with
-      @priemskiyyy/beacon-service-worker: serviceWorker({ registration,
-      container, target, message }) as a driver route, a waiting worker as an
-      available offer with an unknown release, activate({ offer }) then reload({
-      prepared }) once the new worker is active, the SKIP_WAITING message
-      handler and clients.claim in the worker, every tab being taken over, and
-      the back-forward cache. Covers reloading right after activate,
-      browserReload under a precaching worker, wb.messageSkipWaiting called
-      directly and claiming which version the worker is."
+    description:
+      "Use when a PWA or a web app with a service worker, such as one built with
+      Workbox or vite-plugin-pwa, should offer its waiting worker as an update
+      with @priemskiyyy/beacon-service-worker: showing that an update is ready,
+      activating the new worker, reloading once it has taken over, writing the
+      worker's skip-waiting handler, and recovering a page restored from the
+      back-forward cache. Pick this over web-reload whenever the worker
+      precaches the app shell. Not for an app without a service worker
+      (web-reload)."
     sources:
       - "src/serviceWorker.ts"
       - "priemskiyyy/beacon:docs/service-worker.md"
@@ -444,15 +392,11 @@ skills:
     domain: tooling
     package: packages/devtools
     path: skills/beacon-devtools/SKILL.md
-    description: "Use when inspecting a Beacon during web development with
-      @priemskiyyy/beacon-devtools: the BeaconDevtools React wrapper from
-      @priemskiyyy/beacon-devtools/react under a BeaconProvider (React 19.2+),
-      the framework-free BeaconDevtools class (mount, unmount, setBeacon,
-      setMaxEvents), BeaconDevtoolsPanel for a page of your own, and
-      beaconDevtoolsPlugin for TanStack Devtools (id beacon). Covers shipping it
-      to production, mounting it in React Native, passing a beacon prop to the
-      React wrapper, mounting twice, and expecting it to start sessions or run
-      commands."
+    description: "Use when inspecting a Beacon while developing a web app with
+      @priemskiyyy/beacon-devtools: seeing its routes, checks, running build,
+      support and events in a panel, rendering that panel in React, mounting it
+      without a framework, or adding it to TanStack Devtools. Not for React
+      Native, which logs diagnostic events instead (beacon-runtime)."
     sources:
       - "src/index.ts"
       - "src/react.ts"
@@ -486,7 +430,8 @@ skills:
     package: packages/adapters/code-push
     path: skills/code-push-updates/SKILL.md
     status: planned
-    description: "CodePush-family bundles as a route through @priemskiyyy/beacon-code-push."
+    description: "CodePush-family bundles as a route through
+      @priemskiyyy/beacon-code-push."
   - name: device-info-reader
     slug: device-info-reader
     domain: providers

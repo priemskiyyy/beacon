@@ -56,29 +56,40 @@ Every call may add the command's own parameters and a `signal`. Pass the offer o
 import type { CommandOutcome } from "@priemskiyyy/beacon";
 import type { BrowserReloadReceipt } from "@priemskiyyy/beacon-browser";
 
-const unhandled = (outcome: { status: never }): never => {
+const assertNever = (outcome: { status: never }): never => {
   throw new Error(`Unhandled outcome: ${JSON.stringify(outcome)}`);
 };
 
 export const explain = (outcome: CommandOutcome<BrowserReloadReceipt>) => {
-  switch (outcome.status) {
-    case "accepted":
-      return "Reloading.";
-    case "blocked":
-      return `Not now: ${outcome.reasons.map(({ code }) => code).join(", ")}.`;
-    case "stale":
-      return `That update changed (${outcome.reason}). Check again.`;
-    case "unsupported":
-      return `This device cannot do that (${outcome.reason}).`;
-    case "cancelled":
-      return `Stopped at ${outcome.stage}.`;
-    case "failed":
-      return `It failed (${outcome.error.code}).`;
-    case "indeterminate":
-      return `It may have started (${outcome.reason}).`;
-    default:
-      return unhandled(outcome);
+  if (outcome.status === "accepted") {
+    return "Reloading.";
   }
+
+  if (outcome.status === "blocked") {
+    return `Not now: ${outcome.reasons.map(({ code }) => code).join(", ")}.`;
+  }
+
+  if (outcome.status === "stale") {
+    return `That update changed (${outcome.reason}). Check again.`;
+  }
+
+  if (outcome.status === "unsupported") {
+    return `This device cannot do that (${outcome.reason}).`;
+  }
+
+  if (outcome.status === "cancelled") {
+    return `Stopped at ${outcome.stage}.`;
+  }
+
+  if (outcome.status === "failed") {
+    return `It failed (${outcome.error.code}).`;
+  }
+
+  if (outcome.status === "indeterminate") {
+    return `It may have started (${outcome.reason}).`;
+  }
+
+  return assertNever(outcome);
 };
 ```
 
@@ -239,7 +250,7 @@ An empty list throws `INVALID_CONFIGURATION` at registration. Omit `impacts` for
 
 ## Completion
 
-- Every command result goes through an exhaustive switch that ends in `assertNever`.
+- Every command result goes through early returns that end in `assertNever`.
 - No loop retries `blocked` or `indeterminate`; the UI keeps the offer and explains the code.
 - Forms, uploads and editors that must not be lost register a participant, ideally one that closes admission.
 - Every path that keeps running after an accepted realm-replacing command calls `route.acknowledge()`.

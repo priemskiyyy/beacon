@@ -217,12 +217,13 @@ Wrong:
 ```ts
 import type { ReleaseIdentity, RunningReaders } from "@priemskiyyy/beacon";
 
-export const running: RunningReaders = {
+declare const fetchManifest: () => Promise<{
+  routes: { web: { release: { identity: ReleaseIdentity } } };
+}>;
+
+export const running = {
   web: async () => {
-    const response = await fetch("/releases.json");
-    const manifest: {
-      routes: { web: { release: { identity: ReleaseIdentity } } };
-    } = await response.json();
+    const manifest = await fetchManifest();
 
     return {
       identity: manifest.routes.web.release.identity,
@@ -230,7 +231,7 @@ export const running: RunningReaders = {
       raw: {},
     };
   },
-};
+} satisfies RunningReaders;
 ```
 
 Correct: `running: { web: webBuild({ id: import.meta.env.VITE_BUILD_ID }) }`. A reader that copies the authority's answer makes every check say `same-identity`, so nothing is ever offered. The running build is the id the bundler wrote into the code. Source: docs/mental-model.md#running-facts, docs/browser.md#what-the-running-fact-must-say.

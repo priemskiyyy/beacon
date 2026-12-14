@@ -94,7 +94,9 @@ import { useBeacon, useSupport } from "@priemskiyyy/beacon-react";
 import type { PropsWithChildren } from "react";
 import { Button, Text, View } from "react-native";
 
-export const ForcedUpgrade = ({ children }: PropsWithChildren) => {
+type ForcedUpgradeProps = PropsWithChildren;
+
+export const ForcedUpgrade = ({ children }: ForcedUpgradeProps) => {
   const beacon = useBeacon();
   const support = useSupport();
 
@@ -112,12 +114,12 @@ export const ForcedUpgrade = ({ children }: PropsWithChildren) => {
       {usable ? (
         <Button
           title="Update from the store"
-          onPress={() => void beacon.route("store").openStore()}
+          onPress={() => beacon.route("store").openStore()}
         />
       ) : (
         <Button
           title="Try again"
-          onPress={() => void beacon.check({ reason: "manual" })}
+          onPress={() => beacon.check({ reason: "manual" })}
         />
       )}
     </View>
@@ -125,7 +127,7 @@ export const ForcedUpgrade = ({ children }: PropsWithChildren) => {
 };
 ```
 
-`openStore` takes an optional offer, so a store route is usable as soon as the session opens. It answers `unsupported` with `other-distribution` for a build outside its store, so a development build is never sent to one. Each remediation entry is `{ route, level, usable }`: `usable` means there is something to run now, not that the provider will accept it.
+`openStore` takes an optional offer, so a store route is usable as soon as the session opens. Commands and checks never reject (a failure is their outcome), so the handlers call them as they are. It answers `unsupported` with `other-distribution` for a build outside its store, so a development build is never sent to one. Each remediation entry is `{ route, level, usable }`: `usable` means there is something to run now, not that the provider will accept it.
 
 ### Write a policy of your own
 

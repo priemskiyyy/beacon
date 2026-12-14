@@ -99,16 +99,19 @@ export const checkNow = async (signal: AbortSignal) => {
 
   const { observation } = beacon.route("web").state.get();
 
-  switch (observation.status) {
-    case "available":
-      return "An update is ready.";
-    case "none":
-      return "No update is offered.";
-    case "inconclusive":
-      return `Cannot tell: ${observation.reason}`;
-    case "unknown":
-      return "Not checked yet.";
+  if (observation.status === "available") {
+    return "An update is ready.";
   }
+
+  if (observation.status === "none") {
+    return "No update is offered.";
+  }
+
+  if (observation.status === "inconclusive") {
+    return `Cannot tell: ${observation.reason}`;
+  }
+
+  return "Not checked yet.";
 };
 ```
 

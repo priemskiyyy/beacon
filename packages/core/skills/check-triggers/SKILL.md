@@ -1,6 +1,6 @@
 ---
 name: check-triggers
-description: "Use when deciding when a Beacon (@priemskiyyy/beacon) checks: checkOn from @priemskiyyy/beacon/triggers with foreground (AppState), reconnect (NetInfo), interval, pulseForeground, reachReconnect, invalidation (push), the browser foreground and reconnect from @priemskiyyy/beacon/triggers/browser, startup checks, minInterval, backoff, whileFresh and onExpiry, and writing a trigger. Covers hand-written AppState and setInterval polling, checking on every AppState change, and calling checkOn per render."
+description: "Use when deciding when a Beacon (@priemskiyyy/beacon) checks: checkOn from @priemskiyyy/beacon/triggers with foreground (AppState), reconnect (NetInfo), interval, pulseForeground, reachReconnect, invalidation (push), the browser foreground and reconnect from @priemskiyyy/beacon/triggers/browser, startup checks, minInterval, backoff, whileFresh and onExpiry, and writing a trigger. Covers hand-written AppState and setInterval polling, checking on every AppState change, and calling checkOn from a component."
 metadata:
   purpose: "Teach the one scheduler Beacon offers, so applications check at startup and on meaningful moments through one gate instead of hand-wired timers and AppState listeners."
   type: core
@@ -31,13 +31,13 @@ export const stopChecks = checkOn(beacon, {
 });
 ```
 
-`checkOn` subscribes to `beacon.status`, and with `onExpiry: true` to each route's state. It installs its triggers each time a session opens (including the one `replaceScope` restarts) and removes them when it ends, so it can be called before or after `start()`, above or below a framework provider. It answers a stop that removes every listener and timer; in React that is the `useEffect` cleanup, and Strict Mode leaves one set of listeners.
+`checkOn` subscribes to `beacon.status`, and with `onExpiry: true` to each route's state. It installs its triggers each time a session opens (including the one `replaceScope` restarts) and removes them when it ends, so it can be called before or after `start()`, before a framework provider mounts. It answers a stop that removes every listener and timer. Checking is a reaction of the whole app, so call it once at the app entry, outside any component.
 
 ## Core Patterns
 
 ### React Native: foreground, reconnect, interval
 
-```tsx
+```ts
 import {
   checkOn,
   foreground,
@@ -45,24 +45,17 @@ import {
   reconnect,
 } from "@priemskiyyy/beacon/triggers";
 import NetInfo from "@react-native-community/netinfo";
-import { useEffect } from "react";
 import { AppState } from "react-native";
 import { beacon } from "src/beacon";
 
-export const useChecks = () => {
-  useEffect(
-    () =>
-      checkOn(beacon, {
-        triggers: [
-          foreground({ appState: AppState, minAway: 30_000 }),
-          reconnect({ netInfo: NetInfo }),
-          interval({ every: 30 * 60_000, jitter: 0.2 }),
-        ],
-        backoff: { first: 10_000, max: 15 * 60_000 },
-      }),
-    [],
-  );
-};
+export const stopChecks = checkOn(beacon, {
+  triggers: [
+    foreground({ appState: AppState, minAway: 30_000 }),
+    reconnect({ netInfo: NetInfo }),
+    interval({ every: 30 * 60_000, jitter: 0.2 }),
+  ],
+  backoff: { first: 10_000, max: 15 * 60_000 },
+});
 ```
 
 | Trigger                                     | Checks when                                                               | Reason         |
@@ -123,7 +116,7 @@ import { beacon } from "src/beacon";
 
 AppState.addEventListener("change", (state) => {
   if (state === "active") {
-    void beacon.check({ reason: "foreground" });
+    beacon.check({ reason: "foreground" });
   }
 });
 ```
@@ -146,9 +139,9 @@ Every `active` checks on each iOS permission dialog and control-center swipe, an
 
 A raw timer keeps firing while the app is backgrounded or no session is open, never backs off, and checks again right after a foreground check. `interval({ every })` restarts from each settled gate check and pauses while a trigger reports the app away. Source: docs/triggers.md#interval.
 
-### HIGH: Calling `checkOn` without keeping its stop
+### HIGH: Calling `checkOn` from a component
 
-`checkOn` inside a render, or in an effect that does not return its result, installs another gate each time; the earlier gates keep their listeners and timers, and each one starts its own checks. Return it from `useEffect`, or call it once at module scope. Source: docs/triggers.md#stopping.
+`checkOn` inside a render installs another gate each time, and the earlier gates keep their listeners and timers and start their own checks. In an effect it runs once per mounted copy and stops checking when that component unmounts. Call it once at the app entry, outside React, and keep its stop. Source: docs/triggers.md#stopping.
 
 ### MEDIUM: Checking at startup by hand as well
 
@@ -164,6 +157,6 @@ A `429` fails like any read and the gate never reads `Retry-After`; set `backoff
 
 ## Completion
 
-- One `checkOn` per Beacon, with its stop returned from an effect or kept at module scope.
+- One `checkOn` per Beacon, called once at the app entry with its stop kept at module scope.
 - No `AppState`, `visibilitychange`, `online` or `setInterval` code calls `beacon.check` directly.
 - Native apps use `foreground` (and usually `reconnect`); web apps import `foreground` and `reconnect` from `@priemskiyyy/beacon/triggers/browser`.

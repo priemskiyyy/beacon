@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/beacon-device-info",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The installed native build as a Beacon running reader, from react-native-device-info, named the way the store adapters name their releases.",
   "type": "module",
   "license": "MIT",

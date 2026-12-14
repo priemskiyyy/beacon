@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/beacon 0.1.1 - 2026-12-14
+
+- Ships the `declare-beacon`, `beacon-runtime`, `route-commands`, `check-triggers`, `support-policy`, `transition-journal`, `write-adapter` and `test-beacon` agent skills. `npx @tanstack/intent@latest install` adds guidance to load them to an agent config file.
+
 ## @priemskiyyy/beacon 0.1.0 - 2026-10-30
 
 - First release. `Beacon` keeps one model of release awareness over named routes: what is running per subject, what each route's authority wants, what a provider has prepared, and the operation it is carrying out. It never claims an installation nobody observed, and only misconfiguration and use after disposal throw.
@@ -18,6 +22,10 @@
 - `@priemskiyyy/beacon/mock` has `createMockSource`, `createTestClock`, `createMockJournalStorage`, `createGate` and `settle`; `@priemskiyyy/beacon/testing` has the conformance suites `testReleaseSource`, `testVersionStrategy`, `testUpdateMechanism`, `testReleaseDriver`, `testRunningReader` and `testJournalStorage`. The suites need Vitest.
 - What is not built yet is listed in `docs/decisions.md`.
 
+## @priemskiyyy/beacon-http 0.1.1 - 2026-12-14
+
+- Ships the `release-manifest` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
 ## @priemskiyyy/beacon-http 0.1.0 - 2026-10-30
 
 - First release. `http({ fetch })` turns the application's client call into a release source. The client validates the response and resolves `changed` with the document and its evidence, or `not-modified`, which renews the document held for the scope with the new expiry when the backend gave one.
@@ -25,6 +33,10 @@
 - `standardManifestSource({ url, routes, fetch?, headers? })` reads a standard manifest at a URL as a release source: the global `fetch` (or yours) with `cache: "no-cache"`, the `ETag` sent back as `If-None-Match`, the scope passed, the time read from the Beacon's clock, and a redirect, an error status and a login page refused. `http` hands its client the Beacon's `clock`, and an answer that returns only a `document` is a changed answer.
 - The standard manifest needs only `schemaVersion` and `routes`: `issuedAt`, `expiresAt`, `decisionRevision` and the four scope fields are optional and judged whenever present, and a release's `identity` may be a text, known under `scope.application` and the `domain` its route declares (`web-artifact` for a `target` route). Evidence with no `expiresAt` of its own holds for the client's window, `limits.lifetime` from the read, and a `304` or a fresh read starts it again (`holdsFor`); see `docs/decisions.md` for the departure from the specification.
 - Requires `@priemskiyyy/beacon` 0.1.
+
+## @priemskiyyy/beacon-browser 0.1.1 - 2026-12-14
+
+- Ships the `web-reload` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
 ## @priemskiyyy/beacon-browser 0.1.0 - 2026-10-30
 
@@ -34,11 +46,19 @@
 - `browserStorage({ area, target, verify })` keeps the journal in the tab's `sessionStorage`, or in `localStorage` with `area: "local"`, over `keyValueJournalStorage`. It reaches the storage at each call and touches nothing when it is made: a server render, a frame that blocks site data (the `SecurityError` is the cause) and a full storage each reject that call.
 - Requires `@priemskiyyy/beacon` 0.1.
 
+## @priemskiyyy/beacon-service-worker 0.1.1 - 2026-12-14
+
+- Ships the `service-worker-updates` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
 ## @priemskiyyy/beacon-service-worker 0.1.0 - 2026-10-30
 
 - First release. `serviceWorker()` reports a waiting worker next to an active one as an update that is ready, with the release unknown, `activate` asks it to skip waiting, and once the active worker was replaced `reload` reloads the document.
 - It never registers or unregisters a worker, and activating one reaches every tab of the scope.
 - Requires `@priemskiyyy/beacon` 0.1.
+
+## @priemskiyyy/beacon-expo 0.1.1 - 2026-12-14
+
+- Ships the `expo-updates` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
 ## @priemskiyyy/beacon-expo 0.1.0 - 2026-10-30
 
@@ -48,6 +68,10 @@
 - `expoApplication({ application })` reads the installed binary as the `native` running fact, from `expo-application`: an Android build is its version code in the domain `android-version-code` and an iOS build its build number in `ios-build`, the words the Play adapter offers in and the App Store adapter reads (`raw.shortVersion`). The platform is `scope.platform` (`"ios"` or `"android"`; any other is unknown with the reason `unsupported-platform`, and the module is not asked) and the authority is `scope.application`, so a binary of another application, such as Expo Go, is unknown as `another-application` and keeps none of its version numbers; `platform`, `authority` and `domain` override them. A build the module did not give is an unknown identity with the reason `build-not-read` or `application-not-read`, never a build named null.
 - Requires `@priemskiyyy/beacon` 0.1, `expo-updates` 0.24 or later and, for `expoApplication`, `expo-application` 5.0.0 or later, whose types were checked up to 58.
 
+## @priemskiyyy/beacon-google-play 0.1.1 - 2026-12-14
+
+- No code changes. The version moves with the rest of the line.
+
 ## @priemskiyyy/beacon-google-play 0.1.0 - 2026-10-30
 
 - First release. `googlePlay({ bridge })` maps Play's four query categories and runs the flexible flow to a prepared download, the immediate flow, and the completion, each reconfirming the offer first.
@@ -56,9 +80,17 @@
 - `googlePlay({ bridge })` is documented as needing a native bridge you write, which no package ships.
 - Requires `@priemskiyyy/beacon` 0.1, and a native bridge that keeps the `PlayBridge` contract for `googlePlay` only.
 
+## @priemskiyyy/beacon-code-push 0.1.1 - 2026-12-14
+
+- No code changes. The version moves with the rest of the line.
+
 ## @priemskiyyy/beacon-code-push 0.1.0 - 2026-10-30
 
 - First release. `codePushUpdates({ codePush })` maps the React Native CodePush family (Microsoft, Revopush, Bravemobile and AppZung): no package is `none` with the detail `no-package-for-binary`, never up to date, `download` installs for the next start and is accepted once CodePush lists the package as pending, `reload` only requests a restart, and `codePushBundle({ codePush })` reads the running package, taking the module in an object as the route does, and is made for the `bundle` subject: `codePushUpdates` supplies it as the reader of its own subject, so a journal knows which package a reload reached with no `running.bundle`, and a reader the application passes wins. Requires `@priemskiyyy/beacon` 0.1 and one of the four packages, each from the oldest release whose types were checked: `react-native-code-push` 8.0, `@revopush/react-native-code-push` 1.0, `@bravemobile/react-native-code-push` 8.2.3 and `@appzung/react-native-code-push` 10.
+
+## @priemskiyyy/beacon-app-store 0.1.1 - 2026-12-14
+
+- No code changes. The version moves with the rest of the line.
 
 ## @priemskiyyy/beacon-app-store 0.1.0 - 2026-10-30
 
@@ -68,15 +100,27 @@
 - `openStore` of the handoff is unsupported with the reason `other-distribution`, and opens nothing, for a scope whose `distribution` is not `app-store`, which the package exports as `APP_STORE_DISTRIBUTION`.
 - Requires `@priemskiyyy/beacon` 0.1.
 
+## @priemskiyyy/beacon-firebase-remote-config 0.1.1 - 2026-12-14
+
+- No code changes. The version moves with the rest of the line.
+
 ## @priemskiyyy/beacon-firebase-remote-config 0.1.0 - 2026-10-30
 
 - First release. `firebaseRemoteConfig({ remoteConfig, sdk, document })` fetches and activates Remote Config on the web or in React Native and builds a document from what the server sent, dated by the fetch that got it, and never from a default, a missing key or a configuration that never fetched.
 - Requires `@priemskiyyy/beacon` 0.1 and the SDK you pass in: `@react-native-firebase/remote-config` 25 or later, or `firebase` 9.8.3 or later, whose types were checked up to 26 and 12.
 
+## @priemskiyyy/beacon-device-info 0.1.1 - 2026-12-14
+
+- No code changes. The version moves with the rest of the line.
+
 ## @priemskiyyy/beacon-device-info 0.1.0 - 2026-10-30
 
 - First release. `deviceInfo({ deviceInfo })` reads the installed binary as the `native` running fact, from `react-native-device-info`: an Android build is its version code in the domain `android-version-code` and an iOS build its build number in `ios-build`, the words the Play adapter offers in and the App Store adapter reads (`raw.shortVersion`). The platform is `scope.platform` (`"ios"` or `"android"`; any other is unknown with the reason `unsupported-platform`, and the library is not asked) and the authority is `scope.application`; `platform`, `authority` and `domain` override them. A build the library did not give, which it answers as the text `unknown`, is an unknown identity with the reason `build-not-read` or `application-not-read`, never a build named null, and a binary of another application, such as Expo Go, is unknown as `another-application` and keeps none of its version numbers. It is made for the `native` subject. `expoApplication` is in `@priemskiyyy/beacon-expo`.
 - Requires `@priemskiyyy/beacon` 0.1. `react-native-device-info` 10.0.0 or later is an optional peer dependency, whose types were checked up to 15.
+
+## @priemskiyyy/beacon-react 0.1.1 - 2026-12-14
+
+- Ships the `react-beacon` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
 ## @priemskiyyy/beacon-react 0.1.0 - 2026-10-30
 
@@ -86,20 +130,40 @@
 - A hook, composable, primitive or utility used outside a provider throws `INVALID_CONFIGURATION` naming what was called and the package that has the provider, such as `useRoute needs a BeaconProvider (from @priemskiyyy/beacon-react) above it.`
 - Requires `@priemskiyyy/beacon` 0.1 and React 18.3 to 19. The tests run against React 18.3 and 19.2.
 
+## @priemskiyyy/beacon-solid 0.1.1 - 2026-12-14
+
+- Ships the `solid-beacon` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
 ## @priemskiyyy/beacon-solid 0.1.0 - 2026-10-30
 
 - First release. The same `BeaconProvider` and primitives as the React binding, read as accessors: a route is read by its name from the `Register`ed Beacon, and the server and the hydrating render read state as it stands before any session.
 - Requires `@priemskiyyy/beacon` 0.1 and Solid 1.9.
+
+## @priemskiyyy/beacon-vue 0.1.1 - 2026-12-14
+
+- Ships the `vue-beacon` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
 ## @priemskiyyy/beacon-vue 0.1.0 - 2026-10-30
 
 - First release. The same `BeaconProvider` and composables as the React binding, read as computed refs: a route is read by its name from the `Register`ed Beacon, and the server and the hydrating render read state as it stands before any session.
 - Requires `@priemskiyyy/beacon` 0.1 and Vue 3.5.
 
+## @priemskiyyy/beacon-svelte 0.1.1 - 2026-12-14
+
+- Ships the `svelte-beacon` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
 ## @priemskiyyy/beacon-svelte 0.1.0 - 2026-10-30
 
 - First release. The same `BeaconProvider` and utilities as the React binding, read through `current` on Svelte 5 runes: a route is read by its name from the `Register`ed Beacon, and the server and the hydrating render read state as it stands before any session.
 - Requires `@priemskiyyy/beacon` 0.1 and Svelte 5.7.
+
+## @priemskiyyy/beacon-devtools 0.1.1 - 2026-12-14
+
+- Ships the `beacon-devtools` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+- `beaconDevtoolsPlugin({ beacon, maxEvents })` is a TanStack Devtools plugin, with the id `beacon` and the name `Beacon`, that renders the inspector in its own pane without the launcher, close button, dock or resize handle and follows the shell's theme. The main entry's plugin is for `TanStackDevtoolsCore` in any framework, and the one under `./react` for `@tanstack/react-devtools`; both take the Beacon itself, since the shell is often rendered outside the `BeaconProvider`. Closing the pane unmounts the inspector, and the events it recorded are still there when the pane opens again.
+- `BeaconDevtoolsPanel` mounts the inspector into an element of your own and fills it, with no launcher, close button, dock or resize handle. `mount(element, { theme })` takes `"light"`, `"dark"` or no theme to follow the system; mounting into the same element again only applies the theme, and another element moves the panel there. It takes `beacon` and `maxEvents`, has `unmount()`, `setBeacon(beacon)` and `setMaxEvents(count)`, and hides raw values until Show raw values is on, as the floating inspector does. The `BeaconDevtoolsPanelOptions`, `BeaconDevtoolsPanelProps` and `BeaconDevtoolsTheme` types are exported.
+- `./react` adds a `BeaconDevtoolsPanel` component, typed by `BeaconDevtoolsPanelProps`, that reads the Beacon from its provider, takes `maxEvents` and `theme`, and renders an empty element on the server.
+- A plugin created again for the same Beacon, as TanStack Devtools does on every render or configuration change, reuses that Beacon's panel and events, so each inspected Beacon has one panel. A plugin for another Beacon rendered into the same pane replaces the inspector there instead of mounting a second one.
 
 ## @priemskiyyy/beacon-devtools 0.1.0 - 2026-10-30
 

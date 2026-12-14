@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/beacon-http",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Your own release manifest endpoint as a Beacon release source: your client owns transport, authentication and validation.",
   "type": "module",
   "license": "MIT",

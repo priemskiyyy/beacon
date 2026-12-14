@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/beacon-expo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Expo Updates as a Beacon route, and the installed native build as a running reader: checks, downloads and reloads delegated to expo-updates, with results mapped in full and nothing claimed as running until a later boot shows it.",
   "type": "module",
   "license": "MIT",

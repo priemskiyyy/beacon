@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/beacon-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React bindings for Beacon: hooks that read route state and what is running without starting anything, and a provider that holds the observation session while it is mounted.",
   "type": "module",
   "license": "MIT",

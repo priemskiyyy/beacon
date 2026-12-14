@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/beacon",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Typed, reactive release awareness and update coordination: what an application is running, what its release authorities want, and which provider actions can be requested, without claiming an installation nobody observed.",
   "type": "module",
   "license": "MIT",

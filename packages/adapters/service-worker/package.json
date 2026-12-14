@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/beacon-service-worker",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A service worker registration as a Beacon route: a waiting worker is an update that is ready, activating it is a request, and only a reload runs the new document.",
   "type": "module",
   "license": "MIT",

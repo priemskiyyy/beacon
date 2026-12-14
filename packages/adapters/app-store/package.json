@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/beacon-app-store",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "App Store metadata and store handoff for Beacon: an advisory marketing-release source and a mechanism that opens the store page, neither of which installs anything.",
   "type": "module",
   "license": "MIT",

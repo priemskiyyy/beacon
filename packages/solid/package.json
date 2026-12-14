@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/beacon-solid",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Solid bindings for Beacon: a provider, and primitives that read route state and what is running without starting anything.",
   "type": "module",
   "license": "MIT",

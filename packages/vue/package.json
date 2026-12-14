@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/beacon-vue",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Vue bindings for Beacon: a provider, and composables that read route state and what is running without starting anything.",
   "type": "module",
   "license": "MIT",

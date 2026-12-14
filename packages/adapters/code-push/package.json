@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/beacon-code-push",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The React Native CodePush family (Microsoft, Revopush, Bravemobile, AppZung) as a Beacon route: a check that never calls an empty answer up to date, a download that stages an update for the next start, and a reload that only requests a restart.",
   "type": "module",
   "license": "MIT",

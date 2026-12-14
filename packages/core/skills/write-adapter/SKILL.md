@@ -355,12 +355,13 @@ testRunningReader({
 
 Wrong:
 
-```ts no-check
+```ts
 import { OtaClient } from "ota-sdk";
+import { otaDriver as driverFor } from "src/otaDriver";
 
 const client = new OtaClient({ deploymentKey: "production" });
 
-export const otaDriver = () => createReleaseDriver({/* uses client */});
+export const otaDriver = () => driverFor(client);
 ```
 
 Correct:

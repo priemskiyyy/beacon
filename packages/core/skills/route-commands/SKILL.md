@@ -72,8 +72,8 @@ Use this wherever a command's outcome reaches the user.
 import type { CommandOutcome } from "@priemskiyyy/beacon";
 import type { BrowserReloadReceipt } from "@priemskiyyy/beacon-browser";
 
-const assertNever = (outcome: { status: never }): never => {
-  throw new Error(`Unhandled outcome: ${JSON.stringify(outcome)}`);
+const assertNever = (value: { status: never }): never => {
+  throw new Error(`Unhandled: ${JSON.stringify(value)}`);
 };
 
 export const explain = (outcome: CommandOutcome<BrowserReloadReceipt>) => {

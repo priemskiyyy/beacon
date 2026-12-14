@@ -131,7 +131,15 @@ Every state is an `ObservableValue`. Each one has `get`, `getInitial` and `subsc
 Use this after a check you start yourself, to tell the user what it found.
 
 ```ts
+import type { Observation, RouteBody } from "@priemskiyyy/beacon";
 import { beacon } from "src/beacon";
+
+const messages = {
+  available: "An update is ready.",
+  none: "No update is offered.",
+  inconclusive: "Cannot tell whether an update is offered.",
+  unknown: "No answer yet.",
+} satisfies Record<Observation<string, RouteBody>["status"], string>;
 
 export const checkNow = async (signal: AbortSignal) => {
   const report = await beacon.check({ reason: "manual", signal });
@@ -141,23 +149,11 @@ export const checkNow = async (signal: AbortSignal) => {
     return `Could not reach the release server (${outcome.error.code}).`;
   }
 
-  const { observation } = beacon.route("web").state.get();
-
-  if (observation.status === "available") {
-    return "An update is ready.";
-  }
-
-  if (observation.status === "none") {
-    return "No update is offered.";
-  }
-
-  if (observation.status === "inconclusive") {
-    return `Cannot tell: ${observation.reason}`;
-  }
-
-  return "Not checked yet.";
+  return messages[beacon.route("web").state.get().observation.status];
 };
 ```
+
+Only `failed` needs words of its own. After any other check outcome, the observation is the answer.
 
 | Check outcome | Means                                                                    |
 | ------------- | ------------------------------------------------------------------------ |
@@ -385,22 +381,20 @@ export const checkNow = async () => {
 Correct:
 
 ```ts
+import type { Observation, RouteBody } from "@priemskiyyy/beacon";
 import { beacon } from "src/beacon";
+
+const messages = {
+  none: "You are on the latest version.",
+  available: "An update is ready.",
+  inconclusive: "Cannot tell right now.",
+  unknown: "Cannot tell right now.",
+} satisfies Record<Observation<string, RouteBody>["status"], string>;
 
 export const checkNow = async () => {
   await beacon.check({ reason: "manual" });
 
-  const { observation } = beacon.route("web").state.get();
-
-  if (observation.status === "none") {
-    return "You are on the latest version.";
-  }
-
-  if (observation.status === "available") {
-    return "An update is ready.";
-  }
-
-  return "Cannot tell right now.";
+  return messages[beacon.route("web").state.get().observation.status];
 };
 ```
 
@@ -427,16 +421,20 @@ export const checkNow = async () => {
 Correct:
 
 ```ts
+import type { CheckOutcome } from "@priemskiyyy/beacon";
 import { beacon } from "src/beacon";
+
+const messages = {
+  succeeded: "Checked.",
+  failed: "Could not reach the release server.",
+  cancelled: "Stopped waiting for the check.",
+  superseded: "The check was interrupted.",
+} satisfies Record<CheckOutcome["status"], string>;
 
 export const checkNow = async () => {
   const report = await beacon.check({ reason: "manual" });
 
-  if (report.routes.web.status === "failed") {
-    return "Could not reach the release server.";
-  }
-
-  return "Checked.";
+  return messages[report.routes.web.status];
 };
 ```
 

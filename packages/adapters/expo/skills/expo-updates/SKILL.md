@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the Expo adapter: expo-updates stays in charge of discovery and selection, Beacon maps its answers onto one exclusive route, applies an update through participants and the journal, and reads the installed binary in the words the store adapters use."
   type: core
   library: "@priemskiyyy/beacon-expo"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/expoUpdates.ts
   - src/applyUpdate.ts

@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the session lifecycle and the observable state of a Beacon, so applications subscribe to snapshots instead of copying them, own start and stop in one place, and read a route's observation instead of guessing from a check."
   type: core
   library: "@priemskiyyy/beacon"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/Beacon.ts
   - src/types/ObservableValue.ts

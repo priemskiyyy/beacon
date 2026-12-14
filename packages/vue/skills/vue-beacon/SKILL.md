@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the Vue binding over one Beacon: the provider owns the session, composables return read-only computed refs that follow Beacon through untracked selectors, and commands run from handlers with the Beacon taken in setup."
   type: framework
   library: "@priemskiyyy/beacon-vue"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
   framework: vue
 sources:
   - src/index.ts

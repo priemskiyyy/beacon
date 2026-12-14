@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the service-worker route: a waiting worker is an update that is ready but unnamed, activation is a request proved only by the takeover, and the reload comes after the route reports the new worker active."
   type: core
   library: "@priemskiyyy/beacon-service-worker"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/serviceWorker.ts
   - priemskiyyy/beacon:docs/service-worker.md

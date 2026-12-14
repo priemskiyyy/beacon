@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the Beacon inspector as a development-only, web-only view of one Beacon that reads snapshots and diagnostics, so applications mount it next to the provider or in TanStack Devtools instead of logging state by hand."
   type: core
   library: "@priemskiyyy/beacon-devtools"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/index.ts
   - src/react.ts

@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the browser adapter: the running build comes from the id the bundler wrote into the code, the reload is an unpinned request that leaves the route unresolved, and the page decides when to continue in the old document."
   type: core
   library: "@priemskiyyy/beacon-browser"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/browserReload.ts
   - src/webBuild.ts

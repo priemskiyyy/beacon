@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the three adapter shapes and the rules that keep them honest: cold factories over a borrowed SDK, receipts that claim no more than the provider gave, unknown for missing data, and conformance suites that prove the contract."
   type: core
   library: "@priemskiyyy/beacon"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/adapter.ts
   - src/testing.ts

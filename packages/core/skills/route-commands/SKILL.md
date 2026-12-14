@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the command contract of a Beacon route: typed references, closed outcomes, one operation per route, participants that reserve before a disruptive command, and acknowledging what a realm-replacing command left unresolved."
   type: core
   library: "@priemskiyyy/beacon"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/types/CommandOutcome.ts
   - src/types/DisruptionParticipant.ts

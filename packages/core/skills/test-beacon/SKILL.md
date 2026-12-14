@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach tests that drive a real Beacon over scriptable fakes, so interleavings are a sequence of calls on the mock source and the test clock rather than sleeps, fake timers or mocked hooks."
   type: core
   library: "@priemskiyyy/beacon"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/mock.ts
   - priemskiyyy/beacon:docs/testing.md

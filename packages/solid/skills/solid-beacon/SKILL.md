@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the Solid binding over one Beacon: the provider owns the session, primitives return accessors fed by untracked selectors, and commands run from handlers with the Beacon accessor taken while the component runs."
   type: framework
   library: "@priemskiyyy/beacon-solid"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
   framework: solid
 sources:
   - src/index.ts

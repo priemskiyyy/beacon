@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the journal as the only way a new boot learns what the previous boot's reload aimed at, so applications thank the user once from judgedHere instead of hand-rolled storage flags, and pick storage that persists what it accepts."
   type: core
   library: "@priemskiyyy/beacon"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/keyValueJournalStorage.ts
   - src/types/JournalOptions.ts

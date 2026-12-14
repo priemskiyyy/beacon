@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to declare one Beacon whose routes compare what an authority wants with what a local reader says is running, so update decisions come from typed routes and comparable identities instead of hand-written version comparisons."
   type: core
   library: "@priemskiyyy/beacon"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/Beacon.ts
   - src/utils/targetRoute.ts

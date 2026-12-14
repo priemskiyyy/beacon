@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the React binding as a thin layer over one Beacon: the provider owns the session, hooks subscribe through selectors, commands run from handlers, and participants register while a view holds unsaved input."
   type: framework
   library: "@priemskiyyy/beacon-react"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
   framework: react
 sources:
   - src/index.ts

@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the HTTP release source: one standard manifest a static host can serve or a release service can sign, read with validators and freshness, and a door for an existing client that keeps transport and validation in the application."
   type: core
   library: "@priemskiyyy/beacon-http"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/standardManifestSource.ts
   - src/http.ts

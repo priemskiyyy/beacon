@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the Svelte 5 binding over one Beacon: the provider owns the session, utilities called at initialization return ReadableValue objects whose current follows Beacon through untracked selectors, and commands run from handlers."
   type: framework
   library: "@priemskiyyy/beacon-svelte"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
   framework: svelte
 sources:
   - src/index.ts

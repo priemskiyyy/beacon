@@ -94,9 +94,59 @@ Both are `unsupported` with the reason `updates-disabled` while updates are off,
 A banner that says "Update" runs both commands, and `applyUpdate` of the package does that: it downloads what is on offer, then reloads what is prepared. It takes the route handle, never throws, and answers where it stopped and how that command settled.
 
 ```ts
+import type { CommandOutcome } from "@priemskiyyy/beacon";
 import { applyUpdate } from "@priemskiyyy/beacon-expo";
+import type {
+  ExpoDownloadReceipt,
+  ExpoReloadReceipt,
+} from "@priemskiyyy/beacon-expo";
 
 import { beacon } from "src/beacon";
+
+type Receipt = ExpoDownloadReceipt | ExpoReloadReceipt;
+
+const accepted = {
+  "update-prepared": "The update was downloaded.",
+  "rollback-prepared": "A return to the built-in version was prepared.",
+  "no-new-preparation": "Nothing new was prepared.",
+  "reload-requested": "Restarting.",
+} satisfies Record<Receipt["kind"], string>;
+
+const assertNever = (value: never): never => {
+  throw new Error(`Unhandled: ${JSON.stringify(value)}`);
+};
+
+const explain = (outcome: CommandOutcome<Receipt>) => {
+  if (outcome.status === "accepted") {
+    return accepted[outcome.receipt.kind];
+  }
+
+  if (outcome.status === "blocked") {
+    return `Not now: ${outcome.reasons.map(({ code }) => code).join(", ")}.`;
+  }
+
+  if (outcome.status === "stale") {
+    return `That update changed (${outcome.reason}). Check again.`;
+  }
+
+  if (outcome.status === "unsupported") {
+    return `Updates cannot run here (${outcome.reason}).`;
+  }
+
+  if (outcome.status === "cancelled") {
+    return `Stopped at ${outcome.stage}.`;
+  }
+
+  if (outcome.status === "failed") {
+    return `It failed (${outcome.error.code}).`;
+  }
+
+  if (outcome.status === "indeterminate") {
+    return `It may have started (${outcome.reason}).`;
+  }
+
+  return assertNever(outcome);
+};
 
 export const update = async () => {
   const applied = await applyUpdate(beacon.route("ota"));
@@ -105,25 +155,11 @@ export const update = async () => {
     return "Nothing to install.";
   }
 
-  if (applied.step === "download") {
-    if (applied.outcome.status === "accepted") {
-      return "Nothing new was prepared.";
-    }
-
-    return "The update could not be downloaded.";
-  }
-
-  if (applied.outcome.status === "blocked") {
-    return "Save your work, then update.";
-  }
-
-  if (applied.outcome.status === "accepted") {
-    return "Restarting.";
-  }
-
-  return "Try again.";
+  return explain(applied.outcome);
 };
 ```
+
+Every status gets words of its own, as in [handling every status](commands.md#handling-every-status). An `indeterminate` restart may have happened, so it is never answered with "try again".
 
 | `step`     | Where it stopped                                                                                                                                                                                               |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

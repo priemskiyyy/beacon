@@ -21,21 +21,21 @@
       ]
     },
     "skill:packages/adapters/expo/skills/expo-updates/SKILL.md": {
-      "fingerprint": "ae78c4738adddecdc8d42be7082ee2987bb7ca35e3c003c367869909247f0725",
+      "fingerprint": "32dfee7e7af209ab5e9b45b8ae8e307fc41b50c48e7f3f0c6b048d98c80d3669",
       "snapshot": {
-        "docs/expo.md": "443ac2a2b87b241d7370f99ba16f7afb842c93f4a85a8b9ed3591b6c22748fd4",
+        "docs/expo.md": "e497cafc8b905109efb9461585c37cd9cb4f7df78494d379a7a54bed5ac81542",
         "docs/react-native.md": "679746f53e43980bda49782a91c8c6566eda47e52711a1b79c7c539d7f7ae4ee",
-        "packages/adapters/expo/skills/expo-updates/SKILL.md": "173c540eaaf96c2d46f7ab07d236abfbdf8e3d9dd497845a5f2f29bd4fe1ce80",
+        "packages/adapters/expo/skills/expo-updates/SKILL.md": "4a200731f972c9079411882ae2ee7207cc80d7472256daf31919f2112a2a1414",
         "packages/adapters/expo/src/applyUpdate.ts": "64539b14ff726eda3fa6ff7ed9b844464ffcaba24723d25c94b7392a2431ce51",
         "packages/adapters/expo/src/expoApplication.ts": "889271a00fb73a8d3d91dd963f2ea12d97689cb0d93831d5b5ee4735ce475e1c",
         "packages/adapters/expo/src/expoUpdates.ts": "a3686b5ca301dbf261d51d3a9872ef3307aea269e90ef6dac617c7e2e6cc0cb1",
         "packages/adapters/expo/src/mock.ts": "84489d73cd9f4ee04a08a9fc4b94cda24edeec4e4e0b4a7833cbf2fc65ba8fdd"
       },
-      "head": "e97c0de5414ae7e34e8ece3aefe22d30bb0346ad",
+      "head": "ff7fac99eb239d775d19a9732ed45a8eeb2390da",
       "outcome": "updated",
-      "reason": "Restructured every Beacon skill around F1-F9: task-first descriptions, a Rules section of defaults, bullet lists and plain-word tables instead of comma runs, fenced Wrong and Correct code for every CRITICAL and HIGH mistake, runnable completion checks, and reference files for route capabilities, aborting and newerRoute; earlier commits replaced switches and void with early returns and plain calls, moved checkOn to the app entry and named props types",
+      "reason": "Handle every command outcome, observation, check outcome and receipt kind exhaustively; word binding handler outcomes with route-commands' explain; compile the write-adapter Wrong block",
       "evidence": [
-        "Changed: packages/adapters/expo/skills/expo-updates/SKILL.md at e97c0de5414ae7e34e8ece3aefe22d30bb0346ad"
+        "Changed: docs/expo.md, packages/adapters/expo/skills/expo-updates/SKILL.md at ff7fac99eb239d775d19a9732ed45a8eeb2390da"
       ]
     },
     "skill:packages/adapters/http/skills/release-manifest/SKILL.md": {
@@ -55,35 +55,35 @@
       ]
     },
     "skill:packages/adapters/service-worker/skills/service-worker-updates/SKILL.md": {
-      "fingerprint": "a448362e0d3ffdeb49b092880c2ea1468b4bfb8ec2dbd853f0dbbb2c591a0142",
+      "fingerprint": "1b042a6f32901b5497024890534e6654f3efc25aff2ecfe9f8db0ab6ac015f5e",
       "snapshot": {
         "docs/service-worker.md": "bd6e1a0fc59142daed92dc949ffbe96b70f0a0507a7c0fd8dc2e3615b1020156",
-        "packages/adapters/service-worker/skills/service-worker-updates/SKILL.md": "b30402eda5914d1574689ea171da328624f7289e511c5e3cff336f43967046e9",
+        "packages/adapters/service-worker/skills/service-worker-updates/SKILL.md": "90f519d27a9ed06c16237167803aa8cd497dd3183678ca42effbfcb78df543d7",
         "packages/adapters/service-worker/src/serviceWorker.ts": "5a55e1dbf28675a8d223086bf4b466bf06518dff703c85013642dfc8057cf5dd"
       },
-      "head": "e97c0de5414ae7e34e8ece3aefe22d30bb0346ad",
+      "head": "ff7fac99eb239d775d19a9732ed45a8eeb2390da",
       "outcome": "updated",
-      "reason": "Restructured every Beacon skill around F1-F9: task-first descriptions, a Rules section of defaults, bullet lists and plain-word tables instead of comma runs, fenced Wrong and Correct code for every CRITICAL and HIGH mistake, runnable completion checks, and reference files for route capabilities, aborting and newerRoute; earlier commits replaced switches and void with early returns and plain calls, moved checkOn to the app entry and named props types",
+      "reason": "Handle every command outcome, observation, check outcome and receipt kind exhaustively; word binding handler outcomes with route-commands' explain; compile the write-adapter Wrong block",
       "evidence": [
-        "Changed: docs/service-worker.md, packages/adapters/service-worker/skills/service-worker-updates/SKILL.md at e97c0de5414ae7e34e8ece3aefe22d30bb0346ad"
+        "Changed: packages/adapters/service-worker/skills/service-worker-updates/SKILL.md at ff7fac99eb239d775d19a9732ed45a8eeb2390da"
       ]
     },
     "skill:packages/core/skills/beacon-runtime/SKILL.md": {
-      "fingerprint": "f0bfac65504dac654e329e96c3f59786c0b3484398e873c904a9c0928f9a7a85",
+      "fingerprint": "55d0c1bddc541be3fd9655ac5e546a74a7704c5857cea2a0fc8965aa01d6f523",
       "snapshot": {
         "docs/routes.md": "2cfb3e7ade52a095fa6eea237adb976c8bb56e8326e186a1301a0bd91c1462c9",
         "docs/scopes.md": "9eefd83a8de2351dd2fdcd0914e4da88108d4dfb92922c72a04e1c19f749a6ae",
         "docs/sessions.md": "b4fac968fc266ceb193db8bc9f66de11973d0837860255b5cb7f14f71f1e8457",
         "docs/troubleshooting.md": "fe51cb2d354a3c9d6b511c86f0a1e482de3225051171a74e2874a04c8a9c8893",
-        "packages/core/skills/beacon-runtime/SKILL.md": "87115f7651236ec855693c0c6fb6070b33b75bbc6db217a487b8c90fe6d0cb41",
+        "packages/core/skills/beacon-runtime/SKILL.md": "1457323efa9bdd52995cd4f929a45a97faf52d5176d21b0af9b25150466765a8",
         "packages/core/src/types/ObservableValue.ts": "8078314bddc3ad4f5a2364d560505bb58d75b629a1501acc29c4aa67a98a8dba",
         "packages/core/src/utils/Beacon.ts": "0d222d06655946aca34e779a5fc6d7747013b6b7193a2ccdc66ec15399ba5bb2"
       },
-      "head": "e97c0de5414ae7e34e8ece3aefe22d30bb0346ad",
+      "head": "ff7fac99eb239d775d19a9732ed45a8eeb2390da",
       "outcome": "updated",
-      "reason": "Restructured every Beacon skill around F1-F9: task-first descriptions, a Rules section of defaults, bullet lists and plain-word tables instead of comma runs, fenced Wrong and Correct code for every CRITICAL and HIGH mistake, runnable completion checks, and reference files for route capabilities, aborting and newerRoute; earlier commits replaced switches and void with early returns and plain calls, moved checkOn to the app entry and named props types",
+      "reason": "Handle every command outcome, observation, check outcome and receipt kind exhaustively; word binding handler outcomes with route-commands' explain; compile the write-adapter Wrong block",
       "evidence": [
-        "Changed: packages/core/skills/beacon-runtime/SKILL.md at e97c0de5414ae7e34e8ece3aefe22d30bb0346ad"
+        "Changed: packages/core/skills/beacon-runtime/SKILL.md at ff7fac99eb239d775d19a9732ed45a8eeb2390da"
       ]
     },
     "skill:packages/core/skills/check-triggers/SKILL.md": {
@@ -123,22 +123,22 @@
       ]
     },
     "skill:packages/core/skills/route-commands/SKILL.md": {
-      "fingerprint": "2e68d16a5edcfb474b17dcab36ea811ecc89c7f509171603f9bc343163e452d6",
+      "fingerprint": "4776ed2ab33897882a9e8a6c0fdd3c74e8adb9f28309c087826eb8fbf724f0ac",
       "snapshot": {
         "docs/commands.md": "90c2528df730cdc0e9e5520d1f12108fcffa67355c0b0b4f5220ae348a7e4926",
         "docs/disruptions.md": "4e118186901a0bfdf2752532cadcb7d8149216e4127ddfc05c2c3721972f6959",
-        "packages/core/skills/route-commands/SKILL.md": "b4ecc0f4b6cf5657654976d1e942f6cde4007565529ad056ec47e351a3839cd4",
+        "packages/core/skills/route-commands/SKILL.md": "3780dea88d4a052062f3027394220a3a0ceb74cbe3a4ab56db37654cd8db3669",
         "packages/core/skills/route-commands/references/aborting.md": "e30aaee32be9d0e716d3f36b54218c505d289c43f705dba0dd942a9838d104fa",
         "packages/core/skills/route-commands/references/capabilities.md": "a5330d3e9350f8f48733afdca1a18e7ec2f7240b80eaa1afa823df5d7162da74",
         "packages/core/src/types/CommandOutcome.ts": "198fb35b2bd26bd697d7955b69120dc7c19c7e79ad5e4fdd3b8d68ce21ba8a93",
         "packages/core/src/types/DisruptionParticipant.ts": "e1e3785d16e7a3d6f3d2e071c4893362f8936e118ab29f8d5a9de2097c97b413",
         "packages/core/src/types/RouteHandle.ts": "294c69743d3a463955e0b993cafafafdcb9cf8df99706bfc3ff20ae796430507"
       },
-      "head": "e97c0de5414ae7e34e8ece3aefe22d30bb0346ad",
+      "head": "ff7fac99eb239d775d19a9732ed45a8eeb2390da",
       "outcome": "updated",
-      "reason": "Restructured every Beacon skill around F1-F9: task-first descriptions, a Rules section of defaults, bullet lists and plain-word tables instead of comma runs, fenced Wrong and Correct code for every CRITICAL and HIGH mistake, runnable completion checks, and reference files for route capabilities, aborting and newerRoute; earlier commits replaced switches and void with early returns and plain calls, moved checkOn to the app entry and named props types",
+      "reason": "Handle every command outcome, observation, check outcome and receipt kind exhaustively; word binding handler outcomes with route-commands' explain; compile the write-adapter Wrong block",
       "evidence": [
-        "Changed: packages/core/skills/route-commands/SKILL.md, packages/core/skills/route-commands/references/aborting.md, packages/core/skills/route-commands/references/capabilities.md at e97c0de5414ae7e34e8ece3aefe22d30bb0346ad"
+        "Changed: packages/core/skills/route-commands/SKILL.md at ff7fac99eb239d775d19a9732ed45a8eeb2390da"
       ]
     },
     "skill:packages/core/skills/support-policy/SKILL.md": {
@@ -190,19 +190,19 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "cba1d6007895b275eed864f74f8ed5df927b9f5a0cd2a01a3230b4ba6e2bf0df",
+      "fingerprint": "92f471357be2675b5fa2bcf4b2737e00a478dcf1e6938812113a4aecc65fc4d3",
       "snapshot": {
         "CONTRIBUTING.md": "5e9a287c80a98e55a6aa45ba7104ee40638ffbed28670fe7704a9ac9230330b7",
         "docs/custom-adapters.md": "50bd3361e766797fe11c62e5d5496e4c4c84c3ba8166b556a4f24cb682bf05e1",
-        "packages/core/skills/write-adapter/SKILL.md": "639734df9026193501d78cdfc9fafd7af29a3d63c4ab8e1e80422d490c36519b",
+        "packages/core/skills/write-adapter/SKILL.md": "ea9cf80d78f330d35c67297a760eb717050e63c5153c2ae4b7f96e4ff9cf3e51",
         "packages/core/src/adapter.ts": "abf09f5138c03ae6f4e83ca5794bdf0fa7ff864e4f3f7e93d817bbf88d8f9b6b",
         "packages/core/src/testing.ts": "91233a7942089f72d5580eec5c4dcc49ee64df5248a4100bd57737c6376410d3"
       },
-      "head": "e97c0de5414ae7e34e8ece3aefe22d30bb0346ad",
+      "head": "ff7fac99eb239d775d19a9732ed45a8eeb2390da",
       "outcome": "updated",
-      "reason": "Restructured every Beacon skill around F1-F9: task-first descriptions, a Rules section of defaults, bullet lists and plain-word tables instead of comma runs, fenced Wrong and Correct code for every CRITICAL and HIGH mistake, runnable completion checks, and reference files for route capabilities, aborting and newerRoute; earlier commits replaced switches and void with early returns and plain calls, moved checkOn to the app entry and named props types",
+      "reason": "Handle every command outcome, observation, check outcome and receipt kind exhaustively; word binding handler outcomes with route-commands' explain; compile the write-adapter Wrong block",
       "evidence": [
-        "Changed: packages/core/skills/write-adapter/SKILL.md at e97c0de5414ae7e34e8ece3aefe22d30bb0346ad"
+        "Changed: packages/core/skills/write-adapter/SKILL.md at ff7fac99eb239d775d19a9732ed45a8eeb2390da"
       ]
     },
     "skill:packages/devtools/skills/beacon-devtools/SKILL.md": {
@@ -221,65 +221,65 @@
       ]
     },
     "skill:packages/react/skills/react-beacon/SKILL.md": {
-      "fingerprint": "a1dd3912e8b1f0d526ce7037be658f68c59c9ebe469885cd63e06f61adff1261",
+      "fingerprint": "d212918d6c365ef85b8bb586f6f604193e6b11a850ce4813e7a9ed3afe07a510",
       "snapshot": {
         "docs/react.md": "8307960f1d288e5d6496fccbb04f1751c382a1cc3cbd7232c6b3543219e5666f",
-        "packages/react/skills/react-beacon/SKILL.md": "a1484d0c9516fee9dd11e36a8e4bbf26cf53031da3e8c68872bc8f856ddef2eb",
+        "packages/react/skills/react-beacon/SKILL.md": "81b00dd20878c33269ce997671e0a0554b13fa66495476994b22afabde6edacb",
         "packages/react/src/context/BeaconProvider.tsx": "a1f2e05797ce9fcad760cc696bcc3844c10c2da09322f7c0b331e4d1f58af5f8",
         "packages/react/src/hooks/useRoute.ts": "dbb16ab762144006eb653e62e6c89c69246a2eaaefeb8d6144cafdc38a95fbb8",
         "packages/react/src/index.ts": "167b6bb91c74a5be0933fb38992b55332848c0197b97ed1f0008eed63d0bcbfb"
       },
-      "head": "e97c0de5414ae7e34e8ece3aefe22d30bb0346ad",
+      "head": "ff7fac99eb239d775d19a9732ed45a8eeb2390da",
       "outcome": "updated",
-      "reason": "Restructured every Beacon skill around F1-F9: task-first descriptions, a Rules section of defaults, bullet lists and plain-word tables instead of comma runs, fenced Wrong and Correct code for every CRITICAL and HIGH mistake, runnable completion checks, and reference files for route capabilities, aborting and newerRoute; earlier commits replaced switches and void with early returns and plain calls, moved checkOn to the app entry and named props types",
+      "reason": "Handle every command outcome, observation, check outcome and receipt kind exhaustively; word binding handler outcomes with route-commands' explain; compile the write-adapter Wrong block",
       "evidence": [
-        "Changed: docs/react.md, packages/react/skills/react-beacon/SKILL.md at e97c0de5414ae7e34e8ece3aefe22d30bb0346ad"
+        "Changed: packages/react/skills/react-beacon/SKILL.md at ff7fac99eb239d775d19a9732ed45a8eeb2390da"
       ]
     },
     "skill:packages/solid/skills/solid-beacon/SKILL.md": {
-      "fingerprint": "7472a0842b7c774dc8f2c2b862853fd0c074587176ea64cbd57c3e714af2204e",
+      "fingerprint": "679e96f7367a42dc864a19bf9048f874843038fb18b768970a1b8a3f6511fb45",
       "snapshot": {
         "docs/solid.md": "5427a100cc5796d8e70cbd866bea13320c1ec4f91f951e53f0637ae9002e938e",
-        "packages/solid/skills/solid-beacon/SKILL.md": "ba4b312bc969a4e1e38019a7400e86a44eb93bd8e8b43fe3f75db5e055be2575",
+        "packages/solid/skills/solid-beacon/SKILL.md": "38652bb1ed54806e3e4cef31c6ded790dcde09470237212753b747eb8877cb9f",
         "packages/solid/src/index.ts": "c8ee5b925a176ef3b4f30dde889f29d72d5cc95e47160c43b7c94be96782de84"
       },
-      "head": "e97c0de5414ae7e34e8ece3aefe22d30bb0346ad",
+      "head": "ff7fac99eb239d775d19a9732ed45a8eeb2390da",
       "outcome": "updated",
-      "reason": "Restructured every Beacon skill around F1-F9: task-first descriptions, a Rules section of defaults, bullet lists and plain-word tables instead of comma runs, fenced Wrong and Correct code for every CRITICAL and HIGH mistake, runnable completion checks, and reference files for route capabilities, aborting and newerRoute; earlier commits replaced switches and void with early returns and plain calls, moved checkOn to the app entry and named props types",
+      "reason": "Handle every command outcome, observation, check outcome and receipt kind exhaustively; word binding handler outcomes with route-commands' explain; compile the write-adapter Wrong block",
       "evidence": [
-        "Changed: packages/solid/skills/solid-beacon/SKILL.md at e97c0de5414ae7e34e8ece3aefe22d30bb0346ad"
+        "Changed: packages/solid/skills/solid-beacon/SKILL.md at ff7fac99eb239d775d19a9732ed45a8eeb2390da"
       ]
     },
     "skill:packages/svelte/skills/svelte-beacon/SKILL.md": {
-      "fingerprint": "dafded8ddf097290d596387d353a8d4106a5881c7a82c7e9313e8cb393392128",
+      "fingerprint": "2cb8f865b7038d098f5b161a6244897cab9147dca1bebfcfb95b9f253acdc58d",
       "snapshot": {
         "docs/svelte.md": "b6a6bdbd52f64b6331449a08ca731d6c5bf510db229f3654cfebade2fa96a77e",
-        "packages/svelte/skills/svelte-beacon/SKILL.md": "990ed6cac908aff674c80b1347c8f0e55bdbded24abacf10336e2bb5f08c3209",
+        "packages/svelte/skills/svelte-beacon/SKILL.md": "1c69459c23ae7e43d3755d0bb0c127165ebdc55484842696ce3d8ce4e426397b",
         "packages/svelte/src/index.ts": "7512545a2e02af0239cfb6c83f160dfe67ea01a057cd9e6bc155f36fc6cf0463"
       },
-      "head": "e97c0de5414ae7e34e8ece3aefe22d30bb0346ad",
+      "head": "ff7fac99eb239d775d19a9732ed45a8eeb2390da",
       "outcome": "updated",
-      "reason": "Restructured every Beacon skill around F1-F9: task-first descriptions, a Rules section of defaults, bullet lists and plain-word tables instead of comma runs, fenced Wrong and Correct code for every CRITICAL and HIGH mistake, runnable completion checks, and reference files for route capabilities, aborting and newerRoute; earlier commits replaced switches and void with early returns and plain calls, moved checkOn to the app entry and named props types",
+      "reason": "Handle every command outcome, observation, check outcome and receipt kind exhaustively; word binding handler outcomes with route-commands' explain; compile the write-adapter Wrong block",
       "evidence": [
-        "Changed: docs/svelte.md, packages/svelte/skills/svelte-beacon/SKILL.md at e97c0de5414ae7e34e8ece3aefe22d30bb0346ad"
+        "Changed: packages/svelte/skills/svelte-beacon/SKILL.md at ff7fac99eb239d775d19a9732ed45a8eeb2390da"
       ]
     },
     "skill:packages/vue/skills/vue-beacon/SKILL.md": {
-      "fingerprint": "b55e2af12a35d082f5c545617530fc10c5563fdfd8fe0544ade0429128c288ee",
+      "fingerprint": "d9f4123f25646c650c52e77c588160f0c7fadf7ac007709888e6a037a00c6b82",
       "snapshot": {
         "docs/vue.md": "9d6eef531c2934fc37fd61d8538db0cd7f0fda1a19fb8c73362b3b35d1e14083",
-        "packages/vue/skills/vue-beacon/SKILL.md": "65211d31c70f433530ab32d3cb1a7657e62e276d225b7e874ba4e6d9d741e157",
+        "packages/vue/skills/vue-beacon/SKILL.md": "987e261f6857641bc84f3c5d1481bbce0441e2c415d69c99b94e3bb12f62b577",
         "packages/vue/src/index.ts": "eebf43922f35f7676dfb7e068b9db4318933ca8dd80ab281376b3750c2babd47"
       },
-      "head": "e97c0de5414ae7e34e8ece3aefe22d30bb0346ad",
+      "head": "ff7fac99eb239d775d19a9732ed45a8eeb2390da",
       "outcome": "updated",
-      "reason": "Restructured every Beacon skill around F1-F9: task-first descriptions, a Rules section of defaults, bullet lists and plain-word tables instead of comma runs, fenced Wrong and Correct code for every CRITICAL and HIGH mistake, runnable completion checks, and reference files for route capabilities, aborting and newerRoute; earlier commits replaced switches and void with early returns and plain calls, moved checkOn to the app entry and named props types",
+      "reason": "Handle every command outcome, observation, check outcome and receipt kind exhaustively; word binding handler outcomes with route-commands' explain; compile the write-adapter Wrong block",
       "evidence": [
-        "Changed: docs/vue.md, packages/vue/skills/vue-beacon/SKILL.md at e97c0de5414ae7e34e8ece3aefe22d30bb0346ad"
+        "Changed: packages/vue/skills/vue-beacon/SKILL.md at ff7fac99eb239d775d19a9732ed45a8eeb2390da"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "da26a2f8e20317b1cd9b04340a70c38939a214f91c23412d9ddde0dc79b88cd9",
+      "fingerprint": "2431b4bbc725ca052f9e8b395d33309e4352a05e48648895fda5c63372de1d9d",
       "snapshot": {
         "CONTRIBUTING.md": "5e9a287c80a98e55a6aa45ba7104ee40638ffbed28670fe7704a9ac9230330b7",
         "_artifacts/domain_map.yaml": "56d53075388026a0fefef02b7fce1a32c926b0418f89eb8c0917c84bf7ff6b6f",
@@ -290,7 +290,7 @@
         "docs/custom-adapters.md": "50bd3361e766797fe11c62e5d5496e4c4c84c3ba8166b556a4f24cb682bf05e1",
         "docs/devtools.md": "1e70e5a0fe6a770da2d81b3c4f7037eaa4f3399c0980704aa7e9d2ea021bdf51",
         "docs/disruptions.md": "4e118186901a0bfdf2752532cadcb7d8149216e4127ddfc05c2c3721972f6959",
-        "docs/expo.md": "443ac2a2b87b241d7370f99ba16f7afb842c93f4a85a8b9ed3591b6c22748fd4",
+        "docs/expo.md": "e497cafc8b905109efb9461585c37cd9cb4f7df78494d379a7a54bed5ac81542",
         "docs/getting-started.md": "9655f13bad7d96c018f279d7331f25c716fa1bc16e58025f0060a2f765bfff16",
         "docs/http.md": "2929eed02d1d13885deb9a0fc7b2258fb529c0463ca0eaaf894943192a79bdc2",
         "docs/journal.md": "06cc2694c7cebb44f31d0bd10e37f106fbb87f21a3c54d714684869c3f8476f3",
@@ -314,7 +314,7 @@
         "packages/adapters/browser/src/browserStorage.ts": "1ac871dde387bb060a74474dcd75e2b0f06f3e25804d40d0e745ebd2ecae8ae8",
         "packages/adapters/browser/src/webBuild.ts": "407573c9f3c531717023b95510c174bb156807a1602e76c4c5993a4366ab1958",
         "packages/adapters/browser/src/webRelease.ts": "31fc4d04f8e1c38f2c208f4f373dbb2057792de275cfeda3fc19b0ddd0d1241e",
-        "packages/adapters/expo/skills/expo-updates/SKILL.md": "173c540eaaf96c2d46f7ab07d236abfbdf8e3d9dd497845a5f2f29bd4fe1ce80",
+        "packages/adapters/expo/skills/expo-updates/SKILL.md": "4a200731f972c9079411882ae2ee7207cc80d7472256daf31919f2112a2a1414",
         "packages/adapters/expo/src/applyUpdate.ts": "64539b14ff726eda3fa6ff7ed9b844464ffcaba24723d25c94b7392a2431ce51",
         "packages/adapters/expo/src/expoApplication.ts": "889271a00fb73a8d3d91dd963f2ea12d97689cb0d93831d5b5ee4735ce475e1c",
         "packages/adapters/expo/src/expoUpdates.ts": "a3686b5ca301dbf261d51d3a9872ef3307aea269e90ef6dac617c7e2e6cc0cb1",
@@ -323,19 +323,19 @@
         "packages/adapters/http/src/http.ts": "1db4335f1778eda45d9d5d6ce66544843842d15c10c2666fd0629182a19a306a",
         "packages/adapters/http/src/readStandardManifest.ts": "4ba94107fab5407a86e74dd5a8e10ed122224d4920ec3d49ccdfc091337d6ddd",
         "packages/adapters/http/src/standardManifestSource.ts": "fc6fe04abc9fc55278944662b95c207f8f128b2e3ffc54852283eac9c21f1649",
-        "packages/adapters/service-worker/skills/service-worker-updates/SKILL.md": "b30402eda5914d1574689ea171da328624f7289e511c5e3cff336f43967046e9",
+        "packages/adapters/service-worker/skills/service-worker-updates/SKILL.md": "90f519d27a9ed06c16237167803aa8cd497dd3183678ca42effbfcb78df543d7",
         "packages/adapters/service-worker/src/serviceWorker.ts": "5a55e1dbf28675a8d223086bf4b466bf06518dff703c85013642dfc8057cf5dd",
-        "packages/core/skills/beacon-runtime/SKILL.md": "87115f7651236ec855693c0c6fb6070b33b75bbc6db217a487b8c90fe6d0cb41",
+        "packages/core/skills/beacon-runtime/SKILL.md": "1457323efa9bdd52995cd4f929a45a97faf52d5176d21b0af9b25150466765a8",
         "packages/core/skills/check-triggers/SKILL.md": "83d6c69c44ba846cf4315061e2ae67054464dcdff7e70f42ea4b5484b354461f",
         "packages/core/skills/declare-beacon/SKILL.md": "caf1d3f60c3b367f8ecba7fdc65db2dbc574162950e2f34bfc9df4af40b8c2f2",
         "packages/core/skills/declare-beacon/references/newer-route.md": "c0ebb2e544160dbe6f214a062683b29719a44ee829c87a0162c64c65ed1bb17a",
-        "packages/core/skills/route-commands/SKILL.md": "b4ecc0f4b6cf5657654976d1e942f6cde4007565529ad056ec47e351a3839cd4",
+        "packages/core/skills/route-commands/SKILL.md": "3780dea88d4a052062f3027394220a3a0ceb74cbe3a4ab56db37654cd8db3669",
         "packages/core/skills/route-commands/references/aborting.md": "e30aaee32be9d0e716d3f36b54218c505d289c43f705dba0dd942a9838d104fa",
         "packages/core/skills/route-commands/references/capabilities.md": "a5330d3e9350f8f48733afdca1a18e7ec2f7240b80eaa1afa823df5d7162da74",
         "packages/core/skills/support-policy/SKILL.md": "7ea204d3ebcf2752d5c10323de808f4a0494948c79260890aa42ea45edefa0c2",
         "packages/core/skills/test-beacon/SKILL.md": "93793540ab9d024aa04d593db1f41575c771918fda64f61b8b81389bb6220e75",
         "packages/core/skills/transition-journal/SKILL.md": "fd0f6cd01b1099ba0b76b350e7743490dadbd7331d2d0f252110bec54bf9b112",
-        "packages/core/skills/write-adapter/SKILL.md": "639734df9026193501d78cdfc9fafd7af29a3d63c4ab8e1e80422d490c36519b",
+        "packages/core/skills/write-adapter/SKILL.md": "ea9cf80d78f330d35c67297a760eb717050e63c5153c2ae4b7f96e4ff9cf3e51",
         "packages/core/src/adapter.ts": "abf09f5138c03ae6f4e83ca5794bdf0fa7ff864e4f3f7e93d817bbf88d8f9b6b",
         "packages/core/src/mock.ts": "5e711fab31d2c5779464ec504ead42324433d45e2c08c2a7024f132354d98e8f",
         "packages/core/src/testing.ts": "91233a7942089f72d5580eec5c4dcc49ee64df5248a4100bd57737c6376410d3",
@@ -359,22 +359,22 @@
         "packages/devtools/skills/beacon-devtools/SKILL.md": "cd0a8907676f9c4a465bf01be6df326f1ff489951f27979967bf9031b1c33a34",
         "packages/devtools/src/index.ts": "e7495dfb3f28ee8776cd9a023ad53a8aa8593dea4502f024ea65238c012e3c7e",
         "packages/devtools/src/react.ts": "cdc5eab187169c3681dad144eb8d5aaf1b5df308d97460b3cc3eee4e5846557a",
-        "packages/react/skills/react-beacon/SKILL.md": "a1484d0c9516fee9dd11e36a8e4bbf26cf53031da3e8c68872bc8f856ddef2eb",
+        "packages/react/skills/react-beacon/SKILL.md": "81b00dd20878c33269ce997671e0a0554b13fa66495476994b22afabde6edacb",
         "packages/react/src/context/BeaconProvider.tsx": "a1f2e05797ce9fcad760cc696bcc3844c10c2da09322f7c0b331e4d1f58af5f8",
         "packages/react/src/hooks/useRoute.ts": "dbb16ab762144006eb653e62e6c89c69246a2eaaefeb8d6144cafdc38a95fbb8",
         "packages/react/src/index.ts": "167b6bb91c74a5be0933fb38992b55332848c0197b97ed1f0008eed63d0bcbfb",
-        "packages/solid/skills/solid-beacon/SKILL.md": "ba4b312bc969a4e1e38019a7400e86a44eb93bd8e8b43fe3f75db5e055be2575",
+        "packages/solid/skills/solid-beacon/SKILL.md": "38652bb1ed54806e3e4cef31c6ded790dcde09470237212753b747eb8877cb9f",
         "packages/solid/src/index.ts": "c8ee5b925a176ef3b4f30dde889f29d72d5cc95e47160c43b7c94be96782de84",
-        "packages/svelte/skills/svelte-beacon/SKILL.md": "990ed6cac908aff674c80b1347c8f0e55bdbded24abacf10336e2bb5f08c3209",
+        "packages/svelte/skills/svelte-beacon/SKILL.md": "1c69459c23ae7e43d3755d0bb0c127165ebdc55484842696ce3d8ce4e426397b",
         "packages/svelte/src/index.ts": "7512545a2e02af0239cfb6c83f160dfe67ea01a057cd9e6bc155f36fc6cf0463",
-        "packages/vue/skills/vue-beacon/SKILL.md": "65211d31c70f433530ab32d3cb1a7657e62e276d225b7e874ba4e6d9d741e157",
+        "packages/vue/skills/vue-beacon/SKILL.md": "987e261f6857641bc84f3c5d1481bbce0441e2c415d69c99b94e3bb12f62b577",
         "packages/vue/src/index.ts": "eebf43922f35f7676dfb7e068b9db4318933ca8dd80ab281376b3750c2babd47"
       },
-      "head": "e97c0de5414ae7e34e8ece3aefe22d30bb0346ad",
+      "head": "ff7fac99eb239d775d19a9732ed45a8eeb2390da",
       "outcome": "updated",
-      "reason": "Restructured every Beacon skill around F1-F9: task-first descriptions, a Rules section of defaults, bullet lists and plain-word tables instead of comma runs, fenced Wrong and Correct code for every CRITICAL and HIGH mistake, runnable completion checks, and reference files for route capabilities, aborting and newerRoute; earlier commits replaced switches and void with early returns and plain calls, moved checkOn to the app entry and named props types",
+      "reason": "Handle every command outcome, observation, check outcome and receipt kind exhaustively; word binding handler outcomes with route-commands' explain; compile the write-adapter Wrong block",
       "evidence": [
-        "Changed: _artifacts/skill_tree.yaml, docs/browser.md, docs/devtools.md, docs/http.md, docs/react.md, docs/service-worker.md, docs/svelte.md, docs/triggers.md, docs/vue.md, packages/adapters/browser/skills/web-reload/SKILL.md, packages/adapters/expo/skills/expo-updates/SKILL.md, packages/adapters/http/skills/release-manifest/SKILL.md, packages/adapters/service-worker/skills/service-worker-updates/SKILL.md, packages/core/skills/beacon-runtime/SKILL.md, packages/core/skills/check-triggers/SKILL.md, packages/core/skills/declare-beacon/SKILL.md, packages/core/skills/declare-beacon/references/newer-route.md, packages/core/skills/route-commands/SKILL.md, packages/core/skills/route-commands/references/aborting.md, packages/core/skills/route-commands/references/capabilities.md, packages/core/skills/support-policy/SKILL.md, packages/core/skills/test-beacon/SKILL.md, packages/core/skills/transition-journal/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/devtools/skills/beacon-devtools/SKILL.md, packages/react/skills/react-beacon/SKILL.md, packages/solid/skills/solid-beacon/SKILL.md, packages/svelte/skills/svelte-beacon/SKILL.md, packages/vue/skills/vue-beacon/SKILL.md at e97c0de5414ae7e34e8ece3aefe22d30bb0346ad"
+        "Changed: docs/expo.md, packages/adapters/expo/skills/expo-updates/SKILL.md, packages/adapters/service-worker/skills/service-worker-updates/SKILL.md, packages/core/skills/beacon-runtime/SKILL.md, packages/core/skills/route-commands/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/react/skills/react-beacon/SKILL.md, packages/solid/skills/solid-beacon/SKILL.md, packages/svelte/skills/svelte-beacon/SKILL.md, packages/vue/skills/vue-beacon/SKILL.md at ff7fac99eb239d775d19a9732ed45a8eeb2390da"
       ]
     },
     "source:scripts/verify-packages.mjs": {

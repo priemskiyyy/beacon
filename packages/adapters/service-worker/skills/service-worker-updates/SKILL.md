@@ -258,9 +258,11 @@ export const restart = async () => {
   const route = beacon.route("worker");
   const { prepared } = route.state.get();
 
-  return prepared.status === "ready"
-    ? route.reload({ prepared: prepared.value })
-    : null;
+  if (prepared.status !== "ready") {
+    return null;
+  }
+
+  return route.reload({ prepared: prepared.value });
 };
 ```
 

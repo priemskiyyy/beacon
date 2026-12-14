@@ -127,7 +127,9 @@ import { targetRoute } from "@priemskiyyy/beacon";
 import { browserReload, webRelease } from "@priemskiyyy/beacon-browser";
 import { http } from "@priemskiyyy/beacon-http";
 
-const versionFile = http<{ build: string }>({
+declare const parseVersionFile: (input: unknown) => { build: string };
+
+const versionFile = http({
   fetch: async ({ signal }) => {
     const response = await fetch("/version.json", { signal });
 
@@ -135,7 +137,7 @@ const versionFile = http<{ build: string }>({
       throw new Error(`version.json answered ${response.status}`);
     }
 
-    return { document: await response.json() };
+    return { document: parseVersionFile(await response.json()) };
   },
 });
 
@@ -148,7 +150,7 @@ export const web = targetRoute({
 });
 ```
 
-`webRelease({ authority, id, label? })` names a release in the same words as `webBuild`. An empty id or the text `undefined` throws `INVALID_CONFIGURATION`, which the `select` turns into a failed check.
+`parseVersionFile` stands for your schema: Beacon trusts the document's type, so parse the body before answering it. `webRelease({ authority, id, label? })` names a release in the same words as `webBuild`. An empty id or the text `undefined` throws `INVALID_CONFIGURATION`, which the `select` turns into a failed check.
 
 ### Keep the journal in web storage
 

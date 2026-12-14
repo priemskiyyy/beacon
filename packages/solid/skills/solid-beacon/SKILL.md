@@ -169,8 +169,14 @@ Use the `useBeacon()` accessor when a button runs a command or a check.
 
 ```tsx
 /** @jsxImportSource solid-js */
+import type { CommandOutcome } from "@priemskiyyy/beacon";
+import type { BrowserReloadReceipt } from "@priemskiyyy/beacon-browser";
 import { useBeacon, useRoute } from "@priemskiyyy/beacon-solid";
 import { Show } from "solid-js";
+
+declare const explain: (
+  outcome: CommandOutcome<BrowserReloadReceipt>,
+) => string;
 
 export const UpdateBanner = () => {
   const beacon = useBeacon();
@@ -187,9 +193,7 @@ export const UpdateBanner = () => {
               .route("web")
               .reload({ offer: current() });
 
-            if (outcome.status === "blocked") {
-              console.info(outcome.reasons.map(({ code }) => code));
-            }
+            console.info(explain(outcome));
           }}
         >
           Update
@@ -201,8 +205,8 @@ export const UpdateBanner = () => {
 ```
 
 - `useBeacon()` is an accessor, so call `beacon()`.
-- `useBeacon` and every primitive that reads the provider's Beacon throw `BeaconError` with `INVALID_CONFIGURATION` without a provider.
-- The message names the primitive: `useRoute needs a BeaconProvider (from @priemskiyyy/beacon-solid) above it.`
+- `explain` is route-commands' exhaustive wording of every outcome, so no `failed` or `indeterminate` goes unreported.
+- `useBeacon` and every primitive that reads the provider's Beacon throw `BeaconError` with `INVALID_CONFIGURATION` without a provider. The message names the primitive: `useRoute needs a BeaconProvider (from @priemskiyyy/beacon-solid) above it.`
 - `useObservable` needs no provider.
 
 ### Guard unsaved input with `useDisruption`

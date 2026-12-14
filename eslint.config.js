@@ -657,6 +657,7 @@ export default tseslint.config(
       "packages/*/src/types/Register.ts",
       "packages/*/src/register.fixture.ts",
       "examples/*/src/beacon.ts",
+      "scripts/snippets.beacon.ts",
       "test/hermes/globalSetup.ts",
     ],
     rules: {

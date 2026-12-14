@@ -388,6 +388,54 @@
       "evidence": [
         "Changed: scripts/verify-packages.mjs at f04656ac0d7c0062f211d1e5efc45e7a68e7a126"
       ]
+    },
+    "source:eslint.config.js": {
+      "fingerprint": "f51137a812ce829b3e12310e60c34cf5cf8d6b1f15959ebc865b4b7adcf72c85",
+      "snapshot": {
+        "eslint.config.js": "90f8c3def8c0e27302911f1e66fbbd7a1e35227ad005379f80bb3b703443e4a0"
+      },
+      "head": "0efc5ead302bb31fb37131f1baf2e27f72c2ede4",
+      "outcome": "no-change",
+      "reason": "Build tooling only: verify-snippets now type-checks skill fences against the built packages; no library API or skill guidance changed",
+      "evidence": [
+        "Changed: eslint.config.js at 0efc5ead302bb31fb37131f1baf2e27f72c2ede4"
+      ]
+    },
+    "source:scripts/snippets.beacon.ts": {
+      "fingerprint": "55c10c3b66755b81ad2c1c0683209357a8957ab7bfd42754f3b9d23720e79939",
+      "snapshot": {
+        "scripts/snippets.beacon.ts": "8c0ed003ca05b2f4339adf50efc3e776b7de851f069c2ba2752ed7dd6b71c26b"
+      },
+      "head": "0efc5ead302bb31fb37131f1baf2e27f72c2ede4",
+      "outcome": "no-change",
+      "reason": "Build tooling only: verify-snippets now type-checks skill fences against the built packages; no library API or skill guidance changed",
+      "evidence": [
+        "Changed: scripts/snippets.beacon.ts at 0efc5ead302bb31fb37131f1baf2e27f72c2ede4"
+      ]
+    },
+    "source:scripts/snippets.skills.d.ts": {
+      "fingerprint": "be8e7c5dc2a7d156b9c8ced51a024786fb3451cba71f8e0b676746f2af4c0050",
+      "snapshot": {
+        "scripts/snippets.skills.d.ts": "b5dc086a3b13e7f3cf03aec8b67564911e7dc88caf7c1f870af14c3e7b762f0d"
+      },
+      "head": "0efc5ead302bb31fb37131f1baf2e27f72c2ede4",
+      "outcome": "no-change",
+      "reason": "Build tooling only: verify-snippets now type-checks skill fences against the built packages; no library API or skill guidance changed",
+      "evidence": [
+        "Changed: scripts/snippets.skills.d.ts at 0efc5ead302bb31fb37131f1baf2e27f72c2ede4"
+      ]
+    },
+    "source:scripts/verify-snippets.mjs": {
+      "fingerprint": "bd89b0be9ebe47a9aed769be87020f704aa7d8196fc3f2ad408640655ed99113",
+      "snapshot": {
+        "scripts/verify-snippets.mjs": "9a76f97248ff34023ef35fd5cd4ca790067940be0842670a3aa7ac946aa330a2"
+      },
+      "head": "0efc5ead302bb31fb37131f1baf2e27f72c2ede4",
+      "outcome": "no-change",
+      "reason": "Build tooling only: verify-snippets now type-checks skill fences against the built packages; no library API or skill guidance changed",
+      "evidence": [
+        "Changed: scripts/verify-snippets.mjs at 0efc5ead302bb31fb37131f1baf2e27f72c2ede4"
+      ]
     }
   }
 }

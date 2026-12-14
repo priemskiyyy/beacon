@@ -40,6 +40,14 @@ import { readWorkspacePackages } from "./readWorkspacePackages.mjs";
 //   `snippets.ambient.d.ts`. Below its `snippets: readme-only` line are the
 //   names the package READMEs use without declaring or importing, and only the
 //   READMEs see them, so a page of the documentation cannot lean on them.
+// - The skills of every package, SKILL.md and its references, are checked too:
+//   `intent maintainer validate` reads the packages as `any`, so it cannot.
+//   A skill sees only `snippets.skills.d.ts`, not the names of the
+//   documentation, and a skill page that imports `src/beacon` without writing
+//   it gets the application's Beacon in `snippets.beacon.ts`.
+// - The fence properties of Intent hold here: `no-check` skips a fence, and
+//   `expect-error` or `expect-error=TS2345,TS2322` makes it compile alone and
+//   fail with at least one error, among them every code it names.
 const workspace = fileURLToPath(new URL("..", import.meta.url));
 const output = path.join(workspace, ".artifacts/snippets");
 
@@ -47,6 +55,10 @@ const ambientText = readFileSync(
   path.join(workspace, "scripts/snippets.ambient.d.ts"),
   "utf8",
 );
+
+const skillsAmbient = path.join(workspace, "scripts/snippets.skills.d.ts");
+
+const skillsBeacon = path.join(workspace, "scripts/snippets.beacon.ts");
 
 const READMES_ONLY = "// snippets: readme-only";
 
@@ -75,17 +87,24 @@ const listReadmes = (directory) => {
     .filter((file) => existsSync(file));
 };
 
+const workspacePackages = readWorkspacePackages(workspace);
+
 const pages = [
   path.join(workspace, "README.md"),
   ...listReadmes("packages"),
   ...listReadmes("packages/adapters"),
   ...listReadmes("examples"),
   ...listMarkdown(path.join(workspace, "docs")),
+  ...workspacePackages.flatMap(({ folder }) => {
+    const skills = path.join(folder, "skills");
+
+    return existsSync(skills) ? listMarkdown(skills) : [];
+  }),
 ];
 
 // The published names of the workspace packages, each mapped to its built declarations.
 const paths = Object.fromEntries([
-  ...readWorkspacePackages(workspace).flatMap(({ entries }) =>
+  ...workspacePackages.flatMap(({ entries }) =>
     entries.map(({ module, declaration }) => [module, [declaration]]),
   ),
   ["src/*", ["./src/*"]],
@@ -119,7 +138,7 @@ const readFences = (page) => {
   const lines = readFileSync(page, "utf8").split("\n");
 
   return lines.flatMap((line, index) => {
-    const fence = /^```(ts|tsx|vue|svelte)$/.exec(line);
+    const fence = /^```(ts|tsx|vue|svelte)(?: (.+))?$/.exec(line);
 
     if (fence === null) {
       return [];
@@ -129,8 +148,25 @@ const readFences = (page) => {
       .slice(0, index)
       .findLast((candidate) => candidate.trim() !== "");
 
-    if (marker?.trim() === "<!-- snippet: fragment -->") {
+    const properties = fence[2]?.split(" ") ?? [];
+
+    if (
+      marker?.trim() === "<!-- snippet: fragment -->" ||
+      properties.includes("no-check")
+    ) {
       return [];
+    }
+
+    const expected = properties
+      .map((property) =>
+        /^expect-error(?:="?(TS\d+(?:,TS\d+)*)"?)?$/.exec(property),
+      )
+      .find((match) => match !== null);
+
+    if (expected !== undefined && isMarkup(fence[1])) {
+      throw new Error(
+        `${path.relative(workspace, page)}:${index + 1} expects an error in a ${fence[1]} fence: only ts and tsx fences can.`,
+      );
     }
 
     const end = lines.findIndex(
@@ -162,12 +198,47 @@ const readFences = (page) => {
         extension: fence[1],
         file: named === null ? null : named[1],
         text: body.join("\n"),
+        expectError:
+          expected === undefined ? null : (expected[1]?.split(",") ?? []),
       },
     ];
   });
 };
 
-const fences = pages.flatMap(readFences);
+const isSkill = (page) =>
+  /^packages\/(?:adapters\/)?[^/]+\/skills\//.test(
+    path.relative(workspace, page),
+  );
+
+const beaconText = readFileSync(skillsBeacon, "utf8");
+
+// A skill imports the application's Beacon and seldom writes it, as the application it speaks to has one already.
+const readPage = (page) => {
+  const own = readFences(page);
+
+  if (
+    !isSkill(page) ||
+    own.some((fence) => fence.file === "src/beacon.ts") ||
+    !own.some((fence) => /from "src\/beacon"/.test(fence.text))
+  ) {
+    return own;
+  }
+
+  return [
+    {
+      page,
+      source: skillsBeacon,
+      line: 0,
+      extension: "ts",
+      file: "src/beacon.ts",
+      text: beaconText,
+      expectError: null,
+    },
+    ...own,
+  ];
+};
+
+const fences = pages.flatMap(readPage);
 
 // Node and prop types of the template syntax tree that the checker reads.
 const ELEMENT = 1;
@@ -538,6 +609,21 @@ writeFileSync(path.join(output, "ambient.readme.d.ts"), ambientText);
 
 const isReadme = (page) => path.basename(page) === "README.md";
 
+// The kind of a page decides which undeclared names it may use, and pages of one kind share a program.
+const kindOf = (page) => {
+  if (isReadme(page)) {
+    return "readmes";
+  }
+
+  return isSkill(page) ? "skills" : "docs";
+};
+
+const ambients = {
+  readmes: path.join(output, "ambient.readme.d.ts"),
+  docs: path.join(output, "ambient.docs.d.ts"),
+  skills: skillsAmbient,
+};
+
 const programs = new Map();
 const problems = [];
 
@@ -546,7 +632,7 @@ const steps = new Map();
 
 const nameProgram = (fence) => {
   if (!isolated.has(fence.page)) {
-    return isReadme(fence.page) ? "readmes" : "docs";
+    return kindOf(fence.page);
   }
 
   const page = slug(path.relative(workspace, fence.page));
@@ -569,10 +655,7 @@ const addFence = (name, fence) => {
   const program = programs.get(name) ?? {
     folder,
     options: compilerOptionsFor(fence.page),
-    ambient: path.join(
-      output,
-      isReadme(fence.page) ? "ambient.readme.d.ts" : "ambient.docs.d.ts",
-    ),
+    ambient: ambients[kindOf(fence.page)],
     files: [],
   };
 
@@ -606,7 +689,25 @@ const addFence = (name, fence) => {
   program.files.push({ file, fence });
 };
 
+// A fence that shows a mistake compiles alone, with the files its page wrote before it, so the errors it must have are its own.
+const addExpected = (fence) => {
+  const name = `${slug(path.relative(workspace, fence.page))}__expect_${fence.line}`;
+
+  for (const earlier of steps.get(fence.page)?.named.values() ?? []) {
+    addFence(name, earlier);
+  }
+
+  addFence(name, fence);
+  programs.get(name).expected = fence;
+};
+
 for (const fence of fences) {
+  if (fence.expectError !== null) {
+    addExpected(fence);
+
+    continue;
+  }
+
   if (isolated.has(fence.page) && fence.file !== null) {
     const step = steps.get(fence.page) ?? { number: 0, named: new Map() };
 
@@ -761,13 +862,55 @@ const locate = (line, program) => {
     return line;
   }
 
-  const { page, line: fenceLine } = found.fence;
+  // The application's Beacon a skill imports is reported at its own file.
+  const { page, source = page, line: fenceLine } = found.fence;
   const at = found.lineMap?.[diagnostic.at - 1] ?? diagnostic.at;
 
-  return `${path.relative(workspace, page)}:${fenceLine + at}: ${diagnostic.message}`;
+  return `${path.relative(workspace, source)}:${fenceLine + at}: ${diagnostic.message}`;
 };
 
-const failed = results.filter(({ status }) => status !== 0);
+// A fence that expects an error passes when its own file has one, and every code it names is among them.
+const readExpected = ({ program, stdout }) => {
+  if (program.expected === undefined) {
+    return [];
+  }
+
+  const { page, line, expectError } = program.expected;
+  const own = program.files.at(-1).file;
+
+  const codes = [
+    ...new Set(
+      stdout.split("\n").flatMap((output) => {
+        const diagnostic = readDiagnostic(output, program);
+
+        if (diagnostic?.file !== own) {
+          return [];
+        }
+
+        const code = /^error (TS\d+):/.exec(diagnostic.message);
+
+        return code === null ? [] : [code[1]];
+      }),
+    ),
+  ];
+
+  if (codes.length > 0 && expectError.every((code) => codes.includes(code))) {
+    return [];
+  }
+
+  const wanted = expectError.length > 0 ? expectError.join(", ") : "an error";
+  const outcome = codes.length > 0 ? `reports ${codes.join(", ")}` : "compiles";
+
+  return [
+    `${path.relative(workspace, page)}:${line}: expected ${wanted}, but the fence ${outcome}.`,
+  ];
+};
+
+problems.push(...results.flatMap(readExpected));
+
+const failed = results.filter(
+  ({ program, status }) => program.expected === undefined && status !== 0,
+);
 
 for (const problem of problems) {
   console.error(problem);

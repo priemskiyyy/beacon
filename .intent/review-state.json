@@ -640,6 +640,18 @@
       "evidence": [
         "Changed: packages/vue/README.md at d861e121d58a045a0f22286b87a57cf94e4c505b"
       ]
+    },
+    "source:pnpm-workspace.yaml": {
+      "fingerprint": "c192bccf752ab03d19cba508af1e2ba32c2fa97e0bbf0d14228d61c95991fa99",
+      "snapshot": {
+        "pnpm-workspace.yaml": "1986347b6a0e7ba3df5b91fd4160eb7cdbf8b4694f60ca4c9996842452b8ea90"
+      },
+      "head": "e06c0caf16372b5e786901f81337b1bda075c898",
+      "outcome": "no-change",
+      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "evidence": [
+        "Changed: pnpm-workspace.yaml at e06c0caf16372b5e786901f81337b1bda075c898"
+      ]
     }
   }
 }

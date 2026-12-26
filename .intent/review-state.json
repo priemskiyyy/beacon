@@ -39,19 +39,19 @@
       ]
     },
     "skill:packages/adapters/http/skills/release-manifest/SKILL.md": {
-      "fingerprint": "8d45fd9448cdd8849e94181e532bc617962994879aacd4dfb2032cd53e5fbf46",
+      "fingerprint": "2649e632c789cb4896d6d6ad50f1fd1ea411e5aa766c232ac54c512e7437ad1c",
       "snapshot": {
-        "docs/http.md": "3b2d01e15a70d8c6e0849c12da828f207a6eb7251b545e0e63a78e85dd848c0e",
+        "docs/http.md": "5cd0e822a40a953a470f254b5d1df63a23849f6e4b28b7589362f51555af1bfa",
         "packages/adapters/http/skills/release-manifest/SKILL.md": "55ae99ef96d1489e286391c7083164850c89c75f7789f08f915fae681117554e",
         "packages/adapters/http/src/http.ts": "1e0eeca19c020837dc665ae14d71aef2d3122c8ca0f10f1162caed3d46cfed4b",
         "packages/adapters/http/src/readStandardManifest.ts": "6ac50921c12bc61be8577757c58068842269a6741c45c12006fc88823c822197",
-        "packages/adapters/http/src/standardManifestSource.ts": "c40d99a4d33f4c6eac88a45d4f7c02adbc0d2873816c277f1a488e98e5a6d22d"
+        "packages/adapters/http/src/standardManifestSource.ts": "fe0b70581fb1d0deea2c057583559caf8af18106a5897e8438e45d2de6e12eb5"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
       "evidence": [
-        "Changed: docs/http.md, packages/adapters/http/skills/release-manifest/SKILL.md, packages/adapters/http/src/http.ts, packages/adapters/http/src/readStandardManifest.ts, packages/adapters/http/src/standardManifestSource.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: docs/http.md, packages/adapters/http/src/standardManifestSource.ts at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
       ]
     },
     "skill:packages/adapters/service-worker/skills/service-worker-updates/SKILL.md": {
@@ -279,7 +279,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "37adf6961c713d81bce928861884be52b8eacc7580c572d9b7b730ffcc7b88a3",
+      "fingerprint": "9dcaf4f1e6b6525c48cd4bf09e0e81bb37504185ebe2e36a23f0f9341c895d70",
       "snapshot": {
         "CONTRIBUTING.md": "6e62fc755c5f89467c74bceb594ef192405ecd8cf5f4bee256ace1dbd3e50b20",
         "_artifacts/domain_map.yaml": "56d53075388026a0fefef02b7fce1a32c926b0418f89eb8c0917c84bf7ff6b6f",
@@ -292,7 +292,7 @@
         "docs/disruptions.md": "4e118186901a0bfdf2752532cadcb7d8149216e4127ddfc05c2c3721972f6959",
         "docs/expo.md": "e497cafc8b905109efb9461585c37cd9cb4f7df78494d379a7a54bed5ac81542",
         "docs/getting-started.md": "9655f13bad7d96c018f279d7331f25c716fa1bc16e58025f0060a2f765bfff16",
-        "docs/http.md": "3b2d01e15a70d8c6e0849c12da828f207a6eb7251b545e0e63a78e85dd848c0e",
+        "docs/http.md": "5cd0e822a40a953a470f254b5d1df63a23849f6e4b28b7589362f51555af1bfa",
         "docs/journal.md": "eaa03495b7a95dc6c7bcad3454b2e0ed8704031fe84e69888eb196879fb4af4f",
         "docs/mental-model.md": "55824a591b2ae9182a2d14fd7ef01e5c37cb3f3273021047feaa8cbd3e45fce9",
         "docs/react-native.md": "679746f53e43980bda49782a91c8c6566eda47e52711a1b79c7c539d7f7ae4ee",
@@ -322,7 +322,7 @@
         "packages/adapters/http/skills/release-manifest/SKILL.md": "55ae99ef96d1489e286391c7083164850c89c75f7789f08f915fae681117554e",
         "packages/adapters/http/src/http.ts": "1e0eeca19c020837dc665ae14d71aef2d3122c8ca0f10f1162caed3d46cfed4b",
         "packages/adapters/http/src/readStandardManifest.ts": "6ac50921c12bc61be8577757c58068842269a6741c45c12006fc88823c822197",
-        "packages/adapters/http/src/standardManifestSource.ts": "c40d99a4d33f4c6eac88a45d4f7c02adbc0d2873816c277f1a488e98e5a6d22d",
+        "packages/adapters/http/src/standardManifestSource.ts": "fe0b70581fb1d0deea2c057583559caf8af18106a5897e8438e45d2de6e12eb5",
         "packages/adapters/service-worker/skills/service-worker-updates/SKILL.md": "ed78bf32612e4307a6f2883c388e87b93e60197ae69c5719feb15a5f10d19098",
         "packages/adapters/service-worker/src/serviceWorker.ts": "1dc5d3ce55d401b66858cdf096e2b1e3a59c7e9208f7bfe219fe1f5c7a9aff42",
         "packages/core/skills/beacon-runtime/SKILL.md": "4b1c469bed74ff021915e58c016868a480e4869b3ae7744ee484a66208c31252",
@@ -370,11 +370,11 @@
         "packages/vue/skills/vue-beacon/SKILL.md": "8496654380cb39014d5c6b57db20041358612571f2c7c0ec5294fe0135ccc487",
         "packages/vue/src/index.ts": "eebf43922f35f7676dfb7e068b9db4318933ca8dd80ab281376b3750c2babd47"
       },
-      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
       "outcome": "no-change",
-      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
       "evidence": [
-        "Changed: CONTRIBUTING.md, docs/service-worker.md at 61768abf3c584caed6860b1ab8de59f5a300c362"
+        "Changed: docs/http.md, packages/adapters/http/src/standardManifestSource.ts at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
       ]
     },
     "source:scripts/verify-packages.mjs": {
@@ -438,15 +438,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "7e71f46f05bf6ff15a00d61f143cc6edcc9a7ae49c228cdefbb7711fecaf3a07",
+      "fingerprint": "47be7642dacdfed3d7eb16805cea9575ca4e466921f0dee2b9b86a6788e864ea",
       "snapshot": {
-        "CHANGELOG.md": "f0a992d84ab8a5e8b6b3723b33f84bf5f36c9ee4b11f42eda1a20e704aa43eec"
+        "CHANGELOG.md": "11eea3ea04d59a06332bcc24bca6070d4d4723fa3475317ca85a053309347aaf"
       },
-      "head": "08f758dee6510280ebcd4d96900a1d9e2dfd3961",
+      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
       "outcome": "no-change",
-      "reason": "Release preparation: versions and changelog only",
+      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
       "evidence": [
-        "Changed: CHANGELOG.md at cb1b8b4ebf4773c5ad7f8dec4184a0039d06dd89"
+        "Changed: CHANGELOG.md at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
       ]
     },
     "source:SECURITY.md": {
@@ -942,15 +942,15 @@
       ]
     },
     "source:packages/core/src/triggers/browser/foreground.test.ts": {
-      "fingerprint": "1e5e8d93d8aac77fe29efecc53b651a3e5a158dc8f4bd0d81f05b569590ab50b",
+      "fingerprint": "79a4920447697d958577eacb93f113ef51aebee888d4214bf2644a2f08f19f33",
       "snapshot": {
-        "packages/core/src/triggers/browser/foreground.test.ts": "ee5b412b122c52c50879fc964c66bdd5a5b5686307bfa442b01d2975b96d765f"
+        "packages/core/src/triggers/browser/foreground.test.ts": "ddf1f3623b43eb01351c531eed8a1a3d01d74465eba73ec20cda1b33702937fd"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
       "evidence": [
-        "Changed: packages/core/src/triggers/browser/foreground.test.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/core/src/triggers/browser/foreground.test.ts at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
       ]
     },
     "source:packages/core/src/triggers/browser/reconnect.test.ts": {
@@ -1170,15 +1170,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "9ad9571258c2678d80bd42abb440167a591817eac9adeea75566b5bac9b65eb3",
+      "fingerprint": "e8073dc62cf891d079d2c910a542554d93712a44366ca949de7d01398e94dc87",
       "snapshot": {
-        "scripts/mutants.mjs": "3315950d79d6ff3048095d375776095cf92b502c3c2aa2490e749c27c50f398f"
+        "scripts/mutants.mjs": "0e7483b41db6f686206e3d64dc8defdd91386334beb5b1714037317311c02d6d"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: scripts/mutants.mjs at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -3210,15 +3210,15 @@
       ]
     },
     "source:packages/adapters/code-push/src/utils/CodePushSession.ts": {
-      "fingerprint": "c3891bb41a87cc367974698b6a5ca0a74a039006c99baa870d3b25d1d66c6509",
+      "fingerprint": "801aaef825d8a893dde9597e0bccffcec4dc512bdc5ed9bf527893882e6bd36a",
       "snapshot": {
-        "packages/adapters/code-push/src/utils/CodePushSession.ts": "3dc44ef145894a68fadb69a5923bd2eab2c910eb0443c97a5f683c9ecc3c6fb7"
+        "packages/adapters/code-push/src/utils/CodePushSession.ts": "32c75af9aaf9967eb5b0b3bd6301e2ae810508c16ed98f235badbc85cc2225fe"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
       "evidence": [
-        "Changed: packages/adapters/code-push/src/utils/CodePushSession.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/adapters/code-push/src/utils/CodePushSession.ts at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
       ]
     },
     "source:packages/adapters/code-push/src/utils/constants/identities.ts": {
@@ -4230,15 +4230,15 @@
       ]
     },
     "source:packages/adapters/http/src/standardManifestSource.test.ts": {
-      "fingerprint": "5310f2e19bec737b1ee74e8d212f3e73b50358eac6f551170acdffea1fcca698",
+      "fingerprint": "b6538632dd783197c16041d49d262201bc516bc16b74ddc3bd99bae6f72142fe",
       "snapshot": {
-        "packages/adapters/http/src/standardManifestSource.test.ts": "7a954fbbe6dcf546473e39bacf6bc399d6992cc9e387ea689f81213e998e3f3c"
+        "packages/adapters/http/src/standardManifestSource.test.ts": "acd5ae92fc19edafa0efb3924a0949447718d43318d697ae60ed488e338250cb"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
       "evidence": [
-        "Changed: packages/adapters/http/src/standardManifestSource.test.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/adapters/http/src/standardManifestSource.test.ts at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
       ]
     },
     "source:packages/adapters/http/src/types/ParseStandardManifestOptions.ts": {
@@ -5238,15 +5238,15 @@
       ]
     },
     "source:packages/core/src/utils/diagnosticCauses.test.ts": {
-      "fingerprint": "aec8b21da2d104d122c17384d9997dad543621e37c17b61f21b3395071b936b1",
+      "fingerprint": "6263670b83ea9b2263c5e19d02512f6db3e9c469b16bd58b1f411bb781b34f51",
       "snapshot": {
-        "packages/core/src/utils/diagnosticCauses.test.ts": "1f6b59df42255c751bc2981e774209acca8ea7e3d83c755f276976b0dd76e6fa"
+        "packages/core/src/utils/diagnosticCauses.test.ts": "ee66a182078da6edbe65a8de2243800b318be28c9deda1158d35c640c3f830b7"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
       "evidence": [
-        "Changed: packages/core/src/utils/diagnosticCauses.test.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/core/src/utils/diagnosticCauses.test.ts at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
       ]
     },
     "source:packages/core/src/utils/drivers.fixture.ts": {
@@ -5790,15 +5790,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/routes/RouteRegistry.ts": {
-      "fingerprint": "e8e2a97891ccedf03577fccfebfd7d00afbfb4104b1a226fcccd40480dca6fed",
+      "fingerprint": "461a4dee43db5bba27a660cb1717f58f24dca515732dfcd0defda5b45372de11",
       "snapshot": {
-        "packages/core/src/utils/internal/routes/RouteRegistry.ts": "b98f2bbfb35bf36fb2a41e5893bb33d0b5931f16c365516e574d7e9c260ee7a2"
+        "packages/core/src/utils/internal/routes/RouteRegistry.ts": "4df7e23cb34edb18ecc38aed580b0bee123136dca7097d2fa1ddc4ccf23e871b"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/routes/RouteRegistry.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/core/src/utils/internal/routes/RouteRegistry.ts at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
       ]
     },
     "source:packages/core/src/utils/internal/routes/isSameRelease.test.ts": {
@@ -6018,15 +6018,15 @@
       ]
     },
     "source:packages/core/src/utils/policy.test.ts": {
-      "fingerprint": "c3763ab7c5ec4c2cfab70994288d8d95884a1749486a65ee51c425bfe4c695d3",
+      "fingerprint": "5b48ea3a06e98c8c3bd84aa212f4bcb9df89ef673366a95539bf7072e05c3e7e",
       "snapshot": {
-        "packages/core/src/utils/policy.test.ts": "3216b466ac68be46e5ff0b72e71f0314b91a0f5f7b4d560b6b1b8690cb2a44cc"
+        "packages/core/src/utils/policy.test.ts": "6e6474fa023b13562787107e28678435462875a56e49e42487e443c177448815"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
       "evidence": [
-        "Changed: packages/core/src/utils/policy.test.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/core/src/utils/policy.test.ts at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
       ]
     },
     "source:packages/core/src/utils/readers.test.ts": {
@@ -6042,15 +6042,15 @@
       ]
     },
     "source:packages/core/src/utils/restarts.test.ts": {
-      "fingerprint": "028cab8b1a22c1677068516dfe25da042334dc3a8949174b4ba9bfd0ad92e119",
+      "fingerprint": "b5f6efcfafc439885e89da675207fb51a5882b3ae0a90a56d1d760aee5fb33e2",
       "snapshot": {
-        "packages/core/src/utils/restarts.test.ts": "4d1d430fa1e0cfc6941582cc6bbf29b3b645f08ea0f49732d627001cd2ecdeb3"
+        "packages/core/src/utils/restarts.test.ts": "0a991c8031ac748fb138608eda7c8c218188941f5a581d04e6478a6a697dad05"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
       "evidence": [
-        "Changed: packages/core/src/utils/restarts.test.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/core/src/utils/restarts.test.ts at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
       ]
     },
     "source:packages/core/src/utils/routes.fixture.ts": {
@@ -8022,15 +8022,15 @@
       ]
     },
     "source:docs/decisions.md": {
-      "fingerprint": "e087ee7d2fc6347bfb47422adf3d5922f402c3e2f0aa43d2d7604ba707e48b6a",
+      "fingerprint": "4c5a5d8b47ed5d8efaeb55ff4fc297680f7d97d7e7b09612049a2e1eb9f850c6",
       "snapshot": {
-        "docs/decisions.md": "8c416869430a90410fea8fb4927b1c88f82af0fd9ffde9ce9aa809004d1ec949"
+        "docs/decisions.md": "e3dc9299fddceef35c27c387ea741c1c1c31125756e51a061d4a89d9b83f2dd8"
       },
-      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
       "outcome": "no-change",
-      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
       "evidence": [
-        "Changed: docs/decisions.md at 61768abf3c584caed6860b1ab8de59f5a300c362"
+        "Changed: docs/decisions.md at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
       ]
     },
     "source:docs/verification.md": {
@@ -8190,27 +8190,27 @@
       ]
     },
     "source:examples/worker-and-manifest.spec.ts": {
-      "fingerprint": "845e9efa1898f84c8384a935899def91ac20c4fb6dd3c49161bf70af16f28800",
+      "fingerprint": "5b57fe63985121193fcef4024b9df1d81339baf8703f809d3d7cfadc277a76d7",
       "snapshot": {
-        "examples/worker-and-manifest.spec.ts": "84f566f3637ac6255ed185bec322e7704ec8b401dd24472474fd3eb4e87a89e5"
+        "examples/worker-and-manifest.spec.ts": "9a67e5cc7d07ff52df9d704d9a10c0d44b38800680ca296345a4b79bb0bb9e62"
       },
-      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
       "outcome": "no-change",
-      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
       "evidence": [
-        "Changed: examples/worker-and-manifest.spec.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+        "Changed: examples/worker-and-manifest.spec.ts at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
       ]
     },
     "source:packages/core/src/laws/createApp.fixture.ts": {
-      "fingerprint": "0666a83d0f26aababf6273026f57e3eb8ae3e8855c7c805b71ba99e2ad03205f",
+      "fingerprint": "3f345513d6642c31a8f5b9d09614e205466e7ebe722fa5ba0d44cae10620948d",
       "snapshot": {
-        "packages/core/src/laws/createApp.fixture.ts": "9c54f989ccbc444398666adc962d88d463951e9f631d075f1a4b6d9e289dce24"
+        "packages/core/src/laws/createApp.fixture.ts": "ec6d3248099658c3d0eab84ba09694a93a488d6ed79ffd2d7c5e490d14e6039d"
       },
-      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
       "outcome": "no-change",
-      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
       "evidence": [
-        "Changed: packages/core/src/laws/createApp.fixture.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+        "Changed: packages/core/src/laws/createApp.fixture.ts at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
       ]
     },
     "source:packages/core/src/laws/findBroken.fixture.ts": {
@@ -8238,15 +8238,15 @@
       ]
     },
     "source:packages/core/src/laws/listActs.fixture.ts": {
-      "fingerprint": "4ee60a9668b6af5f83303813e11ba1e42ac1d9455837f51a447c68773789ad4e",
+      "fingerprint": "85430624c4ddc7adf603fe45c180f76b934b89c58e4caf6068d9c6aff6e6d16c",
       "snapshot": {
-        "packages/core/src/laws/listActs.fixture.ts": "5f80a3ccb794b19a7a7ae65250a993b81faffc656acd0169e18292556e4e2c2d"
+        "packages/core/src/laws/listActs.fixture.ts": "90df4fab7d08b5663f0995d62c1ca97e42847672c2f77cef016b54e11de03df6"
       },
-      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
       "outcome": "no-change",
-      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
       "evidence": [
-        "Changed: packages/core/src/laws/listActs.fixture.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+        "Changed: packages/core/src/laws/listActs.fixture.ts at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
       ]
     },
     "source:packages/core/src/laws/listOrders.fixture.ts": {
@@ -8262,15 +8262,15 @@
       ]
     },
     "source:packages/core/src/laws/orders.test.ts": {
-      "fingerprint": "6e20fab0f2972877a3e8e67c24a8d5af8279b7359fad9b15598011b2b91ae77e",
+      "fingerprint": "9530077bb6ce2f9a6de54171f77fb1f3c36a92ab66f2bb65770765c141a7e388",
       "snapshot": {
-        "packages/core/src/laws/orders.test.ts": "7f9f46837c13f971a71b4c170d7603aaef8df0c4f3a42ec682a8e2ecbb594822"
+        "packages/core/src/laws/orders.test.ts": "bcaa5ad214bf39fa4f8098947416033ef81c21054324513b40d904880d9d1e71"
       },
-      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
       "outcome": "no-change",
-      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
       "evidence": [
-        "Changed: packages/core/src/laws/orders.test.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+        "Changed: packages/core/src/laws/orders.test.ts at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
       ]
     },
     "source:packages/core/src/laws/playStory.fixture.ts": {
@@ -8298,15 +8298,15 @@
       ]
     },
     "source:packages/core/src/laws/types/Act.ts": {
-      "fingerprint": "3c8f8bdd59a58c028d48afe3d01cb40a5cfdef4a37d841e09a6ced997978dcfa",
+      "fingerprint": "9febb54875f6dd93199430d68bc3361756da721a9e081484464bbc2e73dcee13",
       "snapshot": {
-        "packages/core/src/laws/types/Act.ts": "b719ab18fce65dcae918586491614ec8cc17cfb98e2e821b41cd9008df1d8d0e"
+        "packages/core/src/laws/types/Act.ts": "44a4e58076ac225078df5fd18f0481e09a1ff75094b9be86c92302cb20be11fe"
       },
-      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
       "outcome": "no-change",
-      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
       "evidence": [
-        "Changed: packages/core/src/laws/types/Act.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+        "Changed: packages/core/src/laws/types/Act.ts at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
       ]
     },
     "source:packages/core/src/laws/types/App.ts": {
@@ -8334,15 +8334,15 @@
       ]
     },
     "source:scripts/attack.mjs": {
-      "fingerprint": "ac8a5137657d55d4b5c5353b52e4dc8f5946e4fd3dc7e5105b23e338341f92f2",
+      "fingerprint": "318a85d1319b737c5fff9e7619a6634197e18203bebf743c5123bc97371acaba",
       "snapshot": {
-        "scripts/attack.mjs": "e6988ca59647d20c939ef1a219dcb0268486adde7b82408cee5ffd40c0d9373f"
+        "scripts/attack.mjs": "9053c9eb445098114a6782a48e0be748c8314037a838da40a1dee99a2cb0d501"
       },
-      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
       "outcome": "no-change",
-      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
       "evidence": [
-        "Changed: scripts/attack.mjs at 61768abf3c584caed6860b1ab8de59f5a300c362"
+        "Changed: scripts/attack.mjs at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
       ]
     }
   }

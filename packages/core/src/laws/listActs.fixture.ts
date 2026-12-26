@@ -1,0 +1,27 @@
+import type { Act } from "src/laws/types/Act";
+
+export const ACTS: Act[] = [
+  "start",
+  "stop",
+  "check",
+  "check after",
+  "a newer build",
+  "an older build",
+  "no answer",
+  "switch account",
+  "reload",
+  "download",
+  "accept",
+  "refuse",
+  "lose",
+  "prepare",
+  "give up",
+  "acknowledge",
+  "type",
+  "save",
+  "time",
+  "storage hangs",
+  "storage answers",
+  "clear journal",
+  "dispose",
+];

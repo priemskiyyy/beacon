@@ -108,6 +108,25 @@ jobs:
       - name: Mutation checks
         run: pnpm test:mutation
 
+  # The night in small, on a clean machine, so that it cannot be broken for a day without a sign.
+  attack:
+    name: attack
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: Attack Beacon
+        run: pnpm attack orders stories
+        env:
+          BEACON_DEPTH: "2"
+          BEACON_RUNS: "3000"
+
   # The binding claims React 18.3 and up, and the suite runs on the 19.2 that React Native 0.86 and Expo SDK 57 ship, so the oldest it claims is run on its own. Devtools need 19.2 and the native renderer tests are written for it, so only the web binding's tests run here.
   react-floor:
     name: packages-test (react 18.3)

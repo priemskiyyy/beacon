@@ -102,7 +102,8 @@ const hermesProject = (directory: string, folder: string) =>
     test: {
       name: `${folder}-hermes`,
       include: [`${directory}/${folder}/src/**/*.test.{ts,tsx}`],
-      exclude: [...configDefaults.exclude],
+      // The laws play the same stories in `core`, and ask nothing about the engine.
+      exclude: [...configDefaults.exclude, "**/laws/**"],
       environment: "node",
       globalSetup: ["test/hermes/globalSetup.ts"],
       setupFiles: ["test/hermes/setup.ts"],

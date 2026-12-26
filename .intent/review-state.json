@@ -55,17 +55,17 @@
       ]
     },
     "skill:packages/adapters/service-worker/skills/service-worker-updates/SKILL.md": {
-      "fingerprint": "8828ba88227d5209fba5c909fcbb4f544f2dc1b6fb00ef24289c27e8f78dc03e",
+      "fingerprint": "00c3f66b2bae22f42a8fb41100b3658ebecc3f419633cd4efa75ba46bdad08a6",
       "snapshot": {
-        "docs/service-worker.md": "7c565dd7ef46f3869d3514ede34a4cb38e40785bd7da382fd58f776fdc8b5862",
+        "docs/service-worker.md": "4932e47fa3daff137443b3ba354d48441c35efc8b615c12739b3e3abee099415",
         "packages/adapters/service-worker/skills/service-worker-updates/SKILL.md": "ed78bf32612e4307a6f2883c388e87b93e60197ae69c5719feb15a5f10d19098",
         "packages/adapters/service-worker/src/serviceWorker.ts": "1dc5d3ce55d401b66858cdf096e2b1e3a59c7e9208f7bfe219fe1f5c7a9aff42"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
       "evidence": [
-        "Changed: docs/service-worker.md, packages/adapters/service-worker/src/serviceWorker.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: docs/service-worker.md at 61768abf3c584caed6860b1ab8de59f5a300c362"
       ]
     },
     "skill:packages/core/skills/beacon-runtime/SKILL.md": {
@@ -190,19 +190,19 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "4d1c73d421d104be4bd8b6942e73776101218a7415203ed7666f79397d150aaa",
+      "fingerprint": "7ec954d739e8a6af93c9e0a30eedbec54026726e5109646b2f6973ad76555b2c",
       "snapshot": {
-        "CONTRIBUTING.md": "f4aa9ba61b1c924edb7c941a3a918e316568724cbc95c8903f81484ec4d0af94",
+        "CONTRIBUTING.md": "6e62fc755c5f89467c74bceb594ef192405ecd8cf5f4bee256ace1dbd3e50b20",
         "docs/custom-adapters.md": "de97585eb3b88eb8d1548417df8795b855b0f5c9e536b9fa0f6e4f61f7964712",
         "packages/core/skills/write-adapter/SKILL.md": "2aed6ed9f9bc557e9374852e1ed7e4b4430b68a876d807c7a2352e3f1b4139e8",
         "packages/core/src/adapter.ts": "abf09f5138c03ae6f4e83ca5794bdf0fa7ff864e4f3f7e93d817bbf88d8f9b6b",
         "packages/core/src/testing.ts": "91233a7942089f72d5580eec5c4dcc49ee64df5248a4100bd57737c6376410d3"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
       "evidence": [
-        "Changed: CONTRIBUTING.md, docs/custom-adapters.md at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: CONTRIBUTING.md at 61768abf3c584caed6860b1ab8de59f5a300c362"
       ]
     },
     "skill:packages/devtools/skills/beacon-devtools/SKILL.md": {
@@ -279,9 +279,9 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "9b13d83548b740f7f4c0bcfe2a037d402893f455f3ddf8d6145372b74731cbd7",
+      "fingerprint": "37adf6961c713d81bce928861884be52b8eacc7580c572d9b7b730ffcc7b88a3",
       "snapshot": {
-        "CONTRIBUTING.md": "f4aa9ba61b1c924edb7c941a3a918e316568724cbc95c8903f81484ec4d0af94",
+        "CONTRIBUTING.md": "6e62fc755c5f89467c74bceb594ef192405ecd8cf5f4bee256ace1dbd3e50b20",
         "_artifacts/domain_map.yaml": "56d53075388026a0fefef02b7fce1a32c926b0418f89eb8c0917c84bf7ff6b6f",
         "_artifacts/skill_spec.md": "2abb55e207fdfeefb5cb5df9ecae7a4026c1fd88bfb986cd35cf772fee7f648a",
         "_artifacts/skill_tree.yaml": "7c4632f0d5984d43a7cf782671af1e796bb7cf33594ed0149dc991600d21ce96",
@@ -300,7 +300,7 @@
         "docs/recipes.md": "f1802980682fe019a83962505da630a6d1daebacdf422f5efbf5c5553120c31c",
         "docs/routes.md": "2cfb3e7ade52a095fa6eea237adb976c8bb56e8326e186a1301a0bd91c1462c9",
         "docs/scopes.md": "9eefd83a8de2351dd2fdcd0914e4da88108d4dfb92922c72a04e1c19f749a6ae",
-        "docs/service-worker.md": "7c565dd7ef46f3869d3514ede34a4cb38e40785bd7da382fd58f776fdc8b5862",
+        "docs/service-worker.md": "4932e47fa3daff137443b3ba354d48441c35efc8b615c12739b3e3abee099415",
         "docs/sessions.md": "b4fac968fc266ceb193db8bc9f66de11973d0837860255b5cb7f14f71f1e8457",
         "docs/solid.md": "5427a100cc5796d8e70cbd866bea13320c1ec4f91f951e53f0637ae9002e938e",
         "docs/support.md": "d8f4b64799eeaf477209e802526ad381a64519d2655ed4075c6dd167050ec3c1",
@@ -370,11 +370,11 @@
         "packages/vue/skills/vue-beacon/SKILL.md": "8496654380cb39014d5c6b57db20041358612571f2c7c0ec5294fe0135ccc487",
         "packages/vue/src/index.ts": "eebf43922f35f7676dfb7e068b9db4318933ca8dd80ab281376b3750c2babd47"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
       "evidence": [
-        "Changed: CONTRIBUTING.md, docs/custom-adapters.md, docs/http.md, docs/journal.md, docs/service-worker.md, packages/adapters/browser/src/browserReload.ts, packages/adapters/browser/src/browserStorage.ts, packages/adapters/browser/src/webBuild.ts, packages/adapters/browser/src/webRelease.ts, packages/adapters/expo/src/applyUpdate.ts, packages/adapters/expo/src/expoApplication.ts, packages/adapters/expo/src/expoUpdates.ts, packages/adapters/http/skills/release-manifest/SKILL.md, packages/adapters/http/src/http.ts, packages/adapters/http/src/readStandardManifest.ts, packages/adapters/http/src/standardManifestSource.ts, packages/adapters/service-worker/src/serviceWorker.ts, packages/core/skills/transition-journal/SKILL.md, packages/core/src/triggers/browser/foreground.ts, packages/core/src/triggers/checkOn.ts, packages/core/src/utils/Beacon.ts, packages/devtools/src/react.ts, packages/react/src/context/BeaconProvider.tsx at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: CONTRIBUTING.md, docs/service-worker.md at 61768abf3c584caed6860b1ab8de59f5a300c362"
       ]
     },
     "source:scripts/verify-packages.mjs": {
@@ -654,15 +654,15 @@
       ]
     },
     "source:.github/workflows/packages.test.yml": {
-      "fingerprint": "a9ffaf8b8d2362c526c04e583651fcf65913c7b97bf89b9aa11bbeca16b54e37",
+      "fingerprint": "b553b3a727be901d2c5eb36cf3ff857c4626a167d3639f46bc36a73ca2f75425",
       "snapshot": {
-        ".github/workflows/packages.test.yml": "73624cde483b274252d3d804b941b42bf9f3d81a3d5ffc09dd8b84cb0553be6d"
+        ".github/workflows/packages.test.yml": "ed86920c8b5522e8e290fd7ad8dcea2c33001c34c4058f260436da1efb649f3c"
       },
-      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
       "outcome": "no-change",
-      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
       "evidence": [
-        "Changed: .github/workflows/packages.test.yml at aac98339d60e74e476d2c54bae02439216ad1586"
+        "Changed: .github/workflows/packages.test.yml at 61768abf3c584caed6860b1ab8de59f5a300c362"
       ]
     },
     "source:RELEASING.md": {
@@ -1194,15 +1194,15 @@
       ]
     },
     "source:scripts/mutate.mjs": {
-      "fingerprint": "167534f2fda02a8c8fe9e26af1898b4c9fc3f304fedf69c7a96d359728695fbd",
+      "fingerprint": "4b6e344341120d9b598c92b2ea5e4c374d801b3376d59c0a04e24b043e6e0ed5",
       "snapshot": {
-        "scripts/mutate.mjs": "40b79ab5a79991f53b7521388f0a488d8850ab4b7cc1f5a839b76b80b95e9b42"
+        "scripts/mutate.mjs": "771ecc6e3e75cd9c6dd0769517d16827d049615e9b1733b7a8a3677a802d02d6"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
       "evidence": [
-        "Changed: scripts/mutate.mjs at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: scripts/mutate.mjs at 61768abf3c584caed6860b1ab8de59f5a300c362"
       ]
     },
     "source:scripts/verify-consumers.mjs": {
@@ -1254,15 +1254,15 @@
       ]
     },
     "source:vitest.config.ts": {
-      "fingerprint": "6edd6ba4c7c7628457a73625d5ad0ca9aec00dcfe5b2b59acc1c95c85f1bcf5c",
+      "fingerprint": "4adb58f39cd29644eac44014156ee4832a310ba2fda9a1edfe3ad43ab8996532",
       "snapshot": {
-        "vitest.config.ts": "572315ba09fa70b58ec775eb82ca9f3957ef0c6a58327dd6062de993f52d1606"
+        "vitest.config.ts": "b5c341621d843cb9cc225b61af56f473bfb2a0236ee02f5e6ff97036d739d193"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
       "evidence": [
-        "Changed: vitest.config.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: vitest.config.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
       ]
     },
     "source:scripts/consumers/frameworks.mjs": {
@@ -7914,15 +7914,15 @@
       ]
     },
     "source:scripts/lint-canon.mjs": {
-      "fingerprint": "6e37031c0e61173143e76472a5297dc18b1527f07fd5c7fbfdc4a8bb5ca35132",
+      "fingerprint": "8d36ca38d7b6e0c91f128ccb715f5391ee950af68f79d9eb882be4f801e58d44",
       "snapshot": {
-        "scripts/lint-canon.mjs": "a05f6d2f53e311333a4804d32bd6aa314ee2ddca20222e69900834e1468ef03f"
+        "scripts/lint-canon.mjs": "b5601cef9fa0c22841402228d800c69be5811ee01fa5e621a32d7e9906fea0dd"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
       "evidence": [
-        "Changed: scripts/lint-canon.mjs at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: scripts/lint-canon.mjs at 61768abf3c584caed6860b1ab8de59f5a300c362"
       ]
     },
     "source:scripts/mutationShard.test.mjs": {
@@ -8007,6 +8007,342 @@
       "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
       "evidence": [
         "Changed: test/hermes/syntax.test.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+      ]
+    },
+    "source:.github/workflows/nightly.yml": {
+      "fingerprint": "5ad64f4d65f97dbdd4a94241f07d9327fb7d4a101e9e9b04347b5bcb974aac6d",
+      "snapshot": {
+        ".github/workflows/nightly.yml": "039d583921e3892dfd767a7d9ca0808076c4472d1a19ddf7c637cd57fefe96f3"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: .github/workflows/nightly.yml at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:docs/decisions.md": {
+      "fingerprint": "e087ee7d2fc6347bfb47422adf3d5922f402c3e2f0aa43d2d7604ba707e48b6a",
+      "snapshot": {
+        "docs/decisions.md": "8c416869430a90410fea8fb4927b1c88f82af0fd9ffde9ce9aa809004d1ec949"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: docs/decisions.md at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:docs/verification.md": {
+      "fingerprint": "c6c69d9db0a1f616f2eb45375bd3080b11924b58795fc10c4f3902fed81327ea",
+      "snapshot": {
+        "docs/verification.md": "9c5318b77ce6bbc2be4997ac2ca6c6af7a9a53049844372763a303929418f373"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: docs/verification.md at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:evals/README.md": {
+      "fingerprint": "5142fe8145b2dd1343cc24906d6f9cd4b41c681176c51157ff5056fdc80ff96f",
+      "snapshot": {
+        "evals/README.md": "f56aabf2a658aa83f8610aebc0ecbfddf2cbe3b1d3ed3fe62307245e6012f92d"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: evals/README.md at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:evals/ferry/app/AGENTS.md": {
+      "fingerprint": "c17ad8dbb885682904fe128ec69f2932e07f988d822501c0ff7dc225127fd478",
+      "snapshot": {
+        "evals/ferry/app/AGENTS.md": "26b4de7ac0c58f1e880f3522fe3d1bf592dd99e0a35fe4f3697cacd715f7cd47"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: evals/ferry/app/AGENTS.md at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:evals/ferry/app/TICKET.md": {
+      "fingerprint": "b88d513fd31e7843bc2000e8b5eeb99e6024dd8e7e319929f8b3abeac5cd5c4e",
+      "snapshot": {
+        "evals/ferry/app/TICKET.md": "1597ca41f7b3661809f50f9c03846e271dafd1cdd3fc1088855de089022f590f"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: evals/ferry/app/TICKET.md at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:evals/ferry/app/src/ferry.test.ts": {
+      "fingerprint": "aed1fa26be36444d6069a51e7b87aba24e76d4b138e95e0c6ed1410ef0a5615e",
+      "snapshot": {
+        "evals/ferry/app/src/ferry.test.ts": "947f43a78719848dea20aeadbcd7548fbfb9a1036bd737b554e52d99249bf872"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: evals/ferry/app/src/ferry.test.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:evals/ferry/app/src/ferry.ts": {
+      "fingerprint": "2eb8e5fd95ccdf3c7514079e09bdc52ca798eea36e9f01372a1e0e8b3288ee5d",
+      "snapshot": {
+        "evals/ferry/app/src/ferry.ts": "3b4f8a8f615efbe86ff2a8b0c6dd63284f840311bff1c495136aba6f088ca5b1"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: evals/ferry/app/src/ferry.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:evals/ferry/app/tsconfig.json": {
+      "fingerprint": "9e33dbca395138cb94d90ec04a9e3c304c19270d05a364675457afca3c293602",
+      "snapshot": {
+        "evals/ferry/app/tsconfig.json": "28335de5d0ed7117ef28113ef0a98941d5e0f652f6649634e2e3f4a96aa49825"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: evals/ferry/app/tsconfig.json at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:evals/ferry/app/vitest.config.ts": {
+      "fingerprint": "add403fd9f5fb2495ddc53c4b9214c16ac933824a38be798549f575c9ea40717",
+      "snapshot": {
+        "evals/ferry/app/vitest.config.ts": "df634565a33f78d1e9c591c03c50ab6905a3a29384af661f88e677262205da73"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: evals/ferry/app/vitest.config.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:evals/ferry/hidden/ferry.test.ts": {
+      "fingerprint": "2110bf5ebbc722b29fb03cc1695fe1946c3c4f4358713b3d82c1b1c1ab8d6669",
+      "snapshot": {
+        "evals/ferry/hidden/ferry.test.ts": "7f41f148bc1d5758d242d2a4c7083bec606d8b88bcadc3d16d19f128b34424f9"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: evals/ferry/hidden/ferry.test.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:evals/ferry/solution/src/createUpdates.ts": {
+      "fingerprint": "2d56c53cf87dfabd8ef3dba2c469b806abf27f9c4e36eb6ea0581636f983834f",
+      "snapshot": {
+        "evals/ferry/solution/src/createUpdates.ts": "ca8c7e855b7944516f4541bd1140fb9010dcdeeee55b2be74627ea230bc9c375"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: evals/ferry/solution/src/createUpdates.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:evals/ferry/solution/src/fromFerry.ts": {
+      "fingerprint": "5e69c029e89ce38826f6a1ebb110d8717fe5b6a27b0776729beac7941abc0eab",
+      "snapshot": {
+        "evals/ferry/solution/src/fromFerry.ts": "dc081114447ffc1320e0947788de2f2ccf095b73d5aa1feb4c577f948922260d"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: evals/ferry/solution/src/fromFerry.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:evals/run.mjs": {
+      "fingerprint": "028b5f43dcaa9a1c54c2ef0424826e14cd3cb57b285b45168da1a11e190a17c2",
+      "snapshot": {
+        "evals/run.mjs": "41c2d2c58fc8c8ac37ac186d0ccaeb200059b9ca04b862f0f2ae22e94956e43a"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: evals/run.mjs at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:examples/playwright.config.ts": {
+      "fingerprint": "11131f9834987ce8819cd4e1148796e4edbfb3b407ac3af6c5e051ca1ac0f47f",
+      "snapshot": {
+        "examples/playwright.config.ts": "a36a7ecb0405253c23f15a3a9fa7ebf7e47ca07b54d977e310ba18a713d31e49"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: examples/playwright.config.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:examples/worker-and-manifest.spec.ts": {
+      "fingerprint": "845e9efa1898f84c8384a935899def91ac20c4fb6dd3c49161bf70af16f28800",
+      "snapshot": {
+        "examples/worker-and-manifest.spec.ts": "84f566f3637ac6255ed185bec322e7704ec8b401dd24472474fd3eb4e87a89e5"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: examples/worker-and-manifest.spec.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:packages/core/src/laws/createApp.fixture.ts": {
+      "fingerprint": "0666a83d0f26aababf6273026f57e3eb8ae3e8855c7c805b71ba99e2ad03205f",
+      "snapshot": {
+        "packages/core/src/laws/createApp.fixture.ts": "9c54f989ccbc444398666adc962d88d463951e9f631d075f1a4b6d9e289dce24"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: packages/core/src/laws/createApp.fixture.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:packages/core/src/laws/findBroken.fixture.ts": {
+      "fingerprint": "1ec4e9b130e33814d5ed5008c4559dcd699f16856917d115bf7262b18c454484",
+      "snapshot": {
+        "packages/core/src/laws/findBroken.fixture.ts": "1ec182361b4990cc7c1525f5cff5c2acc608c1c70305c950bf9bd17eb1354ce3"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: packages/core/src/laws/findBroken.fixture.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:packages/core/src/laws/flush.fixture.ts": {
+      "fingerprint": "5a75d1a2f9a577175eab0eeb28fbbf09e38f3cd9593bafd6e74628c0415ad8c7",
+      "snapshot": {
+        "packages/core/src/laws/flush.fixture.ts": "2eef5490d5add3362e540a34875e9edcd962c3b4334a3348367df5fe568e747f"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: packages/core/src/laws/flush.fixture.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:packages/core/src/laws/listActs.fixture.ts": {
+      "fingerprint": "4ee60a9668b6af5f83303813e11ba1e42ac1d9455837f51a447c68773789ad4e",
+      "snapshot": {
+        "packages/core/src/laws/listActs.fixture.ts": "5f80a3ccb794b19a7a7ae65250a993b81faffc656acd0169e18292556e4e2c2d"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: packages/core/src/laws/listActs.fixture.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:packages/core/src/laws/listOrders.fixture.ts": {
+      "fingerprint": "b32f805c960201f085b8990c7600d0575049a60e70d660cb74f4c427c2a0ad69",
+      "snapshot": {
+        "packages/core/src/laws/listOrders.fixture.ts": "76f7e0795fdb81f0b548d0b87cc45314900c01b0b7c8025308025c75d9dfb264"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: packages/core/src/laws/listOrders.fixture.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:packages/core/src/laws/orders.test.ts": {
+      "fingerprint": "6e20fab0f2972877a3e8e67c24a8d5af8279b7359fad9b15598011b2b91ae77e",
+      "snapshot": {
+        "packages/core/src/laws/orders.test.ts": "7f9f46837c13f971a71b4c170d7603aaef8df0c4f3a42ec682a8e2ecbb594822"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: packages/core/src/laws/orders.test.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:packages/core/src/laws/playStory.fixture.ts": {
+      "fingerprint": "458e5d2d7e0d21dffa0c66e620cdd98290fda6e1864e9101170e4ad867f97219",
+      "snapshot": {
+        "packages/core/src/laws/playStory.fixture.ts": "4b15e5a86f0d7e84f7d8d4141d43b19dedcf5e121e9389e4419f209e478dc45d"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: packages/core/src/laws/playStory.fixture.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:packages/core/src/laws/stories.property.test.ts": {
+      "fingerprint": "79b5a251eec55afbbeb3cde306f75267073bc193d77da0d42df2f7d33e5e820b",
+      "snapshot": {
+        "packages/core/src/laws/stories.property.test.ts": "031c390a190ba7463adb6b72a063abfb7705559b87ecd76323282c48db102da5"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: packages/core/src/laws/stories.property.test.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:packages/core/src/laws/types/Act.ts": {
+      "fingerprint": "3c8f8bdd59a58c028d48afe3d01cb40a5cfdef4a37d841e09a6ced997978dcfa",
+      "snapshot": {
+        "packages/core/src/laws/types/Act.ts": "b719ab18fce65dcae918586491614ec8cc17cfb98e2e821b41cd9008df1d8d0e"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: packages/core/src/laws/types/Act.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:packages/core/src/laws/types/App.ts": {
+      "fingerprint": "e54a09f751fed416d8329c9bfe11bbd3ea7df6008bc6155e8f5194717cd181aa",
+      "snapshot": {
+        "packages/core/src/laws/types/App.ts": "0077c1d735f5a9759063dba3053fb78775241feaba9230ad8c3b0620916f3b5e"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: packages/core/src/laws/types/App.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:packages/core/src/laws/types/Story.ts": {
+      "fingerprint": "ffc509c5c645f37247824bb82151b5648a60a03d688444d64b8fcf684dcefe09",
+      "snapshot": {
+        "packages/core/src/laws/types/Story.ts": "e87532bc502add1145bfcea4ff97d283e95f41ccd9418e030916bd83ebedff5a"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: packages/core/src/laws/types/Story.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+      ]
+    },
+    "source:scripts/attack.mjs": {
+      "fingerprint": "ac8a5137657d55d4b5c5353b52e4dc8f5946e4fd3dc7e5105b23e338341f92f2",
+      "snapshot": {
+        "scripts/attack.mjs": "e6988ca59647d20c939ef1a219dcb0268486adde7b82408cee5ffd40c0d9373f"
+      },
+      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "outcome": "no-change",
+      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "evidence": [
+        "Changed: scripts/attack.mjs at 61768abf3c584caed6860b1ab8de59f5a300c362"
       ]
     }
   }

@@ -1,10 +1,16 @@
 import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
+import { createMockSource } from "src/mock/createMockSource";
 import { settle } from "src/mock/settle";
 import type { Settlement } from "src/types/Settlement";
-import { SCOPE } from "src/utils/Beacon.fixture";
+import {
+  buildWebRelease,
+  createRoutedBeacon,
+  SCOPE,
+} from "src/utils/Beacon.fixture";
 import {
   ACCEPTED_RELOAD,
   answerWithBuild,
+  createHeldMechanism,
   createParticipant,
   createTwoRouteCommandBeacon,
   createWebCommandBeacon,
@@ -12,6 +18,9 @@ import {
   startWithOffers,
   takeRun,
 } from "src/utils/commands.fixture";
+import { createReleaseDriver } from "src/utils/createReleaseDriver";
+import type { Manifest } from "src/utils/routes.fixture";
+import { targetRoute } from "src/utils/targetRoute";
 import { expect, test, vi } from "vitest";
 
 test("WEB-01 an accepted reload proves only the request, and the running build stays", async () => {
@@ -1250,4 +1259,96 @@ test("a participant whose settlement reads its own state is asked as the object 
   await reload;
 
   expect(reservation.saves).toBe(1);
+});
+
+test("SAFE-08 a call for an offer that replaced the one under way is blocked, and never answered with its outcome", async () => {
+  const context = createWebCommandBeacon();
+  const { beacon, runs } = context;
+  const offer = await startWithOffer(context);
+  const web = beacon.route("web");
+  const first = web.reload({ offer });
+
+  await settle();
+
+  const check = beacon.check();
+
+  await settle();
+  answerWithBuild(context.mock, "web-build-c", "209");
+  await check;
+
+  const { observation } = web.state.get();
+
+  if (observation.status !== "available") {
+    throw new Error("The route has no offer.");
+  }
+
+  const second = web.reload({ offer: observation.offer });
+
+  takeRun(runs).settleWith(ACCEPTED_RELOAD);
+
+  await expect(second).resolves.toEqual({
+    status: "blocked",
+    reasons: [{ code: "operation-in-progress", participant: null }],
+  });
+  await expect(first).resolves.toMatchObject({ status: "accepted" });
+  expect(runs).toHaveLength(0);
+});
+
+test("SAFE-08 a store page is not opened over a reload that is under way on another route", async () => {
+  const opened = vi.fn();
+  const held = createHeldMechanism();
+  const mock = createMockSource<Manifest>({ name: "manifest" });
+
+  const { beacon } = createRoutedBeacon(
+    {
+      web: targetRoute({
+        source: mock.source.select((manifest) => manifest.web),
+        mechanism: held.mechanism,
+      }),
+      store: createReleaseDriver({
+        name: "store",
+        subject: "native",
+        prepares: false,
+        open: () => ({
+          native: {},
+          check: async () => ({
+            status: "none",
+            reason: "no-decision",
+            detail: null,
+          }),
+        }),
+        commands: {
+          openStore: {
+            reference: "none",
+            impacts: ["external-handoff"],
+            binding: "store-destination",
+            run: async () => {
+              opened();
+
+              return { status: "accepted", receipt: { kind: "opened" } };
+            },
+          },
+        },
+      }),
+    },
+    {
+      running: {
+        boot: { id: "boot-1" },
+        web: () => buildWebRelease("web-build-b"),
+      },
+    },
+  );
+
+  beacon.start();
+  await settle();
+
+  const reload = beacon.route("web").refresh();
+
+  await expect(beacon.route("store").openStore()).resolves.toEqual({
+    status: "blocked",
+    reasons: [{ code: "operation-in-progress", participant: null }],
+  });
+  await reload;
+
+  expect(opened).not.toHaveBeenCalled();
 });

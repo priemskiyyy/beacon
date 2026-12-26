@@ -37,6 +37,9 @@ export class FeedRecord {
   #read: SharedRead<SourceRead<unknown>, Verdict>;
   #accepted: AcceptedFeed | null = null;
   #failure: BeaconError | null = null;
+  #resets = 0;
+  // The read whose failure somebody heard of and answered by replacing the scope: it says nothing about the next one.
+  #forgotten: number | null = null;
   #cancelExpiry = () => {};
 
   constructor({ source, clock, timeout, getScope, hooks }: FeedRecordOptions) {
@@ -55,7 +58,17 @@ export class FeedRecord {
         accepted: (attempt, verdict, session) =>
           this.#install(attempt, verdict, session),
         failed: (attempt, error) => this.#fail(attempt, error),
-        record: hooks.record,
+        record: (type, details) => {
+          const resets = this.#resets;
+
+          hooks.record(type, details);
+
+          if (resets === this.#resets) {
+            return;
+          }
+
+          this.#forgotten = details?.attempt ?? null;
+        },
       },
       errors: {
         failed: {
@@ -104,6 +117,7 @@ export class FeedRecord {
 
     this.#accepted = null;
     this.#failure = null;
+    this.#resets += 1;
   };
 
   // Throws the error a rejected answer becomes; the held document is never touched here.
@@ -168,12 +182,18 @@ export class FeedRecord {
     this.#hooks.record(isRenewal ? "read-renewed" : "read-accepted", {
       attempt,
     });
+
+    // Whoever heard of it may have replaced the scope, and then this document is forgotten already.
+    if (this.#accepted !== held) {
+      return;
+    }
+
     this.#hooks.accepted(held);
   }
 
   // A read that ended because nobody waited or the session ended says nothing about the source.
   #fail(attempt: number, error: BeaconError) {
-    if (error.code !== "ABORTED") {
+    if (error.code !== "ABORTED" && attempt !== this.#forgotten) {
       this.#failure = error;
     }
 

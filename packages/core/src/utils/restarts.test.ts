@@ -10,6 +10,7 @@ import {
 import { createHeldMechanism } from "src/utils/commands.fixture";
 import { createUpdateMechanism } from "src/utils/createUpdateMechanism";
 import { BODY, createDriverBeacon } from "src/utils/drivers.fixture";
+import { createPolicyBeacon } from "src/utils/policy.fixture";
 import { target } from "src/utils/routes.fixture";
 import { targetRoute } from "src/utils/targetRoute";
 import { expect, test, vi } from "vitest";
@@ -193,6 +194,26 @@ test("a mechanism that replaces the scope as it opens leaves the next session op
   expect([opens, beacon.route("web").native.get() !== null]).toEqual([2, true]);
 });
 
+test("a listener of read-accepted that replaces the scope leaves nothing of the last scope in the next", async () => {
+  const { beacon, one } = createTwo();
+  const first = beacon.route("first");
+
+  beacon.diagnostics.events.subscribe((event) => {
+    if (event.type !== "read-accepted") {
+      return;
+    }
+
+    beacon.replaceScope({ ...SCOPE, partition: "user-2" });
+  });
+  one.answer({ document: target("web-build-a"), expiresAt: 60_000 });
+  beacon.start();
+  await first.check();
+  expect(first.state.get().observation).toEqual({
+    status: "unknown",
+    reason: "not-checked",
+  });
+});
+
 test("dispose ends a Beacon whose status listener starts it again whenever it stops", () => {
   const { beacon } = createBeacon();
   const refused = vi.fn();
@@ -269,4 +290,32 @@ test("a start that is taken back while the last session still ends opens nothing
 
   expect(beacon.status.get().state).toBe("stopped");
   expect(counts.opens).toBe(1);
+});
+
+test("LIFE-08 a listener of read-failed that replaces the scope leaves the failure with the last scope", async () => {
+  const { beacon, mock } = createPolicyBeacon();
+  let once = true;
+
+  beacon.diagnostics.events.subscribe((event) => {
+    if (event.type !== "read-failed" || !once) {
+      return;
+    }
+
+    once = false;
+    beacon.replaceScope({ ...SCOPE, partition: "user-2" });
+  });
+  mock.hold();
+  beacon.start();
+
+  const check = beacon.check();
+
+  await settle();
+  mock.reject(new Error("The authority is down."));
+  await check;
+
+  expect(beacon.support.get()).toMatchObject({
+    status: "unknown",
+    reason: "not-checked",
+    error: null,
+  });
 });

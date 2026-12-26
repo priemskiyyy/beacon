@@ -248,3 +248,25 @@ test("without a target it listens to the global window, reached when a session o
   stop();
   expect(page.listeners()).toEqual({ visibility: 0, pageshow: 0, online: 0 });
 });
+
+test("a page restored from the back-forward cache after less than minAway is skipped, though it was shown first", async () => {
+  const { beacon, mock, clock, reasons } = createTestBeacon();
+  const page = fakePage();
+
+  mock.answer({ document: deploy("update-1") });
+
+  const stop = checkOn(beacon, {
+    startup: false,
+    triggers: [foreground({ target: page.target, minAway: 30_000 })],
+  });
+
+  beacon.start();
+  await settle();
+  page.hide();
+  clock.advance(1_000);
+  page.show();
+  page.restore(true);
+  await settle();
+  stop();
+  expect(reasons()).toEqual([]);
+});

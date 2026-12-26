@@ -35,6 +35,17 @@ const expectPromises = async (story: Story) => {
   return callbacks;
 };
 
+// The same acts, once for each thing that each callback of theirs can do.
+const playInside = async (acts: Act[]) => {
+  const callbacks = await expectPromises({ acts, inside: null });
+
+  for (let at = 0; at < callbacks; at += 1) {
+    for (const act of ACTS) {
+      await expectPromises({ acts, inside: { at, act } });
+    }
+  }
+};
+
 test.each(BEGINNINGS)(
   "every order after $acts keeps every promise",
   PATIENCE,
@@ -50,14 +61,7 @@ test.each(BEGINNINGS)(
   PATIENCE,
   async ({ acts }) => {
     for (const order of listOrders(ACTS, DEPTH - 1)) {
-      const story = { acts: [...acts, ...order] };
-      const callbacks = await expectPromises({ ...story, inside: null });
-
-      for (let at = 0; at < callbacks; at += 1) {
-        for (const act of ACTS) {
-          await expectPromises({ ...story, inside: { at, act } });
-        }
-      }
+      await playInside([...acts, ...order]);
     }
   },
 );

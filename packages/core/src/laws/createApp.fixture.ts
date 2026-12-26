@@ -46,7 +46,7 @@ type Run = {
 
 type Call = { controller: AbortController; settled: number };
 
-const scopeOf = (account: Account): ReleaseScope => ({
+const createScope = (account: Account): ReleaseScope => ({
   application: APPLICATION,
   environment: "production",
   platform: "android",
@@ -115,7 +115,7 @@ export const createApp = (inside: Story["inside"]) => {
 
   const beacon = new Beacon({
     clock,
-    scope: scopeOf(account),
+    scope: createScope(account),
     running: {
       boot: { id: "boot-1" },
       native: () => {
@@ -379,7 +379,7 @@ export const createApp = (inside: Story["inside"]) => {
     // The scope is in force before Beacon tells anybody, so a callback inside of it asks for the next account already, and nothing that was answered before counts any more.
     account = next;
 
-    if (beacon.replaceScope(scopeOf(next)).status !== "blocked") {
+    if (beacon.replaceScope(createScope(next)).status !== "blocked") {
       return;
     }
 

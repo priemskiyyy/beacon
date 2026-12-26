@@ -35,12 +35,14 @@ export class RouteRegistry {
   #policyFeed: FeedEntry | null;
   #policyFailure: CheckFailure | null = null;
   #timers: BeaconClock;
+  #record: RouteRegistryOptions["record"];
   #session: Session | null = null;
   #cancelKept = () => {};
 
   constructor(options: RouteRegistryOptions) {
     this.#running = options.running;
     this.#timers = boundTimers(options.clock);
+    this.#record = options.record;
 
     const group = {
       clock: options.clock,
@@ -281,8 +283,9 @@ export class RouteRegistry {
         cancel();
         remove();
       };
-    } catch {
-      // A clock that refuses this timer refuses the one of each read too, and whatever changes next sees by the clock that the verdict lapsed.
+    } catch (cause) {
+      // Whatever changes next still sees by the clock that the verdict lapsed.
+      this.#record("policy-failed", { reason: "POLICY_FAILED", cause });
     }
   }
 }

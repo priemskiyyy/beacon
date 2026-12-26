@@ -2316,6 +2316,13 @@ export const mutants = [
     describes: "a kept verdict that lapsed while the Beacon was stopped",
   },
   {
+    file: "packages/core/src/utils/internal/routes/RouteRegistry.ts",
+    find: 'this.#record("policy-failed", { reason: "POLICY_FAILED", cause });',
+    replace: "",
+    project: "core",
+    describes: "a refused timer of a kept verdict that nobody hears of",
+  },
+  {
     file: `${core}/internal/journal/Journal.ts`,
     find: '        if (claim.generation !== this.#generation) {\n          this.#config.record("journal-failed", { reason: "write", cause });\n\n          return { status: "skipped" };\n        }\n\n',
     replace: "",
@@ -2424,8 +2431,8 @@ export const mutants = [
   },
   {
     file: "packages/adapters/code-push/src/utils/CodePushSession.ts",
-    find: "await this.reconcile().catch(() => {});",
-    replace: "",
+    find: "const pending = await this.#readPending().catch(() => null);",
+    replace: "const pending = null;",
     project: "code-push",
     describes: "a pending package that no check finds",
   },

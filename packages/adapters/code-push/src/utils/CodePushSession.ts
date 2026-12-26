@@ -83,6 +83,9 @@ export class CodePushSession {
     if (remote === null) {
       this.#keep(null, signal);
 
+      // One answer among the many this can be is that the device holds the update already, as after an install that ended when no session listened.
+      await this.reconcile().catch(() => {});
+
       return {
         status: "none",
         reason: "no-decision",

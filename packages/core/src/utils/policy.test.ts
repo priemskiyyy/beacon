@@ -13,6 +13,7 @@ import { DEFAULT_RUNNING_TIMEOUT } from "src/utils/constants/defaults";
 import { createReleaseSource } from "src/utils/createReleaseSource";
 import { createUpdateMechanism } from "src/utils/createUpdateMechanism";
 import { createDeferred } from "src/utils/internal/common/createDeferred";
+import { minimumBuild } from "src/utils/minimumBuild";
 import {
   answer,
   buildDocument,
@@ -888,5 +889,81 @@ test("POL-05 a policy that lapses while its evaluation fails is unknown, not the
     status: "unknown",
     reason: "expired",
     error: { code: "POLICY_FAILED" },
+  });
+});
+
+test("POL-03 the last valid verdict kept beside a failed evaluation lapses at its own expiresAt", async () => {
+  const mock = createMockSource<{ minimum: string }>({ name: "remote-config" });
+
+  const { beacon, clock } = createRoutedBeacon(
+    {},
+    {
+      running: {
+        boot: { id: "boot-1" },
+        native: () => buildNativeRelease(100),
+      },
+      policy: minimumBuild({
+        source: mock.source.select((document) => document.minimum),
+      }),
+    },
+  );
+
+  mock.answer({ document: { minimum: "112" }, expiresAt: 61_000 });
+  beacon.start();
+  await beacon.check();
+  expect(beacon.support.get().status).toBe("unsupported");
+  mock.answer({ document: { minimum: "1.1.2" }, expiresAt: 86_400_000 });
+  await beacon.check();
+  expect(beacon.support.get()).toMatchObject({
+    status: "unsupported",
+    error: { code: "INVALID_VERSION" },
+  });
+
+  const heard: string[] = [];
+
+  beacon.support.subscribe(() => {
+    heard.push(beacon.support.get().status);
+  });
+  clock.advance(3_600_000);
+  expect(beacon.support.get()).toMatchObject({
+    status: "unknown",
+    reason: "expired",
+  });
+  expect(heard).toEqual(["unknown"]);
+});
+
+test("POL-03 a verdict kept beside a failed evaluation that lapsed while the Beacon was stopped is unknown once it starts again", async () => {
+  const mock = createMockSource<{ minimum: string }>({ name: "remote-config" });
+
+  const { beacon, clock } = createRoutedBeacon(
+    {},
+    {
+      running: {
+        boot: { id: "boot-1" },
+        native: () => buildNativeRelease(100),
+      },
+      policy: minimumBuild({
+        source: mock.source.select((document) => document.minimum),
+      }),
+    },
+  );
+
+  mock.answer({ document: { minimum: "112" }, expiresAt: 61_000 });
+  beacon.start();
+  await beacon.check();
+  mock.answer({ document: { minimum: "1.1.2" }, expiresAt: 86_400_000 });
+  await beacon.check();
+
+  beacon.stop();
+
+  expect(clock.pendingTimers()).toBe(0);
+
+  clock.advance(3_600_000);
+  beacon.start();
+  await settle();
+
+  expect(beacon.support.get()).toMatchObject({
+    status: "unknown",
+    reason: "expired",
   });
 });

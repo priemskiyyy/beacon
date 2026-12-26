@@ -825,3 +825,35 @@ test("CORE-14 a provider that answers unknown or nothing is published as it said
     },
   ]);
 });
+
+test("a driver session that reads its own state as it reconciles is asked as the object it is", async () => {
+  class Session {
+    native = {};
+    reconciled = false;
+
+    async check(): Promise<ObservationDraft<RouteBody>> {
+      return { status: "none", reason: "no-decision", detail: null };
+    }
+
+    async reconcile() {
+      this.reconciled = true;
+    }
+  }
+
+  const session = new Session();
+
+  const { beacon } = createRoutedBeacon({
+    ota: createReleaseDriver({
+      name: "stateful",
+      subject: "bundle",
+      prepares: false,
+      open: () => session,
+      commands: {},
+    }),
+  });
+
+  beacon.start();
+  await settle();
+
+  expect(session.reconciled).toBe(true);
+});

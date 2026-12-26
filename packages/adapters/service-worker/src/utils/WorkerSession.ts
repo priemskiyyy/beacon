@@ -23,6 +23,9 @@ const UNSUPPORTED: ObservationDraft<WorkerBody> = {
   reason: "unsupported-environment",
 };
 
+// The worker a registration had when this page first saw it. The document runs what that worker served for as long as it lives, whatever sessions come and go over it.
+const firstSeen = new WeakMap<RegistrationLike, WorkerLike>();
+
 /**
  * Owns what one session listens to: the registration once the application has
  * one, its workers, and the container's controller. It reports the workers'
@@ -104,11 +107,19 @@ export class WorkerSession {
 
   // The first worker to be active is the baseline, whether it was there when observation began or came from the first installation.
   #noteBaseline() {
-    if (this.#baseline !== null) {
+    const registration = this.#registration;
+
+    if (this.#baseline !== null || registration === undefined) {
       return;
     }
 
-    this.#baseline = this.#registration?.active ?? null;
+    this.#baseline = firstSeen.get(registration) ?? registration.active;
+
+    if (this.#baseline === null) {
+      return;
+    }
+
+    firstSeen.set(registration, this.#baseline);
   }
 
   #refresh = () => {

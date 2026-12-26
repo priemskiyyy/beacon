@@ -5,6 +5,7 @@ import { assertScope } from "src/utils/assertScope";
 import { SCHEMA_VERSION } from "src/utils/constants/limits";
 import { fingerprint } from "src/utils/fingerprint";
 import { invalidManifest } from "src/utils/invalidManifest";
+import { rememberExpiry } from "src/utils/manifestExpiry";
 import { measureBytes } from "src/utils/measureBytes";
 import { readExpiry } from "src/utils/readExpiry";
 import { readField } from "src/utils/readField";
@@ -78,11 +79,18 @@ export const parseStandardManifest = <TDeclarations extends RouteDeclarations>({
     support: readSupport(record, routes),
   };
 
+  if (expiry.claimed !== null) {
+    rememberExpiry(document, {
+      expiresAt: expiry.claimed,
+      lifetime: bounds.lifetime,
+    });
+  }
+
   const read = {
     document,
     // The support facts carry a revision of their own, so a policy update under the same decision is a renewal, not a conflict.
     digest: fingerprint(JSON.stringify(decisions)),
-    ...expiry,
+    ...expiry.read,
   };
 
   // A manifest that numbers nothing claims no revision, and the core then has none to judge it by.

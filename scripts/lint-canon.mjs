@@ -149,10 +149,6 @@ const eslint = new ESLint({
       rules: { "no-promise-executor-return": "off" },
     },
     {
-      files: ["packages/core/src/utils/internal/routes/DriverRoutes.ts"],
-      rules: { "@typescript-eslint/unbound-method": "off" },
-    },
-    {
       // The failure is reported by who asked for the work, or says that the package was not confirmed. A preference that cannot be stored is no failure of the panel.
       files: [
         "packages/adapters/code-push/src/utils/CodePushSession.ts",

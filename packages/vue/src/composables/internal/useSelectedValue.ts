@@ -1,4 +1,5 @@
 import type { ObservableValue, SelectorOptions } from "@priemskiyyy/beacon";
+import { untracked } from "src/composables/internal/untracked";
 import { computed, onMounted, onWatcherCleanup, shallowRef, watch } from "vue";
 import type { ComputedRef, ShallowRef } from "vue";
 
@@ -31,12 +32,13 @@ export const useSelectedValue = <TValue, TSelected>(
     watch(
       resolve,
       (current) => {
-        select(selector(current.get()));
-        onWatcherCleanup(
-          current.subscribe(() => {
-            select(selector(current.get()));
-          }),
-        );
+        const follow = () => {
+          select(untracked(() => selector(current.get())));
+        };
+
+        // Followed before it is read, so a change made while the first value reaches its readers is heard.
+        onWatcherCleanup(current.subscribe(follow));
+        follow();
       },
       { immediate: true, flush: "sync" },
     );

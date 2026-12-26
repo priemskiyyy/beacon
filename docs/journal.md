@@ -246,7 +246,7 @@ A budget that is not a positive whole number, and a retention that is not a posi
 
 `attempts` counts the boots in a row that left the same target unreached, this one included once it is known to have. The same attempt is the same command on the same route at the same target. Any other outcome, or a different target, starts the count again, so a new deployment decision is never charged for an old one. Several intents of one boot are one boot.
 
-`exhausted` becomes true when `attempts` reaches the budget.
+`exhausted` becomes true when `attempts` reaches the budget. The record holds 8 transitions, so `attempts` counts no further than 8, and a budget above that is never spent.
 
 ```ts
 const { latest } = beacon.transitions.get();

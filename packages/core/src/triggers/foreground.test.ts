@@ -161,3 +161,25 @@ test("TRIG-22 a skipped return still ends the absence, so an interval waits its 
 
   expect(mock.stats().reads).toBe(1);
 });
+
+test("a return is not skipped without minAway when the clock was set back while the app was away", async () => {
+  const { beacon, mock, clock, reasons } = createTestBeacon();
+  const app = fakeAppState();
+
+  mock.answer({ document: deploy("update-1") });
+
+  const stop = checkOn(beacon, {
+    startup: false,
+    triggers: [foreground({ appState: app.appState })],
+  });
+
+  beacon.start();
+  await settle();
+  app.emit("background");
+  clock.suspend(60_000);
+  clock.setNow(clock.now() - 3_600_000);
+  app.emit("active");
+  await settle();
+  stop();
+  expect(reasons()).toEqual(["foreground"]);
+});

@@ -335,3 +335,95 @@ describe("without a client of its own it uses the global fetch", () => {
     });
   });
 });
+
+describe("a server that may refuse the validator", () => {
+  // What a browser does on another origin: `refuses` is a server that does not allow the header, whose request fails as if the network were gone.
+  const createServer = () => {
+    const state = { refuses: false, isDown: false };
+    const conditional: boolean[] = [];
+
+    const fetch: ManifestFetch = async (_url, init) => {
+      const isConditional = init.headers["if-none-match"] !== undefined;
+
+      conditional.push(isConditional);
+
+      if (state.isDown || (state.refuses && isConditional)) {
+        throw new TypeError("Failed to fetch");
+      }
+
+      if (isConditional) {
+        return fakeResponse({ status: 304 });
+      }
+
+      return fakeResponse({ text: STATIC, etag: '"b"' });
+    };
+
+    const source = standardManifestSource({
+      url: "https://cdn.example.com/releases.json",
+      routes: ROUTES,
+      fetch,
+    });
+
+    return { state, conditional, source };
+  };
+
+  // The scope is one object for as long as it is in force, as Beacon hands it over.
+  const createRead = () => {
+    const context = read();
+
+    return () => ({ ...context, signal: new AbortController().signal });
+  };
+
+  test("a manifest of another origin that exposes its ETag and allows no If-None-Match is read again without it, and the header is not tried twice", async () => {
+    const { state, conditional, source } = createServer();
+    const next = createRead();
+
+    state.refuses = true;
+    await source.read(next());
+
+    await expect(source.read(next())).resolves.toMatchObject({
+      document: { routes: { web: { kind: "target" } } },
+    });
+    await source.read(next());
+    await source.read(next());
+
+    expect(conditional).toEqual([false, true, false, false, false]);
+  });
+
+  test("a server that has answered the header once is asked once for each read, also while it is gone", async () => {
+    const { state, conditional, source } = createServer();
+    const next = createRead();
+
+    await source.read(next());
+    await source.read(next());
+    state.isDown = true;
+    await expect(source.read(next())).rejects.toThrow("Failed to fetch");
+    await expect(source.read(next())).rejects.toThrow("Failed to fetch");
+
+    expect(conditional).toEqual([false, true, true, true]);
+  });
+
+  test("a network that is gone before any validator was answered costs one more request, and not the validator", async () => {
+    const { state, conditional, source } = createServer();
+    const next = createRead();
+
+    await source.read(next());
+    state.isDown = true;
+    await expect(source.read(next())).rejects.toThrow("Failed to fetch");
+    await expect(source.read(next())).rejects.toThrow("Failed to fetch");
+    await expect(source.read(next())).rejects.toThrow("Failed to fetch");
+    state.isDown = false;
+    await source.read(next());
+    await source.read(next());
+
+    expect(conditional).toEqual([
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+    ]);
+  });
+});

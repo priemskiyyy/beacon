@@ -158,11 +158,10 @@ export class DisruptionRegistry {
     { participant, reservation }: Held,
     signal: AbortSignal,
   ): Promise<BlockReason | null> {
-    if (reservation.settle === undefined) {
+    // Nobody is asked to settle for a wait that has ended, as when a participant stopped the session while it reserved.
+    if (reservation.settle === undefined || signal.aborted) {
       return null;
     }
-
-    const { settle } = reservation;
 
     const expired = createDeferred<Settlement>();
 
@@ -181,7 +180,7 @@ export class DisruptionRegistry {
 
       // A settlement that throws at once fails like one that rejects, so the call sits inside the try.
       const settlement = await Promise.race([
-        settle({ signal }),
+        reservation.settle({ signal }),
         expired.promise,
       ]);
 

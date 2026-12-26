@@ -4,6 +4,7 @@ import {
   REDACTED,
   SECRET_KEY,
   TRUNCATED,
+  UNREADABLE,
 } from "src/utils/constants/redaction";
 import { describeClass } from "src/utils/describeClass";
 import { readData } from "src/utils/readData";
@@ -125,6 +126,6 @@ export const inspectValue = (value: unknown): unknown => {
   try {
     return inspect(value, 0);
   } catch {
-    return "[Unable to inspect this value]";
+    return UNREADABLE;
   }
 };

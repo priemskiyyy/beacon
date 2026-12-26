@@ -48,6 +48,9 @@ export const standardManifestSource = <TDeclarations extends RouteDeclarations>(
 ): ReleaseSource<StandardManifest<TDeclarations>> => {
   const { url, routes, headers = {}, name = "manifest", limits } = options;
 
+  // Whether the server lets a page send the validator back. On another origin the header needs a permission of its own (`Access-Control-Allow-Headers`), and a browser that finds none fails the request and says no more than for a network that is gone. It is unclear while neither kind of request got through, and then each read asks once, without it.
+  let condition: "untried" | "allowed" | "unclear" | "refused" = "untried";
+
   return http({
     name,
     fetch: async (context) => {
@@ -55,14 +58,51 @@ export const standardManifestSource = <TDeclarations extends RouteDeclarations>(
       // Called as a plain function: a browser's `fetch` refuses any other `this`.
       const send = options.fetch ?? readGlobalFetch();
 
-      const response = await send(url, {
-        signal,
-        cache: "no-cache",
-        headers:
-          validator === null
-            ? headers
-            : { ...headers, "if-none-match": validator },
-      });
+      const ask = (sent: Record<string, string>) =>
+        send(url, { signal, cache: "no-cache", headers: sent });
+
+      const askWhole = async () => {
+        const whole = await ask(headers);
+
+        if (condition === "unclear") {
+          condition = "untried";
+        }
+
+        return whole;
+      };
+
+      const askConditionally = async (etag: string) => {
+        try {
+          const confirmed = await ask({ ...headers, "if-none-match": etag });
+
+          condition = "allowed";
+
+          return confirmed;
+        } catch (error) {
+          const isRefusal =
+            condition === "untried" && error instanceof TypeError;
+
+          if (!isRefusal || signal.aborted) {
+            throw error;
+          }
+
+          // Asked once more without it: only a server that answers this one has refused the header.
+          condition = "unclear";
+
+          const whole = await ask(headers);
+
+          condition = "refused";
+
+          return whole;
+        }
+      };
+
+      const isWhole = condition === "refused" || condition === "unclear";
+
+      const response =
+        validator === null || isWhole
+          ? await askWhole()
+          : await askConditionally(validator);
 
       return readStandardManifest({
         response,

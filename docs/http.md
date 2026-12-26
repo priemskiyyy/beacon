@@ -59,7 +59,7 @@ A host without a global `fetch` fails the read and says to pass one.
 A manifest that a cache serves late is an offer that is no longer true, so the freshness of the file is yours to set:
 
 - Serve it as `application/json`, which a static host does for a `.json` file, and with `Cache-Control: no-cache`, which lets a cache store it and makes it ask the server before it answers, or `max-age=0, must-revalidate`. The source's own `cache: "no-cache"` asks the browser to do exactly that, and it does not reach a CDN or a proxy between you and the browser.
-- Serve an `ETag`, which most static hosts do by default. The next read sends it back, and a `304` answers without a body.
+- Serve an `ETag`, which most static hosts do by default. The next read sends it back, and a `304` answers without a body. A server on another origin has to allow the header it comes back in, with `Access-Control-Allow-Headers: If-None-Match`: a browser refuses the read otherwise, and the source then asks once more without it and stays with whole answers.
 - A service worker that precaches the manifest serves the file it stored. Keep the manifest out of the precache, or it reports the build that was current when the worker installed.
 - Put it on the origin of the app, or an origin you control. A redirect is refused.
 
@@ -330,7 +330,7 @@ Ask for the exact URL you serve: a server that rewrites it, such as by adding a 
 
 A valid manifest becomes a read with its evidence: the `revision` when the manifest numbers its decisions, a `digest` of the routes' decisions without their renewable times, and the narrowest `expiresAt`. The support facts carry a revision of their own, so a policy update under the same decision is a renewal, not a conflict.
 
-The evidence expires at the narrowest of the manifest's `expiresAt` and `now + lifetime`, where `now` is the Beacon's clock when the response was read. A copy that a service worker or a cache served late is never fresher than the authority said, and a manifest that has already expired is refused. A `fetch` cache option does not bypass a service worker or an intermediary, and this reader does not claim it does.
+The evidence expires at the narrowest of the manifest's `expiresAt` and `now + lifetime`, where `now` is the Beacon's clock when the response was read. A `304` is a response too, so it counts the lifetime again and never passes the manifest's own `expiresAt`. A copy that a service worker or a cache served late is never fresher than the authority said, and a manifest that has already expired is refused. A `fetch` cache option does not bypass a service worker or an intermediary, and this reader does not claim it does.
 
 ### Limits
 

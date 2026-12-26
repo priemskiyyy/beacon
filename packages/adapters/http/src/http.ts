@@ -3,6 +3,7 @@ import type { ReleaseScope, ReleaseSource } from "@priemskiyyy/beacon";
 import { createReleaseSource } from "@priemskiyyy/beacon/adapter";
 import type { SourceRead } from "@priemskiyyy/beacon/adapter";
 import type { HttpOptions } from "src/types/HttpOptions";
+import { renewExpiry } from "src/utils/manifestExpiry";
 import { toSourceRead } from "src/utils/toSourceRead";
 
 /**
@@ -80,9 +81,11 @@ export const http = <TDocument>({
         });
       }
 
-      // Without a new expiry the old one stays, so an answer is never fresher than the backend said. The exception is an answer that claimed none: its window is the client's, and the backend confirming it now starts the window again.
+      // Without a new expiry the old one stays, so an answer is never fresher than the backend said. The exception is a time the client's window cut, or made up where the backend claimed none: the backend confirming the answer now starts the window again, and a time the backend gave is still never passed.
       const confirmedFor =
-        held.holdsFor === null ? undefined : clock.now() + held.holdsFor;
+        held.holdsFor === null
+          ? renewExpiry(held.read.document, clock.now())
+          : clock.now() + held.holdsFor;
 
       const expiresAt = answer.expiresAt ?? confirmedFor;
 

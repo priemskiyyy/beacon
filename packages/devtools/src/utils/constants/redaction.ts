@@ -14,3 +14,6 @@ export const FIELD_TEXT = 200;
 
 /** The characters of a copied or expanded text. */
 export const BLOCK_TEXT = 12_000;
+
+/** What stands for a value that throws when it is looked at. */
+export const UNREADABLE = "[Unable to inspect this value]";

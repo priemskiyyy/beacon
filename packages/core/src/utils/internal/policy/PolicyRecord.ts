@@ -96,6 +96,15 @@ export class PolicyRecord {
     return this.#held.error;
   };
 
+  /** When the evidence of a verdict that is kept beside a failed evaluation lapses, or `null` when none is kept or it never does. The document that failed has a time of its own, which says nothing about this one. */
+  getKeptExpiry = () => {
+    if (this.#held?.status !== "failed" || this.#lastValid === null) {
+      return null;
+    }
+
+    return this.#lastValid.accepted.evidence.expiresAt;
+  };
+
   close = () => {
     this.#store.close();
   };

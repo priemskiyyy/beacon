@@ -31,6 +31,7 @@ export const checkOn = <TRoutes extends Record<string, RouteDefinition>>(
   options: CheckOnOptions,
 ) => {
   let close: (() => void) | null = null;
+  let stopped = false;
 
   // A notification says the session changed, so what served the last one is over.
   const follow = () => {
@@ -43,7 +44,16 @@ export const checkOn = <TRoutes extends Record<string, RouteDefinition>>(
       return;
     }
 
-    close = openGate(beacon, options);
+    const opened = openGate(beacon, options);
+
+    // The first check can end or replace the session, or this very trigger, while its gate still opens, and the gate of what came next stands.
+    if (stopped || beacon.status.get() !== status) {
+      opened();
+
+      return;
+    }
+
+    close = opened;
   };
 
   const unsubscribe = beacon.status.subscribe(follow);
@@ -51,6 +61,7 @@ export const checkOn = <TRoutes extends Record<string, RouteDefinition>>(
   follow();
 
   return () => {
+    stopped = true;
     unsubscribe();
     close?.();
     close = null;

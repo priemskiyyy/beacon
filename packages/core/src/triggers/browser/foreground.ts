@@ -3,6 +3,9 @@ import { getGlobalWindow } from "src/triggers/browser/utils/getGlobalWindow";
 import type { BeaconTrigger } from "src/triggers/types/BeaconTrigger";
 import { signalReturn } from "src/triggers/utils/signalReturn";
 
+/** The most milliseconds between the page being shown and the browser saying that it was restored: both come in one task. */
+const RESTORE_DELAY = 1_000;
+
 /**
  * Checks when the page comes back: its tab is shown again, or the browser
  * restores it from the back-forward cache. A return is seen from a hidden
@@ -41,6 +44,9 @@ export const foreground =
     // When the page was seen leaving, or `null` when it loaded hidden or was restored without a departure seen.
     let leftAt: number | null = null;
 
+    // When the page was last shown again, to tell its restore from the cache apart from another return.
+    let shownAt: number | null = null;
+
     trigger.setAway(away);
 
     const comeBack = () => {
@@ -68,12 +74,18 @@ export const foreground =
         return;
       }
 
+      shownAt = trigger.clock.now();
       comeBack();
     };
 
+    // A browser that restores a page shows it first and says so right after, which is one return.
+    const isJustShown = () =>
+      shownAt !== null &&
+      Math.abs(trigger.clock.now() - shownAt) < RESTORE_DELAY;
+
     // A page restored from the cache may not have seen itself hidden, and is a return all the same.
     const onPageShow = (event: { persisted: boolean }) => {
-      if (!event.persisted) {
+      if (!event.persisted || (!away && isJustShown())) {
         return;
       }
 

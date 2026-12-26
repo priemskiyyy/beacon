@@ -934,3 +934,122 @@ test("TRIG-30 a clock that cannot arm a timer costs the wait it would have made,
 
   expect(mock.stats().reads).toBe(1);
 });
+
+test("a return after the evidence lapsed in a suspended runtime checks, though no timer ran", async () => {
+  const { beacon, mock, clock, reasons } = createTestBeacon();
+  const app = fakeAppState();
+
+  mock.answer({ document: deploy("update-1"), expiresAt: 1_060_000 });
+
+  const stop = checkOn(beacon, {
+    triggers: [foreground({ appState: app.appState })],
+    whileFresh: "skip",
+  });
+
+  beacon.start();
+  await settle();
+  clock.advance(6_000);
+  app.emit("background");
+  clock.suspend(8 * 3_600_000);
+  app.emit("active");
+  await settle();
+  // Then the overdue timers run.
+  clock.advance(0);
+  await settle();
+  stop();
+  expect(reasons()).toEqual(["startup", "foreground"]);
+});
+
+test("a session replaced while its gate opens leaves no listener and no timer after the stop", async () => {
+  const { beacon, mock, clock } = createTestBeacon();
+  const channel = fakeChannel();
+
+  mock.answer({ document: deploy("update-1") });
+
+  let once = true;
+
+  beacon.diagnostics.events.subscribe((event) => {
+    if (event.type !== "check-started" || !once) {
+      return;
+    }
+
+    once = false;
+    beacon.replaceScope({ ...SCOPE, partition: "user-2" });
+  });
+
+  const stop = checkOn(beacon, {
+    triggers: [
+      invalidation({ source: channel.source }),
+      interval({ every: 60_000 }),
+    ],
+  });
+
+  beacon.start();
+  await settle();
+
+  const open = channel.listeners();
+
+  stop();
+  beacon.stop();
+  await settle();
+  expect({
+    open,
+    after: channel.listeners(),
+    timers: clock.pendingTimers(),
+  }).toEqual({ open: 1, after: 0, timers: 0 });
+});
+
+test("a session ended while its gate opens leaves no listener and no timer", async () => {
+  const { beacon, mock, clock } = createTestBeacon();
+  const channel = fakeChannel();
+
+  mock.answer({ document: deploy("update-1") });
+  beacon.diagnostics.events.subscribe((event) => {
+    if (event.type !== "check-started") {
+      return;
+    }
+
+    beacon.stop();
+  });
+  checkOn(beacon, {
+    triggers: [
+      invalidation({ source: channel.source }),
+      interval({ every: 60_000 }),
+    ],
+  });
+  beacon.start();
+  await settle();
+  expect({ after: channel.listeners(), timers: clock.pendingTimers() }).toEqual(
+    { after: 0, timers: 0 },
+  );
+});
+
+test("a trigger stopped while its gate opens leaves no listener and no timer", async () => {
+  const { beacon, mock, clock } = createTestBeacon();
+  const channel = fakeChannel();
+
+  let stop = () => {};
+
+  mock.answer({ document: deploy("update-1") });
+  beacon.diagnostics.events.subscribe((event) => {
+    if (event.type !== "check-started") {
+      return;
+    }
+
+    stop();
+  });
+  stop = checkOn(beacon, {
+    triggers: [
+      invalidation({ source: channel.source }),
+      interval({ every: 60_000 }),
+    ],
+  });
+  beacon.start();
+  await settle();
+
+  expect(channel.listeners()).toBe(0);
+
+  beacon.stop();
+
+  expect(clock.pendingTimers()).toBe(0);
+});

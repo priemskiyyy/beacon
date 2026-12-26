@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import * as mock from "src/mock";
+import { expect, test } from "vitest";
 
 test("the mock entry exports exactly its helpers", () => {
   expect(Object.keys(mock)).toEqual(["createFakeUpdates"]);

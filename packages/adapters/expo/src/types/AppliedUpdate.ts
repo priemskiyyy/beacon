@@ -1,5 +1,4 @@
 import type { CommandOutcome } from "@priemskiyyy/beacon";
-
 import type { ExpoDownloadReceipt } from "src/types/ExpoDownloadReceipt";
 import type { ExpoReloadReceipt } from "src/types/ExpoReloadReceipt";
 

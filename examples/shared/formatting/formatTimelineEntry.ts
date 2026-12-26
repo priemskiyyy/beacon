@@ -1,5 +1,4 @@
 import { match } from "ts-pattern";
-
 import { formatDiagnosticEvent } from "example-shared/formatting/formatDiagnosticEvent";
 import { formatTransitionState } from "example-shared/formatting/formatTransitionState";
 import { formatWorldEvent } from "example-shared/formatting/formatWorldEvent";

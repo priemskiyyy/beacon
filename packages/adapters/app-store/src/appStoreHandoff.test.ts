@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import { appStoreHandoff } from "src/appStoreHandoff";
-import { APP_STORE_DISTRIBUTION } from "src/utils/constants/lookup";
 import { APP_ID, fakeLinking, SCOPE } from "src/fakeStore.fixture";
+import { APP_STORE_DISTRIBUTION } from "src/utils/constants/lookup";
+import { expect, test } from "vitest";
 
 test("creating the mechanism opens nothing", () => {
   const { opened, linking } = fakeLinking();

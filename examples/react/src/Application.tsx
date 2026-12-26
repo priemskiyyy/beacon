@@ -1,8 +1,7 @@
 import { BeaconProvider, useObservable } from "@priemskiyyy/beacon-react";
+import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
 import type React from "react";
 import { useEffect } from "react";
-
-import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
 import { UpdateBanner } from "src/components/Banner/UpdateBanner";
 import { Footer } from "src/components/Footer/Footer";
 import { Header } from "src/components/Header/Header";

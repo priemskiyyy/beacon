@@ -1,6 +1,5 @@
 import type { DisruptionParticipant } from "@priemskiyyy/beacon";
 import { useEffect, useInsertionEffect, useRef } from "react";
-
 import { useProvidedBeacon } from "src/hooks/internal/useProvidedBeacon";
 
 /**

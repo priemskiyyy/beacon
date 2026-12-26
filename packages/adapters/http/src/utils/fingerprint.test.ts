@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { fingerprint } from "src/utils/fingerprint";
+import { expect, test } from "vitest";
 
 test("a fingerprint is sixteen hexadecimal digits", () => {
   expect(fingerprint("")).toMatch(/^[0-9a-f]{16}$/);

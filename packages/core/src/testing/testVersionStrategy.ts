@@ -1,6 +1,5 @@
-import { describe, expect, test } from "vitest";
-
 import type { VersionStrategyConformanceOptions } from "src/testing/types/VersionStrategyConformanceOptions";
+import { describe, expect, test } from "vitest";
 
 /**
  * Registers the contract every version strategy keeps: the same input

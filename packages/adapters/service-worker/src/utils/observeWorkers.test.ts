@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { fakeRegistration, fakeWorker } from "src/fakeWorkers.fixture";
 import { observeWorkers } from "src/utils/observeWorkers";
+import { expect, test } from "vitest";
 
 test("observeWorkers reports a state change of any worker it found", () => {
   const registration = fakeRegistration({

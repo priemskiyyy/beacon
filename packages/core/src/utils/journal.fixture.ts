@@ -1,9 +1,9 @@
 import type { MockJournalStorage } from "src/mock/types/MockJournalStorage";
 import type { StoredTransition } from "src/types/internal/StoredTransition";
 import type { TransitionIntent } from "src/types/TransitionIntent";
+import { SCOPE } from "src/utils/Beacon.fixture";
 import { createJournalKey } from "src/utils/internal/journal/createJournalKey";
 import { serializeJournal } from "src/utils/internal/journal/serializeJournal";
-import { SCOPE } from "src/utils/Beacon.fixture";
 
 export const KEY = createJournalKey(SCOPE);
 

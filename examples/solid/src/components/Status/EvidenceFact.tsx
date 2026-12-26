@@ -1,9 +1,8 @@
 import type { Observation, RouteBody } from "@priemskiyyy/beacon";
-import { Show } from "solid-js";
-import type { Component } from "solid-js";
-
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import { FRESHNESS_TONES } from "example-shared/ui/constants/tones";
+import { Show } from "solid-js";
+import type { Component } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
 import { Fact } from "src/components/Fact/Fact";
 

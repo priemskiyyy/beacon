@@ -1,5 +1,4 @@
 import type { ReleaseScope } from "@priemskiyyy/beacon";
-
 import type { BrowserWindowLike } from "src/types/BrowserWindowLike";
 
 /** The application id of the page under test, which is `scope.application` and the authority of its builds. */

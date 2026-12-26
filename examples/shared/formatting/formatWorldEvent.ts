@@ -1,5 +1,4 @@
 import { match } from "ts-pattern";
-
 import type { WorldEvent } from "example-shared/lab/types/WorldEvent";
 
 const formatSeconds = (milliseconds: number) =>

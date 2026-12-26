@@ -1,7 +1,6 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { APP_ID, entry } from "src/fakeStore.fixture";
 import { fetchLookup } from "src/utils/fetchLookup";
+import { afterEach, expect, test, vi } from "vitest";
 
 const URL_OF_LOOKUP = `https://itunes.apple.com/lookup?id=${APP_ID}&country=de`;
 
@@ -19,8 +18,7 @@ const stubFetch = ({
   body = { resultCount: 1, results: [entry()] },
   failure,
 }: Answer = {}) => {
-  const asked: Array<{ url: string; signal: AbortSignal | null | undefined }> =
-    [];
+  const asked: { url: string; signal: AbortSignal | null | undefined }[] = [];
 
   vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
     asked.push({ url, signal: init?.signal });

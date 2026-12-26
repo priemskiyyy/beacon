@@ -1,5 +1,4 @@
 import type { RouteHandle, RouteSnapshotOf } from "@priemskiyyy/beacon";
-
 import type { BeaconOf } from "./internal/BeaconOf.js";
 import type { RoutesOf } from "./internal/RoutesOf.js";
 

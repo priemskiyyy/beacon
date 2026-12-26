@@ -1,7 +1,5 @@
 import { createTestClock } from "@priemskiyyy/beacon/mock";
 import { integer } from "@priemskiyyy/beacon/versions";
-import { expect, test } from "vitest";
-
 import {
   fakeRemoteConfig,
   HOUR,
@@ -11,6 +9,7 @@ import {
 import type { FakeOptions } from "src/fakeRemoteConfig.fixture";
 import { firebaseRemoteConfig } from "src/firebaseRemoteConfig";
 import type { RemoteParameters } from "src/types/RemoteParameters";
+import { expect, test } from "vitest";
 
 const buildRead = () => ({
   scope: SCOPE,

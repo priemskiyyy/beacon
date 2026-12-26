@@ -1,5 +1,4 @@
 import { For, Match, Show, Switch } from "solid-js";
-
 import { EventRow } from "src/components/Timeline/EventRow";
 import { TimelineTypes } from "src/components/Timeline/TimelineTypes";
 import type { EventFilterControls } from "src/types/internal/EventFilterControls";

@@ -1,10 +1,9 @@
-import type { Component } from "solid-js";
-
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import { formatTimelineEntry } from "example-shared/formatting/formatTimelineEntry";
 import { TIMELINE_SOURCE_LABELS } from "example-shared/lab/constants/labels";
 import type { TimelineEntry } from "example-shared/lab/types/TimelineEntry";
 import { TIMELINE_SOURCE_TONES } from "example-shared/ui/constants/tones";
+import type { Component } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
 
 type TimelineRowProps = { entry: TimelineEntry };

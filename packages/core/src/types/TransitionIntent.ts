@@ -1,5 +1,5 @@
-import type { RunningSubject } from "src/types/RunningSubject";
 import type { ReleaseIdentity } from "src/types/ReleaseIdentity";
+import type { RunningSubject } from "src/types/RunningSubject";
 import type { TargetBinding } from "src/types/TargetBinding";
 
 /**

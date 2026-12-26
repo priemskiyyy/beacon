@@ -1,11 +1,10 @@
 import { BeaconError } from "@priemskiyyy/beacon";
 import fc from "fast-check";
-import { expect, test } from "vitest";
-
 import { SCOPE } from "src/fakeBackend.fixture";
 import { parseStandardManifest } from "src/parseStandardManifest";
 import { buildManifest, NOW, ROUTES } from "src/standardManifest.fixture";
 import type { JsonObject } from "src/standardManifest.fixture";
+import { expect, test } from "vitest";
 
 // A failing property prints its seed and path: replay it with `fc.assert(property, { seed, path })`. The seed is never fixed to make a failure go away.
 

@@ -1,5 +1,4 @@
 import type { DecisionRevision } from "@priemskiyyy/beacon";
-
 import { boundText } from "src/utils/boundText";
 
 /** A decision revision in one line, or that the authority gave none. */

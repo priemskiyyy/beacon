@@ -20,5 +20,5 @@ import type { SupportStatus } from "src/types/SupportStatus";
 export type SupportVerdict<TRoute extends string = string> = {
   status: SupportStatus;
   reasons: SupportReason[];
-  remediation: Array<Remediation<TRoute>>;
+  remediation: Remediation<TRoute>[];
 };

@@ -1,6 +1,5 @@
 import { appendFileSync, readFileSync } from "node:fs";
 import path from "node:path";
-
 import { listPackages, workspace } from "./packWorkspace.mjs";
 import { checkRelease } from "./releaseRules.mjs";
 

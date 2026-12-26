@@ -5,7 +5,6 @@ import type {
   TargetDecision,
 } from "@priemskiyyy/beacon";
 import { createTestClock } from "@priemskiyyy/beacon/mock";
-
 import type { HttpAnswer } from "src/types/HttpAnswer";
 import type { HttpFetchContext } from "src/types/HttpFetchContext";
 

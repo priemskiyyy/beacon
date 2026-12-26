@@ -1,11 +1,10 @@
-import { createApp } from "vue";
-
-import { createReleaseLab } from "example-shared/lab/createReleaseLab";
 import {
   REQUEST_LATENCY,
   TICK_INTERVAL,
 } from "example-shared/lab/constants/lab";
+import { createReleaseLab } from "example-shared/lab/createReleaseLab";
 import Application from "src/Application.vue";
+import { createApp } from "vue";
 import "src/styles.css";
 
 const root = document.getElementById("root");

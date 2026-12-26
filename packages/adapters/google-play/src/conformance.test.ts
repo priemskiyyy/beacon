@@ -1,5 +1,4 @@
 import { testReleaseDriver } from "@priemskiyyy/beacon/testing";
-
 import {
   availableInfo,
   fakeBridge,

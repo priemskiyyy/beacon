@@ -1,10 +1,9 @@
 import type { RunningApplication } from "@priemskiyyy/beacon";
 import { createMockJournalStorage, settle } from "@priemskiyyy/beacon/mock";
 import type { UpdatesLike } from "@priemskiyyy/beacon-expo";
-import { expect, test } from "vitest";
-
 import { createNativeBeacon } from "src/lab/createNativeBeacon";
 import { evaluateNativeSupport } from "src/lab/evaluateNativeSupport";
+import { expect, test } from "vitest";
 
 const EMBEDDED = "00000000-0000-4000-8000-000000000001";
 const NEXT = "3f9a7d20-51c4-4b6e-8a02-c1d4e9b7f356";

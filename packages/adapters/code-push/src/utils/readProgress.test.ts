@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { DownloadProgressLike } from "src/types/DownloadProgressLike";
 import { readProgress } from "src/utils/readProgress";
+import { expect, test } from "vitest";
 
 const progress = (
   receivedBytes: number,

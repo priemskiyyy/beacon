@@ -1,6 +1,5 @@
 import type { ReleaseScope } from "@priemskiyyy/beacon";
 import { createGate } from "@priemskiyyy/beacon/mock";
-
 import type { CodePushLike } from "src/types/CodePushLike";
 import type { DownloadProgressLike } from "src/types/DownloadProgressLike";
 import type { LocalPackageLike } from "src/types/LocalPackageLike";
@@ -47,7 +46,7 @@ export const localPackage = (
   install: async () => {},
 });
 
-const next = <TResult>(script: Array<TResult | Error>, fallback: TResult) => {
+const next = <TResult>(script: (TResult | Error)[], fallback: TResult) => {
   const answer = script.shift() ?? fallback;
 
   if (answer instanceof Error) {
@@ -65,11 +64,11 @@ export const fakeCodePush = (
   const checkArguments: number[] = [];
   const metadata: number[] = [];
   const installModes: number[] = [];
-  const restartFlags: Array<boolean | undefined> = [];
+  const restartFlags: (boolean | undefined)[] = [];
   const listeners = new Set<(progress: DownloadProgressLike) => void>();
-  const checks: Array<RemotePackageLike | null | Error> = [];
-  const downloads: Array<Error | null> = [];
-  const installs: Array<Error | null> = [];
+  const checks: (RemotePackageLike | null | Error)[] = [];
+  const downloads: (Error | null)[] = [];
+  const installs: (Error | null)[] = [];
   const restarts: RestartOutcome[] = [];
   const progress: DownloadProgressLike[] = [];
 

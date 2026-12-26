@@ -1,6 +1,5 @@
-import { expect, onTestFinished, test, vi } from "vitest";
-
 import { getWindow } from "src/utils/getWindow";
+import { expect, onTestFinished, test, vi } from "vitest";
 
 test("getWindow prefers the window it was given", () => {
   const target = { location: { reload: () => {} } };

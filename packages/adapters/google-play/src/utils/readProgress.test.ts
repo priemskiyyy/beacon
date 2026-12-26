@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import { downloading } from "src/fakeBridge.fixture";
 import type { PlayInstallEvent } from "src/types/PlayInstallEvent";
 import { readProgress } from "src/utils/readProgress";
+import { expect, test } from "vitest";
 
 test("readProgress is the fraction of the download that is done", () => {
   expect(readProgress(downloading(1_024, 4_096))).toBe(0.25);

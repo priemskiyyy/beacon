@@ -1,6 +1,5 @@
 import type { RunningFact } from "@priemskiyyy/beacon";
 import { match } from "ts-pattern";
-
 import { formatRelease } from "example-shared/formatting/formatRelease";
 
 export const formatRunningFact = (fact: RunningFact) =>

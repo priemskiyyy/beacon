@@ -1,13 +1,12 @@
-import { expect, test } from "vitest";
-
 import { createTestClock } from "src/mock/createTestClock";
+import { settle } from "src/mock/settle";
 import type { ReadOptions } from "src/types/internal/ReadOptions";
 import type { SharedReadHooks } from "src/types/internal/SharedReadHooks";
-import type { BeaconError } from "src/utils/BeaconError";
-import { settle } from "src/mock/settle";
 import { createBrokenClock } from "src/utils/Beacon.fixture";
+import type { BeaconError } from "src/utils/BeaconError";
 import { createSession } from "src/utils/internal/feeds/FeedRecord.fixture";
 import { SharedRead } from "src/utils/internal/reads/SharedRead";
+import { expect, test } from "vitest";
 
 type HeldRead = {
   signal: AbortSignal;

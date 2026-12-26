@@ -1,7 +1,6 @@
-import { expect, onTestFinished, test, vi } from "vitest";
-
 import { fakeWindow } from "src/fakeWindow.fixture";
 import { getWindow } from "src/utils/getWindow";
+import { expect, onTestFinished, test, vi } from "vitest";
 
 test("getWindow is the global window", () => {
   const target = fakeWindow();

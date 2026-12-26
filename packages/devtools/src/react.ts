@@ -1,16 +1,15 @@
-import {
-  BeaconDevtools as Devtools,
-  BeaconDevtoolsPanel as DevtoolsPanel,
-} from "@priemskiyyy/beacon-devtools";
 import { useBeacon } from "@priemskiyyy/beacon-react";
 import { createElement, useCallback, useEffect, useState } from "react";
-
 import type { BeaconDevtoolsPanelOptions } from "src/types/BeaconDevtoolsPanelOptions";
 import type { BeaconDevtoolsPanelProps } from "src/types/BeaconDevtoolsPanelProps";
 import type { BeaconDevtoolsProps } from "src/types/BeaconDevtoolsProps";
 import type { BeaconDevtoolsTheme } from "src/types/BeaconDevtoolsTheme";
 import { DEFAULT_MAX_EVENTS } from "src/utils/constants/defaults";
 import { getPluginPanel } from "src/utils/internal/getPluginPanel";
+import {
+  BeaconDevtools as Devtools,
+  BeaconDevtoolsPanel as DevtoolsPanel,
+} from "@priemskiyyy/beacon-devtools";
 
 export type { BeaconDevtoolsPanelProps } from "src/types/BeaconDevtoolsPanelProps";
 export type { BeaconDevtoolsProps } from "src/types/BeaconDevtoolsProps";

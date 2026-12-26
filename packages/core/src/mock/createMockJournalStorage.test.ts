@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
 import { settle } from "src/mock/settle";
+import { expect, test } from "vitest";
 
 const KEY = "beacon/v1/com.example.notes/production/web/public-web";
 

@@ -6,12 +6,11 @@ import {
   createTestClock,
   settle,
 } from "@priemskiyyy/beacon/mock";
-import { expect, test } from "vitest";
-
 import { browserReload } from "src/browserReload";
 import { APPLICATION, fakeWindow, SCOPE } from "src/fakeWindow.fixture";
 import { webBuild } from "src/webBuild";
 import { webRelease } from "src/webRelease";
+import { expect, test } from "vitest";
 
 test("a web release names the build the way the running reader does, in the application's authority and the web artifact word", () => {
   expect(webRelease({ authority: APPLICATION, id: "a91b44e" })).toEqual({

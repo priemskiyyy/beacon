@@ -1,5 +1,4 @@
 import type { Evidence } from "@priemskiyyy/beacon";
-
 import { Field } from "src/components/shared/Field";
 import { Fields } from "src/components/shared/Fields";
 import { formatDateTime } from "src/formatting/formatDateTime";

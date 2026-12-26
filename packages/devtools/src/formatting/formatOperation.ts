@@ -1,7 +1,6 @@
 import type { OperationState } from "@priemskiyyy/beacon";
-
-import { boundText } from "src/utils/boundText";
 import { assertUnreachable } from "src/utils/assertUnreachable";
+import { boundText } from "src/utils/boundText";
 
 /** The command a route is carrying out, or that it is idle. */
 export const formatOperation = (operation: OperationState) => {

@@ -1,7 +1,6 @@
 import type { BeaconStatus } from "@priemskiyyy/beacon";
 import { Show, createMemo, createSignal } from "solid-js";
 import type { JSX } from "solid-js";
-
 import { Overview } from "src/components/Overview/Overview";
 import { PanelHeader } from "src/components/Panel/PanelHeader";
 import { RouteDetail } from "src/components/Routes/RouteDetail";

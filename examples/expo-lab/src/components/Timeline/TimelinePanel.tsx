@@ -1,7 +1,6 @@
+import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
 import type React from "react";
 import { View } from "react-native";
-
-import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
 import { Button } from "src/components/Button/Button";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { Panel } from "src/components/Panel/Panel";

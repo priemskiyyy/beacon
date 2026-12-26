@@ -1,5 +1,4 @@
 import type { BlockReason } from "@priemskiyyy/beacon";
-
 import { BLOCK_LABELS } from "example-shared/lab/constants/labels";
 
 export const formatBlockReason = ({ code, participant }: BlockReason) => {

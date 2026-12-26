@@ -1,15 +1,14 @@
 import type { CommandOutcome } from "@priemskiyyy/beacon";
 import { useBeacon, useRoute, useSupport } from "@priemskiyyy/beacon-solid";
 import clsx from "clsx";
-import { createMemo, createSignal, Show } from "solid-js";
-import type { Component } from "solid-js";
-
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import { formatOutcome } from "example-shared/formatting/formatOutcome";
 import { describeBanner } from "example-shared/lab/utils/describeBanner";
 import { OUTCOME_TONES } from "example-shared/ui/constants/tones";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import type { Tone } from "example-shared/ui/types/Tone";
+import type { Component } from "solid-js";
+import { createMemo, createSignal, Show } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
 import { Icon } from "src/components/Icon/Icon";
 import { Panel } from "src/components/Panel/Panel";

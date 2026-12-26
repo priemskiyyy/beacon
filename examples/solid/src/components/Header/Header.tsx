@@ -1,9 +1,8 @@
 import { useObservable, useBeaconStatus } from "@priemskiyyy/beacon-solid";
-import type { Component } from "solid-js";
-
 import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
 import { SESSION_TONES } from "example-shared/ui/constants/tones";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type { Component } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
 import { Icon } from "src/components/Icon/Icon";
 import { IconTile } from "src/components/IconTile/IconTile";

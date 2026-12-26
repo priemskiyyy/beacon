@@ -54,7 +54,7 @@ export const createFakeDriver = (
   };
 
   const counts = { opens: 0, disposals: 0 };
-  const emitters: Array<DriverEmitter<RouteBody, RouteBody>> = [];
+  const emitters: DriverEmitter<RouteBody, RouteBody>[] = [];
   const downloads: HeldDownload[] = [];
   const native: FakeNative = { label: "fake provider" };
 

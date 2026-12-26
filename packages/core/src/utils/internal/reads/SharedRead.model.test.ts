@@ -1,10 +1,9 @@
 import fc from "fast-check";
-import { expect, test } from "vitest";
-
 import { createTestClock } from "src/mock/createTestClock";
 import type { ReadOptions } from "src/types/internal/ReadOptions";
 import { createSession } from "src/utils/internal/feeds/FeedRecord.fixture";
 import { SharedRead } from "src/utils/internal/reads/SharedRead";
+import { expect, test } from "vitest";
 
 type Step =
   | { kind: "read"; mode: ReadOptions["mode"]; withSignal: boolean }
@@ -46,7 +45,7 @@ test("HTTP-05 callers that join, leave, wait after the read and outlive their se
       const held: HeldRead[] = [];
       const told: number[] = [];
       const controllers: AbortController[] = [];
-      const pending: Array<Promise<unknown>> = [];
+      const pending: Promise<unknown>[] = [];
       const flight = { active: 0, most: 0, started: 0, ended: 0 };
       let session = createSession();
 

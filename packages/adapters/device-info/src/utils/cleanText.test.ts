@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { cleanText } from "src/utils/cleanText";
+import { expect, test } from "vitest";
 
 test("text is trimmed, and nothing else about it is changed", () => {
   expect(cleanText(" 2.4.0 ")).toBe("2.4.0");

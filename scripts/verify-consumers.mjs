@@ -2,7 +2,13 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-
+import { AUTHORING_PACKAGES, authoringFiles } from "./consumers/authoring.mjs";
+import {
+  EXPO_PACKAGES,
+  expoFiles,
+  expoMetroEnvironment,
+} from "./consumers/expo.mjs";
+import { FRAMEWORK_PACKAGES, frameworkFiles } from "./consumers/frameworks.mjs";
 import {
   compile,
   consumersRoot,
@@ -16,13 +22,6 @@ import {
   writeFiles,
   writeJson,
 } from "./consumers/harness.mjs";
-import {
-  EXPO_PACKAGES,
-  expoFiles,
-  expoMetroEnvironment,
-} from "./consumers/expo.mjs";
-import { AUTHORING_PACKAGES, authoringFiles } from "./consumers/authoring.mjs";
-import { FRAMEWORK_PACKAGES, frameworkFiles } from "./consumers/frameworks.mjs";
 import { JEST_PACKAGES, jestFiles } from "./consumers/jest.mjs";
 import {
   NATIVE_PACKAGES,
@@ -269,7 +268,7 @@ const authoringConsumer = async ({ name, vitest }) => {
       packages: AUTHORING_PACKAGES,
       tarballs,
       dependencies: {
-        vitest: vitest,
+        vitest,
         typescript: pin("typescript"),
       },
     }),

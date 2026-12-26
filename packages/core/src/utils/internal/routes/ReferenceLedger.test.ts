@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { ReferenceLedger } from "src/utils/internal/routes/ReferenceLedger";
+import { expect, test } from "vitest";
 
 test("BIND-03 a minted reference is owned, and a copy or a forgery is not", () => {
   const ledger = new ReferenceLedger();

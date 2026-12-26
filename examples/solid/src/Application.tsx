@@ -1,8 +1,7 @@
 import { BeaconProvider, useObservable } from "@priemskiyyy/beacon-solid";
+import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
 import { Show } from "solid-js";
 import type { Component } from "solid-js";
-
-import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
 import { Document } from "src/components/Document/Document";
 
 type ApplicationProps = { lab: ReleaseLab };

@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import type { BeaconErrorCode } from "src/types/BeaconErrorCode";
 import { BeaconError } from "src/utils/BeaconError";
 import { toBeaconError } from "src/utils/internal/errors/toBeaconError";
+import { expect, test } from "vitest";
 
 const FALLBACK: { code: BeaconErrorCode; message: string } = {
   code: "SOURCE_FAILED",

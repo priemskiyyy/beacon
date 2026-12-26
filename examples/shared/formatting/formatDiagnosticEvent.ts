@@ -1,5 +1,4 @@
 import type { BeaconDiagnosticEvent } from "@priemskiyyy/beacon";
-
 import { DIAGNOSTIC_LABELS } from "example-shared/lab/constants/labels";
 
 /** One diagnostic event: what happened, and the names and numbers Beacon attached to it. */

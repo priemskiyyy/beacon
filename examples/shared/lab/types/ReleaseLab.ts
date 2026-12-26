@@ -1,5 +1,4 @@
 import type { ObservableValue } from "@priemskiyyy/beacon";
-
 import type { LabBoot } from "example-shared/lab/types/LabBoot";
 import type { LabControls } from "example-shared/lab/types/LabControls";
 import type { LabDraft } from "example-shared/lab/types/LabDraft";

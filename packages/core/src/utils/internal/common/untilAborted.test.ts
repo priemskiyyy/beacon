@@ -1,9 +1,7 @@
-import { expect, test, vi } from "vitest";
-
 import { settle } from "src/mock/settle";
-
 import { createDeferred } from "src/utils/internal/common/createDeferred";
 import { untilAborted } from "src/utils/internal/common/untilAborted";
+import { expect, test, vi } from "vitest";
 
 test("untilAborted answers the value when the work settles first", async () => {
   const work = createDeferred<number>();

@@ -1,5 +1,4 @@
 import type { ReleaseIdentity } from "@priemskiyyy/beacon";
-
 import {
   EMBEDDED_BUNDLE,
   PACKAGE_HASH_MISSING,

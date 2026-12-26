@@ -1,5 +1,5 @@
-import type { CheckFailure } from "src/types/internal/CheckFailure";
 import type { AcceptedFeed } from "src/types/internal/AcceptedFeed";
+import type { CheckFailure } from "src/types/internal/CheckFailure";
 import type { FeedConsumer } from "src/types/internal/FeedConsumer";
 import type { FeedEntry } from "src/types/internal/FeedEntry";
 import type { RouteGroupOptions } from "src/types/internal/RouteGroupOptions";

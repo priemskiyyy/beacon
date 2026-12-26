@@ -1,5 +1,4 @@
 import { BeaconError } from "@priemskiyyy/beacon";
-
 import type { RemoteConfigLike } from "src/types/RemoteConfigLike";
 import type { RemoteConfigModuleLike } from "src/types/RemoteConfigModuleLike";
 import type { RemoteParameters } from "src/types/RemoteParameters";

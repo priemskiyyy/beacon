@@ -3,11 +3,10 @@ import type {
   ReleaseScope,
   RunningRelease,
 } from "@priemskiyyy/beacon";
-
 import type { CleanFacts } from "src/types/internal/CleanFacts";
 import type { NativeFacts } from "src/types/internal/NativeFacts";
-import type { NativePlatform } from "src/types/NativePlatform";
 import type { NativeReaderOptions } from "src/types/internal/NativeReaderOptions";
+import type { NativePlatform } from "src/types/NativePlatform";
 import { cleanText } from "src/utils/cleanText";
 import { BUILD_DOMAINS } from "src/utils/constants/authority";
 import {

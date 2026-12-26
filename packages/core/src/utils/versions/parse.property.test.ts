@@ -1,9 +1,8 @@
 import fc from "fast-check";
-import { expect, test } from "vitest";
-
 import { BeaconError } from "src/utils/BeaconError";
 import { integer } from "src/utils/versions/integer";
 import { semver } from "src/utils/versions/semver";
+import { expect, test } from "vitest";
 
 // A failing property prints its seed and path: replay it with `fc.assert(property, { seed, path })`. The seed is never fixed to make a failure go away.
 

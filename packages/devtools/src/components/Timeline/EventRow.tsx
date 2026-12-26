@@ -1,5 +1,4 @@
 import { createSignal, Show } from "solid-js";
-
 import { CopyButton } from "src/components/shared/CopyButton";
 import { formatCell } from "src/formatting/formatCell";
 import { formatEventText } from "src/formatting/formatEventText";

@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import { fakeRegistration, fakeWorker } from "src/fakeWorkers.fixture";
 import { getWorkerId } from "src/utils/getWorkerId";
 import { readWorkers } from "src/utils/readWorkers";
+import { expect, test } from "vitest";
 
 test("without a registration there is nothing to update", () => {
   expect(readWorkers(undefined, null)).toEqual({

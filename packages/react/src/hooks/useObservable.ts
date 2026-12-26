@@ -1,6 +1,5 @@
 import type { ObservableValue, SelectorOptions } from "@priemskiyyy/beacon";
 import { useMemo, useSyncExternalStore } from "react";
-
 import { createSelectionCache } from "src/utils/createSelectionCache";
 import { selectValue } from "src/utils/selectValue";
 

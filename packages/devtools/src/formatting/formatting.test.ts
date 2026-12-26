@@ -1,6 +1,4 @@
 import type { ReleaseIdentity } from "@priemskiyyy/beacon";
-import { expect, test } from "vitest";
-
 import { formatCell } from "src/formatting/formatCell";
 import { formatCheck } from "src/formatting/formatCheck";
 import { formatDateTime } from "src/formatting/formatDateTime";
@@ -20,6 +18,7 @@ import { formatRevision } from "src/formatting/formatRevision";
 import { formatStatus } from "src/formatting/formatStatus";
 import { formatValueText } from "src/formatting/formatValueText";
 import type { RecordedEvent } from "src/types/internal/RecordedEvent";
+import { expect, test } from "vitest";
 
 const known: ReleaseIdentity = {
   status: "known",

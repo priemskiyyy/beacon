@@ -1,10 +1,9 @@
-import { expect, test } from "vitest";
-
 import type { RouteBody } from "src/types/RouteBody";
 import {
   BODY,
   createReferenceBeacon,
 } from "src/utils/internal/commands/resolveCommand.fixture";
+import { expect, test } from "vitest";
 
 const NEXT: RouteBody = {
   release: {

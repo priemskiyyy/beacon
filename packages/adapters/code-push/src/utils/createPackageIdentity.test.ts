@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { HASH_A } from "src/fakeCodePush.fixture";
 import { createPackageIdentity } from "src/utils/createPackageIdentity";
+import { expect, test } from "vitest";
 
 test("a package is named by the hash of its release, as CodePush wrote it", () => {
   expect(createPackageIdentity(HASH_A)).toEqual({

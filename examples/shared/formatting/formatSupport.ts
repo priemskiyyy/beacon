@@ -1,5 +1,4 @@
 import type { SupportState } from "@priemskiyyy/beacon";
-
 import { SUPPORT_UNKNOWN_LABELS } from "example-shared/lab/constants/labels";
 
 /** What the policy says, and why: its own reason codes, or the reason Beacon could not ask it. */

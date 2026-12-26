@@ -1,5 +1,4 @@
 import type { RouteHandle } from "@priemskiyyy/beacon";
-
 import type { AppliedUpdate } from "src/types/AppliedUpdate";
 import type { ExpoRoute } from "src/types/ExpoRoute";
 import { reloadPrepared } from "src/utils/reloadPrepared";

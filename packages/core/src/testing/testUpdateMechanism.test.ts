@@ -1,8 +1,7 @@
-import { describe, expect, test, vi } from "vitest";
-
 import { listFailed, runCollected } from "src/testing/collectChecks.fixture";
 import { testUpdateMechanism } from "src/testing/testUpdateMechanism";
 import { createUpdateMechanism } from "src/utils/createUpdateMechanism";
+import { describe, expect, test, vi } from "vitest";
 
 vi.mock("vitest", async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();

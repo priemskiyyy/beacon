@@ -1,6 +1,5 @@
 import type { CommandOutcome } from "@priemskiyyy/beacon";
 import { match } from "ts-pattern";
-
 import { formatBlockReason } from "example-shared/formatting/formatBlockReason";
 import { STALE_LABELS } from "example-shared/lab/constants/labels";
 

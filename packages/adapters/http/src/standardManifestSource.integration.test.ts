@@ -1,14 +1,13 @@
 import { Beacon, targetRoute } from "@priemskiyyy/beacon";
-import { createUpdateMechanism } from "@priemskiyyy/beacon/adapter";
 import type { RunningRelease } from "@priemskiyyy/beacon";
+import { createUpdateMechanism } from "@priemskiyyy/beacon/adapter";
 import { createTestClock } from "@priemskiyyy/beacon/mock";
-import { expect, test } from "vitest";
-
 import { SCOPE } from "src/fakeBackend.fixture";
 import { STATIC_MANIFEST } from "src/fakeStaticServer.fixture";
 import { fakeResponse } from "src/standardManifest.fixture";
 import { standardManifestSource } from "src/standardManifestSource";
 import type { ManifestFetch } from "src/types/ManifestFetch";
+import { expect, test } from "vitest";
 
 const DAY = 86_400_000;
 

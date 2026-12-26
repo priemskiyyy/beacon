@@ -1,7 +1,6 @@
+import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 import type React from "react";
 import type { ReactNode } from "react";
-
-import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
 
 type ControlButtonProps = {
   onPress: () => void;

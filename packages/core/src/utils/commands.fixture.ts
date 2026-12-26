@@ -1,16 +1,16 @@
 import { createMockSource } from "src/mock/createMockSource";
+import { settle } from "src/mock/settle";
 import type { BeaconClock } from "src/types/BeaconClock";
 import type { BeaconOptions } from "src/types/BeaconOptions";
 import type { DisruptionParticipant } from "src/types/DisruptionParticipant";
 import type { JournalOptions } from "src/types/JournalOptions";
 import type { ProviderResult } from "src/types/ProviderResult";
+import type { ReserveResult } from "src/types/ReserveResult";
 import type { RunningRelease } from "src/types/RunningRelease";
 import type { RunningSubject } from "src/types/RunningSubject";
-import type { ReserveResult } from "src/types/ReserveResult";
 import type { Settlement } from "src/types/Settlement";
 import { buildWebRelease, createRoutedBeacon } from "src/utils/Beacon.fixture";
 import { createUpdateMechanism } from "src/utils/createUpdateMechanism";
-import { settle } from "src/mock/settle";
 import { target } from "src/utils/routes.fixture";
 import type {
   Manifest,

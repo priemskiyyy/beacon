@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import { availableInfo } from "src/fakeBridge.fixture";
 import type { PlayUpdateInfo } from "src/types/PlayUpdateInfo";
 import { readUpdateInfo } from "src/utils/readUpdateInfo";
+import { expect, test } from "vitest";
 
 const APPLICATION = "com.example.notes";
 

@@ -2,19 +2,18 @@ import { BeaconError } from "@priemskiyyy/beacon";
 import type { BeaconStatus } from "@priemskiyyy/beacon";
 import { settle } from "@priemskiyyy/beacon/mock";
 import { createEffect, createRoot, createSignal } from "solid-js";
-import { expect, test, vi } from "vitest";
-
 import { countListeners, createWebBeacon, target } from "src/beacon.fixture";
 import type { WebBeacon } from "src/beacon.fixture";
 import { countBeacon } from "src/counted.fixture";
 import { mountWithProvider } from "src/mount.fixture";
 import { useBeacon } from "src/primitives/useBeacon";
+import { useBeaconStatus } from "src/primitives/useBeaconStatus";
 import { useObservable } from "src/primitives/useObservable";
 import { useRoute } from "src/primitives/useRoute";
 import { useRunning } from "src/primitives/useRunning";
-import { useBeaconStatus } from "src/primitives/useBeaconStatus";
 import { useSupport } from "src/primitives/useSupport";
 import { useTransitions } from "src/primitives/useTransitions";
+import { expect, test, vi } from "vitest";
 
 const answer = (context: ReturnType<typeof createWebBeacon>, build: string) => {
   context.mock.resolve({

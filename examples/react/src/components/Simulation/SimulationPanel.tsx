@@ -1,10 +1,9 @@
 import { Flask } from "@phosphor-icons/react";
 import { useObservable } from "@priemskiyyy/beacon-react";
-import type React from "react";
-
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import { formatDraft } from "example-shared/formatting/formatDraft";
 import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { Fact } from "src/components/Fact/Fact";
 import { Panel } from "src/components/Panel/Panel";

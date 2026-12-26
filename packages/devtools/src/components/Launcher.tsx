@@ -1,5 +1,4 @@
 import type { BeaconStatus } from "@priemskiyyy/beacon";
-
 import { BeaconIcon } from "src/components/BeaconIcon";
 import { useAutoFocus } from "src/hooks/useAutoFocus";
 

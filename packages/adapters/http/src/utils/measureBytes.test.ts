@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { measureBytes } from "src/utils/measureBytes";
+import { expect, test } from "vitest";
 
 test.each([
   ["", 0],

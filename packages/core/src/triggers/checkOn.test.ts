@@ -1,9 +1,5 @@
-import { Beacon } from "src/utils/Beacon";
 import { createTestClock } from "src/mock/createTestClock";
 import { settle } from "src/mock/settle";
-import { afterEach, expect, test, vi } from "vitest";
-
-import { MAX_TIMER_DELAY } from "src/utils/constants/timers";
 import { checkOn } from "src/triggers/checkOn";
 import {
   countRouteSubscriptions,
@@ -21,6 +17,9 @@ import { interval } from "src/triggers/interval";
 import { invalidation } from "src/triggers/invalidation";
 import { reconnect } from "src/triggers/reconnect";
 import type { BeaconTrigger } from "src/triggers/types/BeaconTrigger";
+import { Beacon } from "src/utils/Beacon";
+import { MAX_TIMER_DELAY } from "src/utils/constants/timers";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();

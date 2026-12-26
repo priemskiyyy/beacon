@@ -3,7 +3,6 @@ import type {
   NoneDecision,
   TargetDecision,
 } from "@priemskiyyy/beacon";
-
 import type { ManifestMetadata } from "src/types/ManifestMetadata";
 import type { OrderKind } from "src/types/OrderKind";
 import type { OrderValues } from "src/types/OrderValues";

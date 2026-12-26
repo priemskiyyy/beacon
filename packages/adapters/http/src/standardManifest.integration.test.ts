@@ -4,21 +4,20 @@ import {
   supportPolicy,
   targetRoute,
 } from "@priemskiyyy/beacon";
-import { createUpdateMechanism } from "@priemskiyyy/beacon/adapter";
 import type { RunningRelease } from "@priemskiyyy/beacon";
+import { createUpdateMechanism } from "@priemskiyyy/beacon/adapter";
 import { createTestClock } from "@priemskiyyy/beacon/mock";
 import { semver } from "@priemskiyyy/beacon/versions";
-import { expect, test } from "vitest";
-
 import { SCOPE } from "src/fakeBackend.fixture";
 import { http } from "src/http";
+import { readStandardManifest } from "src/readStandardManifest";
 import {
   fakeResponse,
   manifestWith,
   NOW,
   ROUTES,
 } from "src/standardManifest.fixture";
-import { readStandardManifest } from "src/readStandardManifest";
+import { expect, test } from "vitest";
 
 const inert = createUpdateMechanism({
   name: "inert",

@@ -38,7 +38,7 @@ export const isSameData = (left: unknown, right: unknown): boolean => {
     return false;
   }
 
-  const leftEntries: Array<[string, unknown]> = Object.entries(left);
+  const leftEntries: [string, unknown][] = Object.entries(left);
   const rightEntries = new Map<string, unknown>(Object.entries(right));
 
   if (leftEntries.length !== rightEntries.size) {

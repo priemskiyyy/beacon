@@ -1,7 +1,6 @@
-import { createReleaseSource } from "@priemskiyyy/beacon/adapter";
 import type { BeaconClock } from "@priemskiyyy/beacon";
+import { createReleaseSource } from "@priemskiyyy/beacon/adapter";
 import { createMockSource } from "@priemskiyyy/beacon/mock";
-
 import {
   MANIFEST_FAILURE,
   MANIFEST_NAME,

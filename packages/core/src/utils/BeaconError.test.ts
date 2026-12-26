@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { BeaconError } from "src/utils/BeaconError";
+import { expect, test } from "vitest";
 
 test("a beacon error keeps its code, message and cause", () => {
   const cause = new Error("The provider threw.");

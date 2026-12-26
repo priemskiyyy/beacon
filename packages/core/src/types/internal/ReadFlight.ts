@@ -10,5 +10,5 @@ export type ReadFlight = {
   /** Set when nobody waits anymore or the read ended, so a late answer is ignored. */
   finished: boolean;
   /** What ends with the read: its deadline, and its place among the cleanups of its session. */
-  stops: Array<() => void>;
+  stops: (() => void)[];
 };

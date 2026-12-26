@@ -4,10 +4,6 @@ import {
   supportPolicy,
   targetRoute,
 } from "@priemskiyyy/beacon";
-import {
-  createReleaseDriver,
-  createUpdateMechanism,
-} from "@priemskiyyy/beacon/adapter";
 import type {
   CandidateDecision,
   NoneDecision,
@@ -19,6 +15,10 @@ import type {
   SupportVerdict,
   TargetDecision,
 } from "@priemskiyyy/beacon";
+import {
+  createReleaseDriver,
+  createUpdateMechanism,
+} from "@priemskiyyy/beacon/adapter";
 import type { ProviderResult } from "@priemskiyyy/beacon/adapter";
 import {
   createMockJournalStorage,
@@ -212,9 +212,9 @@ export const createLabBeacon = ({
     }),
   });
 
-  const emitters: Array<{
+  const emitters: {
     prepared: (draft: { status: "ready"; value: RouteBody }) => void;
-  }> = [];
+  }[] = [];
 
   const otaNative: OtaNative = {
     label: "fake provider",

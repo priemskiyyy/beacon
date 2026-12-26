@@ -6,11 +6,10 @@ import {
   createTestClock,
   settle,
 } from "@priemskiyyy/beacon/mock";
-import { expect, test } from "vitest";
-
 import { browserReload } from "src/browserReload";
 import { APPLICATION, fakeWindow, SCOPE } from "src/fakeWindow.fixture";
 import { webBuild } from "src/webBuild";
+import { expect, test } from "vitest";
 
 test("an id the bundler injected is the running build, under the application's authority and the word the standard manifest uses", async () => {
   expect(

@@ -1,6 +1,5 @@
 import type { DisruptionParticipant } from "@priemskiyyy/beacon";
 import { createEffect, onCleanup } from "solid-js";
-
 import { useProvidedBeacon } from "src/primitives/internal/useProvidedBeacon";
 
 /**

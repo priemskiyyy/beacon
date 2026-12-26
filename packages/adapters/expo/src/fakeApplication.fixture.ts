@@ -1,5 +1,4 @@
 import type { ReleaseScope } from "@priemskiyyy/beacon";
-
 import type { ApplicationLike } from "src/types/ApplicationLike";
 
 /** The application id of the binary under test, which is also `scope.application` and the authority of what the Play adapter offers. */

@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createGate } from "src/mock/createGate";
 import { settle } from "src/mock/settle";
+import { expect, test } from "vitest";
 
 const watch = (gate: ReturnType<typeof createGate>) => {
   const passed = { count: 0 };

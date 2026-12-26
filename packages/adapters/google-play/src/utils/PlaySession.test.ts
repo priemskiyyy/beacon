@@ -1,8 +1,7 @@
 import { BeaconError } from "@priemskiyyy/beacon";
-import { expect, test } from "vitest";
-
 import { fakeBridge } from "src/fakeBridge.fixture";
 import { PlaySession } from "src/utils/PlaySession";
+import { expect, test } from "vitest";
 
 const open = () => {
   const { bridge } = fakeBridge();

@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import type { NoneDecision } from "src/types/NoneDecision";
 import type { ReleaseIdentity } from "src/types/ReleaseIdentity";
 import type { TargetDecision } from "src/types/TargetDecision";
@@ -9,6 +7,7 @@ import {
   buildRunning,
 } from "src/utils/internal/selection/selection.fixture";
 import { selectTarget } from "src/utils/internal/selection/selectTarget";
+import { expect, test } from "vitest";
 
 const target = (value: string): TargetDecision => ({
   kind: "target",

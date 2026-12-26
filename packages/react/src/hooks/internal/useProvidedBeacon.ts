@@ -1,6 +1,5 @@
 import { BeaconError } from "@priemskiyyy/beacon";
 import { useContext } from "react";
-
 import { BeaconContext } from "src/context/BeaconContext";
 import type { RegisteredBeacon } from "src/types/Register";
 

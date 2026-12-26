@@ -1,5 +1,4 @@
 import type { KeyValueStoreLike } from "@priemskiyyy/beacon";
-
 import type { BrowserStorageArea } from "src/types/BrowserStorageArea";
 import type { BrowserStorageWindowLike } from "src/types/BrowserStorageWindowLike";
 

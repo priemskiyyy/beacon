@@ -10,11 +10,11 @@ import type { SupportVerdict } from "src/types/SupportVerdict";
 import type { TargetDecision } from "src/types/TargetDecision";
 import { buildWebRelease, createRoutedBeacon } from "src/utils/Beacon.fixture";
 import { createUpdateMechanism } from "src/utils/createUpdateMechanism";
-import { integer } from "src/utils/versions/integer";
 import { newerRoute } from "src/utils/newerRoute";
-import { supportPolicy } from "src/utils/supportPolicy";
 import { target } from "src/utils/routes.fixture";
+import { supportPolicy } from "src/utils/supportPolicy";
 import { targetRoute } from "src/utils/targetRoute";
+import { integer } from "src/utils/versions/integer";
 
 export type Support = { minimumBuild: number; deprecatedBelow: number };
 

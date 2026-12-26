@@ -1,6 +1,6 @@
-import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { svelte } from "@sveltejs/vite-plugin-svelte";
 import solid from "vite-plugin-solid";
 import { configDefaults, defineConfig } from "vitest/config";
 import type { TestProjectConfiguration } from "vitest/config";
@@ -78,7 +78,7 @@ const project = (directory: string, folder: string) => {
 // The shipped packages that also run under the JavaScript environment of a
 // React Native app (test/hermes/setup.ts removes what Hermes lacks), each as a
 // project named `<folder>-hermes`. Adding a package here is all it takes.
-const HERMES: Array<[string, string]> = [
+const HERMES: [string, string][] = [
   ["packages", "core"],
   ["packages/adapters", "http"],
   ["packages/adapters", "expo"],

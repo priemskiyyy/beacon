@@ -1,7 +1,6 @@
 import type { ReleaseScope } from "@priemskiyyy/beacon";
-
-import type { AppStoreLookupEntry } from "src/types/AppStoreLookupEntry";
 import type { AppStoreFetchContext } from "src/types/AppStoreFetchContext";
+import type { AppStoreLookupEntry } from "src/types/AppStoreLookupEntry";
 import type { AppStoreLookupResponse } from "src/types/AppStoreLookupResponse";
 import type { LinkingLike } from "src/types/LinkingLike";
 

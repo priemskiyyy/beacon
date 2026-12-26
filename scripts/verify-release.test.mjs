@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
-
 import { listPackages, workspace } from "./packWorkspace.mjs";
 import {
   checkRelease,

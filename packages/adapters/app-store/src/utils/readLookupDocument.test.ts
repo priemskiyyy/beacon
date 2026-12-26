@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { APP_ID, BUNDLE_ID, entry } from "src/fakeStore.fixture";
 import { readLookupDocument } from "src/utils/readLookupDocument";
+import { expect, test } from "vitest";
 
 const EXPECTED = { appId: APP_ID, bundleId: BUNDLE_ID };
 

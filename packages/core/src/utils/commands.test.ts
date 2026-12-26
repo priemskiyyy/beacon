@@ -1,8 +1,6 @@
-import { expect, test, vi } from "vitest";
-
+import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
 import { settle } from "src/mock/settle";
 import { SCOPE } from "src/utils/Beacon.fixture";
-import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
 import {
   ACCEPTED_RELOAD,
   answerWithBuild,
@@ -13,6 +11,7 @@ import {
   startWithOffers,
   takeRun,
 } from "src/utils/commands.fixture";
+import { expect, test, vi } from "vitest";
 
 test("WEB-01 an accepted reload proves only the request, and the running build stays", async () => {
   const context = createWebCommandBeacon();
@@ -535,7 +534,7 @@ test("SAFE-09 a guard that repeats the call it guards joins it instead of dispat
   const context = createWebCommandBeacon();
   const offer = await startWithOffer(context);
   const web = context.beacon.route("web");
-  const repeats: Array<ReturnType<typeof web.reload>> = [];
+  const repeats: ReturnType<typeof web.reload>[] = [];
 
   context.beacon.disruptions.register({
     name: "guard",
@@ -688,7 +687,7 @@ test("a reservation released by starting the next command leaves that command's 
   const context = createWebCommandBeacon();
   const offer = await startWithOffer(context);
   const web = context.beacon.route("web");
-  const next: Array<ReturnType<typeof web.reload>> = [];
+  const next: ReturnType<typeof web.reload>[] = [];
 
   context.beacon.disruptions.register({
     name: "guard",

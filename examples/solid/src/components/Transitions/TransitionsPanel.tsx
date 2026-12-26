@@ -1,7 +1,4 @@
 import { useBeacon, useTransitions } from "@priemskiyyy/beacon-solid";
-import { Show } from "solid-js";
-import type { Component } from "solid-js";
-
 import { formatIdentity } from "example-shared/formatting/formatIdentity";
 import { RECONCILIATION_LABELS } from "example-shared/lab/constants/labels";
 import {
@@ -9,6 +6,8 @@ import {
   RECONCILIATION_TONES,
 } from "example-shared/ui/constants/tones";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type { Component } from "solid-js";
+import { Show } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
 import { Fact } from "src/components/Fact/Fact";
 import { Icon } from "src/components/Icon/Icon";

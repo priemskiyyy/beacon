@@ -1,8 +1,7 @@
 import { useBeacon } from "@priemskiyyy/beacon-solid";
+import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
 import { onMount } from "solid-js";
 import type { Component } from "solid-js";
-
-import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
 import { UpdateBanner } from "src/components/Banner/UpdateBanner";
 import { Footer } from "src/components/Footer/Footer";
 import { Header } from "src/components/Header/Header";

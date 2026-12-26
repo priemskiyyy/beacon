@@ -1,5 +1,4 @@
 import type React from "react";
-
 import { LabApplication } from "src/components/Lab/LabApplication";
 import { NativeApplication } from "src/components/Native/NativeApplication";
 import type { ExpoStart } from "src/lab/types/ExpoStart";

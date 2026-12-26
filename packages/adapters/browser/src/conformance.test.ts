@@ -3,11 +3,10 @@ import {
   testRunningReader,
   testUpdateMechanism,
 } from "@priemskiyyy/beacon/testing";
-
 import { browserReload } from "src/browserReload";
 import { browserStorage } from "src/browserStorage";
-import { fakeWindow } from "src/fakeWindow.fixture";
 import { fakeStorageWindow } from "src/fakeStorage.fixture";
+import { fakeWindow } from "src/fakeWindow.fixture";
 import type { BrowserStorageArea } from "src/types/BrowserStorageArea";
 import { webBuild } from "src/webBuild";
 

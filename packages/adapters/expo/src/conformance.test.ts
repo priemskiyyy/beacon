@@ -3,7 +3,6 @@ import {
   testReleaseDriver,
   testRunningReader,
 } from "@priemskiyyy/beacon/testing";
-
 import { expoApplication } from "src/expoApplication";
 import { expoBundle } from "src/expoBundle";
 import { expoUpdates } from "src/expoUpdates";

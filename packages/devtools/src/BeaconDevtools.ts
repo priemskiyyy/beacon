@@ -2,7 +2,6 @@ import { BeaconError } from "@priemskiyyy/beacon";
 import { createComponent, createSignal } from "solid-js";
 import type { Accessor, Setter } from "solid-js";
 import { render } from "solid-js/web";
-
 import { Devtools } from "src/components/Devtools";
 import type { BeaconDevtoolsOptions } from "src/types/BeaconDevtoolsOptions";
 import type { ObservedBeacon } from "src/types/internal/ObservedBeacon";

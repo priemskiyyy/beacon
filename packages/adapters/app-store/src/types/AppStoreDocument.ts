@@ -1,5 +1,4 @@
 import type { CandidateDecision, NoneDecision } from "@priemskiyyy/beacon";
-
 import type { AppStoreMetadata } from "src/types/AppStoreMetadata";
 
 /**

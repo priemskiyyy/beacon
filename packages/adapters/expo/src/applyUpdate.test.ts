@@ -1,8 +1,6 @@
 import { Beacon } from "@priemskiyyy/beacon";
-import { createTestClock } from "@priemskiyyy/beacon/mock";
 import type { ReleaseScope } from "@priemskiyyy/beacon";
-import { expect, test } from "vitest";
-
+import { createTestClock } from "@priemskiyyy/beacon/mock";
 import { applyUpdate } from "src/applyUpdate";
 import { expoUpdates } from "src/expoUpdates";
 import {
@@ -14,6 +12,7 @@ import {
   UPDATE_A,
   UPDATE_B,
 } from "src/fakeUpdates.fixture";
+import { expect, test } from "vitest";
 
 const SCOPE: ReleaseScope = {
   application: "com.example.notes",

@@ -1,6 +1,5 @@
-import { computed, onBeforeUnmount, onMounted, shallowRef } from "vue";
-
 import type { EventLog } from "example-shared/types/EventLog";
+import { computed, onBeforeUnmount, onMounted, shallowRef } from "vue";
 
 /** The entries of a log as a read-only ref, subscribed while the component is mounted. */
 export const useEventLog = <T>(log: EventLog<T>) => {

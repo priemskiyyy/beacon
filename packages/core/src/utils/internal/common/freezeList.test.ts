@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { freezeList } from "src/utils/internal/common/freezeList";
+import { expect, test } from "vitest";
 
 test("a frozen list is the very list it was given, and can no longer change", () => {
   const items = ["web", "native"];

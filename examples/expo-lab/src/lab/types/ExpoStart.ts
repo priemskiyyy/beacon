@@ -1,5 +1,4 @@
 import type { BeaconDiagnosticEvent } from "@priemskiyyy/beacon";
-
 import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
 import type { EventLog } from "example-shared/types/EventLog";
 import type { NativeBeacon } from "src/lab/types/NativeBeacon";

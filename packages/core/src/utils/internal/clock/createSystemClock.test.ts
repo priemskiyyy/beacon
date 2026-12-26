@@ -1,7 +1,6 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { MAX_TIMER_DELAY } from "src/utils/constants/timers";
 import { createSystemClock } from "src/utils/internal/clock/createSystemClock";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();

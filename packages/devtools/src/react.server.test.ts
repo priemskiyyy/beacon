@@ -2,11 +2,10 @@
 import { BeaconProvider } from "@priemskiyyy/beacon-react";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
-import { expect, test } from "vitest";
-
 import { createLabBeacon } from "src/beacon.fixture";
 import { BeaconDevtools, BeaconDevtoolsPanel } from "src/react";
 import { spyOnBeacon } from "src/spyOnBeacon.fixture";
+import { expect, test } from "vitest";
 
 test("on a server the wrapper prints only its empty host element and observes, reads and starts nothing", () => {
   const { beacon, mock, commands } = createLabBeacon();

@@ -1,5 +1,4 @@
 import type { Beacon } from "@priemskiyyy/beacon";
-
 import type { UnregisteredBeacon } from "./UnregisteredBeacon.js";
 
 /**

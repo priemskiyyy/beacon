@@ -1,6 +1,4 @@
 import type { SelectorOptions } from "@priemskiyyy/beacon";
-import type { ComputedRef } from "vue";
-
 import { useProvidedBeacon } from "src/composables/internal/useProvidedBeacon";
 import { useSelectedValue } from "src/composables/internal/useSelectedValue";
 import type {
@@ -8,6 +6,7 @@ import type {
   RegisteredRouteState,
 } from "src/types/Register";
 import { selectValue } from "src/utils/selectValue";
+import type { ComputedRef } from "vue";
 
 /**
  * Reads the state of a route of the provider's Beacon, by name, as a read-only

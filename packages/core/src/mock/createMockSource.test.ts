@@ -1,9 +1,8 @@
-import { expect, test } from "vitest";
-
 import { createMockSource } from "src/mock/createMockSource";
 import { createTestClock } from "src/mock/createTestClock";
 import type { ReleaseScope } from "src/types/ReleaseScope";
 import type { SourceReadContext } from "src/types/SourceReadContext";
+import { expect, test } from "vitest";
 
 const SCOPE: ReleaseScope = {
   application: "com.example.notes",

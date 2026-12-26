@@ -2,7 +2,6 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { rolldown } from "rolldown";

@@ -1,6 +1,5 @@
 import { createTestClock } from "@priemskiyyy/beacon/mock";
 import { expect, test } from "vitest";
-
 import { createReleaseLab } from "example-shared/lab/createReleaseLab";
 import { describeBanner } from "example-shared/lab/utils/describeBanner";
 

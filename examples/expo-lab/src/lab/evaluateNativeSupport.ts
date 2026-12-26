@@ -1,5 +1,4 @@
 import type { RunningApplication, SupportVerdict } from "@priemskiyyy/beacon";
-
 import type { NativeManifest } from "src/lab/types/NativeManifest";
 
 /** An update the backend ended is unsupported, and the OTA route is the way out; an unread bundle is unknown. */

@@ -1,6 +1,5 @@
 import { BeaconError } from "@priemskiyyy/beacon";
 import type { ReleaseSource } from "@priemskiyyy/beacon";
-
 import { http } from "src/http";
 import { readStandardManifest } from "src/readStandardManifest";
 import type { ManifestFetch } from "src/types/ManifestFetch";

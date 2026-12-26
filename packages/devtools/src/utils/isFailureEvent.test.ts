@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { isFailureEvent } from "src/utils/isFailureEvent";
+import { expect, test } from "vitest";
 
 test("exactly the failure types are failures", () => {
   for (const type of [

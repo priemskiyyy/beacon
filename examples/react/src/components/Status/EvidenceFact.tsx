@@ -1,8 +1,7 @@
 import type { Observation, RouteBody } from "@priemskiyyy/beacon";
-import type React from "react";
-
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import { FRESHNESS_TONES } from "example-shared/ui/constants/tones";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { Fact } from "src/components/Fact/Fact";
 

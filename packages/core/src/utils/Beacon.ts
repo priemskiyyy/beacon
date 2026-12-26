@@ -6,21 +6,21 @@ import type { BeaconStatus } from "src/types/BeaconStatus";
 import type { CheckOptions } from "src/types/CheckOptions";
 import type { CheckOutcome } from "src/types/CheckOutcome";
 import type { CheckReport } from "src/types/CheckReport";
+import type { Disruptions } from "src/types/Disruptions";
 import type { CommandInput } from "src/types/internal/CommandInput";
 import type { CommandResult } from "src/types/internal/CommandResult";
 import type { CommandTarget } from "src/types/internal/CommandTarget";
-import type { Disruptions } from "src/types/Disruptions";
 import type { ReadOptions } from "src/types/internal/ReadOptions";
 import type { RouteEntry } from "src/types/internal/RouteEntry";
 import type { Session } from "src/types/internal/Session";
 import type { ObservableValue } from "src/types/ObservableValue";
+import type { ReadyReport } from "src/types/ReadyReport";
 import type { ReleaseScope } from "src/types/ReleaseScope";
-import type { ScopeReplacement } from "src/types/ScopeReplacement";
 import type { RouteDefinition } from "src/types/RouteDefinition";
 import type { RouteHandle } from "src/types/RouteHandle";
 import type { RunningApplication } from "src/types/RunningApplication";
 import type { RunningSubject } from "src/types/RunningSubject";
-import type { ReadyReport } from "src/types/ReadyReport";
+import type { ScopeReplacement } from "src/types/ScopeReplacement";
 import type { SupportState } from "src/types/SupportState";
 import type { TransitionState } from "src/types/TransitionState";
 import { BeaconError } from "src/utils/BeaconError";
@@ -30,29 +30,29 @@ import {
   DEFAULT_RUNNING_TIMEOUT,
   DEFAULT_SETTLEMENT_TIMEOUT,
 } from "src/utils/constants/defaults";
-import { CommandCoordinator } from "src/utils/internal/commands/CommandCoordinator";
-import { Journal } from "src/utils/internal/journal/Journal";
-import { DisruptionRegistry } from "src/utils/internal/disruptions/DisruptionRegistry";
+import { RUNNING_SUBJECTS } from "src/utils/constants/subjects";
 import { boundTimers } from "src/utils/internal/clock/boundTimers";
 import { createSystemClock } from "src/utils/internal/clock/createSystemClock";
-import { Diagnostics } from "src/utils/internal/diagnostics/Diagnostics";
-import { untilAborted } from "src/utils/internal/common/untilAborted";
+import { CommandCoordinator } from "src/utils/internal/commands/CommandCoordinator";
 import { freezeList } from "src/utils/internal/common/freezeList";
 import { isSameData } from "src/utils/internal/common/isSameData";
+import { untilAborted } from "src/utils/internal/common/untilAborted";
+import { Diagnostics } from "src/utils/internal/diagnostics/Diagnostics";
+import { DisruptionRegistry } from "src/utils/internal/disruptions/DisruptionRegistry";
 import { createDisposedError } from "src/utils/internal/errors/createDisposedError";
 import { createUnknownRouteError } from "src/utils/internal/errors/createUnknownRouteError";
 import { toErrorInfo } from "src/utils/internal/errors/toErrorInfo";
+import { Journal } from "src/utils/internal/journal/Journal";
 import { Listeners } from "src/utils/internal/observable/Listeners";
 import { resolveDuration } from "src/utils/internal/options/resolveDuration";
 import { resolveJournalOptions } from "src/utils/internal/options/resolveJournalOptions";
 import { reportUnhandledError } from "src/utils/internal/reporting/reportUnhandledError";
-import { RUNNING_SUBJECTS } from "src/utils/constants/subjects";
 import { mapHandles, mapNames } from "src/utils/internal/routes/mapRoutes";
 import { readCapabilities } from "src/utils/internal/routes/readCapabilities";
 import { RouteRegistry } from "src/utils/internal/routes/RouteRegistry";
-import { BeaconRuntime } from "src/utils/internal/runtime/BeaconRuntime";
-import { RunningRegistry } from "src/utils/internal/running/RunningRegistry";
 import { resolveRunningReaders } from "src/utils/internal/running/resolveRunningReaders";
+import { RunningRegistry } from "src/utils/internal/running/RunningRegistry";
+import { BeaconRuntime } from "src/utils/internal/runtime/BeaconRuntime";
 
 /**
  * One application-owned model of release awareness over named routes.
@@ -107,7 +107,7 @@ export class Beacon<
    * const names = beacon.routeNames;
    * ```
    */
-  routeNames: Array<keyof TRoutes & string>;
+  routeNames: (keyof TRoutes & string)[];
 
   /**
    * What is executing right now, per subject, as far as the local readers

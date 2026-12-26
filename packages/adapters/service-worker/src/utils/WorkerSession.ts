@@ -2,7 +2,6 @@ import type {
   DriverEmitter,
   ObservationDraft,
 } from "@priemskiyyy/beacon/adapter";
-
 import type { ContainerLike } from "src/types/ContainerLike";
 import type { RegistrationLike } from "src/types/RegistrationLike";
 import type { WorkerBody } from "src/types/WorkerBody";
@@ -38,7 +37,7 @@ export class WorkerSession {
   #registration: RegistrationLike | undefined = undefined;
   #baseline: WorkerLike | null = null;
   #attached = new Set<RegistrationLike>();
-  #stops: Array<() => void> = [];
+  #stops: (() => void)[] = [];
   #disposed = false;
 
   constructor({ container, resolve, supported, emit }: WorkerSessionOptions) {

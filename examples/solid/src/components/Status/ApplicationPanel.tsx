@@ -4,14 +4,13 @@ import {
   useRunning,
   useSupport,
 } from "@priemskiyyy/beacon-solid";
-import type { Component } from "solid-js";
-
 import { formatRunningFact } from "example-shared/formatting/formatRunningFact";
 import { formatSupport } from "example-shared/formatting/formatSupport";
 import {
   RUNNING_TONES,
   SUPPORT_TONES,
 } from "example-shared/ui/constants/tones";
+import type { Component } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
 import { Fact } from "src/components/Fact/Fact";
 import { Panel } from "src/components/Panel/Panel";

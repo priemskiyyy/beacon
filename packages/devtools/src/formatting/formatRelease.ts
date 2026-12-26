@@ -1,5 +1,4 @@
 import type { Release } from "@priemskiyyy/beacon";
-
 import { formatIdentity } from "src/formatting/formatIdentity";
 import { boundText } from "src/utils/boundText";
 

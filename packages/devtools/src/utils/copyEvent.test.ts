@@ -1,7 +1,6 @@
 import type { BeaconDiagnosticEvent } from "@priemskiyyy/beacon";
-import { expect, test } from "vitest";
-
 import { copyEvent } from "src/utils/copyEvent";
+import { expect, test } from "vitest";
 
 const event: BeaconDiagnosticEvent = {
   type: "route-failed",

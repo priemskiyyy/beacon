@@ -1,7 +1,6 @@
 import { BeaconError } from "@priemskiyyy/beacon";
-import { WEB_ARTIFACT_DOMAIN } from "@priemskiyyy/beacon/adapter";
 import type { Release } from "@priemskiyyy/beacon";
-
+import { WEB_ARTIFACT_DOMAIN } from "@priemskiyyy/beacon/adapter";
 import type { WebReleaseOptions } from "src/types/WebReleaseOptions";
 import { assertIdentityText } from "src/utils/assertIdentityText";
 import { readBuildText } from "src/utils/readBuildText";

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { describeImpacts } from "src/utils/internal/commands/describeImpacts";
+import { expect, test } from "vitest";
 
 test("a command with no impact is neither disruptive nor realm replacing", () => {
   expect(describeImpacts([])).toEqual({

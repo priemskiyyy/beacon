@@ -1,5 +1,5 @@
 import { BeaconError } from "@priemskiyyy/beacon";
-
+import { parseStandardManifest } from "src/parseStandardManifest";
 import type { HttpAnswer } from "src/types/HttpAnswer";
 import type { ReadStandardManifestOptions } from "src/types/ReadStandardManifestOptions";
 import type { RouteDeclarations } from "src/types/RouteDeclarations";
@@ -7,7 +7,6 @@ import type { StandardManifest } from "src/types/StandardManifest";
 import { REFUSED_STATUSES } from "src/utils/constants/statuses";
 import { invalidManifest } from "src/utils/invalidManifest";
 import { resolveLimits } from "src/utils/resolveLimits";
-import { parseStandardManifest } from "src/parseStandardManifest";
 
 const isJson = (contentType: string | null) => {
   const type = contentType?.split(";")[0]?.trim().toLowerCase();

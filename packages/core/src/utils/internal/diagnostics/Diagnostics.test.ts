@@ -1,9 +1,8 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createTestClock } from "src/mock/createTestClock";
 import type { BeaconDiagnosticEvent } from "src/types/BeaconDiagnosticEvent";
 import { INITIAL_DIAGNOSTICS } from "src/utils/constants/diagnostics";
 import { Diagnostics } from "src/utils/internal/diagnostics/Diagnostics";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();

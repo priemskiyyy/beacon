@@ -5,14 +5,13 @@ import {
   useRunning,
   useSupport,
 } from "@priemskiyyy/beacon-react";
-import type React from "react";
-
 import { formatRunningFact } from "example-shared/formatting/formatRunningFact";
 import { formatSupport } from "example-shared/formatting/formatSupport";
 import {
   RUNNING_TONES,
   SUPPORT_TONES,
 } from "example-shared/ui/constants/tones";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { Fact } from "src/components/Fact/Fact";
 import { Panel } from "src/components/Panel/Panel";

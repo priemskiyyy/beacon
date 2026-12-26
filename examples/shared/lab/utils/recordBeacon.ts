@@ -1,5 +1,5 @@
-import type { TimelineBody } from "example-shared/lab/types/TimelineBody";
 import type { LabBeacon } from "example-shared/lab/types/LabBeacon";
+import type { TimelineBody } from "example-shared/lab/types/TimelineBody";
 
 type RecordBeaconOptions = {
   beacon: LabBeacon;

@@ -1,14 +1,12 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-
 import { BeaconError } from "@priemskiyyy/beacon";
 import { settle } from "@priemskiyyy/beacon/mock";
 import { fireEvent } from "@testing-library/dom";
-import { afterEach, expect, test } from "vitest";
-
 import { createLabBeacon } from "src/beacon.fixture";
 import type * as sources from "src/index";
+import { afterEach, expect, test } from "vitest";
 
 afterEach(() => {
   document.body.replaceChildren();

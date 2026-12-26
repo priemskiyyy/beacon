@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import {
   available,
   notAvailable,
@@ -7,6 +5,7 @@ import {
   UPDATE_A,
 } from "src/fakeUpdates.fixture";
 import { readCheckResult } from "src/utils/readCheckResult";
+import { expect, test } from "vitest";
 
 test("EXPO-01 an available update is an offer named by the id its server assigned", () => {
   expect(readCheckResult(available(UPDATE_A))).toEqual({

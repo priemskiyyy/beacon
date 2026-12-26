@@ -1,9 +1,8 @@
 import { useObservable, useBeaconStatus } from "@priemskiyyy/beacon-react";
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
 import { SESSION_TONES } from "example-shared/ui/constants/tones";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Badge } from "src/components/Badge/Badge";
 import { Button } from "src/components/Button/Button";
 

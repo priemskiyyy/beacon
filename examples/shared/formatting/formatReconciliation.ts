@@ -1,5 +1,4 @@
 import type { Reconciliation } from "@priemskiyyy/beacon";
-
 import { formatIdentity } from "example-shared/formatting/formatIdentity";
 import { RECONCILIATION_LABELS } from "example-shared/lab/constants/labels";
 

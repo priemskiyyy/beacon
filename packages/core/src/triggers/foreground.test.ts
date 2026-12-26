@@ -1,11 +1,10 @@
 import { settle } from "src/mock/settle";
-import { expect, test } from "vitest";
-
 import { checkOn } from "src/triggers/checkOn";
 import { createTestBeacon, deploy } from "src/triggers/checkOn.fixture";
 import { fakeAppState } from "src/triggers/fakeSources.fixture";
 import { foreground } from "src/triggers/foreground";
 import { interval } from "src/triggers/interval";
+import { expect, test } from "vitest";
 
 // A started Beacon that checks on the foreground of an app whose state a test drives.
 const create = (currentState: string | null = "active", minAway?: number) => {

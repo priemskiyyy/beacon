@@ -1,5 +1,4 @@
 import type { SourceRead } from "@priemskiyyy/beacon/adapter";
-
 import {
   ISSUER,
   MANIFEST_TTL,

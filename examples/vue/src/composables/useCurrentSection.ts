@@ -1,7 +1,6 @@
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-
 import type { SectionId } from "src/types/SectionId";
 import { SECTION_IDS } from "src/utils/constants/sections";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 
 const isSectionId = (id: string): id is SectionId =>
   SECTION_IDS.some((sectionId) => sectionId === id);

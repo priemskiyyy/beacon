@@ -1,5 +1,4 @@
 import type { RunningReader } from "@priemskiyyy/beacon";
-
 import type { DeviceInfoOptions } from "src/types/DeviceInfoOptions";
 import { assertNativeOptions } from "src/utils/assertNativeOptions";
 import { readDeviceInfoText } from "src/utils/readDeviceInfoText";

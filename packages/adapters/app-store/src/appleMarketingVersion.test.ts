@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { appleMarketingVersion } from "src/appleMarketingVersion";
+import { expect, test } from "vitest";
 
 test("the marketing version is the short version fact of the running native release", () => {
   expect(

@@ -1,5 +1,4 @@
 import type { ReleaseScope } from "@priemskiyyy/beacon";
-
 import type { JsonRecord } from "src/types/internal/JsonRecord";
 import type { RouteDeclaration } from "src/types/RouteDeclaration";
 import type { RouteDeclarations } from "src/types/RouteDeclarations";

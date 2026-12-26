@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-
 import { selectMutationShard } from "./mutationShard.mjs";
 
 test("an unsharded run retains every selected mutation", () => {

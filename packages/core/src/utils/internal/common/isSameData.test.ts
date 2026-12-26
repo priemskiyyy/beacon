@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { isSameData } from "src/utils/internal/common/isSameData";
+import { expect, test } from "vitest";
 
 test("equal primitives, arrays and nested objects are the same data", () => {
   expect(isSameData(1, 1)).toBe(true);
@@ -25,7 +24,7 @@ test("a different value, length, key or shape is different data", () => {
 });
 
 test("a hole in an array is a value that is missing, not one to skip", () => {
-  const holey: Array<number | undefined> = [];
+  const holey: (number | undefined)[] = [];
 
   holey.length = 2;
   holey[1] = 1;

@@ -1,6 +1,5 @@
 import type { CheckState } from "@priemskiyyy/beacon";
 import { match } from "ts-pattern";
-
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 
 export const formatCheck = (check: CheckState) =>

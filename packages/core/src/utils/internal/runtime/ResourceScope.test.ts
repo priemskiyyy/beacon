@@ -1,6 +1,5 @@
-import { expect, test, vi } from "vitest";
-
 import { ResourceScope } from "src/utils/internal/runtime/ResourceScope";
+import { expect, test, vi } from "vitest";
 
 test("cleanups run once, in reverse order", () => {
   const scope = new ResourceScope(vi.fn());

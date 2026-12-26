@@ -15,7 +15,7 @@ Runtime owners and helpers live in `utils/`, constants in `utils/constants/`, an
 
 ## Code
 
-Prefer descriptive names, early returns, guard clauses over compound conditions, `type` over `interface`, and exhaustive dispatch closed by `assertUnreachable`. Name a helper for what it returns, such as `readWorkers`. Group related fields instead of stacking their names. No `enum`, `switch`, `any`, `as` casts or `as const`, the `void` operator, `readonly`, or the logical assignment operators. ESLint keeps a blank line around declarations, blocks and returns. Use `src/...` imports within each package. Avoid introducing a shared abstraction for a single use.
+Prefer descriptive names, early returns, guard clauses over compound conditions, `type` over `interface`, and exhaustive dispatch closed by `assertUnreachable`. Name a helper for what it returns, such as `readWorkers`. Group related fields instead of stacking their names. No `enum`, `switch`, `any`, `as` casts or `as const`, the `void` operator, `readonly`, or the logical assignment operators. ESLint keeps a blank line around declarations, blocks and returns. Canon, the owner's private rules, has more to say: `ASSAY_CANON=<checkout> pnpm lint:canon` reads them from a built checkout, `--fix` changes only the order of imports and the notation of arrays, and `scripts/lint-canon.mjs` gives the reason of each rule that does not hold here. Use `src/...` imports within each package. Avoid introducing a shared abstraction for a single use.
 
 Types come before runtime checks. When a type can make a wrong call fail to compile, it does, and a `*.contracts.ts` file proves it with `@ts-expect-error` and a reason on the exact line where the compiler reports. Runtime checks remain only for what a type cannot say.
 

@@ -1,6 +1,5 @@
 import { createUpdateMechanism } from "@priemskiyyy/beacon/adapter";
 import type { ProviderResult } from "@priemskiyyy/beacon/adapter";
-
 import type { AppStoreHandoffOptions } from "src/types/AppStoreHandoffOptions";
 import type { AppStoreHandoffReceipt } from "src/types/AppStoreHandoffReceipt";
 import type { AppStoreNative } from "src/types/AppStoreNative";

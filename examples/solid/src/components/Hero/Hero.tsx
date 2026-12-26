@@ -1,6 +1,5 @@
-import type { Component } from "solid-js";
-
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type { Component } from "solid-js";
 import { HeroStep } from "src/components/Hero/HeroStep";
 import { Icon } from "src/components/Icon/Icon";
 import { scrollToElement } from "src/utils/scrollToElement";

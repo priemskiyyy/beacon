@@ -1,5 +1,3 @@
-import { describe, expect, test } from "vitest";
-
 import type { ReleaseDriverConformanceOptions } from "src/testing/types/ReleaseDriverConformanceOptions";
 import type { ReleaseDriverFixture } from "src/testing/types/ReleaseDriverFixture";
 import type { CommandMap } from "src/types/CommandMap";
@@ -9,6 +7,7 @@ import type { ReleaseIdentity } from "src/types/ReleaseIdentity";
 import type { ReleaseScope } from "src/types/ReleaseScope";
 import type { RouteBody } from "src/types/RouteBody";
 import type { RunningApplication } from "src/types/RunningApplication";
+import { describe, expect, test } from "vitest";
 
 const SCOPE: ReleaseScope = {
   application: "com.example.conformance",

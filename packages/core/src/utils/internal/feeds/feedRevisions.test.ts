@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import type { DecisionRevision } from "src/types/DecisionRevision";
 import type { SourceRead } from "src/types/SourceRead";
 import {
@@ -7,6 +5,7 @@ import {
   createSession,
 } from "src/utils/internal/feeds/FeedRecord.fixture";
 import type { Manifest } from "src/utils/internal/feeds/FeedRecord.fixture";
+import { expect, test } from "vitest";
 
 const ordered = (value: string, epoch = "v1"): DecisionRevision => ({
   kind: "ordered",

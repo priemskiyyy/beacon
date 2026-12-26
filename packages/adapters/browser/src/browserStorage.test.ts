@@ -9,14 +9,13 @@ import {
   createTestClock,
   settle,
 } from "@priemskiyyy/beacon/mock";
-import { expect, onTestFinished, test, vi } from "vitest";
-
 import { browserReload } from "src/browserReload";
 import { browserStorage } from "src/browserStorage";
 import { fakeStorage, fakeStorageWindow } from "src/fakeStorage.fixture";
 import { APPLICATION, fakeWindow, SCOPE } from "src/fakeWindow.fixture";
 import type { BrowserStorageOptions } from "src/types/BrowserStorageOptions";
 import { webBuild } from "src/webBuild";
+import { expect, onTestFinished, test, vi } from "vitest";
 
 const KEY = "beacon/v1/com.example.notes/production/web/public-web";
 

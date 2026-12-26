@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import { createMockSource } from "src/mock/createMockSource";
 import { createTestClock } from "src/mock/createTestClock";
 import { settle } from "src/mock/settle";
@@ -14,6 +12,7 @@ import { createReleaseDriver } from "src/utils/createReleaseDriver";
 import { createReloadMechanism, target } from "src/utils/routes.fixture";
 import { supportPolicy } from "src/utils/supportPolicy";
 import { targetRoute } from "src/utils/targetRoute";
+import { expect, test } from "vitest";
 
 // The stories play the specification's end-to-end cases with the public API alone: sources the test holds and releases, a provider driver it scripts, and a policy of the application's own.
 
@@ -43,12 +42,12 @@ test("Story H a scope that changes during a slow response is not touched by the 
   const manifest = createMockSource<Manifest>({ name: "manifest" });
   const { mechanism } = createReloadMechanism();
 
-  const opened: Array<{
+  const opened: {
     scope: ReleaseScope;
     native: { scope: string };
     emit: DriverEmitter<RouteBody, RouteBody>;
     disposed: boolean;
-  }> = [];
+  }[] = [];
 
   const ota = createReleaseDriver<
     { scope: string },

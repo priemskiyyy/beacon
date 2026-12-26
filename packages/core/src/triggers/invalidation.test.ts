@@ -1,10 +1,9 @@
 import { settle } from "src/mock/settle";
-import { expect, test } from "vitest";
-
 import { checkOn } from "src/triggers/checkOn";
 import { createTestBeacon, deploy } from "src/triggers/checkOn.fixture";
 import { fakeChannel } from "src/triggers/fakeSources.fixture";
 import { invalidation } from "src/triggers/invalidation";
+import { expect, test } from "vitest";
 
 test("TRIG-29 a push checks once, for the invalidation, and what the authority says decides what is offered", async () => {
   const { beacon, mock, reasons } = createTestBeacon();

@@ -1,5 +1,3 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { settle } from "src/mock/settle";
 import {
   ACCEPTED_RELOAD,
@@ -12,6 +10,7 @@ import { COUNTED_EVENTS } from "src/utils/constants/diagnostics";
 import { createDriverBeacon } from "src/utils/drivers.fixture";
 import { parseJournal } from "src/utils/internal/journal/parseJournal";
 import { target } from "src/utils/routes.fixture";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();

@@ -1,7 +1,6 @@
+import { navLinkStyles } from "example-shared/ui/styles/navLinkStyles";
 import { For } from "solid-js";
 import type { Component } from "solid-js";
-
-import { navLinkStyles } from "example-shared/ui/styles/navLinkStyles";
 import { useCurrentSection } from "src/hooks/useCurrentSection";
 import { SECTION_IDS, SECTIONS } from "src/utils/constants/sections";
 import { scrollToElement } from "src/utils/scrollToElement";

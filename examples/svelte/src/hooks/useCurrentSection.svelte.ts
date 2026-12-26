@@ -1,5 +1,4 @@
 import type { ReadableValue } from "@priemskiyyy/beacon-svelte";
-
 import type { SectionId } from "src/types/SectionId";
 import { SECTION_IDS } from "src/utils/constants/sections";
 

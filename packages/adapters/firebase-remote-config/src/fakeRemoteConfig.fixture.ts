@@ -1,6 +1,5 @@
 import type { ReleaseScope } from "@priemskiyyy/beacon";
 import { createGate } from "@priemskiyyy/beacon/mock";
-
 import type { RemoteConfigModuleLike } from "src/types/RemoteConfigModuleLike";
 import type { RemoteValueLike } from "src/types/RemoteValueLike";
 

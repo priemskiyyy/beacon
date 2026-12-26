@@ -1,11 +1,10 @@
 import { settle } from "src/mock/settle";
-import { expect, test } from "vitest";
-
 import { checkOn } from "src/triggers/checkOn";
 import { createTestBeacon, deploy } from "src/triggers/checkOn.fixture";
 import { fakeChannel } from "src/triggers/fakeSources.fixture";
 import { interval } from "src/triggers/interval";
 import { invalidation } from "src/triggers/invalidation";
+import { expect, test } from "vitest";
 
 test("TRIG-24 the interval checks every delay, arms one timer, and subscribes to nothing", async () => {
   const { beacon, mock, clock, reasons } = createTestBeacon();

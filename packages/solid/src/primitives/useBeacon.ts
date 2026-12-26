@@ -1,5 +1,4 @@
 import type { Accessor } from "solid-js";
-
 import { useProvidedBeacon } from "src/primitives/internal/useProvidedBeacon";
 import type { RegisteredBeacon } from "src/types/Register";
 

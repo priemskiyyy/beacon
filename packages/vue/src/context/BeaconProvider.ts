@@ -1,3 +1,5 @@
+import { BEACON_CONTEXT } from "src/context/BeaconContext";
+import type { BeaconProviderProps } from "src/types/BeaconProviderProps";
 import {
   computed,
   defineComponent,
@@ -6,9 +8,6 @@ import {
   provide,
   watch,
 } from "vue";
-
-import { BEACON_CONTEXT } from "src/context/BeaconContext";
-import type { BeaconProviderProps } from "src/types/BeaconProviderProps";
 
 /**
  * Publishes one Beacon to the components below and holds its observation

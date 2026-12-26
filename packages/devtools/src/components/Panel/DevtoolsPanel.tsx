@@ -1,5 +1,4 @@
 import type { BeaconStatus } from "@priemskiyyy/beacon";
-
 import { Inspector } from "src/components/Panel/Inspector";
 import { PanelControls } from "src/components/Panel/PanelControls";
 import { ResizeHandle } from "src/components/Panel/ResizeHandle";

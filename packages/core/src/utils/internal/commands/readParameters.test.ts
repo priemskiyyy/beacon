@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { readParameters } from "src/utils/internal/commands/readParameters";
+import { expect, test } from "vitest";
 
 test("readParameters leaves out the keys Beacon reads itself", () => {
   const controller = new AbortController();

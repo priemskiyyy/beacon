@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import {
   fetchedNew,
   fetchedNothing,
@@ -10,6 +8,7 @@ import {
 import { ROLLBACK_IDENTITY } from "src/utils/constants/identities";
 import { createUpdateIdentity } from "src/utils/createUpdateIdentity";
 import { readFetchResult } from "src/utils/readFetchResult";
+import { expect, test } from "vitest";
 
 const offeredA = createUpdateIdentity(UPDATE_A);
 

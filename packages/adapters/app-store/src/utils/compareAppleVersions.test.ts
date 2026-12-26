@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { compareAppleVersions } from "src/utils/compareAppleVersions";
+import { expect, test } from "vitest";
 
 test("versions are ordered number by number, from the major one down", () => {
   expect(compareAppleVersions([3, 3, 0], [3, 2, 9])).toBe("newer");

@@ -7,7 +7,6 @@ import type {
   SupportState,
   TransitionState,
 } from "@priemskiyyy/beacon";
-
 import type { ObservedRoute } from "src/types/internal/ObservedRoute";
 
 // Written out rather than picked from Beacon, whose route registry is a type parameter, so a Beacon typed by its own routes fits.

@@ -7,12 +7,11 @@ import {
   screen,
   within,
 } from "@testing-library/react";
-import { StrictMode } from "react";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import { createReleaseLab } from "example-shared/lab/createReleaseLab";
 import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
+import { StrictMode } from "react";
 import { Application } from "src/Application";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 class IntersectionObserverStub {
   observe() {}

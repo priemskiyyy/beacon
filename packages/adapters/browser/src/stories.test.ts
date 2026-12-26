@@ -1,10 +1,4 @@
 import { Beacon, supportPolicy, targetRoute } from "@priemskiyyy/beacon";
-import {
-  createMockJournalStorage,
-  createMockSource,
-  createTestClock,
-  settle,
-} from "@priemskiyyy/beacon/mock";
 import type {
   DecisionRevision,
   DisruptionParticipant,
@@ -12,11 +6,16 @@ import type {
   SupportVerdict,
   TargetDecision,
 } from "@priemskiyyy/beacon";
-import { expect, test } from "vitest";
-
+import {
+  createMockJournalStorage,
+  createMockSource,
+  createTestClock,
+  settle,
+} from "@priemskiyyy/beacon/mock";
 import { browserReload } from "src/browserReload";
 import { fakeWindow, SCOPE } from "src/fakeWindow.fixture";
 import { webBuild } from "src/webBuild";
+import { expect, test } from "vitest";
 
 // The stories play the specification's end-to-end cases with the public API of the core and this package alone: a manifest document, a support policy, a guard, a journal and a window that counts what is asked of it.
 
@@ -243,7 +242,7 @@ test("Story A a rollback is offered over a draft, which is saved, journaled and 
 test("Story A a CDN that serves build B again leaves the target unreached boot after boot, counted against the budget, and claims no installation", async () => {
   const storage = createMockJournalStorage();
   const serves = manifest("web-build-a", ["web-build-b"]);
-  const attempts: Array<{ attempts: number; exhausted: boolean }> = [];
+  const attempts: { attempts: number; exhausted: boolean }[] = [];
 
   // Every boot is served build B, and asks again for A.
   for (const id of ["boot-1", "boot-2", "boot-3", "boot-4"]) {

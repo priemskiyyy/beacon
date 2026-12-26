@@ -1,9 +1,9 @@
 import { Beacon, minimumBuild } from "@priemskiyyy/beacon";
+import type { OfferReference, RunningRelease } from "@priemskiyyy/beacon";
 import {
   ANDROID_VERSION_CODE_DOMAIN,
   IOS_BUILD_DOMAIN,
 } from "@priemskiyyy/beacon/adapter";
-import type { OfferReference, RunningRelease } from "@priemskiyyy/beacon";
 import {
   createMockSource,
   createTestClock,
@@ -13,11 +13,11 @@ import {
   APP_STORE_DISTRIBUTION,
   appStore,
 } from "@priemskiyyy/beacon-app-store";
+import { expect, test } from "vitest";
 import {
   GOOGLE_PLAY_DISTRIBUTION,
   playStore,
 } from "@priemskiyyy/beacon-google-play";
-import { expect, test } from "vitest";
 
 // The adapters cannot import each other, so the store routes of both are held to one shape by running them as an application does: one name, and one call, whichever store the platform has.
 
@@ -78,7 +78,7 @@ const create = (platform: Platform) => {
 };
 
 test("a forced upgrade is one call on either platform: the route is named the same, and opens the store of its own", async () => {
-  const stores: Array<{ platform: Platform; url: string }> = [
+  const stores: { platform: Platform; url: string }[] = [
     { platform: "ios", url: "https://apps.apple.com/app/id284882215" },
     { platform: "android", url: "market://details?id=com.example.notes" },
   ];
@@ -98,7 +98,7 @@ test("a forced upgrade is one call on either platform: the route is named the sa
 
 // Neither store route has a download, so what makes it usable is that its page can be opened, whichever store it is.
 test("a forced upgrade that names the store route finds it usable on either platform, since a store page needs no offer", async () => {
-  const domains: Array<{ platform: Platform; domain: string }> = [
+  const domains: { platform: Platform; domain: string }[] = [
     { platform: "ios", domain: IOS_BUILD_DOMAIN },
     { platform: "android", domain: ANDROID_VERSION_CODE_DOMAIN },
   ];
@@ -157,7 +157,7 @@ test("a forced upgrade that names the store route finds it usable on either plat
 });
 
 test("a scope of the other store is refused by each, so neither opens the page of the wrong one", async () => {
-  const others: Array<{ distribution: string; route: Platform }> = [
+  const others: { distribution: string; route: Platform }[] = [
     { distribution: GOOGLE_PLAY_DISTRIBUTION, route: "ios" },
     { distribution: APP_STORE_DISTRIBUTION, route: "android" },
     { distribution: "development", route: "ios" },

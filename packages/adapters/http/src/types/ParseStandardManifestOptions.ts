@@ -1,5 +1,4 @@
 import type { ReleaseScope } from "@priemskiyyy/beacon";
-
 import type { ManifestLimits } from "src/types/ManifestLimits";
 import type { RouteDeclarations } from "src/types/RouteDeclarations";
 

@@ -1,5 +1,5 @@
-import type { CommandInput } from "src/types/internal/CommandInput";
 import type { CommandParameters } from "src/types/CommandParameters";
+import type { CommandInput } from "src/types/internal/CommandInput";
 import { CONTROL_KEYS } from "src/utils/constants/commands";
 
 /** What a call carries besides Beacon's own keys: the parameters its command declared. */

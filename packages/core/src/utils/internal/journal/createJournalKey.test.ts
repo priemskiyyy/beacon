@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { createJournalKey } from "src/utils/internal/journal/createJournalKey";
+import { expect, test } from "vitest";
 
 const scope = {
   application: "com.example.notes",
@@ -14,7 +13,7 @@ test("the key is partitioned by every part of the scope", () => {
     "beacon/v1/com.example.notes/production/web/public-web",
   );
 
-  const parts: Array<keyof typeof scope> = [
+  const parts: (keyof typeof scope)[] = [
     "application",
     "environment",
     "platform",

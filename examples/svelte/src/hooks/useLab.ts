@@ -1,7 +1,6 @@
-import { getContext } from "svelte";
-
 import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
 import { LAB_CONTEXT } from "src/utils/constants/labContext";
+import { getContext } from "svelte";
 
 /** The lab the page was mounted with; the components read it, and it never changes. */
 export const useLab = () => {

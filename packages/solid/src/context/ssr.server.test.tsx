@@ -1,13 +1,12 @@
 import { settle } from "@priemskiyyy/beacon/mock";
 import { renderToString } from "solid-js/web";
-import { expect, test } from "vitest";
-
 import { countListeners, createWebBeacon } from "src/beacon.fixture";
 import { BeaconProvider } from "src/context/BeaconProvider";
 import { STATUS_MARKUP } from "src/context/serverMarkup.fixture";
 import { StatusView } from "src/context/View.fixture";
 import { useDisruption } from "src/primitives/useDisruption";
 import { useObservable } from "src/primitives/useObservable";
+import { expect, test } from "vitest";
 
 test("the server renders the route as not checked and what runs as pending, and starts nothing", () => {
   expect(typeof window).toBe("undefined");

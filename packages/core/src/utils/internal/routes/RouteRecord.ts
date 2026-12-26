@@ -2,9 +2,9 @@ import type { BeaconClock } from "src/types/BeaconClock";
 import type { CheckState } from "src/types/CheckState";
 import type { Evidence } from "src/types/Evidence";
 import type { RouteState } from "src/types/internal/RouteState";
+import type { ObservableValue } from "src/types/ObservableValue";
 import type { Observation } from "src/types/Observation";
 import type { ObservationDraft } from "src/types/ObservationDraft";
-import type { ObservableValue } from "src/types/ObservableValue";
 import type { OperationState } from "src/types/OperationState";
 import type { PreparedDraft } from "src/types/PreparedDraft";
 import type { PreparedState } from "src/types/PreparedState";
@@ -19,8 +19,8 @@ import { toErrorInfo } from "src/utils/internal/errors/toErrorInfo";
 import type { Listeners } from "src/utils/internal/observable/Listeners";
 import type { Transaction } from "src/utils/internal/observable/Transaction";
 import { ValueStore } from "src/utils/internal/observable/ValueStore";
-import type { ReferenceLedger } from "src/utils/internal/routes/ReferenceLedger";
 import { isSameRelease } from "src/utils/internal/routes/isSameRelease";
+import type { ReferenceLedger } from "src/utils/internal/routes/ReferenceLedger";
 
 type RouteRecordOptions = {
   name: string;

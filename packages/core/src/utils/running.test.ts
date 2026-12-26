@@ -1,22 +1,21 @@
-import { expect, test, vi } from "vitest";
-
-import type { JournalOptions } from "src/types/JournalOptions";
-import type { ReleaseIdentity } from "src/types/ReleaseIdentity";
-import type { RunningRelease } from "src/types/RunningRelease";
+import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
 import { createMockSource } from "src/mock/createMockSource";
 import { createTestClock } from "src/mock/createTestClock";
 import { settle } from "src/mock/settle";
+import type { JournalOptions } from "src/types/JournalOptions";
+import type { ReleaseIdentity } from "src/types/ReleaseIdentity";
+import type { RunningRelease } from "src/types/RunningRelease";
 import {
   buildWebRelease,
   createBeacon,
   createRoutedBeacon,
 } from "src/utils/Beacon.fixture";
 import { createUpdateMechanism } from "src/utils/createUpdateMechanism";
-import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
-import { targetRoute } from "src/utils/targetRoute";
+import { createDeferred } from "src/utils/internal/common/createDeferred";
 import { createWebBeacon } from "src/utils/routes.fixture";
 import type { Manifest } from "src/utils/routes.fixture";
-import { createDeferred } from "src/utils/internal/common/createDeferred";
+import { targetRoute } from "src/utils/targetRoute";
+import { expect, test, vi } from "vitest";
 
 test("a synchronous reader makes its subject known with a frozen copy", async () => {
   const release = buildWebRelease("web-build-a");
@@ -221,7 +220,7 @@ const UNNAMED: RunningRelease = {
   raw: {},
 };
 
-const REREADS: Array<[string, RunningRelease, RunningRelease, boolean]> = [
+const REREADS: [string, RunningRelease, RunningRelease, boolean][] = [
   ["nothing different", FIRST, { ...FIRST }, false],
   ["another identity", FIRST, { ...FIRST, identity: known("b") }, true],
   [

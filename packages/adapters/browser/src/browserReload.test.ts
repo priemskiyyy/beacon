@@ -1,19 +1,18 @@
 import { Beacon, targetRoute } from "@priemskiyyy/beacon";
+import type {
+  JournalOptions,
+  NoneDecision,
+  TargetDecision,
+} from "@priemskiyyy/beacon";
 import {
   createMockJournalStorage,
   createMockSource,
   createTestClock,
   settle,
 } from "@priemskiyyy/beacon/mock";
-import type {
-  JournalOptions,
-  NoneDecision,
-  TargetDecision,
-} from "@priemskiyyy/beacon";
-import { expect, test } from "vitest";
-
 import { browserReload } from "src/browserReload";
 import { fakeWindow, SCOPE } from "src/fakeWindow.fixture";
+import { expect, test } from "vitest";
 
 const target = (value: string): TargetDecision => ({
   kind: "target",

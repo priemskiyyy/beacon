@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { Release } from "src/types/Release";
 import { isSameRelease } from "src/utils/internal/routes/isSameRelease";
+import { expect, test } from "vitest";
 
 const known = (value: string, label = "x"): Release => ({
   identity: {

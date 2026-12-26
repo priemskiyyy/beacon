@@ -3,7 +3,6 @@ import {
   testUpdateMechanism,
   testVersionStrategy,
 } from "@priemskiyyy/beacon/testing";
-
 import { appleVersion } from "src/appleVersion";
 import { appStoreHandoff } from "src/appStoreHandoff";
 import { appStoreLookup } from "src/appStoreLookup";

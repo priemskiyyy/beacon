@@ -1,5 +1,4 @@
 import type { ParentProps } from "solid-js";
-
 import type { RegisteredBeacon } from "src/types/Register";
 
 /**

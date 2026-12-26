@@ -1,7 +1,7 @@
-import type { CommandParameters } from "src/types/CommandParameters";
 import type { CommandDescriptor } from "src/types/CommandDescriptor";
-import type { CommandInput } from "src/types/internal/CommandInput";
+import type { CommandParameters } from "src/types/CommandParameters";
 import type { Impact } from "src/types/Impact";
+import type { CommandInput } from "src/types/internal/CommandInput";
 import type { TargetBinding } from "src/types/TargetBinding";
 
 /** Another command holds this route, or the runtime's one disruptive slot. */

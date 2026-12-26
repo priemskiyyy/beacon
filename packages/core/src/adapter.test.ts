@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import * as adapter from "src/adapter";
 import * as api from "src/index";
+import { expect, test } from "vitest";
 
 test("the adapter entry exports exactly the names of an author", () => {
   expect(Object.keys(adapter).sort()).toEqual([

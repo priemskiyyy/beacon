@@ -1,9 +1,8 @@
 import type { BeaconStatus, SelectorOptions } from "@priemskiyyy/beacon";
-import type { ComputedRef } from "vue";
-
 import { useProvidedBeacon } from "src/composables/internal/useProvidedBeacon";
 import { useSelectedValue } from "src/composables/internal/useSelectedValue";
 import { selectValue } from "src/utils/selectValue";
+import type { ComputedRef } from "vue";
 
 /**
  * Reads where the observation session stands, of the provider's Beacon, as a

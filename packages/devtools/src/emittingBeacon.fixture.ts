@@ -1,5 +1,4 @@
 import type { BeaconDiagnosticEvent } from "@priemskiyyy/beacon";
-
 import type { ObservedBeacon } from "src/types/internal/ObservedBeacon";
 
 /**

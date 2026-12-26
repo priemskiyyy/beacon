@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { appleVersion } from "src/appleVersion";
+import { expect, test } from "vitest";
 
 test("three and three point zero are the same marketing version", () => {
   const strategy = appleVersion();

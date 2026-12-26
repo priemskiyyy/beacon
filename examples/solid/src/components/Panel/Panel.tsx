@@ -1,8 +1,7 @@
 import clsx from "clsx";
+import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
 import { children, Show } from "solid-js";
 import type { JSX, ParentComponent } from "solid-js";
-
-import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
 import { IconTile } from "src/components/IconTile/IconTile";
 import type { IconName } from "src/types/IconName";
 

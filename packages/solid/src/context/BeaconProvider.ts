@@ -5,7 +5,6 @@ import {
   onCleanup,
   untrack,
 } from "solid-js";
-
 import { BeaconContext } from "src/context/BeaconContext";
 import type { BeaconProviderProps } from "src/types/BeaconProviderProps";
 

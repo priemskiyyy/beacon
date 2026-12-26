@@ -1,6 +1,4 @@
 import { compareIdentities } from "@priemskiyyy/beacon";
-import { expect, test } from "vitest";
-
 import { expoBundle } from "src/expoBundle";
 import {
   fakeUpdates,
@@ -9,6 +7,7 @@ import {
   UPDATE_B,
 } from "src/fakeUpdates.fixture";
 import { createUpdateIdentity } from "src/utils/createUpdateIdentity";
+import { expect, test } from "vitest";
 
 test("EXPO-01 an id a server wrote in capitals is the update the SDK reports running in lowercase", async () => {
   const { updates } = fakeUpdates({ updateId: UPDATE_A });

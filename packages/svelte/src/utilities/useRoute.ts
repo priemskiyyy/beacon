@@ -5,8 +5,8 @@ import type {
   RegisteredRouteState,
 } from "../types/Register.js";
 import { selectValue } from "../utils/selectValue.js";
-import { useSelectedValue } from "./internal/useSelectedValue.svelte.js";
 import { useProvidedBeacon } from "./internal/useProvidedBeacon.js";
+import { useSelectedValue } from "./internal/useSelectedValue.svelte.js";
 
 /**
  * Reads the state of a route of the provider's Beacon, by name, through

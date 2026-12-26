@@ -1,8 +1,7 @@
 import fc from "fast-check";
-import { expect, test } from "vitest";
-
 import type { Comparison } from "src/types/Comparison";
 import { semver } from "src/utils/versions/semver";
+import { expect, test } from "vitest";
 
 const strategy = semver();
 

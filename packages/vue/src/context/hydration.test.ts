@@ -1,9 +1,8 @@
 import { settle } from "@priemskiyyy/beacon/mock";
+import { createView } from "src/context/view.fixture";
 import { afterEach, expect, test, vi } from "vitest";
 import { nextTick } from "vue";
 import { renderToString } from "vue/server-renderer";
-
-import { createView } from "src/context/view.fixture";
 
 afterEach(() => {
   document.body.replaceChildren();

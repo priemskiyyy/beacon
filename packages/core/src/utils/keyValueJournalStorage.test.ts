@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import { createGate } from "src/mock/createGate";
 import { settle } from "src/mock/settle";
 import type { KeyValueStoreLike } from "src/types/KeyValueStoreLike";
@@ -15,6 +13,7 @@ import {
   createFakeStore,
   createLyingStore,
 } from "src/utils/keyValueJournalStorage.fixture";
+import { expect, test } from "vitest";
 
 const KEY = "beacon/v1/com.example.notes/production/web/public-web";
 
@@ -23,7 +22,7 @@ const refuse = (message: string) => () => {
 };
 
 test("a key nothing was written under reads null, whether the store says null or undefined", async () => {
-  const answers: Array<"null" | "undefined"> = ["null", "undefined"];
+  const answers: ("null" | "undefined")[] = ["null", "undefined"];
 
   for (const missing of answers) {
     const { store } = createFakeStore({ missing, answers: "later" });

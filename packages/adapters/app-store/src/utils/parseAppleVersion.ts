@@ -1,5 +1,4 @@
 import { BeaconError } from "@priemskiyyy/beacon";
-
 import type { AppleVersion } from "src/types/AppleVersion";
 
 const GRAMMAR = /^(\d{1,9})(?:\.(\d{1,9}))?(?:\.(\d{1,9}))?$/;

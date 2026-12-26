@@ -1,5 +1,4 @@
 import { within } from "@testing-library/dom";
-
 import { BeaconDevtools } from "src/BeaconDevtools";
 import type { BeaconDevtoolsOptions } from "src/types/BeaconDevtoolsOptions";
 

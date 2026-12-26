@@ -1,13 +1,12 @@
-import { settle } from "src/mock/settle";
 import { Pulse } from "@priemskiyyy/pulse";
 import { createMockAdapter } from "@priemskiyyy/pulse/testing";
-import { expect, test } from "vitest";
-
+import { settle } from "src/mock/settle";
 import { checkOn } from "src/triggers/checkOn";
 import { createTestBeacon, deploy } from "src/triggers/checkOn.fixture";
 import { fakePulse } from "src/triggers/fakeSources.fixture";
 import { interval } from "src/triggers/interval";
 import { pulseForeground } from "src/triggers/pulseForeground";
+import { expect, test } from "vitest";
 
 test("TRIG-27 a return after less than minAway is skipped, an unknown absence is not, and a long one checks", async () => {
   const { beacon, mock, clock } = createTestBeacon();

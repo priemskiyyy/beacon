@@ -258,6 +258,35 @@ test("a stop called by a listener of the stopped status during replaceScope leav
   expect(beacon.status.get().state).toBe("stopped");
 });
 
+test("a stop called on the Beacon by a listener of the stopped status takes back the session that a replaced scope waits for", async () => {
+  const { beacon, ota, counts } = createDriverBeacon({
+    emitOnOpen: { status: "available", offer: BODY },
+  });
+
+  let once = true;
+
+  ota.state.subscribe(() => {
+    if (!once) {
+      return;
+    }
+
+    once = false;
+    beacon.replaceScope({ ...SCOPE, partition: "user-2" });
+  });
+  beacon.status.subscribe(() => {
+    if (beacon.status.get().state !== "stopped") {
+      return;
+    }
+
+    beacon.stop();
+  });
+  beacon.start();
+  await settle();
+
+  expect(beacon.status.get().state).toBe("stopped");
+  expect(counts).toEqual({ opens: 1, disposals: 1 });
+});
+
 test("LIFE-11 a listener that starts the Beacon again as its provider is let go of opens the manager that provider held", async () => {
   const { beacon, ota } = createDriverBeacon({}, { manager: "updates" });
 

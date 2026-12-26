@@ -51,6 +51,9 @@ export const standardManifestSource = <TDeclarations extends RouteDeclarations>(
   // Whether the server lets a page send the validator back. On another origin the header needs a permission of its own (`Access-Control-Allow-Headers`), and a browser that finds none fails the request and says no more than for a network that is gone. It is unclear while neither kind of request got through, and then each read asks once, without it.
   let condition: "untried" | "allowed" | "unclear" | "refused" = "untried";
 
+  // A connection that just came back can fail one request and carry the next, which looks like a refusal, so the header has a second try.
+  let refusals = 0;
+
   return http({
     name,
     fetch: async (context) => {
@@ -86,12 +89,13 @@ export const standardManifestSource = <TDeclarations extends RouteDeclarations>(
             throw error;
           }
 
-          // Asked once more without it: only a server that answers this one has refused the header.
+          // Asked once more without it: only a server that answers this one can have refused the header.
           condition = "unclear";
 
           const whole = await ask(headers);
 
-          condition = "refused";
+          refusals += 1;
+          condition = refusals > 1 ? "refused" : "untried";
 
           return whole;
         }

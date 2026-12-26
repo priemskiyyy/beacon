@@ -404,6 +404,23 @@ describe("a server that may refuse the validator", () => {
     expect(conditional).toEqual([false, true, false, true, true]);
   });
 
+  test("a network that was gone is no refusal, so one request that is lost later does not cost the validator", async () => {
+    const { state, conditional, source } = createServer();
+    const next = createRead();
+
+    await source.read(next());
+    state.isDown = true;
+    await expect(source.read(next())).rejects.toThrow("Failed to fetch");
+    state.isDown = false;
+    await source.read(next());
+    state.refuses = true;
+    await source.read(next());
+    state.refuses = false;
+    await source.read(next());
+
+    expect(conditional).toEqual([false, true, false, false, true, false, true]);
+  });
+
   test("a server that has answered the header once is asked once for each read, also while it is gone", async () => {
     const { state, conditional, source } = createServer();
     const next = createRead();

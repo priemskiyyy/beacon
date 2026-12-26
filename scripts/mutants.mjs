@@ -2422,6 +2422,13 @@ export const mutants = [
     describes: "one dead connection taken for a refused validator for good",
   },
   {
+    file: `${http}/standardManifestSource.ts`,
+    find: "const whole = await ask(headers);\n\n          refusals += 1;",
+    replace: "refusals += 1;\n\n          const whole = await ask(headers);",
+    project: "http",
+    describes: "a network that is gone counted as a refused validator",
+  },
+  {
     file: "packages/core/src/utils/internal/runtime/BeaconRuntime.ts",
     find: "const phase = this.#phase;\n\n    this.#next = null;",
     replace: "const phase = this.#phase;",
@@ -2463,6 +2470,22 @@ export const mutants = [
     replace: "const pending = null;",
     project: "code-push",
     describes: "a pending package that no check finds",
+  },
+  {
+    file: "packages/adapters/code-push/src/utils/CodePushSession.ts",
+    find: "const pending = await this.#readPending().catch(() => null);",
+    replace: "const pending = await this.#readPending();",
+    project: "code-push",
+    describes:
+      "a check that found nothing failed by a package that cannot be read",
+  },
+  {
+    file: "packages/adapters/code-push/src/utils/CodePushSession.ts",
+    find: "pending !== null && !this.#disposed",
+    replace: "pending !== null",
+    project: "code-push",
+    describes:
+      "a pending package told to a session that ended during the check",
   },
   {
     file: "packages/vue/src/composables/internal/useSelectedValue.ts",

@@ -187,6 +187,59 @@ test("a check that finds no package replaces the offer before it, so the old ref
   expect(context.calls.downloads).toBe(0);
 });
 
+test("a check that finds no package is none, also when CodePush cannot be asked what is pending", async () => {
+  const context = create();
+
+  context.willCheck(context.remotePackage(HASH_A));
+  context.failsReadingAfterInstall(new Error("no native module"));
+
+  const offer = await checkOffer(context);
+
+  await context.update.download({ offer: offer.ref });
+  context.willCheck(null);
+
+  await expect(context.update.check()).resolves.toMatchObject({
+    status: "succeeded",
+  });
+  expect(context.update.state.get().observation).toMatchObject({
+    status: "none",
+    detail: "no-package-for-binary",
+  });
+});
+
+test("a session that ends while a check that found no package asks what is pending reports no package late", async () => {
+  const context = create({ bundle: false });
+
+  const late: (string | null)[] = [];
+
+  context.beacon.diagnostics.events.subscribe(({ type, reason }) => {
+    if (type !== "late-callback") {
+      return;
+    }
+
+    late.push(reason);
+  });
+  context.beacon.start();
+  await settle();
+  context.setPending(localPackage(HASH_A));
+  context.hold("metadata");
+
+  const checking = context.update.check();
+
+  await settle();
+  context.beacon.stop();
+
+  const before = context.update.state.get();
+
+  context.release("metadata");
+  await checking;
+  await settle();
+
+  expect(context.update.state.get()).toBe(before);
+  // Beacon counts the answer of the check, which came late, and nothing of the driver.
+  expect(late).toEqual(["read"]);
+});
+
 test("a rejected check fails the check and keeps what was observed", async () => {
   const context = create();
 

@@ -1,5 +1,6 @@
 import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
 import { settle } from "src/mock/settle";
+import type { Settlement } from "src/types/Settlement";
 import { SCOPE } from "src/utils/Beacon.fixture";
 import {
   ACCEPTED_RELOAD,
@@ -1207,4 +1208,46 @@ test("SAFE-10 a participant that stops the session as it reserves leaves no sett
     status: "cancelled",
     timers: 0,
   });
+});
+
+test("a participant whose settlement reads its own state is asked as the object it is", async () => {
+  const context = createWebCommandBeacon();
+  const { beacon, runs } = context;
+  const offer = await startWithOffer(context);
+
+  class Draft {
+    saves = 0;
+
+    async settle() {
+      this.saves += 1;
+
+      return { status: "ready" } satisfies Settlement;
+    }
+  }
+
+  const draft = new Draft();
+
+  beacon.disruptions.register({
+    name: "draft",
+    reserve: () => ({
+      status: "reserved",
+      settle() {
+        return draft.settle();
+      },
+    }),
+  });
+
+  const reservation = Object.assign(new Draft(), {
+    status: "reserved",
+  } satisfies { status: "reserved" });
+
+  beacon.disruptions.register({ name: "stateful", reserve: () => reservation });
+
+  const reload = beacon.route("web").reload({ offer });
+
+  await settle();
+  takeRun(runs).settleWith(ACCEPTED_RELOAD);
+  await reload;
+
+  expect(reservation.saves).toBe(1);
 });

@@ -163,8 +163,6 @@ export class DisruptionRegistry {
       return null;
     }
 
-    const { settle } = reservation;
-
     const expired = createDeferred<Settlement>();
 
     let cancel = () => {};
@@ -182,7 +180,7 @@ export class DisruptionRegistry {
 
       // A settlement that throws at once fails like one that rejects, so the call sits inside the try.
       const settlement = await Promise.race([
-        settle({ signal }),
+        reservation.settle({ signal }),
         expired.promise,
       ]);
 

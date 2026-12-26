@@ -213,29 +213,27 @@ export class DriverRoutes {
     opened: DriverSession<object, RouteBody>,
     signal: AbortSignal,
   ) {
-    const { reconcile } = opened;
-
     // A listener told that the provider opened may have ended the session already.
-    if (reconcile === undefined || signal.aborted) {
+    if (opened.reconcile === undefined || signal.aborted) {
       return;
     }
 
     // The executor runs at once, so a provider that reports while it reconciles is heard, and one that throws is contained like one that rejects.
-    new Promise<void>((resolve) => resolve(reconcile({ signal }))).catch(
-      (cause: unknown) => {
-        // A provider that gives up because its session ended has not failed.
-        if (signal.aborted) {
-          this.#options.record("late-callback", {
-            route: name,
-            reason: "driver",
-          });
+    new Promise<void>((resolve) =>
+      resolve(opened.reconcile?.({ signal })),
+    ).catch((cause: unknown) => {
+      // A provider that gives up because its session ended has not failed.
+      if (signal.aborted) {
+        this.#options.record("late-callback", {
+          route: name,
+          reason: "driver",
+        });
 
-          return;
-        }
+        return;
+      }
 
-        this.#recordFailure(name, cause);
-      },
-    );
+      this.#recordFailure(name, cause);
+    });
   }
 
   #createContext(

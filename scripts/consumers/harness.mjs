@@ -186,14 +186,15 @@ export const tsconfig = ({
   include,
 });
 
-/** Compiles a consumer with one TypeScript, found by the name it was installed under. */
-export const compile = (directory, typescript, project) =>
+/** Compiles a consumer with one TypeScript, found by the name it was installed under. `flags` overrule the options of the project. */
+export const compile = (directory, typescript, project, flags = []) =>
   run(
     process.execPath,
     [
       path.join(directory, "node_modules", typescript, "bin", "tsc"),
       "-p",
       project,
+      ...flags,
     ],
     { cwd: directory },
   );

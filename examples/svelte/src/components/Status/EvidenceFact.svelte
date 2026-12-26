@@ -35,17 +35,22 @@
     none yet
   </Fact>
 {:else}
-  {@const { evidence } = observation}
   <Fact
     term="Evidence"
     hint="Goes stale by time alone: a failed check leaves it in place and ages it."
   >
     <span class="flex flex-col items-start gap-1">
-      <Badge tone={FRESHNESS_TONES[evidence.freshness]}>
-        {evidence.freshness}
+      <Badge tone={FRESHNESS_TONES[observation.evidence.freshness]}>
+        {observation.evidence.freshness}
       </Badge>
-      <span>{evidence.source} over {evidence.origin}</span>
-      <span>{formatExpiry(evidence)}, {formatRevision(evidence.revision)}</span>
+      <span>
+        {observation.evidence.source} over {observation.evidence.origin}
+      </span>
+      <span>
+        {formatExpiry(observation.evidence)}, {formatRevision(
+          observation.evidence.revision,
+        )}
+      </span>
     </span>
   </Fact>
 {/if}

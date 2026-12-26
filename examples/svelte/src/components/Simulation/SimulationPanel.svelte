@@ -41,9 +41,9 @@
     <Badge tone="warning">Simulation</Badge>
   {/snippet}
   <ControlGroup label="Release service">
-    <ControlButton onPress={controls.publish}
-      >Publish a newer build</ControlButton
-    >
+    <ControlButton onPress={controls.publish}>
+      Publish a newer build
+    </ControlButton>
     <ControlButton onPress={controls.publishRequired}>
       Publish a required build
     </ControlButton>

@@ -7,7 +7,7 @@
     "ios": "expo start --ios",
     "android": "expo start --android",
     "build:native": "expo export --platform ios --platform android --output-dir ../../.artifacts/expo-native",
-    "lint:typescript": "tsc --noEmit -p ."
+    "lint:typescript": "tsc --noEmit -p . && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p ."
   },
   "dependencies": {
     "@priemskiyyy/beacon": "workspace:*",
@@ -27,6 +27,6 @@
     "@types/react": "19.2.17",
     "react-dom": "19.2.3",
     "react-native-web": "0.21.2",
-    "typescript": "5.8.3"
+    "typescript": "6.0.3"
   }
 }

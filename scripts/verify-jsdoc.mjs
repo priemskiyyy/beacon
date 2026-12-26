@@ -312,7 +312,6 @@ const writeProgram = (program, imports) => {
           // An example imports a name, whether it is a value or a type, as its reader would.
           verbatimModuleSyntax: false,
           types: ["node"],
-          baseUrl: ".",
           paths,
         },
         // Wildcards skip dot directories such as .artifacts, so every file is named.

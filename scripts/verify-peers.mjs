@@ -291,7 +291,6 @@ const check = ({ sdk, adapter, floor, also, install, check: source }) => {
             skipLibCheck: true,
             noEmit: true,
             types: [],
-            baseUrl: ".",
             paths,
           },
           include: ["check.ts"],

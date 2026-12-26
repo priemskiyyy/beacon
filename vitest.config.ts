@@ -250,7 +250,10 @@ const devtoolsProject = {
     name: "devtools",
     include: ["packages/devtools/src/**/*.test.{ts,tsx}"],
     environment: "jsdom",
-    server: { deps: { inline: [/solid-js/] } },
+    // Node would load the server build of the TanStack shell, which renders nothing.
+    server: {
+      deps: { inline: [/solid-js/, /@tanstack\/(?:react-)?devtools/] },
+    },
   },
 } satisfies TestProjectConfiguration;
 

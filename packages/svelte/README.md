@@ -60,6 +60,12 @@ Call the utilities while a component initializes, as you would `getContext`, and
   const running = useRunning(({ web }) => web);
   const beacon = useBeacon();
 
+  const offer = $derived.by(() => {
+    const { current } = observation;
+
+    return current.status === "available" ? current.offer : null;
+  });
+
   let dirty = $state(false);
 
   useDisruption({
@@ -78,8 +84,7 @@ Call the utilities while a component initializes, as you would `getContext`, and
   <p>Running {running.current.release.label}</p>
 {/if}
 
-{#if observation.current.status === "available"}
-  {@const offer = observation.current.offer}
+{#if offer !== null}
   <button onclick={() => beacon.current.route("web").reload({ offer })}>
     Update to {offer.release.label}
   </button>

@@ -222,7 +222,7 @@ export class DriverRoutes {
 
     // The executor runs at once, so a provider that reports while it reconciles is heard, and one that throws is contained like one that rejects.
     new Promise<void>((resolve) => resolve(reconcile({ signal }))).catch(
-      (cause) => {
+      (cause: unknown) => {
         // A provider that gives up because its session ended has not failed.
         if (signal.aborted) {
           this.#options.record("late-callback", {

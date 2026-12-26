@@ -61,12 +61,8 @@ http({
 });
 
 http({
-  fetch: () => ({
-    status: "changed",
-    document: {},
-    // @ts-expect-error -- a revision is opaque or ordered.
-    revision: { kind: "sequence", value: "1" },
-  }),
+  // @ts-expect-error -- a revision is opaque or ordered.
+  fetch: () => ({ document: {}, revision: { kind: "sequence", value: "1" } }),
 });
 
 // @ts-expect-error -- the client call is required: this adapter makes no request of its own.

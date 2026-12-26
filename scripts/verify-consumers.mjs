@@ -60,11 +60,11 @@ const tarballs = new Map(
   staged.map((entry) => [entry.manifest.name, entry.tarball]),
 );
 
-// Every TypeScript a consumer may have: the oldest the declarations read (5.4, where `NoInfer` begins: 5.3 fails with "Cannot find name 'NoInfer'"), the workspace's own, the last 6 and the current release.
+// Every TypeScript a consumer may have: the oldest the declarations read (5.4, where `NoInfer` begins: 5.3 fails with "Cannot find name 'NoInfer'"), the last 5 that many applications stay on, the workspace's own 6 and the current release.
 const TYPESCRIPTS = {
   typescript: pin("typescript"),
   "typescript-5-4": "npm:typescript@5.4.5",
-  "typescript-6": "npm:typescript@6.0.3",
+  "typescript-5-8": "npm:typescript@5.8.3",
   "typescript-latest": "npm:typescript@latest",
 };
 
@@ -157,7 +157,15 @@ const compileAll = (directory, include, { jsx, lib, types } = {}) => {
     );
 
     for (const typescript of Object.keys(TYPESCRIPTS)) {
-      compile(directory, typescript, `tsconfig.${label}.json`);
+      const project = `tsconfig.${label}.json`;
+
+      compile(directory, typescript, project);
+
+      // Most applications leave it off, and it changes what a type accepts.
+      compile(directory, typescript, project, [
+        "--exactOptionalPropertyTypes",
+        "false",
+      ]);
     }
   }
 };
@@ -513,11 +521,11 @@ const consumers = {
     dispose(directory);
   },
 
-  // The conformance suites run on the Vitest the workspace pins and on the next major, which the core's peer range must admit.
+  // The conformance suites run on the Vitest the workspace pins and on the major before it, which the core's peer range admits.
   authoring: () =>
     authoringConsumer({ name: "authoring", vitest: pin("vitest") }),
 
-  authoring5: () => authoringConsumer({ name: "authoring5", vitest: "5.0.3" }),
+  authoring4: () => authoringConsumer({ name: "authoring4", vitest: "4.1.11" }),
 
   jest: async () => {
     const directory = await step(

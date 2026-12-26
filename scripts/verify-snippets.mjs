@@ -762,7 +762,6 @@ for (const program of programs.values()) {
           noUnusedParameters: false,
           // The runes of a svelte file are declared by the svelte types.
           types: program.svelte ? ["node", "svelte"] : ["node"],
-          baseUrl: ".",
           paths,
           ...options,
         },

@@ -7,6 +7,7 @@ import type { CheckOptions } from "src/types/CheckOptions";
 import type { CheckOutcome } from "src/types/CheckOutcome";
 import type { CheckReport } from "src/types/CheckReport";
 import type { CommandInput } from "src/types/internal/CommandInput";
+import type { CommandResult } from "src/types/internal/CommandResult";
 import type { CommandTarget } from "src/types/internal/CommandTarget";
 import type { Disruptions } from "src/types/Disruptions";
 import type { ReadOptions } from "src/types/internal/ReadOptions";
@@ -534,14 +535,16 @@ export class Beacon<
   }
 
   #createHandle(entry: RouteEntry) {
-    const commands = Object.entries(entry.commands).map(([name, command]) => {
-      const target: CommandTarget = { entry, name, command };
+    const commands = Object.entries(entry.commands).map(
+      ([name, command]): [
+        string,
+        (input?: CommandInput) => Promise<CommandResult>,
+      ] => {
+        const target: CommandTarget = { entry, name, command };
 
-      return [
-        name,
-        (input: CommandInput = {}) => this.#commands.run(target, input),
-      ];
-    });
+        return [name, (input = {}) => this.#commands.run(target, input)];
+      },
+    );
 
     return {
       ...Object.fromEntries(commands),

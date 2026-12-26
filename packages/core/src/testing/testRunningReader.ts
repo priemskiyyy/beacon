@@ -56,7 +56,7 @@ const expectRelease = ({ identity, label, raw }: RunningRelease) => {
     "the label is null or a text that is not empty",
   ).toBe(true);
 
-  const prototype = Object.getPrototypeOf(raw);
+  const prototype: unknown = Object.getPrototypeOf(raw);
 
   expect(
     prototype === Object.prototype || prototype === null,

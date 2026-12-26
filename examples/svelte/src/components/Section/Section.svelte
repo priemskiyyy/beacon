@@ -41,9 +41,9 @@
         class="mt-0.5 shrink-0 text-rose-600 dark:text-rose-400"
       />
       <span>
-        <span class="font-semibold text-zinc-800 dark:text-zinc-200"
-          >Try this:</span
-        >
+        <span class="font-semibold text-zinc-800 dark:text-zinc-200">
+          Try this:
+        </span>
         {hint}
       </span>
     </p>

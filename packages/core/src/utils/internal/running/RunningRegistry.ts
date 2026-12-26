@@ -188,11 +188,11 @@ export class RunningRegistry {
       resolve(reader({ scope: this.#getScope() })),
     )
       .then((answer) => this.#know(answer))
-      .catch((cause) => this.#fail(this.#toError(cause), cause));
+      .catch((cause: unknown) => this.#fail(this.#toError(cause), cause));
 
     // Only the application's clock can make the wait itself fail, by throwing when a timer is armed.
-    const fact = await Promise.race([reading, interrupted]).catch((cause) =>
-      this.#fail(this.#toError(cause), cause),
+    const fact = await Promise.race([reading, interrupted]).catch(
+      (cause: unknown) => this.#fail(this.#toError(cause), cause),
     );
 
     cancel();

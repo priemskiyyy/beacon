@@ -35,9 +35,10 @@ export const parseJournal = (text: string): StoredTransition[] | undefined => {
     return undefined;
   }
 
+  const items: unknown[] = transitions;
   const read: StoredTransition[] = [];
 
-  for (const item of transitions) {
+  for (const item of items) {
     const transition = readTransition(item);
 
     if (transition === undefined) {

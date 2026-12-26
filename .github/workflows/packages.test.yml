@@ -51,6 +51,10 @@ jobs:
       - name: Lint rule probes
         run: pnpm test:lint
 
+      # A name, a type or an answer that TypeScript made `any`, which ESLint cannot see.
+      - name: No inferred any
+        run: pnpm test:any
+
       # Every test names the specification row it proves, and the table in the
       # verification doc is read from them.
       - name: Scenario coverage
@@ -74,7 +78,7 @@ jobs:
         run: pnpm test:unit
 
   mutations:
-    name: mutations (${{ matrix.node }}, ${{ matrix.shard }}/8)
+    name: mutations (${{ matrix.node }}, ${{ matrix.shard }}/2)
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -82,9 +86,9 @@ jobs:
       fail-fast: false
       matrix:
         node: ["22.18.0", "24"]
-        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+        shard: [1, 2]
     env:
-      MUTATION_SHARD: ${{ matrix.shard }}/8
+      MUTATION_SHARD: ${{ matrix.shard }}/2
     steps:
       - uses: actions/checkout@v4
         with:

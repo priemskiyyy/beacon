@@ -17,5 +17,5 @@ export const readList = <TItem>(
     );
   }
 
-  return value.map((item, index) => read(item, `${field}[${index}]`));
+  return value.map((item: unknown, index) => read(item, `${field}[${index}]`));
 };

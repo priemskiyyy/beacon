@@ -2,7 +2,7 @@ const BYTES = 16;
 
 type RandomSource = {
   randomUUID?: () => string;
-  getRandomValues?: (bytes: Uint8Array) => unknown;
+  getRandomValues?: (bytes: Uint8Array<ArrayBuffer>) => unknown;
 };
 
 // The version 4 layout: the version in the high bits of byte 6, the variant in those of byte 8.

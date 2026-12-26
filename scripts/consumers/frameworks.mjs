@@ -60,6 +60,7 @@ export default { preprocess: vitePreprocess() };
     "moduleResolution": "NodeNext",
     "types": [],
     "noEmit": false,
+    "rootDir": "src",
     "outDir": "dist-node"
   },
   "include": ["src/beacon.ts", "src/vue.ts", "src/solid.ts"]

@@ -29,6 +29,12 @@ type BeaconRuntimeOptions = {
 export class BeaconRuntime {
   #phase: RuntimePhase = { state: "idle" };
   #sessions = 0;
+  // The start that opens the next session as soon as none is open and nothing is halfway.
+  #next: (() => void) | null = null;
+  // How many openings and cleanups are under way. No session opens inside of one: it would find what the last one still holds, and lose its own to the rest of the work.
+  #halfway = 0;
+  // Dispose has ended a session that a listener had started again. The next start is refused, or a listener that always starts would keep it from ever ending.
+  #ending = false;
   #status: ValueStore<BeaconStatus>;
   #onStart: BeaconRuntimeOptions["onStart"];
   #onDispose: BeaconRuntimeOptions["onDispose"];
@@ -72,7 +78,7 @@ export class BeaconRuntime {
   start = () => {
     const phase = this.#phase;
 
-    if (phase.state === "disposed") {
+    if (phase.state === "disposed" || this.#ending) {
       throw createDisposedError();
     }
 
@@ -80,9 +86,13 @@ export class BeaconRuntime {
       return phase.stop;
     }
 
-    const stop = () => this.#end(stop);
+    const stop = () => {
+      this.#forget(stop);
+      this.#end(stop);
+    };
 
-    this.#open(stop);
+    this.#next = stop;
+    this.#openNext();
 
     return stop;
   };
@@ -97,18 +107,16 @@ export class BeaconRuntime {
 
     const { stop } = phase;
 
+    // Whoever hears of the end may stop this start for good, start another, which stands, or end the Beacon.
+    this.#next = stop;
     this.#end(stop);
-
-    // A listener of the stopped status may have opened another session, or ended the Beacon, and that one stands.
-    if (!this.#isIdle()) {
-      return;
-    }
-
-    this.#open(stop);
+    this.#openNext();
   };
 
   stop = () => {
     const phase = this.#phase;
+
+    this.#next = null;
 
     if (phase.state !== "running") {
       return;
@@ -120,7 +128,9 @@ export class BeaconRuntime {
   dispose = () => {
     // A listener of the stopped status may open another session, which ends too.
     while (this.#phase.state === "running") {
+      this.#next = null;
       this.#end(this.#phase.stop);
+      this.#ending = true;
     }
 
     // Already disposed, or a cleanup of the last session disposed it.
@@ -128,11 +138,33 @@ export class BeaconRuntime {
       return;
     }
 
+    this.#next = null;
+
     this.#phase = { state: "disposed" };
     this.#status.update(DISPOSED_STATUS);
     this.#status.close();
     this.#onDispose();
   };
+
+  #forget(stop: () => void) {
+    if (this.#next !== stop) {
+      return;
+    }
+
+    this.#next = null;
+  }
+
+  // Opens the session that was asked for, now or when what is halfway is done.
+  #openNext() {
+    const stop = this.#next;
+
+    if (stop === null || this.#halfway > 0 || !this.#isIdle()) {
+      return;
+    }
+
+    this.#next = null;
+    this.#open(stop);
+  }
 
   #open(stop: () => void) {
     this.#sessions += 1;
@@ -159,7 +191,18 @@ export class BeaconRuntime {
       return;
     }
 
-    this.#onStart(session);
+    this.#work(() => this.#onStart(session));
+    this.#openNext();
+  }
+
+  #work(work: () => void) {
+    this.#halfway += 1;
+
+    try {
+      work();
+    } finally {
+      this.#halfway -= 1;
+    }
   }
 
   // The cleanups run before the stop is published, so a listener that starts the next session finds every resource of this one released.
@@ -179,10 +222,14 @@ export class BeaconRuntime {
     // The event is recorded first, and heard after the cleanups: a listener of it that starts the next session or disposes the Beacon finds every resource of this one released, as a listener of the stopped status does.
     this.#holdEvents(() => {
       this.#record("session-stopped");
-      phase.session.resources.dispose();
+      this.#work(() => phase.session.resources.dispose());
     });
 
-    // A cleanup may have opened the next session or ended the Beacon, and the status that one published stands.
+    // A cleanup that asked for the next session gets it now, and the status that one publishes stands.
+    if (this.#next !== stop) {
+      this.#openNext();
+    }
+
     if (!this.#isIdle()) {
       return;
     }

@@ -1185,3 +1185,26 @@ test("SEC-03 an offer whose expiry the clock has passed is refused as expired ev
   });
   expect(context.runs).toHaveLength(0);
 });
+
+test("SAFE-10 a participant that stops the session as it reserves leaves no settlement deadline armed", async () => {
+  const context = createWebCommandBeacon();
+  const { beacon, clock } = context;
+  const offer = await startWithOffer(context);
+
+  beacon.disruptions.register({
+    name: "draft",
+    reserve: () => {
+      beacon.stop();
+
+      return { status: "reserved", settle: () => new Promise(() => {}) };
+    },
+  });
+
+  const outcome = await beacon.route("web").reload({ offer });
+
+  await settle();
+  expect({ status: outcome.status, timers: clock.pendingTimers() }).toEqual({
+    status: "cancelled",
+    timers: 0,
+  });
+});

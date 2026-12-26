@@ -158,7 +158,8 @@ export class DisruptionRegistry {
     { participant, reservation }: Held,
     signal: AbortSignal,
   ): Promise<BlockReason | null> {
-    if (reservation.settle === undefined) {
+    // Nobody is asked to settle for a wait that has ended, as when a participant stopped the session while it reserved.
+    if (reservation.settle === undefined || signal.aborted) {
       return null;
     }
 

@@ -934,3 +934,28 @@ test("TRIG-30 a clock that cannot arm a timer costs the wait it would have made,
 
   expect(mock.stats().reads).toBe(1);
 });
+
+test("a return after the evidence lapsed in a suspended runtime checks, though no timer ran", async () => {
+  const { beacon, mock, clock, reasons } = createTestBeacon();
+  const app = fakeAppState();
+
+  mock.answer({ document: deploy("update-1"), expiresAt: 1_060_000 });
+
+  const stop = checkOn(beacon, {
+    triggers: [foreground({ appState: app.appState })],
+    whileFresh: "skip",
+  });
+
+  beacon.start();
+  await settle();
+  clock.advance(6_000);
+  app.emit("background");
+  clock.suspend(8 * 3_600_000);
+  app.emit("active");
+  await settle();
+  // Then the overdue timers run.
+  clock.advance(0);
+  await settle();
+  stop();
+  expect(reasons()).toEqual(["startup", "foreground"]);
+});

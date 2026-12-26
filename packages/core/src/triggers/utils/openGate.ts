@@ -12,6 +12,7 @@ import type { CheckReport } from "src/types/CheckReport";
 import type { RouteDefinition } from "src/types/RouteDefinition";
 import type { Beacon } from "src/utils/Beacon";
 import { MAX_TIMER_DELAY } from "src/utils/constants/timers";
+import { hasLapsed } from "src/utils/internal/feeds/hasLapsed";
 
 // A failure the host will see is rethrown outside the call that met it, as Beacon does with a listener's.
 const rethrowLater = (error: unknown) => {
@@ -77,7 +78,7 @@ export const openGate = <TRoutes extends Record<string, RouteDefinition>>(
     }
   };
 
-  // Every route holds evidence that can expire and has not: the authority said the answer still holds. A Beacon without routes has none to hold.
+  // Every route holds evidence that can expire and has not by the clock, since a runtime that slept ran no timer to say so: the authority said the answer still holds. A Beacon without routes has none to hold.
   const isFresh = () =>
     beacon.routeNames.length > 0 &&
     beacon.routeNames.every((name) => {
@@ -86,7 +87,7 @@ export const openGate = <TRoutes extends Record<string, RouteDefinition>>(
       return (
         observation.status !== "unknown" &&
         observation.evidence.expiresAt !== null &&
-        observation.evidence.freshness === "fresh"
+        !hasLapsed(observation.evidence, clock.now())
       );
     });
 

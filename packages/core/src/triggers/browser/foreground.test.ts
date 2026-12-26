@@ -196,14 +196,29 @@ test("a runtime whose window is not a browser's, as React Native's global is, in
 
   context.mock.answer({ document: deploy("update-2") });
 
+  // The gate reports a trigger that throws and goes on, so the throw is caught where it happens.
+  const thrown = vi.fn();
+  const trigger = foreground();
+
   const stop = checkOn(context.beacon, {
     startup: false,
-    triggers: [foreground()],
+    triggers: [
+      (target) => {
+        try {
+          return trigger(target);
+        } catch (error) {
+          thrown(error);
+
+          return () => {};
+        }
+      },
+    ],
   });
 
   expect(() => context.beacon.start()).not.toThrow();
   await settle();
 
+  expect(thrown).not.toHaveBeenCalled();
   expect(context.mock.stats().reads).toBe(0);
   expect(() => stop()).not.toThrow();
 });

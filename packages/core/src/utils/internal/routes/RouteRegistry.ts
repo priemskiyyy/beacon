@@ -1,3 +1,4 @@
+import type { BeaconClock } from "src/types/BeaconClock";
 import type { CheckOutcome } from "src/types/CheckOutcome";
 import type { CheckFailure } from "src/types/internal/CheckFailure";
 import type { FeedEntry } from "src/types/internal/FeedEntry";
@@ -8,6 +9,7 @@ import type { Session } from "src/types/internal/Session";
 import type { ObservableValue } from "src/types/ObservableValue";
 import type { RouteDefinition } from "src/types/RouteDefinition";
 import type { RunningApplication } from "src/types/RunningApplication";
+import { boundTimers } from "src/utils/internal/clock/boundTimers";
 import { assertUnreachable } from "src/utils/internal/common/assertUnreachable";
 import { commitChange } from "src/utils/internal/observable/commitChange";
 import type { Transaction } from "src/utils/internal/observable/Transaction";
@@ -32,9 +34,13 @@ export class RouteRegistry {
   #policy: PolicyRecord;
   #policyFeed: FeedEntry | null;
   #policyFailure: CheckFailure | null = null;
+  #timers: BeaconClock;
+  #session: Session | null = null;
+  #cancelKept = () => {};
 
   constructor(options: RouteRegistryOptions) {
     this.#running = options.running;
+    this.#timers = boundTimers(options.clock);
 
     const group = {
       clock: options.clock,
@@ -91,6 +97,8 @@ export class RouteRegistry {
     }
 
     this.#feeds.resume(session);
+    this.#session = session;
+    this.#refreshPolicy();
   };
 
   /** What is known about support, which is unknown until a policy is accepted. */
@@ -230,9 +238,51 @@ export class RouteRegistry {
       return;
     }
 
+    this.#watchKept();
+
     const error = this.#policy.getFailure();
 
     this.#policyFailure =
       error === null ? null : { attempt: accepted.attempt, error };
+  }
+
+  #refreshPolicy = () => {
+    if (this.#policy.getKeptExpiry() === null) {
+      return;
+    }
+
+    this.#commit(() => {});
+  };
+
+  // A verdict kept beside a failed evaluation stays in force until its own evidence lapses, and only the newest document has its time watched by its feed.
+  #watchKept() {
+    this.#cancelKept();
+
+    this.#cancelKept = () => {};
+
+    const session = this.#session;
+    const expiresAt = this.#policy.getKeptExpiry();
+
+    if (!session?.resources.isActive()) {
+      return;
+    }
+
+    const remaining = (expiresAt ?? 0) - this.#timers.now();
+
+    if (remaining <= 0) {
+      return;
+    }
+
+    try {
+      const cancel = this.#timers.setTimer(this.#refreshPolicy, remaining);
+      const remove = session.resources.add(cancel);
+
+      this.#cancelKept = () => {
+        cancel();
+        remove();
+      };
+    } catch {
+      // A clock that refuses this timer refuses the one of each read too, and whatever changes next sees by the clock that the verdict lapsed.
+    }
   }
 }

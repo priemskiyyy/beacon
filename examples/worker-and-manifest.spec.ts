@@ -162,11 +162,15 @@ test("a real worker that waits is offered, takes over when it is asked, and leav
   expect(await readObservation(page)).toBe("none");
 });
 
-for (const allowed of ["", "If-None-Match"]) {
+for (const { allowed, asked } of [
+  { allowed: "", asked: { least: 2, most: 2 } },
+  { allowed: "If-None-Match", asked: { least: 1, most: 3 } },
+]) {
   test(`a manifest on another origin is read again and again, allowing "${allowed}"`, async ({
     page,
   }) => {
-    const refused: string[] = [];
+    // A browser asks for the permission before it sends the header, and never without the header.
+    const questions: string[] = [];
 
     const manifest = await listen((request, response) => {
       response.setHeader("access-control-allow-origin", "*");
@@ -174,10 +178,7 @@ for (const allowed of ["", "If-None-Match"]) {
       response.setHeader("access-control-allow-headers", allowed);
 
       if (request.method !== "GET") {
-        if (allowed === "") {
-          refused.push(request.method ?? "");
-        }
-
+        questions.push(request.method ?? "");
         response.end();
 
         return;
@@ -221,7 +222,8 @@ for (const allowed of ["", "If-None-Match"]) {
       "up-to-date",
       "up-to-date",
     ]);
-    // Asked once whether the header may be sent, and never again.
-    expect(refused).toHaveLength(allowed === "" ? 1 : 0);
+    // A server that refuses is asked twice and then no more. One that allows is asked as often as the browser likes, and the header arrives.
+    expect(questions.length).toBeGreaterThanOrEqual(asked.least);
+    expect(questions.length).toBeLessThanOrEqual(asked.most);
   });
 }

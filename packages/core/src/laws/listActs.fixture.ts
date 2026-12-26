@@ -1,6 +1,6 @@
-import type { Act } from "src/laws/types/Act";
+const listActs = <TAct extends string>(...acts: TAct[]) => acts;
 
-export const ACTS: Act[] = [
+export const ACTS = listActs(
   "start",
   "stop",
   "check",
@@ -24,4 +24,4 @@ export const ACTS: Act[] = [
   "storage answers",
   "clear journal",
   "dispose",
-];
+);

@@ -8,12 +8,14 @@ const ATTACKS = [
     name: "orders",
     says: "every order of three acts, and every two with something done inside of every callback, from five beginnings",
     script: "test:orders",
+    needsBuild: false,
     env: { BEACON_DEPTH: "3" },
   },
   {
     name: "stories",
     says: "300,000 long random stories of late answers, lost commands, accounts and a slow storage",
     script: "test:stories",
+    needsBuild: false,
     // Other stories each time. A run that fails prints its seed.
     env: { BEACON_RUNS: "300000" },
   },
@@ -21,6 +23,7 @@ const ATTACKS = [
     name: "mistakes",
     says: "mistakes in the code that a test has to notice",
     script: "test:mutation",
+    needsBuild: true,
     env: {},
   },
 ];
@@ -46,15 +49,24 @@ const chosen = ATTACKS.filter(
   ({ name }) => wanted.length === 0 || wanted.includes(name),
 );
 
-// The adapters and the bindings are tested against the built core, and an old build would answer for new code.
-const build = spawnSync("pnpm", ["--silent", "run", "build"], {
-  cwd: workspace,
-  encoding: "utf8",
-});
+const build = () => {
+  const { status, stdout, stderr } = spawnSync(
+    "pnpm",
+    ["--silent", "run", "build"],
+    { cwd: workspace, encoding: "utf8" },
+  );
 
-if (build.status !== 0) {
-  console.error(`The build failed.\n${build.stdout}${build.stderr}`);
+  if (status === 0) {
+    return;
+  }
+
+  console.error(`The build failed.\n${stdout}${stderr}`);
   process.exit(1);
+};
+
+// The adapters and the bindings are tested against the built core, and an old build would answer for new code.
+if (chosen.some(({ needsBuild }) => needsBuild)) {
+  build();
 }
 
 const failed = [];

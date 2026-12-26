@@ -69,7 +69,7 @@
       ]
     },
     "skill:packages/core/skills/beacon-runtime/SKILL.md": {
-      "fingerprint": "50eb92743b9e4bddad42e8cace9d8a5945430bb6d055795ac675c33215c83dcd",
+      "fingerprint": "7e38e0f19c7f4708f841e4f212d9ec007b3fbeb1cea3dcada1105a1f19b82b5a",
       "snapshot": {
         "docs/routes.md": "2cfb3e7ade52a095fa6eea237adb976c8bb56e8326e186a1301a0bd91c1462c9",
         "docs/scopes.md": "9eefd83a8de2351dd2fdcd0914e4da88108d4dfb92922c72a04e1c19f749a6ae",
@@ -77,13 +77,13 @@
         "docs/troubleshooting.md": "fe51cb2d354a3c9d6b511c86f0a1e482de3225051171a74e2874a04c8a9c8893",
         "packages/core/skills/beacon-runtime/SKILL.md": "4b1c469bed74ff021915e58c016868a480e4869b3ae7744ee484a66208c31252",
         "packages/core/src/types/ObservableValue.ts": "8078314bddc3ad4f5a2364d560505bb58d75b629a1501acc29c4aa67a98a8dba",
-        "packages/core/src/utils/Beacon.ts": "0d222d06655946aca34e779a5fc6d7747013b6b7193a2ccdc66ec15399ba5bb2"
+        "packages/core/src/utils/Beacon.ts": "b400d2d84ad4764fd6582bf1d8e07a2d057a2fda811bc400e34546b21df166cd"
       },
-      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
       "evidence": [
-        "Changed: packages/core/skills/beacon-runtime/SKILL.md at 6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4"
+        "Changed: packages/core/src/utils/Beacon.ts at aac98339d60e74e476d2c54bae02439216ad1586"
       ]
     },
     "skill:packages/core/skills/check-triggers/SKILL.md": {
@@ -103,23 +103,23 @@
       ]
     },
     "skill:packages/core/skills/declare-beacon/SKILL.md": {
-      "fingerprint": "e665fcfecfc28a808ab64a6fa5e1ec2e5ae89aff42397935db0246d06a719949",
+      "fingerprint": "d713a9f5fed8ec274f27182ba0e7267b5e0ad54f51c70f7feecfc142156a7820",
       "snapshot": {
         "docs/mental-model.md": "55824a591b2ae9182a2d14fd7ef01e5c37cb3f3273021047feaa8cbd3e45fce9",
         "docs/routes.md": "2cfb3e7ade52a095fa6eea237adb976c8bb56e8326e186a1301a0bd91c1462c9",
         "docs/scopes.md": "9eefd83a8de2351dd2fdcd0914e4da88108d4dfb92922c72a04e1c19f749a6ae",
         "packages/core/skills/declare-beacon/SKILL.md": "6ba56ca30dc3587291eecfa41d2de07d041084f07dae10600ccb0eb4f550c583",
         "packages/core/skills/declare-beacon/references/newer-route.md": "c0ebb2e544160dbe6f214a062683b29719a44ee829c87a0162c64c65ed1bb17a",
-        "packages/core/src/utils/Beacon.ts": "0d222d06655946aca34e779a5fc6d7747013b6b7193a2ccdc66ec15399ba5bb2",
+        "packages/core/src/utils/Beacon.ts": "b400d2d84ad4764fd6582bf1d8e07a2d057a2fda811bc400e34546b21df166cd",
         "packages/core/src/utils/createReleaseSource.ts": "6f37ea2afee964999bee2c3e3e82725e1b8a144a9f7641d9c3f51a0f90403a8c",
         "packages/core/src/utils/newerRoute.ts": "3bb31cbb1fa347d0c56b6c7d93a1d6797d1e9bd239e3d1035c8ad29a1afed600",
         "packages/core/src/utils/targetRoute.ts": "4ed2172d379109662d0adf6fd2cb979b4d283feb282bef9447e2824d1f9c99e1"
       },
-      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
       "evidence": [
-        "Changed: packages/core/skills/declare-beacon/SKILL.md at 6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4"
+        "Changed: packages/core/src/utils/Beacon.ts at aac98339d60e74e476d2c54bae02439216ad1586"
       ]
     },
     "skill:packages/core/skills/route-commands/SKILL.md": {
@@ -190,19 +190,19 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "b85fab19cbe04d7e69f57b2471f19bea0bf80e286bf6c68a14bb04b3717db155",
+      "fingerprint": "d7daa795fb6e364a9d39337f68d942772ab4a2d7a009decbdb8da88c88fabf93",
       "snapshot": {
-        "CONTRIBUTING.md": "5e9a287c80a98e55a6aa45ba7104ee40638ffbed28670fe7704a9ac9230330b7",
+        "CONTRIBUTING.md": "8a0fcc93d170e888fae903a93153c08931e164ad0be9286a986e6d365601364d",
         "docs/custom-adapters.md": "50bd3361e766797fe11c62e5d5496e4c4c84c3ba8166b556a4f24cb682bf05e1",
         "packages/core/skills/write-adapter/SKILL.md": "2aed6ed9f9bc557e9374852e1ed7e4b4430b68a876d807c7a2352e3f1b4139e8",
         "packages/core/src/adapter.ts": "abf09f5138c03ae6f4e83ca5794bdf0fa7ff864e4f3f7e93d817bbf88d8f9b6b",
         "packages/core/src/testing.ts": "91233a7942089f72d5580eec5c4dcc49ee64df5248a4100bd57737c6376410d3"
       },
-      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
       "evidence": [
-        "Changed: packages/core/skills/write-adapter/SKILL.md at 6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4"
+        "Changed: CONTRIBUTING.md at aac98339d60e74e476d2c54bae02439216ad1586"
       ]
     },
     "skill:packages/devtools/skills/beacon-devtools/SKILL.md": {
@@ -279,9 +279,9 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "449f0299b85573ec794fa5888523ce4a5db4e38db901cc8d49bfd4a412aaf782",
+      "fingerprint": "43c124c5abefbada0f415a466c3872256df6a55f799064e014ca2224cb4f7b55",
       "snapshot": {
-        "CONTRIBUTING.md": "5e9a287c80a98e55a6aa45ba7104ee40638ffbed28670fe7704a9ac9230330b7",
+        "CONTRIBUTING.md": "8a0fcc93d170e888fae903a93153c08931e164ad0be9286a986e6d365601364d",
         "_artifacts/domain_map.yaml": "56d53075388026a0fefef02b7fce1a32c926b0418f89eb8c0917c84bf7ff6b6f",
         "_artifacts/skill_spec.md": "2abb55e207fdfeefb5cb5df9ecae7a4026c1fd88bfb986cd35cf772fee7f648a",
         "_artifacts/skill_tree.yaml": "7c4632f0d5984d43a7cf782671af1e796bb7cf33594ed0149dc991600d21ce96",
@@ -348,7 +348,7 @@
         "packages/core/src/types/ObservableValue.ts": "8078314bddc3ad4f5a2364d560505bb58d75b629a1501acc29c4aa67a98a8dba",
         "packages/core/src/types/RouteHandle.ts": "294c69743d3a463955e0b993cafafafdcb9cf8df99706bfc3ff20ae796430507",
         "packages/core/src/types/TransitionState.ts": "e15e9df4083aca706cd0a91af5d2fb95418e5131e597de57d81921f9f4377743",
-        "packages/core/src/utils/Beacon.ts": "0d222d06655946aca34e779a5fc6d7747013b6b7193a2ccdc66ec15399ba5bb2",
+        "packages/core/src/utils/Beacon.ts": "b400d2d84ad4764fd6582bf1d8e07a2d057a2fda811bc400e34546b21df166cd",
         "packages/core/src/utils/createReleaseSource.ts": "6f37ea2afee964999bee2c3e3e82725e1b8a144a9f7641d9c3f51a0f90403a8c",
         "packages/core/src/utils/keyValueJournalStorage.ts": "8c7c6759551653b9267418e30de5ea9bb9a96ab474cb4e0dce554e19849039bd",
         "packages/core/src/utils/minimumBuild.ts": "2b40cb0c630dcef4f1e08aad0016456adf39a34f6106168fa4873567267c1bc0",
@@ -370,11 +370,11 @@
         "packages/vue/skills/vue-beacon/SKILL.md": "8496654380cb39014d5c6b57db20041358612571f2c7c0ec5294fe0135ccc487",
         "packages/vue/src/index.ts": "eebf43922f35f7676dfb7e068b9db4318933ca8dd80ab281376b3750c2babd47"
       },
-      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
       "evidence": [
-        "Changed: packages/adapters/browser/skills/web-reload/SKILL.md, packages/adapters/expo/skills/expo-updates/SKILL.md, packages/adapters/http/skills/release-manifest/SKILL.md, packages/adapters/service-worker/skills/service-worker-updates/SKILL.md, packages/core/skills/beacon-runtime/SKILL.md, packages/core/skills/check-triggers/SKILL.md, packages/core/skills/declare-beacon/SKILL.md, packages/core/skills/route-commands/SKILL.md, packages/core/skills/support-policy/SKILL.md, packages/core/skills/test-beacon/SKILL.md, packages/core/skills/transition-journal/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/devtools/skills/beacon-devtools/SKILL.md, packages/react/skills/react-beacon/SKILL.md, packages/solid/skills/solid-beacon/SKILL.md, packages/svelte/skills/svelte-beacon/SKILL.md, packages/vue/skills/vue-beacon/SKILL.md at 6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4"
+        "Changed: CONTRIBUTING.md, packages/core/src/utils/Beacon.ts at aac98339d60e74e476d2c54bae02439216ad1586"
       ]
     },
     "source:scripts/verify-packages.mjs": {
@@ -426,15 +426,15 @@
       ]
     },
     "source:scripts/verify-snippets.mjs": {
-      "fingerprint": "bd89b0be9ebe47a9aed769be87020f704aa7d8196fc3f2ad408640655ed99113",
+      "fingerprint": "ae09b0af237c5501679ed718160800d6c6c4d22332ef4fffddbd58b55332c215",
       "snapshot": {
-        "scripts/verify-snippets.mjs": "9a76f97248ff34023ef35fd5cd4ca790067940be0842670a3aa7ac946aa330a2"
+        "scripts/verify-snippets.mjs": "ee9aab88f7a4b49951641e50b32b859f84e362f6b1728a46c5af92b6ae8acd59"
       },
-      "head": "0efc5ead302bb31fb37131f1baf2e27f72c2ede4",
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
       "outcome": "no-change",
-      "reason": "Build tooling only: verify-snippets now type-checks skill fences against the built packages; no library API or skill guidance changed",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
       "evidence": [
-        "Changed: scripts/verify-snippets.mjs at 0efc5ead302bb31fb37131f1baf2e27f72c2ede4"
+        "Changed: scripts/verify-snippets.mjs at aac98339d60e74e476d2c54bae02439216ad1586"
       ]
     },
     "source:CHANGELOG.md": {
@@ -618,15 +618,15 @@
       ]
     },
     "source:packages/svelte/README.md": {
-      "fingerprint": "0b262812327ae24c4d5862ceb95cd22fd99a229e76da1d88b96c9f4bbc0c9943",
+      "fingerprint": "bb3815f863f6dc07a1b88caf8cbe08a5bbad3e156fdd36a36cba3c74eb39791a",
       "snapshot": {
-        "packages/svelte/README.md": "67f4250b3deb13cf38bda85b382bb0fa6a266885b516c61f97c5e0a2f011cbc9"
+        "packages/svelte/README.md": "e74d218c0861e689e8a5fe780896ae8fdc08ef37512fc042d1df6de8f0d9fcda"
       },
-      "head": "d861e121d58a045a0f22286b87a57cf94e4c505b",
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
       "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
       "evidence": [
-        "Changed: packages/svelte/README.md at d861e121d58a045a0f22286b87a57cf94e4c505b"
+        "Changed: packages/svelte/README.md at aac98339d60e74e476d2c54bae02439216ad1586"
       ]
     },
     "source:packages/vue/README.md": {
@@ -642,15 +642,627 @@
       ]
     },
     "source:pnpm-workspace.yaml": {
-      "fingerprint": "c192bccf752ab03d19cba508af1e2ba32c2fa97e0bbf0d14228d61c95991fa99",
+      "fingerprint": "bc7a6221231b10426c1026e635e3f958e211577e544272bfad6b9422142f576e",
       "snapshot": {
-        "pnpm-workspace.yaml": "1986347b6a0e7ba3df5b91fd4160eb7cdbf8b4694f60ca4c9996842452b8ea90"
+        "pnpm-workspace.yaml": "600fe39dc3a2b82e0cb9ce51d2917c01500ca87d554c1362b67c594569dd28ae"
       },
-      "head": "e06c0caf16372b5e786901f81337b1bda075c898",
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
       "outcome": "no-change",
-      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
       "evidence": [
-        "Changed: pnpm-workspace.yaml at e06c0caf16372b5e786901f81337b1bda075c898"
+        "Changed: pnpm-workspace.yaml at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:.github/workflows/packages.test.yml": {
+      "fingerprint": "a9ffaf8b8d2362c526c04e583651fcf65913c7b97bf89b9aa11bbeca16b54e37",
+      "snapshot": {
+        ".github/workflows/packages.test.yml": "73624cde483b274252d3d804b941b42bf9f3d81a3d5ffc09dd8b84cb0553be6d"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: .github/workflows/packages.test.yml at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:RELEASING.md": {
+      "fingerprint": "355fd794754794316e038d1ea66709b6a9d5e58aba18d75a9ddcb3a9af192670",
+      "snapshot": {
+        "RELEASING.md": "30f05a18275c100c9b67e5dcd9e4ca5d7d07c22cfcd08423d14db2c937ef45b7"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: RELEASING.md at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:examples/expo-lab/tsconfig.json": {
+      "fingerprint": "3c85129b9560f2ee224493de7a0025b6b170c2cf63c22e15dd36a2b1211e3167",
+      "snapshot": {
+        "examples/expo-lab/tsconfig.json": "be4e5877ba2dd21304f80713bd2cc04f66d1367df01ff6b1a41bb0e38b258ec2"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: examples/expo-lab/tsconfig.json at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:examples/react/tsconfig.json": {
+      "fingerprint": "5c31641b1c5163b7ba85eeadf6b9c1d1e150ec477933a84adcab9059fc3611df",
+      "snapshot": {
+        "examples/react/tsconfig.json": "4a0178a5affe06d8e6762da36e4f7086f077f2492ca1faae6cc881dbc86fa014"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: examples/react/tsconfig.json at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:examples/shared/tsconfig.json": {
+      "fingerprint": "f0f686d2b741ccceda7fb45e4188f3ff9e5ba37d891087d79d39a1add8e1af16",
+      "snapshot": {
+        "examples/shared/tsconfig.json": "1faabcfa3a016d79e90a9945d5bfaade38a1654fbeb9c1f1633fe36a536518b8"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: examples/shared/tsconfig.json at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:examples/solid/tsconfig.json": {
+      "fingerprint": "227972bf8e26ccf7c83382463bf975d31dbbc0f19ece3c25afc11f19b518eda5",
+      "snapshot": {
+        "examples/solid/tsconfig.json": "d90120655db3e127f69446d309d873684cc315699cf65cd897e86991149e218d"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: examples/solid/tsconfig.json at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:examples/svelte/src/components/Section/Section.svelte": {
+      "fingerprint": "90dd56452c959fee55497ec154926dd150dc3f778e4360066d7d557f498cf1ea",
+      "snapshot": {
+        "examples/svelte/src/components/Section/Section.svelte": "10571ee12af844661e5467498a2797ed728c5f436e10da0481ecbd35d55174a6"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: examples/svelte/src/components/Section/Section.svelte at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:examples/svelte/src/components/Simulation/SimulationPanel.svelte": {
+      "fingerprint": "796ecf58e0f9750203ff7de8c786bc56c0e349fdcebebdc6cb04ed91e612bcb7",
+      "snapshot": {
+        "examples/svelte/src/components/Simulation/SimulationPanel.svelte": "a417cf9164e8753478f7b9292491b4be7e7f72a83c6818c521ad13bfd53a23b3"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: examples/svelte/src/components/Simulation/SimulationPanel.svelte at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:examples/svelte/src/components/Status/EvidenceFact.svelte": {
+      "fingerprint": "7eb7c965403928f5ca8af7a085ca5f0554f38109dae02611901ce3f36af06a83",
+      "snapshot": {
+        "examples/svelte/src/components/Status/EvidenceFact.svelte": "6255697fd396138d732c7ce062d51092588d07296b41f6fb7a96e8dc941fa781"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: examples/svelte/src/components/Status/EvidenceFact.svelte at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:examples/svelte/tsconfig.json": {
+      "fingerprint": "70fb103632f0a8539064b9af2238fe3ae4c4c1176b97e4f6d40aa9e120bf7679",
+      "snapshot": {
+        "examples/svelte/tsconfig.json": "d68dc6e8f74d9a7cddd193e9cc0e62ad7ebf77f6ab7956f4969dab9bf39adcf8"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: examples/svelte/tsconfig.json at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:examples/vue/tsconfig.json": {
+      "fingerprint": "0717eb1f31a29a559f1cb698eead797e911e39ed342746bda301812889cc7afc",
+      "snapshot": {
+        "examples/vue/tsconfig.json": "61b32d1528aff1aa2c09e5d4ca6065484cb27d980493c8ebce2c25fec92ca47a"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: examples/vue/tsconfig.json at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/adapters/app-store/src/utils/readLookupResponse.ts": {
+      "fingerprint": "6771ed45e58a877383b64fdb07088f35cc38c130f9b88a1ea13978f59bcb0e8a",
+      "snapshot": {
+        "packages/adapters/app-store/src/utils/readLookupResponse.ts": "ffd0ce8fc42d772965b440e092bdd05444a6899b66063fcb17978927cbefd9da"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/adapters/app-store/src/utils/readLookupResponse.ts at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/adapters/app-store/tsconfig.json": {
+      "fingerprint": "bb322f383c75025aca8c23d0874877d89501eaddd2335e6e9ab632f250c833d9",
+      "snapshot": {
+        "packages/adapters/app-store/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/adapters/app-store/tsconfig.json at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/adapters/browser/tsconfig.json": {
+      "fingerprint": "10c731a7cd7859e6224feac06eee89ccc80d4968a2fceadc73b6ccfe9cb8ba67",
+      "snapshot": {
+        "packages/adapters/browser/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/adapters/browser/tsconfig.json at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/adapters/code-push/tsconfig.json": {
+      "fingerprint": "fb903105d9392a5e217810d0b8bc1be70ad6acb2ad8b09ea982a59f486bb8c07",
+      "snapshot": {
+        "packages/adapters/code-push/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/adapters/code-push/tsconfig.json at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/adapters/device-info/tsconfig.json": {
+      "fingerprint": "9d074ff283c1c3fefc75135a07ecd034626c51ab1475722a4c032cd09b63b747",
+      "snapshot": {
+        "packages/adapters/device-info/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/adapters/device-info/tsconfig.json at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/adapters/expo/tsconfig.json": {
+      "fingerprint": "c47fafac5b8dae886e652062043c36f5f46052a23de2fb232c2fc074a9c45454",
+      "snapshot": {
+        "packages/adapters/expo/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/adapters/expo/tsconfig.json at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/adapters/firebase-remote-config/tsconfig.json": {
+      "fingerprint": "924d22f0f27b750d5e5f1fac568b9dc394645e6c7ff53669d96c4ac6d4c14bee",
+      "snapshot": {
+        "packages/adapters/firebase-remote-config/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/adapters/firebase-remote-config/tsconfig.json at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/adapters/google-play/tsconfig.json": {
+      "fingerprint": "858bc3f11c98f80caa954f920b06b7f1bcfecb41ae000677fb8e03d5196360b5",
+      "snapshot": {
+        "packages/adapters/google-play/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/adapters/google-play/tsconfig.json at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/adapters/http/src/http.contracts.ts": {
+      "fingerprint": "05c8c6377ce50313e750b8946722fedc5e29630e265b3ceadd91d6e15519d911",
+      "snapshot": {
+        "packages/adapters/http/src/http.contracts.ts": "fd6c7198ff2ff48bad0452d109292530b14f1ab956c6e37b13b1d325ef21daf0"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/adapters/http/src/http.contracts.ts at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/adapters/http/src/utils/readList.ts": {
+      "fingerprint": "2b7978d4aadc46ec50416794862459f6de9134a50265e9ec80b72616fb9dd307",
+      "snapshot": {
+        "packages/adapters/http/src/utils/readList.ts": "6bbb7af4f2d14c3da0e735ecc9c20cb9cb1afbc4629380c7785bd2353db88752"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/adapters/http/src/utils/readList.ts at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/adapters/http/tsconfig.json": {
+      "fingerprint": "d1e6093cf760db2c9933cf30b04272f9d731712f5c6f54476006e3ac5ac32da1",
+      "snapshot": {
+        "packages/adapters/http/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/adapters/http/tsconfig.json at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/adapters/service-worker/tsconfig.json": {
+      "fingerprint": "e6fd8968460eadd46cdd44e6eb60e3bcec38f1925b9aecd8f6b0454802eefcca",
+      "snapshot": {
+        "packages/adapters/service-worker/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/adapters/service-worker/tsconfig.json at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/core/src/testing/testRunningReader.ts": {
+      "fingerprint": "ee305eafac6c3b18d7ea8bbee1d31112991b23ddb11f8d7c512ea7473aa80646",
+      "snapshot": {
+        "packages/core/src/testing/testRunningReader.ts": "9155003563d9949aba0c579435cba84b35815565bf02b07042a47daecfe2551d"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/core/src/testing/testRunningReader.ts at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/core/src/triggers/browser/foreground.test.ts": {
+      "fingerprint": "2e8d6106f8a8a3554de25693400e98935a4920d317fb9534a5d20beb56ba69df",
+      "snapshot": {
+        "packages/core/src/triggers/browser/foreground.test.ts": "a40c8f997f85b87a2b3d319ab7c4262bdf535a14f61e22adb898edff8963a63d"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/core/src/triggers/browser/foreground.test.ts at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/core/src/triggers/browser/reconnect.test.ts": {
+      "fingerprint": "0a17852250b575e0b535f3a880242b03cfe1adf7651376324641fcd97ada96ee",
+      "snapshot": {
+        "packages/core/src/triggers/browser/reconnect.test.ts": "45fa146a5187b323e05d4eb6cff265966d751986bacdb4b486573a49ac6a228e"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/core/src/triggers/browser/reconnect.test.ts at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/core/src/utils/createBootId.ts": {
+      "fingerprint": "19b654b7d80246b4b80541bc7a984ea1c7ad838490c8429bce27fad319ca6770",
+      "snapshot": {
+        "packages/core/src/utils/createBootId.ts": "7eefeeaa68491358c0a6f365fc7efe1cc93a4b866b2fd1d6083f649b427e494a"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/core/src/utils/createBootId.ts at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/core/src/utils/internal/common/isSameData.ts": {
+      "fingerprint": "afdfb9955cd11bc9420becd81959a9b00e40080d759ec54e4a23dabeca71e149",
+      "snapshot": {
+        "packages/core/src/utils/internal/common/isSameData.ts": "ef50104c6ad55bb7b0f3a090607dd31125e9bed0c96570cf74a8532292b74c1c"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/common/isSameData.ts at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/core/src/utils/internal/journal/parseJournal.ts": {
+      "fingerprint": "0732ef4449fb9910af2cb4a6fc52012645bc72026aff3f210e028fb22ab63685",
+      "snapshot": {
+        "packages/core/src/utils/internal/journal/parseJournal.ts": "4dd0e3a3caa5dcde9107001f5f23903f8591734bb75313f009242c8cfe9916fc"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/journal/parseJournal.ts at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/core/src/utils/internal/reads/SharedRead.ts": {
+      "fingerprint": "23093e7032cbf58f94af93b8d627af79897b7114bc12309dba64da2dfd39da85",
+      "snapshot": {
+        "packages/core/src/utils/internal/reads/SharedRead.ts": "dff4406fb5d061c7f90d4910cce29a7de9795476899d12af1d78c99ed7a6ae60"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/reads/SharedRead.ts at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/core/src/utils/internal/routes/DriverRoutes.ts": {
+      "fingerprint": "739997d2858dc6684420f8560b97db011837ae12ab41d68eb378cdd652b56f11",
+      "snapshot": {
+        "packages/core/src/utils/internal/routes/DriverRoutes.ts": "2e702cfa764a291621069e191055b2c55540a84c046bebeba9edac1f0d24fa90"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/routes/DriverRoutes.ts at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/core/src/utils/internal/running/RunningRegistry.ts": {
+      "fingerprint": "46d55cd10bca4bab9983e5948b76bc94e54151e20890eb9bfe5c68074d4d979c",
+      "snapshot": {
+        "packages/core/src/utils/internal/running/RunningRegistry.ts": "aa851eabe76ca93b0090021660590a844a81b3775cf6afd0884754314c433f60"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/running/RunningRegistry.ts at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/core/tsconfig.json": {
+      "fingerprint": "55e0e31fc1c24dc89fab68289dcedd0dbfce877419c7fe5b5481a9a5842b4aae",
+      "snapshot": {
+        "packages/core/tsconfig.json": "9e7a9dd5ef471725a71aa3b519a8807482dadb41f59c6bff99ad4135b945b2b7"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/core/tsconfig.json at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/devtools/src/utils/inspectValue.ts": {
+      "fingerprint": "a2d0494c6daf915b2b7fc0bff65e221616675ef620583d57d32747b8e0f92423",
+      "snapshot": {
+        "packages/devtools/src/utils/inspectValue.ts": "94f02eaeebfa8f73e5e73012d870e3bb9327b3d022c3ceb5a2de9778c5e646af"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/devtools/src/utils/inspectValue.ts at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/devtools/src/utils/readData.ts": {
+      "fingerprint": "0cada6c4d33b61efa5b7f968f591250bcfcfdee9b274bd91ce2689268b008af8",
+      "snapshot": {
+        "packages/devtools/src/utils/readData.ts": "6a25ed42fad4a081fef1d7d6f2ee0a83a7c52f61052e897895539e670b00e3c2"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/devtools/src/utils/readData.ts at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/devtools/tsconfig.json": {
+      "fingerprint": "547f0fe41e1fa2e85d9325ded50d92d78259add70f2d4cc5531038551b0a42c7",
+      "snapshot": {
+        "packages/devtools/tsconfig.json": "1b1d2682e086c090d3098bf6f643b45e1a829cd396f1157641b5163e5237273d"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/devtools/tsconfig.json at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/react/tsconfig.json": {
+      "fingerprint": "56a4df9f342e3c1a0efd5f05167a66725e0e70d3e1dd80419233e1610d49c0e2",
+      "snapshot": {
+        "packages/react/tsconfig.json": "c1c982e23abc2a18b25b2edd3001142f63a0ea3203a173e7ed5dea82bb39fdb5"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/react/tsconfig.json at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/solid/tsconfig.json": {
+      "fingerprint": "052c64c53c4d25144d58000863668217ca0eff38445397c5198f91e0ae85332a",
+      "snapshot": {
+        "packages/solid/tsconfig.json": "30e5000d650ddb49502efe174f5c4524ad569ba9074b85f75be47bb8fb5e0911"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/solid/tsconfig.json at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/svelte/tsconfig.json": {
+      "fingerprint": "496313d6f80e62628bbc621a5bde4854e39cdb43a8fa3b2cecc1540b874e359b",
+      "snapshot": {
+        "packages/svelte/tsconfig.json": "67af1ef541bc27e83ee507f3b89cda0860f3d19e463372c4e80fc3a1ddbdf0a0"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/svelte/tsconfig.json at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/vue/src/composables/internal/useSelectedValue.ts": {
+      "fingerprint": "60400360b166bf5aa81b9e2930f3402355de81bf954e06ca7651818017c4fd84",
+      "snapshot": {
+        "packages/vue/src/composables/internal/useSelectedValue.ts": "d45c5f35321f35e36394e3a9b125f2af7284b0e6a43a4291b775fb9514358ed6"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/vue/src/composables/internal/useSelectedValue.ts at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:packages/vue/tsconfig.json": {
+      "fingerprint": "8ab398663b91618615beb797f2c9ed016799ab22bcb7c7d3cbefe0de430adc89",
+      "snapshot": {
+        "packages/vue/tsconfig.json": "9e7a9dd5ef471725a71aa3b519a8807482dadb41f59c6bff99ad4135b945b2b7"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: packages/vue/tsconfig.json at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:scripts/check.mjs": {
+      "fingerprint": "8034ed75e36acfc2898a5f535e96c9c538ba1b02ba6b4f274867e3ac3a3c190a",
+      "snapshot": {
+        "scripts/check.mjs": "a92c08209b0d2a4c92509072c4c4e2ceb0a8d7700ab5c5b96adc132bc282e8ab"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: scripts/check.mjs at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:scripts/consumers/harness.mjs": {
+      "fingerprint": "337e50287690287bbc9d5daabff2d18c2d2626f6de0a3a3269683b0c7baa3637",
+      "snapshot": {
+        "scripts/consumers/harness.mjs": "fefd2bd32b7db09878545050a4f2280d41d9ea53e060f42ee1d03497a94e84c2"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: scripts/consumers/harness.mjs at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:scripts/mutants.mjs": {
+      "fingerprint": "636de190eb12ed98d944012f005c52eb4dc4b5620aaab5f1b238a3104ae09e5a",
+      "snapshot": {
+        "scripts/mutants.mjs": "74174fe9c3e5056271e117d57051a206c65f47248532672080671ea42d218438"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: scripts/mutants.mjs at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:scripts/mutate.config.mjs": {
+      "fingerprint": "feba365c686f5da1ec97bc60f192b614ed83973d650e154a2e89ed9217c0a74b",
+      "snapshot": {
+        "scripts/mutate.config.mjs": "ece2360985af997992ff75f3686411a6924009e923d8d311036ac329c7e23e33"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: scripts/mutate.config.mjs at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:scripts/mutate.mjs": {
+      "fingerprint": "4fef121a37704a69cb1578d4e43e5e251bc05b95e4f9d33eacfe94678a30e8e4",
+      "snapshot": {
+        "scripts/mutate.mjs": "27b2947d592c2349c87ca38672ac7bd2cf4106e278891f5427e5773f553b7482"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: scripts/mutate.mjs at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:scripts/verify-consumers.mjs": {
+      "fingerprint": "dccf7c7ec019680791c7c8dad12f8ca84d195b605fc294a340e92e3d148a0bd7",
+      "snapshot": {
+        "scripts/verify-consumers.mjs": "d9eff6d32488b3535ea7ab21d240f1ae9807054791cb0983f16113c077a5b916"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: scripts/verify-consumers.mjs at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:scripts/verify-jsdoc.mjs": {
+      "fingerprint": "e08e9894318106f2268d6a1b0a695bac501ee0c23181dcd58b159d5e01aab72a",
+      "snapshot": {
+        "scripts/verify-jsdoc.mjs": "edaae373851114ff502015bfb161e761f41f6021329c28f8e5353890824dd192"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: scripts/verify-jsdoc.mjs at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:scripts/verify-no-any.mjs": {
+      "fingerprint": "6ccf515cfa5329b9795c8fc88303998df7b406d03806f6b721f8449dbeb264d7",
+      "snapshot": {
+        "scripts/verify-no-any.mjs": "6adc647e899085b497d62cb136f2395a19c64b76d9120ef52afbfd30b05a2f35"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: scripts/verify-no-any.mjs at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:scripts/verify-peers.mjs": {
+      "fingerprint": "7cf214c6d71cbba7dbd8e8b3d72d01371763979ee60b8e18c48a79c0fcd50956",
+      "snapshot": {
+        "scripts/verify-peers.mjs": "0a8d100e0f43791bb9d11ac46444532ebb220e415c8bf07dc584f79ba0fc8897"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: scripts/verify-peers.mjs at aac98339d60e74e476d2c54bae02439216ad1586"
+      ]
+    },
+    "source:vitest.config.ts": {
+      "fingerprint": "f5527bb4a28cfa7a6e4b40a3f791dc0af8b15763908012422d7eac272c0cb67e",
+      "snapshot": {
+        "vitest.config.ts": "4b4c6f5682afd3c4aae21aba24925c6884bc83e76145af3822b68dbacb633dd3"
+      },
+      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "outcome": "no-change",
+      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "evidence": [
+        "Changed: vitest.config.ts at aac98339d60e74e476d2c54bae02439216ad1586"
       ]
     }
   }

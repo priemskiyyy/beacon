@@ -62,7 +62,7 @@ A check asks the browser to fetch the worker script again, then reads the worker
 | the worker that was active has been replaced                                 | `prepared` is ready: a new worker is active, the page is old |
 | no service workers on the page, as in a server render or an insecure context | `unknown`, an environment that cannot check, never `none`    |
 
-The first installation of a page is not an update. The route treats the first worker it sees active as the baseline, and `prepared` becomes ready only when that worker has been replaced, because a skip-waiting request alone proves no activation.
+The first installation of a page is not an update. The route treats the first worker it sees active as the baseline, and `prepared` becomes ready only when that worker has been replaced, because a skip-waiting request alone proves no activation. The baseline is the page's and not the session's: a page that signs in, or stops and starts its session, after a new worker took over still runs the old document, and still has the reload to offer.
 
 The release is unknown because the bytes behind a script URL can change. Without an identity handshake the interface can say that an update is ready and nothing more. The offer carries `worker: { id }`, a number that names one observed worker instance. A newer worker that replaces it is another offer with a reference of its own, so a reference to the replaced one is refused.
 

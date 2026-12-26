@@ -87,7 +87,7 @@ export class Journal {
       }
 
       this.#hydrated = read !== undefined;
-      await this.#reconcile(options, read, running, claim.key);
+      await this.#reconcile(options, read, running, claim);
     });
 
   /** Persists an intent before its command is dispatched, and answers whether the command may go on. */
@@ -131,6 +131,13 @@ export class Journal {
           options.storage.write(claim.key, serializeJournal(transitions)),
         );
       } catch (cause) {
+        // The scope may have been replaced while the storage was asked, and what the last one did is not said of the next.
+        if (claim.generation !== this.#generation) {
+          this.#config.record("journal-failed", { reason: "write", cause });
+
+          return { status: "skipped" };
+        }
+
         return this.#answerFailedWrite({
           mode: options.mode,
           transitions,
@@ -186,7 +193,10 @@ export class Journal {
         );
       } catch (cause) {
         record("journal-failed", { reason: "clear", cause });
-        this.#publish({ journal: "degraded" });
+
+        if (claim.generation === this.#generation) {
+          this.#publish({ journal: "degraded" });
+        }
 
         return;
       }
@@ -337,7 +347,7 @@ export class Journal {
     options: ResolvedJournalOptions,
     read: StoredTransition[] | undefined,
     running: RunningApplication,
-    key: string,
+    { key, generation }: { key: string; generation: number },
   ) {
     const { clock, record } = this.#config;
 
@@ -376,6 +386,11 @@ export class Journal {
       );
     } catch (cause) {
       record("journal-failed", { reason: "write", cause });
+
+      if (generation !== this.#generation) {
+        return;
+      }
+
       this.#publish({ journal: "degraded" });
     }
   }

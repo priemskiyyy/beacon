@@ -1592,3 +1592,70 @@ test("JOURNAL-07 a journal timeout that cannot work is refused when the Beacon i
     expect.objectContaining({ code: "INVALID_CONFIGURATION" }),
   );
 });
+
+test("JOURNAL-12 an intent of the last scope whose write fails late is not published in the next scope", async () => {
+  const storage = createMockJournalStorage();
+  const context = createWebCommandBeacon({ journal: { storage } });
+  const { beacon, clock } = context;
+  const offer = await startWithOffer(context);
+
+  storage.holdWrites();
+
+  const controller = new AbortController();
+
+  const pending = beacon
+    .route("web")
+    .reload({ offer, signal: controller.signal });
+
+  await settle();
+  expect(storage.writes()).toBe(1);
+  controller.abort();
+  expect((await pending).status).toBe("cancelled");
+  // The same storage does not answer the read of the next scope either.
+  storage.failReads(new Error("storage is down"));
+  expect(beacon.replaceScope({ ...SCOPE, partition: "user-2" }).status).toBe(
+    "replaced",
+  );
+  clock.advance(10_000);
+  await settle();
+  await settle();
+  expect(beacon.transitions.get().latest).toBeNull();
+});
+
+test("JOURNAL-12 a removal for the last scope that fails after the replacement does not degrade the next scope's journal", async () => {
+  const storage = createMockJournalStorage();
+
+  const { beacon, clock } = createWebCommandBeacon({
+    journal: { storage: { ...storage, remove: () => new Promise(() => {}) } },
+  });
+
+  const cleared = beacon.clearJournal();
+
+  beacon.replaceScope({ ...SCOPE, partition: "user-2" });
+  await Promise.resolve();
+  await Promise.resolve();
+  clock.advance(10_000);
+  await cleared;
+  expect(beacon.transitions.get().journal).toBe("reading");
+});
+
+test("JOURNAL-12 a judged record of the last scope that cannot be written back does not degrade the next scope's journal", async () => {
+  const storage = createMockJournalStorage();
+
+  seed(storage, [buildStored(buildIntent({ boot: { id: "boot-0" } }))]);
+  storage.holdWrites();
+
+  const { beacon, clock } = createWebCommandBeacon({ journal: { storage } });
+
+  beacon.start();
+  await settle();
+
+  expect(storage.writes()).toBe(1);
+
+  beacon.stop();
+  beacon.replaceScope({ ...SCOPE, partition: "user-2" });
+  clock.advance(10_000);
+  await settle();
+
+  expect(beacon.transitions.get().journal).toBe("reading");
+});

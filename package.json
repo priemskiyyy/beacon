@@ -19,6 +19,7 @@
     "test:unit": "vitest run",
     "test:orders": "vitest run --project core laws/orders",
     "test:stories": "vitest run --project core laws/stories",
+    "test:evals": "node evals/run.mjs prove",
     "attack": "node scripts/attack.mjs",
     "test:unit:watch": "vitest",
     "check": "node scripts/check.mjs",

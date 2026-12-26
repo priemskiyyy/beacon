@@ -47,6 +47,8 @@ const eslint = new ESLint({
         "scripts/snippets.*.ts",
         // The documentation shows these files as they are.
         "examples/{expo,react-minimal}/src/**",
+        // Apps of their own, with their own aliases, as an agent finds them.
+        "evals/*/**",
         // Wrong on purpose.
         "**/*.contracts.{ts,tsx}",
       ],
@@ -64,7 +66,7 @@ const eslint = new ESLint({
         "packages/adapters/expo/src/mock.ts",
       ],
     }),
-    ...node({ files: ["scripts/**/*.mjs", "*.config.js"] }),
+    ...node({ files: ["scripts/**/*.mjs", "evals/run.mjs", "*.config.js"] }),
     formatting,
     {
       // ESLint of the repository owns the comments: no inline one can switch a rule off, so none needs a description.
@@ -92,7 +94,7 @@ const eslint = new ESLint({
     },
     {
       // They print what they found, and read files of this repository, which nobody else writes.
-      files: ["scripts/**/*.mjs"],
+      files: ["scripts/**/*.mjs", "evals/run.mjs"],
       rules: {
         "no-console": "off",
         "regexp/no-unused-capturing-group": "off",

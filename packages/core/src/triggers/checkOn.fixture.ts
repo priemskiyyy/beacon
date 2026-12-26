@@ -1,14 +1,14 @@
-import { Beacon } from "src/utils/Beacon";
-import { createUpdateMechanism } from "src/utils/createUpdateMechanism";
-import { targetRoute } from "src/utils/targetRoute";
+import { createMockSource } from "src/mock/createMockSource";
+import { createTestClock } from "src/mock/createTestClock";
 import type { BeaconDiagnosticEvent } from "src/types/BeaconDiagnosticEvent";
 import type { NoneDecision } from "src/types/NoneDecision";
 import type { ProviderResult } from "src/types/ProviderResult";
 import type { ReleaseIdentity } from "src/types/ReleaseIdentity";
 import type { ReleaseScope } from "src/types/ReleaseScope";
 import type { TargetDecision } from "src/types/TargetDecision";
-import { createMockSource } from "src/mock/createMockSource";
-import { createTestClock } from "src/mock/createTestClock";
+import { Beacon } from "src/utils/Beacon";
+import { createUpdateMechanism } from "src/utils/createUpdateMechanism";
+import { targetRoute } from "src/utils/targetRoute";
 import { vi } from "vitest";
 
 export const SCOPE: ReleaseScope = {

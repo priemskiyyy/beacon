@@ -1,5 +1,5 @@
-import type { CommandRunContext } from "src/types/CommandRunContext";
 import type { CommandParameters } from "src/types/CommandParameters";
+import type { CommandRunContext } from "src/types/CommandRunContext";
 import type { ProviderResult } from "src/types/ProviderResult";
 import type { ReleaseIdentity } from "src/types/ReleaseIdentity";
 import type { StaleReason } from "src/types/StaleReason";

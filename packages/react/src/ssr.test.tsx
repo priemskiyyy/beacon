@@ -1,14 +1,13 @@
 import { act } from "@testing-library/react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { expect, test } from "vitest";
-
-import { BeaconProvider } from "src/context/BeaconProvider";
 import { countListeners, createWebBeacon } from "src/beacon.fixture";
+import { BeaconProvider } from "src/context/BeaconProvider";
 import { useDisruption } from "src/hooks/useDisruption";
 import { useObservable } from "src/hooks/useObservable";
 import { useRoute } from "src/hooks/useRoute";
 import { useRunning } from "src/hooks/useRunning";
+import { expect, test } from "vitest";
 
 const create = () => {
   const context = createWebBeacon();

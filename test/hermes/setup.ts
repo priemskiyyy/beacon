@@ -55,7 +55,7 @@ const ABSENT_GLOBALS = [
 ];
 
 // Library functions that are newer than Hermes' implementation of the language.
-const ABSENT_STATICS: Array<[object, string[]]> = [
+const ABSENT_STATICS: [object, string[]][] = [
   [Promise, ["withResolvers", "try"]],
   [Object, ["groupBy"]],
   [Map, ["groupBy"]],
@@ -66,7 +66,7 @@ const ITERATOR_PROTOTYPE = Object.getPrototypeOf(
   Object.getPrototypeOf([][Symbol.iterator]()),
 );
 
-const ABSENT_METHODS: Array<[object, string[]]> = [
+const ABSENT_METHODS: [object, string[]][] = [
   [Array.prototype, ["toSorted"]],
   [String.prototype, ["isWellFormed", "toWellFormed"]],
   [

@@ -2,8 +2,6 @@ import { Beacon, supportPolicy } from "@priemskiyyy/beacon";
 import type { SupportVerdict } from "@priemskiyyy/beacon";
 import { createTestClock } from "@priemskiyyy/beacon/mock";
 import { integer } from "@priemskiyyy/beacon/versions";
-import { expect, test, vi } from "vitest";
-
 import {
   APPLICATION,
   fakeRemoteConfig,
@@ -15,6 +13,7 @@ import type { FakeOptions } from "src/fakeRemoteConfig.fixture";
 import { firebaseRemoteConfig } from "src/firebaseRemoteConfig";
 import type { FirebaseRemoteConfigOptions } from "src/types/FirebaseRemoteConfigOptions";
 import type { RemoteConfigLike } from "src/types/RemoteConfigLike";
+import { expect, test, vi } from "vitest";
 
 const build = integer();
 

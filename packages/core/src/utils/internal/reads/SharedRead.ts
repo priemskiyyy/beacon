@@ -42,7 +42,7 @@ export class SharedRead<TAnswer, TAccepted> {
         return;
       }
 
-      if (signal !== undefined && signal.aborted) {
+      if (signal?.aborted) {
         resolve({ status: "cancelled" });
 
         return;
@@ -296,7 +296,7 @@ export class SharedRead<TAnswer, TAccepted> {
 
     const flight = this.#flight;
 
-    if (flight === null || flight.group !== group) {
+    if (flight?.group !== group) {
       return;
     }
 

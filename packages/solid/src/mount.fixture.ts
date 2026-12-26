@@ -1,6 +1,5 @@
 import { createComponent, createRoot, mergeProps, untrack } from "solid-js";
 import type { Accessor } from "solid-js";
-
 import type { WebBeacon } from "src/beacon.fixture";
 import { BeaconProvider } from "src/context/BeaconProvider";
 
@@ -14,7 +13,7 @@ export const mountWithProvider = <TValue>(
   { beacon, start }: MountProps,
   read: () => TValue,
 ) => {
-  const made: Array<{ value: TValue }> = [];
+  const made: { value: TValue }[] = [];
 
   const dispose = createRoot((disposeRoot) => {
     createComponent(

@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
-import type { ReleaseScope } from "src/types/ReleaseScope";
+import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
 import { settle } from "src/mock/settle";
+import type { ReleaseScope } from "src/types/ReleaseScope";
 import { SCOPE } from "src/utils/Beacon.fixture";
 import {
   ACCEPTED_RELOAD,
@@ -10,17 +9,17 @@ import {
   startWithOffer,
   takeRun,
 } from "src/utils/commands.fixture";
-import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
-import { buildIntent, buildStored } from "src/utils/journal.fixture";
-import { target } from "src/utils/routes.fixture";
 import { createJournalKey } from "src/utils/internal/journal/createJournalKey";
 import { serializeJournal } from "src/utils/internal/journal/serializeJournal";
+import { buildIntent, buildStored } from "src/utils/journal.fixture";
 import {
   answer,
   buildDocument,
   createPolicyBeacon,
   evaluateSupport,
 } from "src/utils/policy.fixture";
+import { target } from "src/utils/routes.fixture";
+import { expect, test } from "vitest";
 
 const STAGING: ReleaseScope = { ...SCOPE, environment: "staging" };
 

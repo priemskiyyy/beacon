@@ -1,9 +1,8 @@
 import { useObservable } from "@priemskiyyy/beacon-solid";
-import type { Component } from "solid-js";
-
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import { formatDraft } from "example-shared/formatting/formatDraft";
 import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
+import type { Component } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
 import { Fact } from "src/components/Fact/Fact";
 import { Panel } from "src/components/Panel/Panel";

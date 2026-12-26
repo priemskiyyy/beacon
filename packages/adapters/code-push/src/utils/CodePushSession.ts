@@ -5,7 +5,6 @@ import type {
   ObservationDraft,
   ProviderResult,
 } from "@priemskiyyy/beacon/adapter";
-
 import type { CodePushDownloadReceipt } from "src/types/CodePushDownloadReceipt";
 import type { CodePushNative } from "src/types/CodePushNative";
 import type { CodePushOffer } from "src/types/CodePushOffer";

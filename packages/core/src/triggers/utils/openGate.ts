@@ -1,8 +1,3 @@
-import type { Beacon } from "src/utils/Beacon";
-import type { CheckReason } from "src/types/CheckReason";
-import type { CheckReport } from "src/types/CheckReport";
-import type { RouteDefinition } from "src/types/RouteDefinition";
-
 import type { CheckOnOptions } from "src/triggers/types/CheckOnOptions";
 import type { TriggerTarget } from "src/triggers/types/TriggerTarget";
 import {
@@ -12,6 +7,10 @@ import {
   SKIPPED_WHILE_FRESH,
 } from "src/triggers/utils/constants/defaults";
 import { watchExpiry } from "src/triggers/utils/watchExpiry";
+import type { CheckReason } from "src/types/CheckReason";
+import type { CheckReport } from "src/types/CheckReport";
+import type { RouteDefinition } from "src/types/RouteDefinition";
+import type { Beacon } from "src/utils/Beacon";
 import { MAX_TIMER_DELAY } from "src/utils/constants/timers";
 
 // A failure the host will see is rethrown outside the call that met it, as Beacon does with a listener's.
@@ -45,7 +44,7 @@ export const openGate = <TRoutes extends Record<string, RouteDefinition>>(
 
   const { clock } = beacon;
   const changeListeners = new Set<() => void>();
-  const cleanups: Array<() => void> = [];
+  const cleanups: (() => void)[] = [];
 
   let closed = false;
   let inFlight = 0;

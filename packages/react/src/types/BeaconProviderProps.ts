@@ -1,5 +1,4 @@
 import type { PropsWithChildren } from "react";
-
 import type { RegisteredBeacon } from "src/types/Register";
 
 /**

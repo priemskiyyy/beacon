@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { BeaconError } from "src/utils/BeaconError";
 import { custom } from "src/utils/versions/custom";
+import { expect, test } from "vitest";
 
 type Revision = { train: string; sequence: number };
 

@@ -1,5 +1,4 @@
 import { BeaconError } from "@priemskiyyy/beacon";
-
 import type { AppStoreFetchContext } from "src/types/AppStoreFetchContext";
 import type { AppStoreLookupResponse } from "src/types/AppStoreLookupResponse";
 import { readLookupResponse } from "src/utils/readLookupResponse";

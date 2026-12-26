@@ -1,10 +1,9 @@
 import { BeaconError } from "@priemskiyyy/beacon";
 import { createTestClock } from "@priemskiyyy/beacon/mock";
-import { describe, expect, test } from "vitest";
-
 import { buildRead, fakeBackend, SCOPE } from "src/fakeBackend.fixture";
 import { http } from "src/http";
 import type { HttpAnswer } from "src/types/HttpAnswer";
+import { describe, expect, test } from "vitest";
 
 test("creating the source asks the client for nothing", () => {
   const backend = fakeBackend();
@@ -73,7 +72,7 @@ test("a changed answer is the read: the document and its evidence, without the c
 });
 
 test("an answer that returns only a document is a changed one, and its validator is kept for the next read", async () => {
-  const validators: Array<string | null> = [];
+  const validators: (string | null)[] = [];
 
   const source = http({
     fetch: ({ validator }) => {
@@ -184,7 +183,7 @@ describe("a not modified that renews the window of an answer the backend gave no
   test("holds the document for the same window again, counted from when it was confirmed", async () => {
     const clock = createTestClock({ now: 10_000 });
 
-    const answers: Array<HttpAnswer<string>> = [
+    const answers: HttpAnswer<string>[] = [
       {
         document: "manifest",
         validator: '"1"',
@@ -209,7 +208,7 @@ describe("a not modified that renews the window of an answer the backend gave no
   test("gives way to an expiry the backend says with the not modified", async () => {
     const clock = createTestClock({ now: 10_000 });
 
-    const answers: Array<HttpAnswer<string>> = [
+    const answers: HttpAnswer<string>[] = [
       {
         document: "manifest",
         validator: '"1"',
@@ -233,7 +232,7 @@ describe("a not modified that renews the window of an answer the backend gave no
   test("is never asked of an answer whose backend claimed its own expiry, which a not modified keeps", async () => {
     const clock = createTestClock({ now: 10_000 });
 
-    const answers: Array<HttpAnswer<string>> = [
+    const answers: HttpAnswer<string>[] = [
       { document: "manifest", validator: '"1"', expiresAt: 610_000 },
       { status: "not-modified" },
     ];
@@ -252,7 +251,7 @@ describe("a not modified that renews the window of an answer the backend gave no
   test("ends with the answer it came with, so a later answer that claimed an expiry is not renewed by it", async () => {
     const clock = createTestClock({ now: 10_000 });
 
-    const answers: Array<HttpAnswer<string>> = [
+    const answers: HttpAnswer<string>[] = [
       {
         document: "first",
         validator: '"1"',

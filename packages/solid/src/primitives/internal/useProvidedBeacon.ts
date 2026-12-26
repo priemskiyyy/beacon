@@ -1,7 +1,6 @@
 import { BeaconError } from "@priemskiyyy/beacon";
 import { useContext } from "solid-js";
 import type { Accessor } from "solid-js";
-
 import { BeaconContext } from "src/context/BeaconContext";
 import type { RegisteredBeacon } from "src/types/Register";
 

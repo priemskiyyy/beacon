@@ -1,13 +1,12 @@
-import { expect, test } from "vitest";
-
+import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
 import { createTestClock } from "src/mock/createTestClock";
 import type { IntentDraft } from "src/types/internal/IntentDraft";
 import { SCOPE } from "src/utils/Beacon.fixture";
 import { Journal } from "src/utils/internal/journal/Journal";
 import { Listeners } from "src/utils/internal/observable/Listeners";
 import { ResourceScope } from "src/utils/internal/runtime/ResourceScope";
-import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
 import { buildIntent } from "src/utils/journal.fixture";
+import { expect, test } from "vitest";
 
 const DRAFT: IntentDraft = buildIntent();
 

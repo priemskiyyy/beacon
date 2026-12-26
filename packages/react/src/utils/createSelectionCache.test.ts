@@ -1,6 +1,5 @@
-import { expect, test, vi } from "vitest";
-
 import { createSelectionCache } from "src/utils/createSelectionCache";
+import { expect, test, vi } from "vitest";
 
 test("the same value and selector select once", () => {
   const value = { count: 1 };

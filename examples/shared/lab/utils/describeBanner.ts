@@ -1,6 +1,5 @@
 import type { Observation, RouteBody, SupportState } from "@priemskiyyy/beacon";
 import { match } from "ts-pattern";
-
 import { NO_OFFER_LABELS } from "example-shared/lab/constants/labels";
 import type { BannerView } from "example-shared/lab/types/BannerView";
 

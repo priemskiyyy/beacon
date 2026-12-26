@@ -1,5 +1,4 @@
 import type { RunningRelease } from "@priemskiyyy/beacon";
-
 import { SHORT_VERSION_KEY } from "src/utils/constants/lookup";
 
 /**

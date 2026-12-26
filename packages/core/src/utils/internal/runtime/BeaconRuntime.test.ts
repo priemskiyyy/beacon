@@ -1,9 +1,8 @@
-import { expect, test, vi } from "vitest";
-
 import type { BeaconDiagnosticEventType } from "src/types/BeaconDiagnosticEventType";
 import type { Session } from "src/types/internal/Session";
 import { Listeners } from "src/utils/internal/observable/Listeners";
 import { BeaconRuntime } from "src/utils/internal/runtime/BeaconRuntime";
+import { expect, test, vi } from "vitest";
 
 type Hooks = {
   onStart: (session: Session) => void;

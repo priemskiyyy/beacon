@@ -1,5 +1,5 @@
-import type { CheckFailure } from "src/types/internal/CheckFailure";
 import type { CheckOutcome } from "src/types/CheckOutcome";
+import type { CheckFailure } from "src/types/internal/CheckFailure";
 import type { FeedEntry } from "src/types/internal/FeedEntry";
 import type { ReadOptions } from "src/types/internal/ReadOptions";
 import type { RouteEntry } from "src/types/internal/RouteEntry";
@@ -11,9 +11,9 @@ import type { RunningApplication } from "src/types/RunningApplication";
 import { assertUnreachable } from "src/utils/internal/common/assertUnreachable";
 import { commitChange } from "src/utils/internal/observable/commitChange";
 import type { Transaction } from "src/utils/internal/observable/Transaction";
+import { PolicyRecord } from "src/utils/internal/policy/PolicyRecord";
 import { DriverRoutes } from "src/utils/internal/routes/DriverRoutes";
 import { FeedRoutes } from "src/utils/internal/routes/FeedRoutes";
-import { PolicyRecord } from "src/utils/internal/policy/PolicyRecord";
 import { ReferenceLedger } from "src/utils/internal/routes/ReferenceLedger";
 import { RouteRecord } from "src/utils/internal/routes/RouteRecord";
 import { toCheckOutcome } from "src/utils/internal/routes/toCheckOutcome";

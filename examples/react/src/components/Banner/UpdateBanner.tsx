@@ -6,17 +6,16 @@ import {
 import type { CommandOutcome } from "@priemskiyyy/beacon";
 import { useBeacon, useRoute, useSupport } from "@priemskiyyy/beacon-react";
 import clsx from "clsx";
-import type React from "react";
-import { useState } from "react";
-
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import { formatOutcome } from "example-shared/formatting/formatOutcome";
 import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
+import { describeBanner } from "example-shared/lab/utils/describeBanner";
 import { OUTCOME_TONES } from "example-shared/ui/constants/tones";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
+import { useState } from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { Panel } from "src/components/Panel/Panel";
-import { describeBanner } from "example-shared/lab/utils/describeBanner";
 
 type UpdateBannerProps = { lab: ReleaseLab };
 

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { parseAppleVersion } from "src/utils/parseAppleVersion";
+import { expect, test } from "vitest";
 
 test("one to three numbers parse, the missing ones zero", () => {
   expect(parseAppleVersion("3")).toEqual([3, 0, 0]);

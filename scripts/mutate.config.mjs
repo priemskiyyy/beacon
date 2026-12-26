@@ -1,6 +1,5 @@
 import path from "node:path";
 import { mergeConfig } from "vitest/config";
-
 import base from "../vitest.config.ts";
 import { mutants } from "./mutants.mjs";
 import { workspace } from "./packWorkspace.mjs";

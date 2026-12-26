@@ -4,7 +4,7 @@ export const stubClipboard = ({
   isHeld = false,
 }: { isRefusing?: boolean; isHeld?: boolean } = {}) => {
   const writes: string[] = [];
-  const held: Array<() => void> = [];
+  const held: (() => void)[] = [];
 
   Object.defineProperty(navigator, "clipboard", {
     configurable: true,

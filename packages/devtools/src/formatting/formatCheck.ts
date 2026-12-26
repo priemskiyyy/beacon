@@ -1,5 +1,4 @@
 import type { CheckState } from "@priemskiyyy/beacon";
-
 import { assertUnreachable } from "src/utils/assertUnreachable";
 
 /** The latest check of a route in a few words, with the error code when it failed. */

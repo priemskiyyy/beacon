@@ -1,9 +1,8 @@
-import { expect, test } from "vitest";
-
 import type { StoredTransition } from "src/types/internal/StoredTransition";
 import type { TransitionIntent } from "src/types/TransitionIntent";
 import { countAttempts } from "src/utils/internal/journal/countAttempts";
 import { buildIntent, buildStored } from "src/utils/journal.fixture";
+import { expect, test } from "vitest";
 
 // The intent of a boot that ran before the one being judged, which is boot-9.
 const current = (overrides: Partial<TransitionIntent> = {}) =>

@@ -1,5 +1,4 @@
 import type { TransitionState } from "@priemskiyyy/beacon";
-
 import { formatReconciliation } from "example-shared/formatting/formatReconciliation";
 
 export const formatTransitionState = ({ journal, latest }: TransitionState) => {

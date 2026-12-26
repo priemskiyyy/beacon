@@ -11,7 +11,6 @@ import type {
   SupportStatus,
   TransitionState,
 } from "@priemskiyyy/beacon";
-
 import type { TimelineSource } from "example-shared/lab/types/TimelineSource";
 import type { Tone } from "example-shared/ui/types/Tone";
 

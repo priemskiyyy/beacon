@@ -1,9 +1,8 @@
-import type React from "react";
-import type { ReactNode } from "react";
-
 import { badgeStyles } from "example-shared/ui/styles/badgeStyles";
 import { dotStyles } from "example-shared/ui/styles/dotStyles";
 import type { Tone } from "example-shared/ui/types/Tone";
+import type { ReactNode } from "react";
+import type React from "react";
 
 type BadgeProps = { tone: Tone; dot?: boolean; children: ReactNode };
 

@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import { createTestClock } from "src/mock/createTestClock";
 import type { BeaconClock } from "src/types/BeaconClock";
 import { createBrokenClock } from "src/utils/Beacon.fixture";
@@ -8,6 +6,7 @@ import {
   createFeedOn,
   createSession,
 } from "src/utils/internal/feeds/FeedRecord.fixture";
+import { expect, test } from "vitest";
 
 test("CORE-02 an accepted document expires on its own and says so", async () => {
   const { feed, mock, clock, accepted } = createFeed();

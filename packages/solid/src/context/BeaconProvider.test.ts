@@ -1,12 +1,11 @@
 import { settle } from "@priemskiyyy/beacon/mock";
 import { createComponent, createRoot, createSignal, onMount } from "solid-js";
-import { expect, test } from "vitest";
-
 import { createWebBeacon } from "src/beacon.fixture";
 import type { WebBeacon } from "src/beacon.fixture";
 import { BeaconProvider } from "src/context/BeaconProvider";
 import { mountWithProvider } from "src/mount.fixture";
 import { useBeacon } from "src/primitives/useBeacon";
+import { expect, test } from "vitest";
 
 test("start false leaves the Beacon idle, for an application that starts the session itself, and checks nothing", async () => {
   const { beacon, mock } = createWebBeacon();
@@ -195,7 +194,7 @@ test("the nearest provider publishes its Beacon to the tree below it", () => {
   const inner = createWebBeacon().beacon;
 
   const read = createRoot((dispose) => {
-    const seen: Array<WebBeacon> = [];
+    const seen: WebBeacon[] = [];
 
     createComponent(BeaconProvider, {
       beacon: outer,

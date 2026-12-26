@@ -1,5 +1,4 @@
 import type { ObservableValue } from "@priemskiyyy/beacon";
-
 import type { ObservedBeacon } from "src/types/internal/ObservedBeacon";
 import type { ObservedRoute } from "src/types/internal/ObservedRoute";
 

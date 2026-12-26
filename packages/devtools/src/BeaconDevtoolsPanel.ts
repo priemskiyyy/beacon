@@ -1,7 +1,6 @@
 import { createComponent, createSignal } from "solid-js";
 import type { Accessor, Setter } from "solid-js";
 import { render } from "solid-js/web";
-
 import { EmbeddedDevtools } from "src/components/EmbeddedDevtools";
 import type { BeaconDevtoolsPanelOptions } from "src/types/BeaconDevtoolsPanelOptions";
 import type { BeaconDevtoolsTheme } from "src/types/BeaconDevtoolsTheme";

@@ -1,10 +1,9 @@
-import { afterEach, expect, test, vi } from "vitest";
-
+import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
 import { createMockSource } from "src/mock/createMockSource";
 import { createTestClock } from "src/mock/createTestClock";
+import { settle } from "src/mock/settle";
 import type { ReleaseScope } from "src/types/ReleaseScope";
 import { Beacon } from "src/utils/Beacon";
-import { settle } from "src/mock/settle";
 import {
   SCOPE,
   buildWebRelease,
@@ -16,11 +15,11 @@ import {
   startWithOffer,
 } from "src/utils/commands.fixture";
 import { createUpdateMechanism } from "src/utils/createUpdateMechanism";
-import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
 import { buildIntent, buildStored, seed } from "src/utils/journal.fixture";
 import { createPolicyBeacon } from "src/utils/policy.fixture";
 import type { Manifest } from "src/utils/routes.fixture";
 import { targetRoute } from "src/utils/targetRoute";
+import { afterEach, expect, test, vi } from "vitest";
 
 test("CORE-01 constructing arms no timer, reads no clock and calls no reader", () => {
   const clock = createTestClock();
@@ -555,7 +554,7 @@ test("a check that a listener makes while the scope is being forgotten, and the 
 
   await startWithOffer(context);
 
-  const outcomes: Array<Promise<unknown>> = [];
+  const outcomes: Promise<unknown>[] = [];
 
   web.state.subscribe(() => {
     outcomes.push(web.check());

@@ -1,5 +1,5 @@
-import type { BeaconError } from "src/utils/BeaconError";
 import type { SupportVerdict } from "src/types/SupportVerdict";
+import type { BeaconError } from "src/utils/BeaconError";
 
 /** What evaluating the policy came to, kept for as long as neither the accepted feed nor the running facts change. */
 export type PolicyEvaluation =

@@ -1,9 +1,8 @@
-import { expect, test } from "vitest";
-
 import type { ReleaseIdentity } from "src/types/ReleaseIdentity";
-import { buildIntent, buildStored } from "src/utils/journal.fixture";
 import { parseJournal } from "src/utils/internal/journal/parseJournal";
 import { serializeJournal } from "src/utils/internal/journal/serializeJournal";
+import { buildIntent, buildStored } from "src/utils/journal.fixture";
+import { expect, test } from "vitest";
 
 test("a record reads back as it was written", () => {
   const transitions = [

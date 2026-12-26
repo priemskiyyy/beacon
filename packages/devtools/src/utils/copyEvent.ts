@@ -1,7 +1,6 @@
 import type { BeaconDiagnosticEvent } from "@priemskiyyy/beacon";
-
-import type { RecordedEvent } from "src/types/internal/RecordedEvent";
 import { formatValueText } from "src/formatting/formatValueText";
+import type { RecordedEvent } from "src/types/internal/RecordedEvent";
 import { boundText } from "src/utils/boundText";
 import { inspectCause } from "src/utils/inspectCause";
 import { isFailureEvent } from "src/utils/isFailureEvent";

@@ -1,24 +1,25 @@
-import { expect, test, vi } from "vitest";
-
 import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
 import { createMockSource } from "src/mock/createMockSource";
 import { createTestClock } from "src/mock/createTestClock";
 import { settle } from "src/mock/settle";
 import type { ReleaseScope } from "src/types/ReleaseScope";
 import type { RunningReaderContext } from "src/types/RunningReaderContext";
+import { Beacon } from "src/utils/Beacon";
 import {
   buildWebRelease,
   createBeacon,
   createRoutedBeacon,
   SCOPE,
 } from "src/utils/Beacon.fixture";
-import { Beacon } from "src/utils/Beacon";
-import { createHeldMechanism } from "src/utils/commands.fixture";
+import {
+  createHeldMechanism,
+  createWebCommandBeacon,
+} from "src/utils/commands.fixture";
 import { createFakeDriver } from "src/utils/drivers.fixture";
-import { createWebCommandBeacon } from "src/utils/commands.fixture";
 import { createReloadMechanism } from "src/utils/routes.fixture";
 import type { Manifest } from "src/utils/routes.fixture";
 import { targetRoute } from "src/utils/targetRoute";
+import { expect, test, vi } from "vitest";
 
 const createWebRoute = () => {
   const mock = createMockSource<Manifest>({ name: "manifest" });

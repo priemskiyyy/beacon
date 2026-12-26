@@ -1,6 +1,5 @@
 import { createUpdateMechanism } from "@priemskiyyy/beacon/adapter";
 import type { ProviderResult } from "@priemskiyyy/beacon/adapter";
-
 import type { BrowserReloadOptions } from "src/types/BrowserReloadOptions";
 import type { BrowserReloadReceipt } from "src/types/BrowserReloadReceipt";
 import { NO_DOCUMENT } from "src/utils/constants/reasons";

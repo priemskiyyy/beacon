@@ -1,6 +1,4 @@
 import { createTestClock } from "@priemskiyyy/beacon/mock";
-import { expect, test } from "vitest";
-
 import { appStoreLookup } from "src/appStoreLookup";
 import {
   APP_ID,
@@ -9,6 +7,7 @@ import {
   fakeStore,
   SCOPE,
 } from "src/fakeStore.fixture";
+import { expect, test } from "vitest";
 
 const buildRead = () => ({
   scope: SCOPE,

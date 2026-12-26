@@ -7,20 +7,19 @@ import type {
 import { act, cleanup, render, renderHook } from "@testing-library/react";
 import { Activity, StrictMode, useEffect, useLayoutEffect } from "react";
 import type { PropsWithChildren } from "react";
-import { afterEach, expect, test } from "vitest";
-
-import { BeaconProvider } from "src/context/BeaconProvider";
 import { countListeners, createWebBeacon, target } from "src/beacon.fixture";
 import type { WebBeacon } from "src/beacon.fixture";
+import { BeaconProvider } from "src/context/BeaconProvider";
 import { useBeacon } from "src/hooks/useBeacon";
-import type { RegisteredRouteState } from "src/types/Register";
+import { useBeaconStatus } from "src/hooks/useBeaconStatus";
 import { useDisruption } from "src/hooks/useDisruption";
 import { useObservable } from "src/hooks/useObservable";
 import { useRoute } from "src/hooks/useRoute";
 import { useRunning } from "src/hooks/useRunning";
-import { useBeaconStatus } from "src/hooks/useBeaconStatus";
 import { useSupport } from "src/hooks/useSupport";
 import { useTransitions } from "src/hooks/useTransitions";
+import type { RegisteredRouteState } from "src/types/Register";
+import { afterEach, expect, test } from "vitest";
 
 afterEach(cleanup);
 

@@ -1,4 +1,5 @@
 import { Beacon, minimumBuild } from "@priemskiyyy/beacon";
+import type { BeaconDiagnosticEvent } from "@priemskiyyy/beacon";
 import {
   createMockSource,
   createTestClock,
@@ -6,9 +7,6 @@ import {
 } from "@priemskiyyy/beacon/mock";
 import { checkOn, foreground } from "@priemskiyyy/beacon/triggers";
 import type { AppStateLike } from "@priemskiyyy/beacon/triggers";
-import type { BeaconDiagnosticEvent } from "@priemskiyyy/beacon";
-import { expect, test } from "vitest";
-
 import { appStore } from "src/appStore";
 import {
   APP_ID,
@@ -17,6 +15,7 @@ import {
   fakeStore,
   SCOPE,
 } from "src/fakeStore.fixture";
+import { expect, test } from "vitest";
 
 // The stories play the specification's end-to-end cases with the public API of the core and this package: a store lookup, a link opener and the foreground of the app, each a fake the test drives.
 

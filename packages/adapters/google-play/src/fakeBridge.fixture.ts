@@ -1,5 +1,4 @@
 import { createGate } from "@priemskiyyy/beacon/mock";
-
 import type { PlayBridge } from "src/types/PlayBridge";
 import type { PlayFlowResult } from "src/types/PlayFlowResult";
 import type { PlayInstallEvent } from "src/types/PlayInstallEvent";

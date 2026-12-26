@@ -1,5 +1,4 @@
 import type { CommandOutcome, RouteHandle } from "@priemskiyyy/beacon";
-
 import type { AppliedUpdate } from "src/types/AppliedUpdate";
 import type { ExpoDownloadReceipt } from "src/types/ExpoDownloadReceipt";
 import type { ExpoRoute } from "src/types/ExpoRoute";

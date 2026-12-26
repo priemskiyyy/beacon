@@ -1,6 +1,5 @@
 import type { SelectorOptions } from "@priemskiyyy/beacon";
 import type { Accessor } from "solid-js";
-
 import { useProvidedBeacon } from "src/primitives/internal/useProvidedBeacon";
 import { useSelectedValue } from "src/primitives/internal/useSelectedValue";
 import type {

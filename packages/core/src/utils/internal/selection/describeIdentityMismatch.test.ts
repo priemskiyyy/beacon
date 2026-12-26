@@ -1,11 +1,10 @@
-import { expect, test } from "vitest";
-
 import type { ReleaseIdentity } from "src/types/ReleaseIdentity";
 import { describeIdentityMismatch } from "src/utils/internal/selection/describeIdentityMismatch";
 import {
   UNKNOWN_IDENTITY,
   buildIdentity,
 } from "src/utils/internal/selection/selection.fixture";
+import { expect, test } from "vitest";
 
 const other: ReleaseIdentity = {
   status: "known",

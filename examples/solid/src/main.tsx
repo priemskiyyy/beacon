@@ -1,10 +1,9 @@
-import { render } from "solid-js/web";
-
 import {
   REQUEST_LATENCY,
   TICK_INTERVAL,
 } from "example-shared/lab/constants/lab";
 import { createReleaseLab } from "example-shared/lab/createReleaseLab";
+import { render } from "solid-js/web";
 import { Application } from "src/Application";
 import "src/styles.css";
 

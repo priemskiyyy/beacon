@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { RecordedEvent } from "src/types/internal/RecordedEvent";
 import { filterEvents } from "src/utils/filterEvents";
+import { expect, test } from "vitest";
 
 const record = (id: number, patch: Partial<RecordedEvent>): RecordedEvent => ({
   id,

@@ -1,5 +1,4 @@
 import type { ReleaseIdentity } from "@priemskiyyy/beacon";
-
 import { formatIdentity } from "example-shared/formatting/formatIdentity";
 
 type ReleaseLike = { identity: ReleaseIdentity; label?: string | null };

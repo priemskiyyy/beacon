@@ -1,10 +1,9 @@
 import { Beacon } from "@priemskiyyy/beacon";
 import type { ReleaseScope } from "@priemskiyyy/beacon";
 import { createTestClock, settle } from "@priemskiyyy/beacon/mock";
-import { expect, test } from "vitest";
-
 import { deviceInfo } from "src/deviceInfo";
 import { APPLICATION, fakeDeviceInfo, SCOPE } from "src/fakeDeviceInfo.fixture";
+import { expect, test } from "vitest";
 
 const IOS_SCOPE: ReleaseScope = { ...SCOPE, platform: "ios" };
 

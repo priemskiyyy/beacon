@@ -5,8 +5,6 @@ import {
   createTestClock,
   settle,
 } from "@priemskiyyy/beacon/mock";
-import { expect, test } from "vitest";
-
 import { codePushBundle } from "src/codePushBundle";
 import { codePushUpdates } from "src/codePushUpdates";
 import {
@@ -16,6 +14,7 @@ import {
   localPackage,
   SCOPE,
 } from "src/fakeCodePush.fixture";
+import { expect, test } from "vitest";
 
 type Options = {
   // The route reads the running bundle from CodePush too, so a test that watches the route's own reads passes a reader that reads nothing.
@@ -981,7 +980,7 @@ test("a pending package with no hash is not vouched for", async () => {
 
 test("a read of what is pending that fails is a failed route, and throws into nobody", async () => {
   const context = create();
-  const failed: Array<string | null> = [];
+  const failed: (string | null)[] = [];
 
   context.beacon.diagnostics.events.subscribe((event) => {
     if (event.type !== "route-failed") {

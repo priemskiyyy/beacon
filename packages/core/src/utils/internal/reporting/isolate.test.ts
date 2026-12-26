@@ -1,6 +1,5 @@
-import { expect, test, vi } from "vitest";
-
 import { isolate } from "src/utils/internal/reporting/isolate";
+import { expect, test, vi } from "vitest";
 
 test("a callback that throws reaches the reporter and nothing else", () => {
   const report = vi.fn();

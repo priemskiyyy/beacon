@@ -1,5 +1,4 @@
 import { For, Show } from "solid-js";
-
 import { RouteRow } from "src/components/Routes/RouteRow";
 import type { RouteView } from "src/types/internal/RouteView";
 

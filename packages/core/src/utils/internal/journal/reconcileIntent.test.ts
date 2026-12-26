@@ -1,10 +1,9 @@
-import { expect, test } from "vitest";
-
 import type { ReleaseIdentity } from "src/types/ReleaseIdentity";
 import type { RunningApplication } from "src/types/RunningApplication";
 import type { RunningFact } from "src/types/RunningFact";
-import { buildIntent } from "src/utils/journal.fixture";
 import { reconcileIntent } from "src/utils/internal/journal/reconcileIntent";
+import { buildIntent } from "src/utils/journal.fixture";
+import { expect, test } from "vitest";
 
 const running = (web: RunningFact, boot = "boot-2"): RunningApplication => ({
   boot: { id: boot },

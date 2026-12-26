@@ -1,11 +1,10 @@
 import { Beacon } from "@priemskiyyy/beacon";
-import { createTestClock } from "@priemskiyyy/beacon/mock";
 import type { ReleaseScope } from "@priemskiyyy/beacon";
-import { expect, test } from "vitest";
-
+import { createTestClock } from "@priemskiyyy/beacon/mock";
 import { fakeLinking } from "src/fakeLinking.fixture";
 import { playStore } from "src/playStore";
 import { GOOGLE_PLAY_DISTRIBUTION } from "src/utils/constants/distribution";
+import { expect, test } from "vitest";
 
 const APPLICATION = "com.example.notes";
 

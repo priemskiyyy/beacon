@@ -13,9 +13,9 @@ import {
 } from "src/utils/constants/support";
 import { freezeList } from "src/utils/internal/common/freezeList";
 import { isSameData } from "src/utils/internal/common/isSameData";
-import { hasLapsed } from "src/utils/internal/feeds/hasLapsed";
 import { toBeaconError } from "src/utils/internal/errors/toBeaconError";
 import { toErrorInfo } from "src/utils/internal/errors/toErrorInfo";
+import { hasLapsed } from "src/utils/internal/feeds/hasLapsed";
 import type { Transaction } from "src/utils/internal/observable/Transaction";
 import { ValueStore } from "src/utils/internal/observable/ValueStore";
 

@@ -25,7 +25,7 @@ export const createMockSource = <TDocument>({
   name = "mock-source",
 }: { name?: string } = {}): MockSource<TDocument> => {
   const contexts: SourceReadContext[] = [];
-  const held: Array<HeldRead<TDocument>> = [];
+  const held: HeldRead<TDocument>[] = [];
 
   let answer: SourceRead<TDocument> | null = null;
 

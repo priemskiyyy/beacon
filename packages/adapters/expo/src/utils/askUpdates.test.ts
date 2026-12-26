@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { askUpdates } from "src/utils/askUpdates";
+import { expect, test } from "vitest";
 
 test("an answer is passed on", async () => {
   await expect(askUpdates(async () => 5)).resolves.toEqual({

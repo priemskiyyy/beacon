@@ -1,5 +1,5 @@
-import type { Beacon } from "src/utils/Beacon";
 import type { RouteDefinition } from "src/types/RouteDefinition";
+import type { Beacon } from "src/utils/Beacon";
 
 /**
  * Calls `onExpired` when a route's evidence goes from fresh to expired. The

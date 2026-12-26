@@ -1,9 +1,9 @@
 import { createTestClock } from "src/mock/createTestClock";
 import type { TestClock } from "src/mock/types/TestClock";
 import type { BeaconOptions } from "src/types/BeaconOptions";
+import type { ReleaseIdentity } from "src/types/ReleaseIdentity";
 import type { ReleaseScope } from "src/types/ReleaseScope";
 import type { RouteDefinition } from "src/types/RouteDefinition";
-import type { ReleaseIdentity } from "src/types/ReleaseIdentity";
 import type { RunningRelease } from "src/types/RunningRelease";
 import { Beacon } from "src/utils/Beacon";
 

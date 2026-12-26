@@ -1,6 +1,6 @@
 import type { BlockReason } from "src/types/BlockReason";
-import type { CommandResult } from "src/types/internal/CommandResult";
 import type { CommandOperation } from "src/types/internal/CommandOperation";
+import type { CommandResult } from "src/types/internal/CommandResult";
 
 /**
  * Whether a call took its route's slot, joined the identical call that holds

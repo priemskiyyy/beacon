@@ -1,11 +1,10 @@
-import { createReleaseDriver } from "@priemskiyyy/beacon/adapter";
 import type { RouteBody } from "@priemskiyyy/beacon";
+import { createReleaseDriver } from "@priemskiyyy/beacon/adapter";
 import type {
   CommandMap,
   ObservationDraft,
   ProviderResult,
 } from "@priemskiyyy/beacon/adapter";
-
 import type { PlayStoreNative } from "src/types/PlayStoreNative";
 import type { PlayStoreOptions } from "src/types/PlayStoreOptions";
 import type { PlayStoreReceipt } from "src/types/PlayStoreReceipt";

@@ -1,10 +1,9 @@
 import type { BeaconDiagnosticEvent } from "@priemskiyyy/beacon";
 import { checkOn, foreground } from "@priemskiyyy/beacon/triggers";
+import type { EventLog } from "example-shared/types/EventLog";
 import type React from "react";
 import { useEffect } from "react";
 import { AppState, ScrollView, StyleSheet, Text, View } from "react-native";
-
-import type { EventLog } from "example-shared/types/EventLog";
 import { NativeStatusPanel } from "src/components/Native/NativeStatusPanel";
 import { NativeTimelinePanel } from "src/components/Native/NativeTimelinePanel";
 import { NativeUpdatePanel } from "src/components/Native/NativeUpdatePanel";

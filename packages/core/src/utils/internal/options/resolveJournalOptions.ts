@@ -5,8 +5,8 @@ import {
   DEFAULT_JOURNAL_BUDGET,
   DEFAULT_JOURNAL_RETENTION,
 } from "src/utils/constants/journal";
-import { keyValueJournalStorage } from "src/utils/keyValueJournalStorage";
 import { resolveDuration } from "src/utils/internal/options/resolveDuration";
+import { keyValueJournalStorage } from "src/utils/keyValueJournalStorage";
 
 // A key-value store is told by `getItem`, which Web Storage has on its prototype whatever keys an application stored; it is wrapped and read back after every write. Anything else is the journal's own storage.
 const toJournalStorage = (storage: JournalOptions["storage"]) => {

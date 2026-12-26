@@ -1,6 +1,5 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-
 import { listPackages } from "./packWorkspace.mjs";
 
 // tsdown appends `//# sourceMappingURL=<name>.d.ts.map` to every declaration

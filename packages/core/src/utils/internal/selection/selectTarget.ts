@@ -1,5 +1,5 @@
-import type { NoneDecision } from "src/types/NoneDecision";
 import type { ReleaseFacts } from "src/types/internal/ReleaseFacts";
+import type { NoneDecision } from "src/types/NoneDecision";
 import type { ReleaseSelection } from "src/types/ReleaseSelection";
 import type { RunningRelease } from "src/types/RunningRelease";
 import { compareIdentities } from "src/utils/compareIdentities";

@@ -1,9 +1,8 @@
 import { BeaconError } from "@priemskiyyy/beacon";
-import { inject } from "vue";
-import type { ComputedRef } from "vue";
-
 import { BEACON_CONTEXT } from "src/context/BeaconContext";
 import type { RegisteredBeacon } from "src/types/Register";
+import { inject } from "vue";
+import type { ComputedRef } from "vue";
 
 // The composable that was called is named, since the one the developer wrote is rarely `useBeacon`.
 export const useProvidedBeacon = (

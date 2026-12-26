@@ -1,6 +1,5 @@
 import { createEffect, createSignal, onCleanup } from "solid-js";
 import type { Accessor } from "solid-js";
-
 import type { ObservedBeacon } from "src/types/internal/ObservedBeacon";
 import type { EventLog } from "src/utils/EventLog";
 

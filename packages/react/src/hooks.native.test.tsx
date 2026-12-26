@@ -4,19 +4,18 @@ import { StrictMode, useEffect, useLayoutEffect, version } from "react";
 import type { PropsWithChildren, ReactElement } from "react";
 import { act, create } from "react-test-renderer";
 import type { ReactTestRenderer } from "react-test-renderer";
-import { afterEach, beforeAll, expect, test } from "vitest";
-
-import { BeaconProvider } from "src/context/BeaconProvider";
 import { countListeners, createWebBeacon, target } from "src/beacon.fixture";
 import type { WebBeacon } from "src/beacon.fixture";
+import { BeaconProvider } from "src/context/BeaconProvider";
 import { useBeacon } from "src/hooks/useBeacon";
+import { useBeaconStatus } from "src/hooks/useBeaconStatus";
 import { useDisruption } from "src/hooks/useDisruption";
 import { useObservable } from "src/hooks/useObservable";
 import { useRoute } from "src/hooks/useRoute";
 import { useRunning } from "src/hooks/useRunning";
-import { useBeaconStatus } from "src/hooks/useBeaconStatus";
 import { useSupport } from "src/hooks/useSupport";
 import { useTransitions } from "src/hooks/useTransitions";
+import { afterEach, beforeAll, expect, test } from "vitest";
 
 // The binding rendered by a renderer that has no DOM, as a React Native app renders it: what comes out is a tree of host elements, and a host here is only a name. This file runs in the `react-native` project, in the environment test/hermes/setup.ts makes.
 

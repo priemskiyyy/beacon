@@ -1,5 +1,4 @@
 import type { ReleaseIdentity } from "@priemskiyyy/beacon";
-
 import { BUILD_ID_NOT_INJECTED } from "src/utils/constants/reasons";
 
 /** A build id nobody injected is unknown, never a build named `undefined`. */

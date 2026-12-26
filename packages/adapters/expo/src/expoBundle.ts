@@ -1,5 +1,4 @@
 import type { ReleaseIdentity, RunningReader } from "@priemskiyyy/beacon";
-
 import type { ExpoOptions } from "src/types/ExpoOptions";
 import type { UpdatesLike } from "src/types/UpdatesLike";
 import { UPDATES_DISABLED } from "src/utils/constants/reasons";

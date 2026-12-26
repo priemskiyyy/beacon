@@ -1,13 +1,13 @@
 import type { BeaconErrorCode } from "src/types/BeaconErrorCode";
 import type { CommandParameters } from "src/types/CommandParameters";
-import type { Lease } from "src/types/internal/Lease";
 import type { CommandAdmission } from "src/types/internal/CommandAdmission";
 import type { CommandCoordinatorOptions } from "src/types/internal/CommandCoordinatorOptions";
 import type { CommandInput } from "src/types/internal/CommandInput";
 import type { CommandOperation } from "src/types/internal/CommandOperation";
-import type { CommandResult } from "src/types/internal/CommandResult";
 import type { CommandResolution } from "src/types/internal/CommandResolution";
+import type { CommandResult } from "src/types/internal/CommandResult";
 import type { CommandTarget } from "src/types/internal/CommandTarget";
+import type { Lease } from "src/types/internal/Lease";
 import type { RouteEntry } from "src/types/internal/RouteEntry";
 import type { Session } from "src/types/internal/Session";
 import type { OperationState } from "src/types/OperationState";
@@ -125,7 +125,7 @@ export class CommandCoordinator {
   acknowledge = (entry: RouteEntry) => {
     const operation = this.#operations.get(entry.name);
 
-    if (operation === undefined || operation.phase !== "unresolved") {
+    if (operation?.phase !== "unresolved") {
       return;
     }
 
@@ -150,7 +150,7 @@ export class CommandCoordinator {
   ): CommandAdmission {
     const held = this.#operations.get(entry.name);
 
-    if (held !== undefined && held.phase === "unresolved") {
+    if (held?.phase === "unresolved") {
       return this.#refuse(OPERATION_INDETERMINATE);
     }
 

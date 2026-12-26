@@ -1,6 +1,4 @@
 import fc from "fast-check";
-import { expect, test } from "vitest";
-
 import type { CandidateDecision } from "src/types/CandidateDecision";
 import type { Compatibility } from "src/types/Compatibility";
 import type { IdentityRelation } from "src/types/IdentityRelation";
@@ -14,6 +12,7 @@ import { hasLapsed } from "src/utils/internal/feeds/hasLapsed";
 import { selectNewer } from "src/utils/internal/selection/selectNewer";
 import { selectTarget } from "src/utils/internal/selection/selectTarget";
 import { integer } from "src/utils/versions/integer";
+import { expect, test } from "vitest";
 
 // A failing property prints its seed and path: replay it with `fc.assert(property, { seed, path })`. The seed is never fixed to make a failure go away.
 

@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import type { CandidateDecision } from "src/types/CandidateDecision";
 import { BeaconError } from "src/utils/BeaconError";
 import {
@@ -10,6 +8,7 @@ import {
 import { selectNewer } from "src/utils/internal/selection/selectNewer";
 import { custom } from "src/utils/versions/custom";
 import { semver } from "src/utils/versions/semver";
+import { expect, test } from "vitest";
 
 const candidate = (
   order: string,

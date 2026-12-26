@@ -1,5 +1,4 @@
 import type { BeaconDiagnosticEvent } from "@priemskiyyy/beacon";
-
 import type { RecordedEvent } from "src/types/internal/RecordedEvent";
 import { clampLimit } from "src/utils/clampLimit";
 import { copyEvent } from "src/utils/copyEvent";

@@ -1,11 +1,10 @@
-import { describe, expect, test } from "vitest";
-
 import { createTestClock } from "src/mock/createTestClock";
 import type { ReleaseSourceConformanceOptions } from "src/testing/types/ReleaseSourceConformanceOptions";
 import type { ReleaseSourceFixture } from "src/testing/types/ReleaseSourceFixture";
 import type { DecisionRevision } from "src/types/DecisionRevision";
 import type { ReleaseScope } from "src/types/ReleaseScope";
 import type { SourceRead } from "src/types/SourceRead";
+import { describe, expect, test } from "vitest";
 
 const DEFAULT_SCOPE: ReleaseScope = {
   application: "com.example.conformance",

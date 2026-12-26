@@ -1,7 +1,6 @@
-import { expect, onTestFinished, test, vi } from "vitest";
-
 import { fakeContainer } from "src/fakeWorkers.fixture";
 import { getContainer } from "src/utils/getContainer";
+import { expect, onTestFinished, test, vi } from "vitest";
 
 test("getContainer is the container of the page's navigator", () => {
   const container = fakeContainer(() => undefined);

@@ -3,10 +3,8 @@ import type {
   ReleaseIdentity,
   TransitionState,
 } from "@priemskiyyy/beacon";
-import { render } from "solid-js/web";
 import type { JSX } from "solid-js";
-import { afterEach, expect, test } from "vitest";
-
+import { render } from "solid-js/web";
 import { SupportSection } from "src/components/Overview/SupportSection";
 import { TransitionsSection } from "src/components/Overview/TransitionsSection";
 import { CapabilitySection } from "src/components/Routes/CapabilitySection";
@@ -16,6 +14,7 @@ import { OfferSection } from "src/components/Routes/OfferSection";
 import { OperationSection } from "src/components/Routes/OperationSection";
 import { PreparedSection } from "src/components/Routes/PreparedSection";
 import { formatDateTime } from "src/formatting/formatDateTime";
+import { afterEach, expect, test } from "vitest";
 
 afterEach(() => {
   document.body.replaceChildren();
@@ -165,9 +164,7 @@ test("the prepared state says each of its four states, and a provider that canno
       },
       `Prepared Status ready Identity web-build-a (com.example.notes, web-artifact) Label Update Observed ${formatDateTime(1_700_000_000_000)}`,
     ],
-  ] satisfies Array<
-    [Parameters<typeof PreparedSection>[0]["prepared"], string]
-  >;
+  ] satisfies [Parameters<typeof PreparedSection>[0]["prepared"], string][];
 
   for (const [prepared, expected] of states) {
     expect(words(show(() => <PreparedSection prepared={prepared} />))).toBe(
@@ -200,7 +197,7 @@ test("the last check says each of its four states, with the error code and messa
       },
       `Last check State failed Attempt 4 Started ${started} Settled ${settled} Error SOURCE_TIMEOUT Message The source took too long.`,
     ],
-  ] satisfies Array<[Parameters<typeof CheckSection>[0]["check"], string]>;
+  ] satisfies [Parameters<typeof CheckSection>[0]["check"], string][];
 
   for (const [check, expected] of states) {
     expect(words(show(() => <CheckSection check={check} />))).toBe(expected);

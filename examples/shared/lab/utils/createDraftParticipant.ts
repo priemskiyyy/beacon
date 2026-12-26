@@ -1,5 +1,4 @@
 import type { DisruptionParticipant } from "@priemskiyyy/beacon";
-
 import { UNSAVED_DRAFT } from "example-shared/lab/constants/lab";
 import type { LabDraft } from "example-shared/lab/types/LabDraft";
 import type { ValueStore } from "example-shared/types/ValueStore";

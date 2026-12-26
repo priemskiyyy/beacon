@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import { createMockSource } from "src/mock/createMockSource";
 import { settle } from "src/mock/settle";
 import type { RunningRelease } from "src/types/RunningRelease";
@@ -14,6 +12,7 @@ import {
 import { createFakeDriver } from "src/utils/drivers.fixture";
 import { minimumBuild } from "src/utils/minimumBuild";
 import { buildNativeRelease } from "src/utils/policy.fixture";
+import { expect, test } from "vitest";
 
 type Config = { minimum: string | number };
 

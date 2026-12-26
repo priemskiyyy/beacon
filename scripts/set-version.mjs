@@ -1,6 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-
 import { listPackages, workspace } from "./packWorkspace.mjs";
 import { peerRangeOf } from "./releaseRules.mjs";
 

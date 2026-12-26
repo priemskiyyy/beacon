@@ -1,11 +1,10 @@
 import { createTestClock } from "@priemskiyyy/beacon/mock";
 import fc from "fast-check";
-import { expect, test } from "vitest";
-
 import { SCOPE } from "src/fakeRemoteConfig.fixture";
 import { firebaseRemoteConfig } from "src/firebaseRemoteConfig";
 import type { RemoteConfigLike } from "src/types/RemoteConfigLike";
 import type { RemoteConfigModuleLike } from "src/types/RemoteConfigModuleLike";
+import { expect, test } from "vitest";
 
 // A failing property prints its seed and path: replay it with `fc.assert(property, { seed, path })`. The seed is never fixed to make a failure go away.
 

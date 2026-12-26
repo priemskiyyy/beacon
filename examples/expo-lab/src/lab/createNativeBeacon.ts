@@ -7,7 +7,6 @@ import type {
 import { createMockSource } from "@priemskiyyy/beacon/mock";
 import { expoApplication, expoUpdates } from "@priemskiyyy/beacon-expo";
 import type { ApplicationLike, UpdatesLike } from "@priemskiyyy/beacon-expo";
-
 import { evaluateNativeSupport } from "src/lab/evaluateNativeSupport";
 import type { NativeManifest } from "src/lab/types/NativeManifest";
 

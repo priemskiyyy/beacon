@@ -1,12 +1,12 @@
 import { boundText } from "src/utils/boundText";
-import { describeClass } from "src/utils/describeClass";
-import { readData } from "src/utils/readData";
 import {
   INSPECTION,
   REDACTED,
   SECRET_KEY,
   TRUNCATED,
 } from "src/utils/constants/redaction";
+import { describeClass } from "src/utils/describeClass";
+import { readData } from "src/utils/readData";
 
 const isPlain = (value: object) => {
   const prototype: unknown = Object.getPrototypeOf(value);

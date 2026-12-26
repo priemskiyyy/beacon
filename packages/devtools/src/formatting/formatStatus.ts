@@ -1,5 +1,4 @@
 import type { BeaconStatus } from "@priemskiyyy/beacon";
-
 import { assertUnreachable } from "src/utils/assertUnreachable";
 
 /** Where the session stands, with its number while it runs. */

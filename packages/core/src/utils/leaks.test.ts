@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import { createGate } from "src/mock/createGate";
 import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
 import { settle } from "src/mock/settle";
@@ -10,6 +8,7 @@ import {
   createWebCommandBeacon,
   takeRun,
 } from "src/utils/commands.fixture";
+import { expect, test } from "vitest";
 
 // What a session owns is released when it ends: no timer is left armed, every read it held is abandoned, and every promise a caller was handed settles.
 

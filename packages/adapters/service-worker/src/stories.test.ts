@@ -1,8 +1,6 @@
 import { Beacon } from "@priemskiyyy/beacon";
-import { createTestClock, settle } from "@priemskiyyy/beacon/mock";
 import type { DisruptionParticipant, ReleaseScope } from "@priemskiyyy/beacon";
-import { expect, test } from "vitest";
-
+import { createTestClock, settle } from "@priemskiyyy/beacon/mock";
 import {
   fakeContainer,
   fakeRegistration,
@@ -10,6 +8,7 @@ import {
 } from "src/fakeWorkers.fixture";
 import type { FakeRegistration } from "src/fakeWorkers.fixture";
 import { serviceWorker } from "src/serviceWorker";
+import { expect, test } from "vitest";
 
 // The stories play the specification's end-to-end cases with the public API of the core and this package: one registration and its workers, shared by the tabs of an origin, each tab with a Beacon of its own.
 
@@ -63,7 +62,7 @@ const offerOf = (tab: Tab) => {
 };
 
 // What the tabs of an application say to each other, as the application writes it: its own channel, which Beacon neither provides nor trusts.
-type Peers = { answers: Array<"ready" | "unsaved" | "silent"> };
+type Peers = { answers: ("ready" | "unsaved" | "silent")[] };
 
 const createPeerGuard = (peers: Peers): DisruptionParticipant => ({
   name: "peers",

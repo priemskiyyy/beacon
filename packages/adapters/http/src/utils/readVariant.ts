@@ -1,6 +1,6 @@
 import type { VariantReader } from "src/types/internal/VariantReader";
-import { readField } from "src/utils/readField";
 import { invalidManifest } from "src/utils/invalidManifest";
+import { readField } from "src/utils/readField";
 import { readRecord } from "src/utils/readRecord";
 import { readText } from "src/utils/readText";
 

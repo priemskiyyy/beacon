@@ -1,5 +1,4 @@
 import { newerRoute } from "@priemskiyyy/beacon";
-
 import { appleMarketingVersion } from "src/appleMarketingVersion";
 import { appleVersion } from "src/appleVersion";
 import { appStoreHandoff } from "src/appStoreHandoff";

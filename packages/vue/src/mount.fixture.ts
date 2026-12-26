@@ -1,8 +1,7 @@
-import { createApp, defineComponent, h, toValue } from "vue";
-import type { MaybeRefOrGetter } from "vue";
-
 import type { WebBeacon } from "src/beacon.fixture";
 import { BeaconProvider } from "src/context/BeaconProvider";
+import { createApp, defineComponent, h, toValue } from "vue";
+import type { MaybeRefOrGetter } from "vue";
 
 type Provision = {
   beacon: MaybeRefOrGetter<WebBeacon>;

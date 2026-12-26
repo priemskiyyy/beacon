@@ -1,6 +1,5 @@
 import { createReleaseDriver } from "@priemskiyyy/beacon/adapter";
 import type { CommandMap, ProviderResult } from "@priemskiyyy/beacon/adapter";
-
 import type { ServiceWorkerNative } from "src/types/ServiceWorkerNative";
 import type { ServiceWorkerOptions } from "src/types/ServiceWorkerOptions";
 import type { WorkerActivationReceipt } from "src/types/WorkerActivationReceipt";

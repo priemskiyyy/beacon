@@ -1,20 +1,19 @@
 import { BeaconError } from "@priemskiyyy/beacon";
 import type { DisruptionParticipant } from "@priemskiyyy/beacon";
 import { settle } from "@priemskiyyy/beacon/mock";
-import { expect, test, vi } from "vitest";
-import { nextTick, onMounted, ref, shallowRef, watch, watchEffect } from "vue";
-import type { Ref } from "vue";
-
 import { countListeners, createWebBeacon, target } from "src/beacon.fixture";
 import { useBeacon } from "src/composables/useBeacon";
+import { useBeaconStatus } from "src/composables/useBeaconStatus";
 import { useDisruption } from "src/composables/useDisruption";
 import { useObservable } from "src/composables/useObservable";
 import { useRoute } from "src/composables/useRoute";
 import { useRunning } from "src/composables/useRunning";
-import { useBeaconStatus } from "src/composables/useBeaconStatus";
 import { useSupport } from "src/composables/useSupport";
 import { useTransitions } from "src/composables/useTransitions";
 import { mount } from "src/mount.fixture";
+import { expect, test, vi } from "vitest";
+import type { Ref } from "vue";
+import { nextTick, onMounted, ref, shallowRef, watch, watchEffect } from "vue";
 
 const answer = (context: ReturnType<typeof createWebBeacon>, build: string) => {
   context.mock.resolve({
@@ -756,7 +755,7 @@ test("a command dispatched the moment the provider's new Beacon is seen finds th
 
   const beacon = shallowRef(first.beacon);
   const asked = { count: 0 };
-  const outcomes: Array<Promise<unknown>> = [];
+  const outcomes: Promise<unknown>[] = [];
 
   mount(
     () => {

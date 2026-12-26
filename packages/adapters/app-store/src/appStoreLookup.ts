@@ -1,7 +1,6 @@
 import { BeaconError } from "@priemskiyyy/beacon";
-import { createReleaseSource } from "@priemskiyyy/beacon/adapter";
 import type { ReleaseSource } from "@priemskiyyy/beacon";
-
+import { createReleaseSource } from "@priemskiyyy/beacon/adapter";
 import type { AppStoreDocument } from "src/types/AppStoreDocument";
 import type { AppStoreLookupOptions } from "src/types/AppStoreLookupOptions";
 import { assertAppId } from "src/utils/assertAppId";

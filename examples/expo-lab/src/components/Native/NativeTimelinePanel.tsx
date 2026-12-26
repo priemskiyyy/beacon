@@ -1,10 +1,9 @@
 import type { BeaconDiagnosticEvent } from "@priemskiyyy/beacon";
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import { formatDiagnosticEvent } from "example-shared/formatting/formatDiagnosticEvent";
 import type { EventLog } from "example-shared/types/EventLog";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Button } from "src/components/Button/Button";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { Panel } from "src/components/Panel/Panel";

@@ -1,6 +1,4 @@
 import fc from "fast-check";
-import { expect, test } from "vitest";
-
 import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
 import { SCOPE } from "src/utils/Beacon.fixture";
 import {
@@ -8,6 +6,7 @@ import {
   createWebCommandBeacon,
 } from "src/utils/commands.fixture";
 import { target } from "src/utils/routes.fixture";
+import { expect, test } from "vitest";
 
 // A failing property prints its seed and path: replay it with `fc.assert(property, { seed, path })`, and its counterexample is the trace. The seed is never fixed to make a failure go away.
 
@@ -130,7 +129,7 @@ test("LIFE-01 under any trace of calls, answers, failures, aborts and clock move
 
         const { beacon, clock, mock, runs } = context;
         const web = beacon.route("web");
-        const calls: Array<{ settled: boolean; label: string }> = [];
+        const calls: { settled: boolean; label: string }[] = [];
         const controllers: AbortController[] = [];
         const guard = { reserved: 0, released: 0 };
 

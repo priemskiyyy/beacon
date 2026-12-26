@@ -1,6 +1,5 @@
 import clsx from "clsx";
 import type { Component } from "solid-js";
-
 import type { IconName } from "src/types/IconName";
 import { ICON_PATHS } from "src/utils/constants/iconPaths";
 

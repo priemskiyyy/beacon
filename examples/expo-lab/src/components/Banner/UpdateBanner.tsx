@@ -1,16 +1,15 @@
 import type { CommandOutcome } from "@priemskiyyy/beacon";
 import { useBeacon, useRoute, useSupport } from "@priemskiyyy/beacon-react";
+import { formatOutcome } from "example-shared/formatting/formatOutcome";
+import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
+import { describeBanner } from "example-shared/lab/utils/describeBanner";
+import { OUTCOME_TONES } from "example-shared/ui/constants/tones";
 import type React from "react";
 import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-
-import { formatOutcome } from "example-shared/formatting/formatOutcome";
-import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
-import { OUTCOME_TONES } from "example-shared/ui/constants/tones";
 import { Badge } from "src/components/Badge/Badge";
 import { Button } from "src/components/Button/Button";
 import { Panel } from "src/components/Panel/Panel";
-import { describeBanner } from "example-shared/lab/utils/describeBanner";
 
 type UpdateBannerProps = { lab: ReleaseLab };
 

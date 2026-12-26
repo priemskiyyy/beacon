@@ -1,11 +1,10 @@
 import { settle } from "src/mock/settle";
-import { afterEach, expect, test, vi } from "vitest";
-
-import { foreground } from "src/triggers/browser/foreground";
 import { fakePage } from "src/triggers/browser/fakePage.fixture";
+import { foreground } from "src/triggers/browser/foreground";
 import { checkOn } from "src/triggers/checkOn";
 import { createTestBeacon, deploy } from "src/triggers/checkOn.fixture";
 import { interval } from "src/triggers/interval";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.unstubAllGlobals();

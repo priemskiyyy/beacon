@@ -1,5 +1,4 @@
 import type { ReleaseIdentity } from "@priemskiyyy/beacon";
-
 import {
   PACKAGE_AUTHORITY,
   PACKAGE_DOMAIN,

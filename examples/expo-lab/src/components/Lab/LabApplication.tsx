@@ -1,9 +1,8 @@
 import { BeaconProvider, useObservable } from "@priemskiyyy/beacon-react";
+import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
 import type React from "react";
 import { useEffect } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
-
-import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
 import { UpdateBanner } from "src/components/Banner/UpdateBanner";
 import { Header } from "src/components/Header/Header";
 import { SimulationPanel } from "src/components/Simulation/SimulationPanel";

@@ -1,5 +1,4 @@
 import { For, Show } from "solid-js";
-
 import { Section } from "src/components/shared/Section";
 import type { ObservedRoute } from "src/types/internal/ObservedRoute";
 import { boundText } from "src/utils/boundText";

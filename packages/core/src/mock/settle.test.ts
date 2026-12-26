@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { settle } from "src/mock/settle";
+import { expect, test } from "vitest";
 
 test("every queued promise continuation has run when the test goes on", async () => {
   const done = { count: 0 };

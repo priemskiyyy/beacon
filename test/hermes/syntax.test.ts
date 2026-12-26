@@ -36,7 +36,7 @@ type Node = {
   async?: boolean;
   kind?: string;
   computed?: boolean;
-  params?: Array<{ type: string }>;
+  params?: { type: string }[];
   loc: { start: { line: number } };
 };
 

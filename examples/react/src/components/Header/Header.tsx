@@ -1,10 +1,9 @@
 import { ArrowCounterClockwise, Broadcast } from "@phosphor-icons/react";
 import { useObservable, useBeaconStatus } from "@priemskiyyy/beacon-react";
-import type React from "react";
-
 import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
 import { SESSION_TONES } from "example-shared/ui/constants/tones";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { IconTile } from "src/components/IconTile/IconTile";
 import { SectionNav } from "src/components/Section/SectionNav";

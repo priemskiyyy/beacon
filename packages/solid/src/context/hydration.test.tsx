@@ -1,10 +1,9 @@
 import { settle } from "@priemskiyyy/beacon/mock";
 import { hydrate } from "solid-js/web";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createWebBeacon } from "src/beacon.fixture";
 import { STATUS_MARKUP } from "src/context/serverMarkup.fixture";
 import { StatusView } from "src/context/View.fixture";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   document.body.replaceChildren();

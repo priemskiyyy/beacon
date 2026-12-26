@@ -1,17 +1,13 @@
-import { expect, test } from "vitest";
-
-import type { RunningRelease } from "src/types/RunningRelease";
+import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
 import { createMockSource } from "src/mock/createMockSource";
 import { settle } from "src/mock/settle";
+import type { MockJournalStorage } from "src/mock/types/MockJournalStorage";
+import type { RunningRelease } from "src/types/RunningRelease";
 import {
   buildWebRelease,
   createRoutedBeacon,
   SCOPE,
 } from "src/utils/Beacon.fixture";
-import { buildNativeRelease } from "src/utils/policy.fixture";
-import type { Manifest } from "src/utils/routes.fixture";
-import { targetRoute } from "src/utils/targetRoute";
-import { DEFAULT_RUNNING_TIMEOUT } from "src/utils/constants/defaults";
 import {
   ACCEPTED_RELOAD,
   answerWithBuild,
@@ -21,13 +17,16 @@ import {
   startWithOffer,
   takeRun,
 } from "src/utils/commands.fixture";
-import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
-import type { MockJournalStorage } from "src/mock/types/MockJournalStorage";
-import { buildIntent, buildStored, KEY, seed } from "src/utils/journal.fixture";
+import { DEFAULT_RUNNING_TIMEOUT } from "src/utils/constants/defaults";
 import { createDeferred } from "src/utils/internal/common/createDeferred";
 import { createJournalKey } from "src/utils/internal/journal/createJournalKey";
 import { parseJournal } from "src/utils/internal/journal/parseJournal";
 import { serializeJournal } from "src/utils/internal/journal/serializeJournal";
+import { buildIntent, buildStored, KEY, seed } from "src/utils/journal.fixture";
+import { buildNativeRelease } from "src/utils/policy.fixture";
+import type { Manifest } from "src/utils/routes.fixture";
+import { targetRoute } from "src/utils/targetRoute";
+import { expect, test } from "vitest";
 
 type Mode = "best-effort" | "required";
 
@@ -273,7 +272,7 @@ test("JOURNAL-02 a best-effort intent that cannot be written is announced once, 
   const memory = createMockJournalStorage();
   const context = createJournaled(memory, "best-effort");
   const offer = await startWithOffer(context);
-  const heard: Array<ReturnType<typeof context.beacon.transitions.get>> = [];
+  const heard: ReturnType<typeof context.beacon.transitions.get>[] = [];
 
   context.beacon.transitions.subscribe(() => {
     heard.push(context.beacon.transitions.get());

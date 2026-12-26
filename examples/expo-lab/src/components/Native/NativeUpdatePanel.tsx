@@ -1,12 +1,11 @@
 import type { CommandOutcome } from "@priemskiyyy/beacon";
 import { useObservable } from "@priemskiyyy/beacon-react";
-import type React from "react";
-import { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import { formatOutcome } from "example-shared/formatting/formatOutcome";
 import { formatRelease } from "example-shared/formatting/formatRelease";
 import { OUTCOME_TONES } from "example-shared/ui/constants/tones";
+import type React from "react";
+import { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Badge } from "src/components/Badge/Badge";
 import { Button } from "src/components/Button/Button";
 import { Panel } from "src/components/Panel/Panel";

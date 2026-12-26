@@ -1,8 +1,7 @@
 import { createRoot } from "solid-js";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { usePreferences } from "src/hooks/usePreferences";
 import { PREFERENCES_KEY } from "src/utils/constants/defaults";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   localStorage.clear();

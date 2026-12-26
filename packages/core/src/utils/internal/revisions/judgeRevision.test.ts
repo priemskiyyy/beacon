@@ -1,9 +1,8 @@
 import fc from "fast-check";
-import { expect, test } from "vitest";
-
 import type { DecisionRevision } from "src/types/DecisionRevision";
 import type { RevisionClaim } from "src/types/internal/RevisionClaim";
 import { judgeRevision } from "src/utils/internal/revisions/judgeRevision";
+import { expect, test } from "vitest";
 
 const ordered = (
   value: string,

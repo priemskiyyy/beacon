@@ -1,7 +1,6 @@
-import { expect, test, vi } from "vitest";
-
 import { Listeners } from "src/utils/internal/observable/Listeners";
 import { ValueStore } from "src/utils/internal/observable/ValueStore";
+import { expect, test, vi } from "vitest";
 
 const createStore = <TValue>(value: TValue) =>
   new ValueStore(value, new Listeners(vi.fn()));

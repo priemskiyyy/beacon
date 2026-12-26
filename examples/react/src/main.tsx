@@ -1,11 +1,10 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-
-import { createReleaseLab } from "example-shared/lab/createReleaseLab";
 import {
   REQUEST_LATENCY,
   TICK_INTERVAL,
 } from "example-shared/lab/constants/lab";
+import { createReleaseLab } from "example-shared/lab/createReleaseLab";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 import { Application } from "src/Application";
 import "src/styles.css";
 

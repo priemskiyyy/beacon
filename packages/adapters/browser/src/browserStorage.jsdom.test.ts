@@ -1,8 +1,7 @@
 // @vitest-environment jsdom
 import { testJournalStorage } from "@priemskiyyy/beacon/testing";
-import { beforeEach, expect, onTestFinished, test } from "vitest";
-
 import { browserStorage } from "src/browserStorage";
+import { beforeEach, expect, onTestFinished, test } from "vitest";
 
 // The same storage over the real global window of jsdom, whose Storage is the interface a browser has: the fake of the other tests is held to it here. A real browser's eviction, its private modes and its quota are not.
 const KEY = "beacon/v1/com.example.notes/production/web/public-web";

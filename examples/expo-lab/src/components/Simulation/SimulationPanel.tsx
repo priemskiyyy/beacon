@@ -1,10 +1,9 @@
 import { useObservable } from "@priemskiyyy/beacon-react";
-import type React from "react";
-import { StyleSheet, View } from "react-native";
-
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import { formatDraft } from "example-shared/formatting/formatDraft";
 import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
+import type React from "react";
+import { StyleSheet, View } from "react-native";
 import { Badge } from "src/components/Badge/Badge";
 import { Button } from "src/components/Button/Button";
 import { Fact } from "src/components/Fact/Fact";

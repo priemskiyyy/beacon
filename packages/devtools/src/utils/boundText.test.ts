@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { boundText } from "src/utils/boundText";
+import { expect, test } from "vitest";
 
 test("a text within its limit is kept as it is", () => {
   expect(boundText("short")).toBe("short");

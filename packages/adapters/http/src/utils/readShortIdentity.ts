@@ -1,5 +1,4 @@
 import type { ReleaseIdentity } from "@priemskiyyy/beacon";
-
 import type { IdentityShorthand } from "src/types/internal/IdentityShorthand";
 import { invalidManifest } from "src/utils/invalidManifest";
 import { readText } from "src/utils/readText";

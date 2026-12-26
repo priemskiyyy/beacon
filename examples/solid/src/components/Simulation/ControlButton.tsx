@@ -1,6 +1,5 @@
-import type { ParentComponent } from "solid-js";
-
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type { ParentComponent } from "solid-js";
 
 type ControlButtonProps = {
   onPress: () => void;

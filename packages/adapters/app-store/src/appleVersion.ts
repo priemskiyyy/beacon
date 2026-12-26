@@ -1,5 +1,4 @@
 import { custom } from "@priemskiyyy/beacon/versions";
-
 import type { AppleVersion } from "src/types/AppleVersion";
 import { compareAppleVersions } from "src/utils/compareAppleVersions";
 import { parseAppleVersion } from "src/utils/parseAppleVersion";

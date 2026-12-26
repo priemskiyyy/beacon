@@ -1,7 +1,6 @@
 import fc from "fast-check";
-import { expect, test, vi } from "vitest";
-
 import { parseUtcTimestamp } from "src/utils/parseUtcTimestamp";
+import { expect, test, vi } from "vitest";
 
 type Parts = {
   year: number;

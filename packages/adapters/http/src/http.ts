@@ -1,8 +1,7 @@
 import { BeaconError } from "@priemskiyyy/beacon";
-import { createReleaseSource } from "@priemskiyyy/beacon/adapter";
 import type { ReleaseScope, ReleaseSource } from "@priemskiyyy/beacon";
+import { createReleaseSource } from "@priemskiyyy/beacon/adapter";
 import type { SourceRead } from "@priemskiyyy/beacon/adapter";
-
 import type { HttpOptions } from "src/types/HttpOptions";
 import { toSourceRead } from "src/utils/toSourceRead";
 

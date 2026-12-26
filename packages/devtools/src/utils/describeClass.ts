@@ -3,7 +3,8 @@ import { readData } from "src/utils/readData";
 
 /** Only the class name of an object, in brackets, so nothing of the object runs. */
 export const describeClass = (value: object) => {
-  const constructor = readData(Object.getPrototypeOf(value), "constructor");
+  const prototype: object = Object.getPrototypeOf(value);
+  const constructor = readData(prototype, "constructor");
 
   const name =
     typeof constructor === "function" ? readData(constructor, "name") : null;

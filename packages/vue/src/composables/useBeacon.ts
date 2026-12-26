@@ -1,7 +1,6 @@
-import type { ComputedRef } from "vue";
-
 import { useProvidedBeacon } from "src/composables/internal/useProvidedBeacon";
 import type { RegisteredBeacon } from "src/types/Register";
+import type { ComputedRef } from "vue";
 
 /**
  * Returns the nearest provider's Beacon as a computed ref, typed by the one

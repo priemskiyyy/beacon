@@ -1,6 +1,5 @@
-import { expect, test, vi } from "vitest";
-
 import { inspectValue } from "src/utils/inspectValue";
+import { expect, test, vi } from "vitest";
 
 const secretNames = [
   "token",

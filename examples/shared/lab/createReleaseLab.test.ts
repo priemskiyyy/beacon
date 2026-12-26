@@ -1,6 +1,5 @@
 import { createTestClock, settle } from "@priemskiyyy/beacon/mock";
 import { expect, test } from "vitest";
-
 import { formatTimelineEntry } from "example-shared/formatting/formatTimelineEntry";
 import { CHECK_TIMEOUT, MANIFEST_TTL } from "example-shared/lab/constants/lab";
 import { createReleaseLab } from "example-shared/lab/createReleaseLab";

@@ -1,10 +1,9 @@
-import { describe, expect, test } from "vitest";
-
 import type { RunningReaderConformanceOptions } from "src/testing/types/RunningReaderConformanceOptions";
 import type { ReleaseScope } from "src/types/ReleaseScope";
 import type { RunningReader } from "src/types/RunningReader";
 import type { RunningRelease } from "src/types/RunningRelease";
 import type { RunningSubject } from "src/types/RunningSubject";
+import { describe, expect, test } from "vitest";
 
 const SCOPE: ReleaseScope = {
   application: "com.example.conformance",

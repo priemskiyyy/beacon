@@ -1,5 +1,4 @@
 import { testReleaseSource } from "@priemskiyyy/beacon/testing";
-
 import { fakeBackend, SCOPE } from "src/fakeBackend.fixture";
 import { fakeStaticServer } from "src/fakeStaticServer.fixture";
 import { http } from "src/http";

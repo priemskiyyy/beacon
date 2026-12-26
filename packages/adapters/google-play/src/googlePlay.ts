@@ -1,6 +1,5 @@
 import { createReleaseDriver } from "@priemskiyyy/beacon/adapter";
 import type { CommandMap } from "@priemskiyyy/beacon/adapter";
-
 import type { PlayResult } from "src/types/internal/PlayResult";
 import type { PlayNative } from "src/types/PlayNative";
 import type { PlayOffer } from "src/types/PlayOffer";

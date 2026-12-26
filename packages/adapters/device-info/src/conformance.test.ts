@@ -1,6 +1,5 @@
 import type { ReleaseScope } from "@priemskiyyy/beacon";
 import { testRunningReader } from "@priemskiyyy/beacon/testing";
-
 import { deviceInfo } from "src/deviceInfo";
 import {
   fakeDeviceInfo,

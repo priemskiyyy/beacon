@@ -1,5 +1,4 @@
 import type { ReleaseIdentity } from "@priemskiyyy/beacon";
-
 import { boundText } from "src/utils/boundText";
 
 /** A release identity in one line: its value and who assigns it, or why it is unknown. */

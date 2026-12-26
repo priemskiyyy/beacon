@@ -1,5 +1,4 @@
 import type { Beacon, RouteDefinition } from "@priemskiyyy/beacon";
-
 import type { UnregisteredRouteName } from "src/types/internal/UnregisteredRouteName";
 
 /**

@@ -1,8 +1,7 @@
-import type { Beacon } from "src/utils/Beacon";
-import type { RouteDefinition } from "src/types/RouteDefinition";
-
 import type { CheckOnOptions } from "src/triggers/types/CheckOnOptions";
 import { openGate } from "src/triggers/utils/openGate";
+import type { RouteDefinition } from "src/types/RouteDefinition";
+import type { Beacon } from "src/utils/Beacon";
 
 /**
  * Checks the Beacon when a session opens and on the moments its triggers name,

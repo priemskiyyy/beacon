@@ -1,6 +1,5 @@
 import type { RunningApplication } from "@priemskiyyy/beacon";
 import { For } from "solid-js";
-
 import { RunningFactRow } from "src/components/Overview/RunningFactRow";
 import { Field } from "src/components/shared/Field";
 import { Fields } from "src/components/shared/Fields";

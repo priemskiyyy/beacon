@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import type { AcceptedFeed } from "src/types/internal/AcceptedFeed";
 import type { ErasedPolicy } from "src/types/internal/ErasedPolicy";
 import type { RouteState } from "src/types/internal/RouteState";
@@ -11,6 +9,7 @@ import { createReleaseSource } from "src/utils/createReleaseSource";
 import { commitChange } from "src/utils/internal/observable/commitChange";
 import { Listeners } from "src/utils/internal/observable/Listeners";
 import { PolicyRecord } from "src/utils/internal/policy/PolicyRecord";
+import { expect, test } from "vitest";
 
 const SUPPORTED: SupportVerdict = {
   status: "supported",

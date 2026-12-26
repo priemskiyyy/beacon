@@ -1,30 +1,29 @@
-import { expect, test } from "vitest";
-
 import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
 import { createMockSource } from "src/mock/createMockSource";
 import { settle } from "src/mock/settle";
 import type { BeaconDiagnosticEvent } from "src/types/BeaconDiagnosticEvent";
 import type { BeaconDiagnosticEventType } from "src/types/BeaconDiagnosticEventType";
 import type { BeaconDiagnostics } from "src/types/BeaconDiagnostics";
+import type { CommandMap } from "src/types/CommandMap";
 import type { JournalStorage } from "src/types/JournalStorage";
-import { BeaconError } from "src/utils/BeaconError";
+import type { ProviderResult } from "src/types/ProviderResult";
+import type { RouteBody } from "src/types/RouteBody";
 import { createRoutedBeacon } from "src/utils/Beacon.fixture";
+import { BeaconError } from "src/utils/BeaconError";
 import {
   createWebCommandBeacon,
   startWithOffer,
   takeRun,
 } from "src/utils/commands.fixture";
+import { createReleaseDriver } from "src/utils/createReleaseDriver";
+import { createUpdateMechanism } from "src/utils/createUpdateMechanism";
 import { createDriverBeacon } from "src/utils/drivers.fixture";
 import { buildIntent, buildStored, seed } from "src/utils/journal.fixture";
 import { createPolicyBeacon } from "src/utils/policy.fixture";
 import { target } from "src/utils/routes.fixture";
 import type { Manifest } from "src/utils/routes.fixture";
-import type { CommandMap } from "src/types/CommandMap";
-import type { ProviderResult } from "src/types/ProviderResult";
-import type { RouteBody } from "src/types/RouteBody";
-import { createReleaseDriver } from "src/utils/createReleaseDriver";
-import { createUpdateMechanism } from "src/utils/createUpdateMechanism";
 import { targetRoute } from "src/utils/targetRoute";
+import { expect, test } from "vitest";
 
 const listen = (diagnostics: BeaconDiagnostics) => {
   const events: BeaconDiagnosticEvent[] = [];

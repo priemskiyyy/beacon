@@ -1,8 +1,6 @@
 import { Beacon } from "@priemskiyyy/beacon";
-import { createTestClock } from "@priemskiyyy/beacon/mock";
 import type { RunningRelease } from "@priemskiyyy/beacon";
-import { afterEach, expect, test, vi } from "vitest";
-
+import { createTestClock } from "@priemskiyyy/beacon/mock";
 import { appStore } from "src/appStore";
 import {
   APP_ID,
@@ -12,6 +10,7 @@ import {
   fakeStore,
   SCOPE,
 } from "src/fakeStore.fixture";
+import { afterEach, expect, test, vi } from "vitest";
 
 const nativeRelease = (shortVersion: string | null): RunningRelease => ({
   identity: {

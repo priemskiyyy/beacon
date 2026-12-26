@@ -1,13 +1,12 @@
 import type { DisruptionParticipant } from "@priemskiyyy/beacon";
 import { settle } from "@priemskiyyy/beacon/mock";
 import { createRoot, createSignal } from "solid-js";
-import { expect, test } from "vitest";
-
 import { createWebBeacon } from "src/beacon.fixture";
 import type { WebBeacon } from "src/beacon.fixture";
 import { countBeacon } from "src/counted.fixture";
 import { mountWithProvider } from "src/mount.fixture";
 import { useDisruption } from "src/primitives/useDisruption";
+import { expect, test } from "vitest";
 
 const draftEditor = (
   overrides: Partial<DisruptionParticipant> = {},

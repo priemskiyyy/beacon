@@ -1,7 +1,6 @@
 import type { DisruptionParticipant } from "@priemskiyyy/beacon";
-import { onMounted, onWatcherCleanup, watch } from "vue";
-
 import { useProvidedBeacon } from "src/composables/internal/useProvidedBeacon";
+import { onMounted, onWatcherCleanup, watch } from "vue";
 
 /**
  * Registers a participant while the component is mounted, and unregisters it

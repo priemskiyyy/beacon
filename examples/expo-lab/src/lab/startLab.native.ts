@@ -1,12 +1,11 @@
 import { createBootId, keyValueJournalStorage } from "@priemskiyyy/beacon";
 import type { BeaconDiagnosticEvent } from "@priemskiyyy/beacon";
+import { TIMELINE_LENGTH } from "example-shared/lab/constants/lab";
+import { createEventLog } from "example-shared/utils/createEventLog";
 import * as Application from "expo-application";
 import keyValueStore from "expo-sqlite/kv-store";
 import * as Updates from "expo-updates";
 import { Platform } from "react-native";
-
-import { TIMELINE_LENGTH } from "example-shared/lab/constants/lab";
-import { createEventLog } from "example-shared/utils/createEventLog";
 import { createNativeBeacon } from "src/lab/createNativeBeacon";
 import type { ExpoStart } from "src/lab/types/ExpoStart";
 

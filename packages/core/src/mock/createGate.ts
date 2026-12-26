@@ -24,7 +24,7 @@ import type { Gate } from "src/mock/types/Gate";
  */
 export const createGate = (): Gate => {
   const state = { held: false };
-  const waiters: Array<() => void> = [];
+  const waiters: (() => void)[] = [];
 
   return {
     hold: () => {

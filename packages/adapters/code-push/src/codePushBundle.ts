@@ -1,5 +1,4 @@
 import type { RunningReader, RunningRelease } from "@priemskiyyy/beacon";
-
 import type { CodePushOptions } from "src/types/CodePushOptions";
 import { EMBEDDED_IDENTITY } from "src/utils/constants/identities";
 import { createPackageIdentity } from "src/utils/createPackageIdentity";

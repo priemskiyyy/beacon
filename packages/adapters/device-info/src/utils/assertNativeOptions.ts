@@ -1,5 +1,4 @@
 import { BeaconError } from "@priemskiyyy/beacon";
-
 import type { NativeReaderOptions } from "src/types/internal/NativeReaderOptions";
 import { cleanText } from "src/utils/cleanText";
 

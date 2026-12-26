@@ -1,7 +1,7 @@
 import type { CommandMap } from "src/types/CommandMap";
+import type { Release } from "src/types/Release";
 import type { ReleaseSelection } from "src/types/ReleaseSelection";
 import type { ReleaseSource } from "src/types/ReleaseSource";
-import type { Release } from "src/types/Release";
 import type { RouteBody } from "src/types/RouteBody";
 import type { RunningApplication } from "src/types/RunningApplication";
 import type { UpdateMechanism } from "src/types/UpdateMechanism";

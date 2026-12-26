@@ -1,8 +1,6 @@
 import { Beacon } from "@priemskiyyy/beacon";
-import { createTestClock, settle } from "@priemskiyyy/beacon/mock";
 import type { ReleaseScope } from "@priemskiyyy/beacon";
-import { expect, test } from "vitest";
-
+import { createTestClock, settle } from "@priemskiyyy/beacon/mock";
 import {
   countListeners,
   fakeContainer,
@@ -12,6 +10,7 @@ import {
 import type { FakeRegistration } from "src/fakeWorkers.fixture";
 import { serviceWorker } from "src/serviceWorker";
 import type { RegistrationLike } from "src/types/RegistrationLike";
+import { expect, test } from "vitest";
 
 const SCOPE: ReleaseScope = {
   application: "com.example.notes",
@@ -67,7 +66,7 @@ const updateReady = () =>
 
 // A registration lookup that answers only when the test lets it.
 const holdLookup = () => {
-  const held: Array<(value: RegistrationLike | undefined) => void> = [];
+  const held: ((value: RegistrationLike | undefined) => void)[] = [];
 
   return {
     find: () =>

@@ -1,6 +1,5 @@
 import { ANDROID_VERSION_CODE_DOMAIN } from "@priemskiyyy/beacon/adapter";
 import type { PreparedDraft } from "@priemskiyyy/beacon/adapter";
-
 import type { PlayReading } from "src/types/internal/PlayReading";
 import type { PlayInstallStatus } from "src/types/PlayInstallStatus";
 import type { PlayOffer } from "src/types/PlayOffer";

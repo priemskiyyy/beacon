@@ -1,8 +1,8 @@
 import type { BeaconStatus, SelectorOptions } from "@priemskiyyy/beacon";
 import type { ReadableValue } from "../types/ReadableValue.js";
 import { selectValue } from "../utils/selectValue.js";
-import { useSelectedValue } from "./internal/useSelectedValue.svelte.js";
 import { useProvidedBeacon } from "./internal/useProvidedBeacon.js";
+import { useSelectedValue } from "./internal/useSelectedValue.svelte.js";
 
 /**
  * Reads where the observation session stands, of the provider's Beacon, through `current`: idle, running, stopped or disposed. With a selector, what depends on it runs again only when the selection changes.

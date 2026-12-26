@@ -1,7 +1,5 @@
 import { Path } from "@phosphor-icons/react";
 import { useRoute, useBeaconStatus } from "@priemskiyyy/beacon-react";
-import type React from "react";
-
 import { formatCheck } from "example-shared/formatting/formatCheck";
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import { formatObservation } from "example-shared/formatting/formatObservation";
@@ -11,6 +9,7 @@ import {
   OPERATION_TONES,
   SESSION_TONES,
 } from "example-shared/ui/constants/tones";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { Fact } from "src/components/Fact/Fact";
 import { Panel } from "src/components/Panel/Panel";

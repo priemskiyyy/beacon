@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { expoBundle } from "src/expoBundle";
 import { fakeUpdates, SCOPE, UPDATE_A } from "src/fakeUpdates.fixture";
+import { expect, test } from "vitest";
 
 test("the running bundle is the update that launched, with where it came from", async () => {
   const { updates } = fakeUpdates({ updateId: UPDATE_A });

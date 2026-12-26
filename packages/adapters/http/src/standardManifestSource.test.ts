@@ -1,6 +1,4 @@
 import { createTestClock } from "@priemskiyyy/beacon/mock";
-import { afterEach, describe, expect, test, vi } from "vitest";
-
 import { buildRead, SCOPE } from "src/fakeBackend.fixture";
 import {
   buildManifest,
@@ -10,6 +8,7 @@ import {
 } from "src/standardManifest.fixture";
 import { standardManifestSource } from "src/standardManifestSource";
 import type { ManifestFetch } from "src/types/ManifestFetch";
+import { afterEach, describe, expect, test, vi } from "vitest";
 
 const DAY = 86_400_000;
 
@@ -293,7 +292,7 @@ test("the limits of a manifest are the application's to tune", async () => {
 
 describe("without a client of its own it uses the global fetch", () => {
   test("called as a plain function, with the url and the same options", async () => {
-    const calls: Array<{ self: unknown; url: unknown; init: unknown }> = [];
+    const calls: { self: unknown; url: unknown; init: unknown }[] = [];
 
     vi.stubGlobal(
       "fetch",

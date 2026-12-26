@@ -7,11 +7,10 @@ import {
 import { appleMarketingVersion } from "@priemskiyyy/beacon-app-store";
 import { googlePlay } from "@priemskiyyy/beacon-google-play";
 import type { PlayBridge } from "@priemskiyyy/beacon-google-play";
-import { expect, test } from "vitest";
-
 import { expoApplication } from "src/expoApplication";
 import { fakeApplication, SCOPE } from "src/fakeApplication.fixture";
 import type { ExpoApplicationOptions } from "src/types/ExpoApplicationOptions";
+import { expect, test } from "vitest";
 
 // The adapters cannot import each other, so the words this package writes are held to the words the store adapters read and offer by running them together.
 

@@ -1,10 +1,9 @@
-import { expect, test } from "vitest";
-
 import { createTestClock } from "src/mock/createTestClock";
+import { expect, test } from "vitest";
 
 test("advancing runs due timers in order, each at its own time", () => {
   const clock = createTestClock({ now: 1_000 });
-  const log: Array<[string, number]> = [];
+  const log: [string, number][] = [];
 
   clock.setTimer(() => log.push(["late", clock.now()]), 300);
   clock.setTimer(() => log.push(["early", clock.now()]), 100);

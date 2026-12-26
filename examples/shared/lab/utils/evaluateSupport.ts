@@ -1,5 +1,4 @@
 import type { RunningApplication, SupportVerdict } from "@priemskiyyy/beacon";
-
 import type { LabSupport } from "example-shared/lab/types/LabSupport";
 
 const UNKNOWN: SupportVerdict<"web"> = {

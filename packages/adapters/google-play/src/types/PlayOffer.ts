@@ -12,7 +12,7 @@ import type { RouteBody } from "@priemskiyyy/beacon";
  * ```
  */
 export type PlayOffer = RouteBody & {
-  flows: Array<"flexible" | "immediate">;
+  flows: ("flexible" | "immediate")[];
   priority: number;
   stalenessDays: number | null;
   inProgress: boolean;

@@ -1,6 +1,5 @@
 import { createTestClock } from "@priemskiyyy/beacon/mock";
 import { testReleaseSource } from "@priemskiyyy/beacon/testing";
-
 import { fakeRemoteConfig, SCOPE, START } from "src/fakeRemoteConfig.fixture";
 import { firebaseRemoteConfig } from "src/firebaseRemoteConfig";
 

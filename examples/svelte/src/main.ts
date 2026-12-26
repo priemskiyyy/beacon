@@ -1,5 +1,3 @@
-import { mount } from "svelte";
-
 import {
   REQUEST_LATENCY,
   TICK_INTERVAL,
@@ -7,6 +5,7 @@ import {
 import { createReleaseLab } from "example-shared/lab/createReleaseLab";
 import Application from "src/Application.svelte";
 import { LAB_CONTEXT } from "src/utils/constants/labContext";
+import { mount } from "svelte";
 import "src/styles.css";
 
 const root = document.getElementById("root");

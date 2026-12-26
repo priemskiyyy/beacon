@@ -1,5 +1,4 @@
 import type { DisruptionParticipant } from "@priemskiyyy/beacon";
-
 import { countListeners } from "src/beacon.fixture";
 import type { WebBeacon } from "src/beacon.fixture";
 

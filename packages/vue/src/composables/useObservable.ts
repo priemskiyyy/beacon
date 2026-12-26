@@ -1,8 +1,7 @@
 import type { ObservableValue, SelectorOptions } from "@priemskiyyy/beacon";
-import type { ComputedRef } from "vue";
-
 import { useSelectedValue } from "src/composables/internal/useSelectedValue";
 import { selectValue } from "src/utils/selectValue";
+import type { ComputedRef } from "vue";
 
 /**
  * Reads any observable of Beacon as a read-only computed ref that changes when

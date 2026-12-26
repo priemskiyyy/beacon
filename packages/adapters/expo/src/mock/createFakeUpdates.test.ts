@@ -1,10 +1,9 @@
 import { Beacon } from "@priemskiyyy/beacon";
 import { createTestClock } from "@priemskiyyy/beacon/mock";
-import { expect, test } from "vitest";
-
 import { expoBundle } from "src/expoBundle";
 import { expoUpdates } from "src/expoUpdates";
 import { createFakeUpdates } from "src/mock/createFakeUpdates";
+import { expect, test } from "vitest";
 
 const create = (options: Parameters<typeof createFakeUpdates>[0]) => {
   const updates = createFakeUpdates(options);

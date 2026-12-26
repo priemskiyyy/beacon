@@ -1,8 +1,8 @@
 import type { BeaconDiagnosticEventType } from "src/types/BeaconDiagnosticEventType";
 import type { BeaconStatus } from "src/types/BeaconStatus";
-import type { ObservableValue } from "src/types/ObservableValue";
 import type { RuntimePhase } from "src/types/internal/RuntimePhase";
 import type { Session } from "src/types/internal/Session";
+import type { ObservableValue } from "src/types/ObservableValue";
 import {
   DISPOSED_STATUS,
   IDLE_STATUS,

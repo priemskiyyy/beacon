@@ -1,5 +1,4 @@
 import type { ParentComponent } from "solid-js";
-
 import { Icon } from "src/components/Icon/Icon";
 import type { SectionId } from "src/types/SectionId";
 import { SECTIONS } from "src/utils/constants/sections";

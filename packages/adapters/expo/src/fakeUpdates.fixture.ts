@@ -1,6 +1,5 @@
 import type { ReleaseScope } from "@priemskiyyy/beacon";
 import { createGate } from "@priemskiyyy/beacon/mock";
-
 import type { CheckResultLike } from "src/types/CheckResultLike";
 import type { FetchResultLike } from "src/types/FetchResultLike";
 import type { UpdatesLike } from "src/types/UpdatesLike";
@@ -70,12 +69,12 @@ export const fakeUpdates = ({
   isEmergencyLaunch = false,
 }: Options = {}) => {
   const calls = { checks: 0, fetches: 0, reloads: 0 };
-  const checks: Array<CheckResultLike | Error> = [];
-  const fetches: Array<FetchResultLike | Error> = [];
-  const reloads: Array<Error | null> = [];
+  const checks: (CheckResultLike | Error)[] = [];
+  const fetches: (FetchResultLike | Error)[] = [];
+  const reloads: (Error | null)[] = [];
   const gate = createGate();
 
-  const next = <TResult>(script: Array<TResult | Error>, fallback: TResult) => {
+  const next = <TResult>(script: (TResult | Error)[], fallback: TResult) => {
     const answer = script.shift() ?? fallback;
 
     if (answer instanceof Error) {

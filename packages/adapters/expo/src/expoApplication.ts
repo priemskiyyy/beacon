@@ -1,5 +1,4 @@
 import type { RunningReader } from "@priemskiyyy/beacon";
-
 import type { ExpoApplicationOptions } from "src/types/ExpoApplicationOptions";
 import { assertNativeOptions } from "src/utils/assertNativeOptions";
 import { readNativeRelease } from "src/utils/readNativeRelease";

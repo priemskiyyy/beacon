@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { readField } from "src/utils/internal/journal/readField";
+import { expect, test } from "vitest";
 
 test("a key of the object itself is read", () => {
   expect(readField({ version: 1 }, "version")).toBe(1);

@@ -1,5 +1,3 @@
-import { describe, expect, test, vi } from "vitest";
-
 import { listFailed, runCollected } from "src/testing/collectChecks.fixture";
 import { testRunningReader } from "src/testing/testRunningReader";
 import type { RunningReaderFixture } from "src/testing/types/RunningReaderFixture";
@@ -7,6 +5,7 @@ import type { ReleaseIdentity } from "src/types/ReleaseIdentity";
 import type { ReleaseScope } from "src/types/ReleaseScope";
 import type { RunningRelease } from "src/types/RunningRelease";
 import { SCOPE } from "src/utils/Beacon.fixture";
+import { describe, expect, test, vi } from "vitest";
 
 vi.mock("vitest", async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();

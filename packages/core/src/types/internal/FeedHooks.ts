@@ -1,6 +1,6 @@
 import type { BeaconDiagnosticEventType } from "src/types/BeaconDiagnosticEventType";
-import type { DiagnosticDetails } from "src/types/internal/DiagnosticDetails";
 import type { AcceptedFeed } from "src/types/internal/AcceptedFeed";
+import type { DiagnosticDetails } from "src/types/internal/DiagnosticDetails";
 import type { BeaconError } from "src/utils/BeaconError";
 
 /** How a feed tells its owner what happened, so every consumer of one source changes in one commit. */

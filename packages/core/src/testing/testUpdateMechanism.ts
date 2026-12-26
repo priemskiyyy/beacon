@@ -1,10 +1,9 @@
-import { describe, expect, test } from "vitest";
-
 import type { UpdateMechanismConformanceOptions } from "src/testing/types/UpdateMechanismConformanceOptions";
 import type { CommandMap } from "src/types/CommandMap";
 import type { MechanismContext } from "src/types/MechanismContext";
 import type { RouteBody } from "src/types/RouteBody";
 import { RUNNING_SUBJECTS } from "src/utils/constants/subjects";
+import { describe, expect, test } from "vitest";
 
 const CONTEXT: MechanismContext = {
   scope: {

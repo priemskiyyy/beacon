@@ -1,9 +1,8 @@
 import { BeaconError } from "@priemskiyyy/beacon";
-import { expect, test } from "vitest";
-
 import { fakeCodePush, HASH_A, HASH_B } from "src/fakeCodePush.fixture";
 import type { CodePushOffer } from "src/types/CodePushOffer";
 import { CodePushSession } from "src/utils/CodePushSession";
+import { expect, test } from "vitest";
 
 const open = () => {
   const fake = fakeCodePush();

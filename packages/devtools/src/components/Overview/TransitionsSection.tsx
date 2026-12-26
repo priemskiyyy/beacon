@@ -1,6 +1,5 @@
 import type { TransitionState } from "@priemskiyyy/beacon";
 import { For, Show } from "solid-js";
-
 import { Field } from "src/components/shared/Field";
 import { Fields } from "src/components/shared/Fields";
 import { Section } from "src/components/shared/Section";

@@ -3,7 +3,6 @@ import type {
   BeaconStatus,
 } from "@priemskiyyy/beacon";
 import type { ParentProps } from "solid-js";
-
 import { BeaconIcon } from "src/components/BeaconIcon";
 import { StateBadge } from "src/components/shared/StateBadge";
 import { formatStatus } from "src/formatting/formatStatus";

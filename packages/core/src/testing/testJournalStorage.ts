@@ -1,7 +1,6 @@
-import { describe, expect, test } from "vitest";
-
 import type { JournalStorageConformanceOptions } from "src/testing/types/JournalStorageConformanceOptions";
 import { createJournalKey } from "src/utils/internal/journal/createJournalKey";
+import { describe, expect, test } from "vitest";
 
 const sequence = { next: 0 };
 
@@ -19,7 +18,7 @@ const createKey = (label: string) => {
 };
 
 // What a record holds: JSON text, with quotes, escapes and whatever a build id or an account may contain.
-const VALUES: Array<[string, string]> = [
+const VALUES: [string, string][] = [
   ["separators", '{"route":"web/ota","path":"a/b/c"}'],
   ["percent signs", "50% off, %2F, %ZZ and %"],
   ["unicode", "naïve café, 日本語, 😀 and  "],

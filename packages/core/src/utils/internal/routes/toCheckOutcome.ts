@@ -30,7 +30,7 @@ export const toCheckOutcome = (
   }
 
   if (result.status === "accepted") {
-    if (failure === null || failure.attempt !== result.attempt) {
+    if (failure?.attempt !== result.attempt) {
       return { status: "succeeded", attempt: result.attempt };
     }
 

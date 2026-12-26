@@ -1,13 +1,11 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-
-import { expect, test } from "vitest";
-
 import { SCOPE } from "src/fakeBackend.fixture";
+import { parseStandardManifest } from "src/parseStandardManifest";
 import { NOW } from "src/standardManifest.fixture";
 import type { OrderKind } from "src/types/OrderKind";
-import { parseStandardManifest } from "src/parseStandardManifest";
+import { expect, test } from "vitest";
 
 // Named by a path, since the global `URL` is React Native's under the Hermes project and this reads files.
 const here = path.dirname(fileURLToPath(import.meta.url));

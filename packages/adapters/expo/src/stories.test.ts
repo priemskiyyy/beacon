@@ -10,8 +10,6 @@ import type {
   PlayBridge,
   PlayUpdateInfo,
 } from "@priemskiyyy/beacon-google-play";
-import { expect, test } from "vitest";
-
 import { expoApplication } from "src/expoApplication";
 import { expoUpdates } from "src/expoUpdates";
 import { fakeApplication, SCOPE } from "src/fakeApplication.fixture";
@@ -24,6 +22,7 @@ import {
   UPDATE_A,
   UPDATE_B,
 } from "src/fakeUpdates.fixture";
+import { expect, test } from "vitest";
 
 // The stories play the specification's end-to-end cases with the public API of the core, this package and the Play adapter: a minimum build a source names, a binary reader, `expo-updates` and a Play bridge, each a fake the test scripts.
 

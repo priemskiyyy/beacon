@@ -1,7 +1,7 @@
 import type { BeaconClock } from "src/types/BeaconClock";
 import type { BeaconDiagnosticEventType } from "src/types/BeaconDiagnosticEventType";
-import type { ErasedPolicy } from "src/types/internal/ErasedPolicy";
 import type { DiagnosticDetails } from "src/types/internal/DiagnosticDetails";
+import type { ErasedPolicy } from "src/types/internal/ErasedPolicy";
 import type { ObservableValue } from "src/types/ObservableValue";
 import type { ReleaseScope } from "src/types/ReleaseScope";
 import type { RouteDefinition } from "src/types/RouteDefinition";

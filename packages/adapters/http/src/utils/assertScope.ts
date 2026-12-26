@@ -1,5 +1,4 @@
 import type { ReleaseScope } from "@priemskiyyy/beacon";
-
 import type { JsonRecord } from "src/types/internal/JsonRecord";
 import { invalidManifest } from "src/utils/invalidManifest";
 import { readField } from "src/utils/readField";

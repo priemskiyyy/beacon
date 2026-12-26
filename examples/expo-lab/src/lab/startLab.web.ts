@@ -1,8 +1,8 @@
-import { createReleaseLab } from "example-shared/lab/createReleaseLab";
 import {
   REQUEST_LATENCY,
   TICK_INTERVAL,
 } from "example-shared/lab/constants/lab";
+import { createReleaseLab } from "example-shared/lab/createReleaseLab";
 import type { ExpoStart } from "src/lab/types/ExpoStart";
 
 /** The web build runs the scripted lab; `?latency=0` makes its release service answer at once. */

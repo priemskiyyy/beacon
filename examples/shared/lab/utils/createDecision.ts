@@ -1,5 +1,4 @@
 import type { NoneDecision, TargetDecision } from "@priemskiyyy/beacon";
-
 import type { LabWorld } from "example-shared/lab/types/LabWorld";
 import { createBuildRelease } from "example-shared/lab/utils/createBuildRelease";
 

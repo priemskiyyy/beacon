@@ -1,11 +1,10 @@
 import { settle } from "@priemskiyyy/beacon/mock";
 import { fireEvent } from "@testing-library/dom";
-import { afterEach, expect, test } from "vitest";
-
 import { createLabBeacon } from "src/beacon.fixture";
 import { BeaconDevtoolsPanel } from "src/BeaconDevtoolsPanel";
 import { getPanelHost } from "src/panelHost.fixture";
 import { spyOnBeacon } from "src/spyOnBeacon.fixture";
+import { afterEach, expect, test } from "vitest";
 
 afterEach(() => {
   document.body.replaceChildren();

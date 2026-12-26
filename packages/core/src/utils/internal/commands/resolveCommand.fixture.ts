@@ -27,8 +27,8 @@ const DONE: ProviderResult<Receipt> = {
 
 // A provider route with one command of each reference kind, which writes what it was handed into `seen`.
 const createReferenceDriver = (name: string) => {
-  const seen: Array<{ command: string; given: object | null | undefined }> = [];
-  const emitters: Array<DriverEmitter<RouteBody, RouteBody>> = [];
+  const seen: { command: string; given: object | null | undefined }[] = [];
+  const emitters: DriverEmitter<RouteBody, RouteBody>[] = [];
 
   const route = createReleaseDriver<
     object,

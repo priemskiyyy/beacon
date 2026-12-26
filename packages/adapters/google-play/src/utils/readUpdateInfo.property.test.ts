@@ -1,9 +1,8 @@
 import fc from "fast-check";
-import { expect, test } from "vitest";
-
 import type { PlayUpdateInfo } from "src/types/PlayUpdateInfo";
-import { readUpdateInfo } from "src/utils/readUpdateInfo";
 import { readProgress } from "src/utils/readProgress";
+import { readUpdateInfo } from "src/utils/readUpdateInfo";
+import { expect, test } from "vitest";
 
 // A failing property prints its seed and path: replay it with `fc.assert(property, { seed, path })`. The seed is never fixed to make a failure go away.
 

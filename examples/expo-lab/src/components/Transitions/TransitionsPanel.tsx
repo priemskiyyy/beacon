@@ -1,12 +1,11 @@
 import { useBeacon, useTransitions } from "@priemskiyyy/beacon-react";
-import type React from "react";
-import { StyleSheet, View } from "react-native";
-
 import { formatIdentity } from "example-shared/formatting/formatIdentity";
 import {
   JOURNAL_TONES,
   RECONCILIATION_TONES,
 } from "example-shared/ui/constants/tones";
+import type React from "react";
+import { StyleSheet, View } from "react-native";
 import { Button } from "src/components/Button/Button";
 import { Fact } from "src/components/Fact/Fact";
 import { Panel } from "src/components/Panel/Panel";

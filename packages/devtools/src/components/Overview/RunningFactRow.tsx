@@ -1,5 +1,4 @@
 import type { RunningFact, RunningSubject } from "@priemskiyyy/beacon";
-
 import { StateBadge } from "src/components/shared/StateBadge";
 import { formatDateTime } from "src/formatting/formatDateTime";
 import { formatIdentity } from "src/formatting/formatIdentity";

@@ -1,5 +1,4 @@
 import { parseUtcTimestamp } from "@priemskiyyy/beacon/adapter";
-
 import type { AppStoreDocument } from "src/types/AppStoreDocument";
 import type { AppStoreLookupResponse } from "src/types/AppStoreLookupResponse";
 import { MARKETING_VERSION_DOMAIN } from "src/utils/constants/lookup";

@@ -1,7 +1,5 @@
 import { Beacon } from "@priemskiyyy/beacon";
 import { createTestClock, settle } from "@priemskiyyy/beacon/mock";
-import { expect, test } from "vitest";
-
 import { codePushBundle } from "src/codePushBundle";
 import {
   fakeCodePush,
@@ -10,6 +8,7 @@ import {
   localPackage,
   SCOPE,
 } from "src/fakeCodePush.fixture";
+import { expect, test } from "vitest";
 
 test("the running bundle is the package CodePush says runs, named by its hash", async () => {
   const { codePush } = fakeCodePush({

@@ -1,5 +1,4 @@
 import { useLayoutEffect } from "react";
-
 import { BeaconContext } from "src/context/BeaconContext";
 import type { BeaconProviderProps } from "src/types/BeaconProviderProps";
 

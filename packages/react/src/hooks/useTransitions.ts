@@ -1,5 +1,4 @@
 import type { SelectorOptions, TransitionState } from "@priemskiyyy/beacon";
-
 import { useProvidedBeacon } from "src/hooks/internal/useProvidedBeacon";
 import { useObservable } from "src/hooks/useObservable";
 import { selectValue } from "src/utils/selectValue";

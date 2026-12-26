@@ -1,6 +1,5 @@
-import { describe, expect, test } from "vitest";
-
 import { SCOPE } from "src/fakeBackend.fixture";
+import { parseStandardManifest } from "src/parseStandardManifest";
 import {
   buildBinaryRoute,
   buildManifest,
@@ -14,7 +13,7 @@ import {
 import type { OrderKind } from "src/types/OrderKind";
 import type { RouteDeclaration } from "src/types/RouteDeclaration";
 import type { RouteDeclarations } from "src/types/RouteDeclarations";
-import { parseStandardManifest } from "src/parseStandardManifest";
+import { describe, expect, test } from "vitest";
 
 const parse = (text: string) =>
   parseStandardManifest({ text, scope: SCOPE, routes: ROUTES, now: NOW });
@@ -193,7 +192,7 @@ describe("a missing route is not a decision to offer nothing", () => {
 
   test("HTTP-15 a route name only the prototype has is not a route", () => {
     // A literal `toString` key is typed as the method every object has.
-    const entries: Array<[string, RouteDeclaration]> = [
+    const entries: [string, RouteDeclaration][] = [
       ["toString", { kind: "target" }],
     ];
 

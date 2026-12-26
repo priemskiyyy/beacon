@@ -1,13 +1,12 @@
 import { createMockSource } from "src/mock/createMockSource";
+import type { BeaconOptions } from "src/types/BeaconOptions";
 import type { NoneDecision } from "src/types/NoneDecision";
 import type { ProviderResult } from "src/types/ProviderResult";
 import type { ReleaseIdentity } from "src/types/ReleaseIdentity";
 import type { TargetDecision } from "src/types/TargetDecision";
-import { createRoutedBeacon } from "src/utils/Beacon.fixture";
-import { buildWebRelease } from "src/utils/Beacon.fixture";
+import { buildWebRelease, createRoutedBeacon } from "src/utils/Beacon.fixture";
 import { createUpdateMechanism } from "src/utils/createUpdateMechanism";
 import { targetRoute } from "src/utils/targetRoute";
-import type { BeaconOptions } from "src/types/BeaconOptions";
 
 export type Manifest = {
   web: TargetDecision | NoneDecision;

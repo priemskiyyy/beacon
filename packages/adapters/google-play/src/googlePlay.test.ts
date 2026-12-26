@@ -1,8 +1,6 @@
 import { Beacon } from "@priemskiyyy/beacon";
-import { createTestClock, settle } from "@priemskiyyy/beacon/mock";
 import type { ReleaseScope } from "@priemskiyyy/beacon";
-import { expect, test } from "vitest";
-
+import { createTestClock, settle } from "@priemskiyyy/beacon/mock";
 import {
   availableInfo,
   downloading,
@@ -10,6 +8,7 @@ import {
   installEvent,
 } from "src/fakeBridge.fixture";
 import { googlePlay } from "src/googlePlay";
+import { expect, test } from "vitest";
 
 const SCOPE: ReleaseScope = {
   application: "com.example.notes",
@@ -545,7 +544,7 @@ const afterTurns = (turns: number, action: () => void) => {
 };
 
 test("SEC-10 a session that ends at any turn after Play answered starts no flow", async () => {
-  const commands: Array<"download" | "update"> = ["download", "update"];
+  const commands: ("download" | "update")[] = ["download", "update"];
   const startedAfterStop: string[] = [];
 
   for (const command of commands) {

@@ -1,12 +1,8 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
 import { createTestClock } from "src/mock/createTestClock";
 import { settle } from "src/mock/settle";
 import type { BeaconClock } from "src/types/BeaconClock";
 import { createBrokenClock } from "src/utils/Beacon.fixture";
-import { MAX_TIMER_DELAY } from "src/utils/constants/timers";
-import { target } from "src/utils/routes.fixture";
 import {
   ACCEPTED_RELOAD,
   answerWithBuild,
@@ -15,6 +11,9 @@ import {
   startWithOffer,
   takeRun,
 } from "src/utils/commands.fixture";
+import { MAX_TIMER_DELAY } from "src/utils/constants/timers";
+import { target } from "src/utils/routes.fixture";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();

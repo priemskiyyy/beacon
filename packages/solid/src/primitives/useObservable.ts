@@ -1,6 +1,5 @@
 import type { ObservableValue, SelectorOptions } from "@priemskiyyy/beacon";
 import type { Accessor } from "solid-js";
-
 import { useSelectedValue } from "src/primitives/internal/useSelectedValue";
 import { selectValue } from "src/utils/selectValue";
 

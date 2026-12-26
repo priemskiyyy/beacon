@@ -1,11 +1,9 @@
-import { expect, test } from "vitest";
-
 import { createMockSource } from "src/mock/createMockSource";
+import { settle } from "src/mock/settle";
 import type { NoneDecision } from "src/types/NoneDecision";
 import type { RouteDefinition } from "src/types/RouteDefinition";
 import type { RunningRelease } from "src/types/RunningRelease";
 import type { SupportVerdict } from "src/types/SupportVerdict";
-import { settle } from "src/mock/settle";
 import {
   buildWebRelease,
   createBeacon,
@@ -15,8 +13,6 @@ import { DEFAULT_RUNNING_TIMEOUT } from "src/utils/constants/defaults";
 import { createReleaseSource } from "src/utils/createReleaseSource";
 import { createUpdateMechanism } from "src/utils/createUpdateMechanism";
 import { createDeferred } from "src/utils/internal/common/createDeferred";
-import { supportPolicy } from "src/utils/supportPolicy";
-import { targetRoute } from "src/utils/targetRoute";
 import {
   answer,
   buildDocument,
@@ -27,6 +23,9 @@ import {
   evaluateSupport,
 } from "src/utils/policy.fixture";
 import type { PolicyManifest, Support } from "src/utils/policy.fixture";
+import { supportPolicy } from "src/utils/supportPolicy";
+import { targetRoute } from "src/utils/targetRoute";
+import { expect, test } from "vitest";
 
 const checkWith = async (
   context: ReturnType<typeof createPolicyBeacon>,

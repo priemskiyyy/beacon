@@ -1,9 +1,8 @@
-import { createSSRApp, defineComponent, h } from "vue";
-
 import { createWebBeacon } from "src/beacon.fixture";
 import { useRoute } from "src/composables/useRoute";
 import { useRunning } from "src/composables/useRunning";
 import { BeaconProvider } from "src/context/BeaconProvider";
+import { createSSRApp, defineComponent, h } from "vue";
 
 // A Beacon over a web route, and a view that reads it below a provider, which starts the session.
 export const createView = () => {

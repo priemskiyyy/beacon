@@ -4,9 +4,6 @@ import {
   useBeaconStatus,
   useSupport,
 } from "@priemskiyyy/beacon-react";
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import { formatCheck } from "example-shared/formatting/formatCheck";
 import { formatObservation } from "example-shared/formatting/formatObservation";
 import { formatRunningFact } from "example-shared/formatting/formatRunningFact";
@@ -19,6 +16,8 @@ import {
   SESSION_TONES,
   SUPPORT_TONES,
 } from "example-shared/ui/constants/tones";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Fact } from "src/components/Fact/Fact";
 import { Panel } from "src/components/Panel/Panel";
 

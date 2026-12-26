@@ -1,8 +1,7 @@
-import { describe, expect, test } from "vitest";
-
 import { SCOPE } from "src/fakeBackend.fixture";
-import { fakeResponse, NOW, ROUTES } from "src/standardManifest.fixture";
 import { readStandardManifest } from "src/readStandardManifest";
+import { fakeResponse, NOW, ROUTES } from "src/standardManifest.fixture";
+import { describe, expect, test } from "vitest";
 
 const read = (response: ReturnType<typeof fakeResponse>) =>
   readStandardManifest({ response, scope: SCOPE, routes: ROUTES, now: NOW });

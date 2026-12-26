@@ -1,6 +1,5 @@
-import type { Component } from "solid-js";
-
 import { iconTileStyles } from "example-shared/ui/styles/iconTileStyles";
+import type { Component } from "solid-js";
 import { Icon } from "src/components/Icon/Icon";
 import type { IconName } from "src/types/IconName";
 

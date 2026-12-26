@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { ReleaseIdentity } from "src/types/ReleaseIdentity";
 import { compareIdentities } from "src/utils/compareIdentities";
+import { expect, test } from "vitest";
 
 type KnownIdentity = Extract<ReleaseIdentity, { status: "known" }>;
 

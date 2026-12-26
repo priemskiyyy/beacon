@@ -1,6 +1,5 @@
-import { WEB_ARTIFACT_DOMAIN } from "@priemskiyyy/beacon/adapter";
 import type { RunningReader } from "@priemskiyyy/beacon";
-
+import { WEB_ARTIFACT_DOMAIN } from "@priemskiyyy/beacon/adapter";
 import type { WebBuildOptions } from "src/types/WebBuildOptions";
 import { assertIdentityText } from "src/utils/assertIdentityText";
 import { BUILD_ID_NOT_INJECTED_IDENTITY } from "src/utils/constants/identities";

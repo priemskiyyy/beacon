@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { embeddedStyles, styles } from "src/styles";
+import { expect, test } from "vitest";
 
 test("the host's inherited styles stop at the shadow boundary, before anything of the panel's own is set", () => {
   const host = /:host\s*\{([^}]*)\}/.exec(styles)?.[1];

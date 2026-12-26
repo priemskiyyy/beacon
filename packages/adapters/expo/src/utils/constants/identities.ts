@@ -1,5 +1,4 @@
 import type { ReleaseIdentity } from "@priemskiyyy/beacon";
-
 import {
   ANOTHER_APPLICATION,
   APPLICATION_NOT_READ,

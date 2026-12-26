@@ -1,8 +1,4 @@
 import { Beacon, targetRoute } from "@priemskiyyy/beacon";
-import {
-  createReleaseDriver,
-  createUpdateMechanism,
-} from "@priemskiyyy/beacon/adapter";
 import type {
   NoneDecision,
   ObservableValue,
@@ -10,6 +6,10 @@ import type {
   ReleaseScope,
   TargetDecision,
 } from "@priemskiyyy/beacon";
+import {
+  createReleaseDriver,
+  createUpdateMechanism,
+} from "@priemskiyyy/beacon/adapter";
 import { createMockSource, createTestClock } from "@priemskiyyy/beacon/mock";
 
 const SCOPE: ReleaseScope = {

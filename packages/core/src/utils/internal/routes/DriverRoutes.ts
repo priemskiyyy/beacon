@@ -1,6 +1,6 @@
 import type { DriverContext } from "src/types/DriverContext";
-import type { DriverEntry } from "src/types/internal/DriverEntry";
 import type { DriverSession } from "src/types/DriverSession";
+import type { DriverEntry } from "src/types/internal/DriverEntry";
 import type { ErasedDriver } from "src/types/internal/ErasedDriver";
 import type { RouteGroupOptions } from "src/types/internal/RouteGroupOptions";
 import type { RouteRuntime } from "src/types/internal/RouteRuntime";

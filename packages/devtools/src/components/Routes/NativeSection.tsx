@@ -1,5 +1,4 @@
 import { Show, createMemo } from "solid-js";
-
 import { CopyButton } from "src/components/shared/CopyButton";
 import { Section } from "src/components/shared/Section";
 import { formatNative } from "src/formatting/formatNative";

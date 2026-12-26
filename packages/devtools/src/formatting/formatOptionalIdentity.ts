@@ -1,5 +1,4 @@
 import type { ReleaseIdentity } from "@priemskiyyy/beacon";
-
 import { formatIdentity } from "src/formatting/formatIdentity";
 
 /** An identity a fact may not have, or the words that say why not. */

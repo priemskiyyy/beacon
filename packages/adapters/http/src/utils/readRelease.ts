@@ -3,10 +3,9 @@ import type {
   Release,
   ReleaseIdentity,
 } from "@priemskiyyy/beacon";
-
 import type { IdentityShorthand } from "src/types/internal/IdentityShorthand";
-import type { VariantReader } from "src/types/internal/VariantReader";
 import type { JsonRecord } from "src/types/internal/JsonRecord";
+import type { VariantReader } from "src/types/internal/VariantReader";
 import type { ManifestMetadata } from "src/types/ManifestMetadata";
 import {
   MAXIMUM_METADATA_ENTRIES,

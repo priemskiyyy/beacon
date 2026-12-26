@@ -1,5 +1,5 @@
-import type { ManifestLimits } from "src/types/ManifestLimits";
 import type { JsonRecord } from "src/types/internal/JsonRecord";
+import type { ManifestLimits } from "src/types/ManifestLimits";
 import { invalidManifest } from "src/utils/invalidManifest";
 import { readField } from "src/utils/readField";
 import { readTimestamp } from "src/utils/readTimestamp";

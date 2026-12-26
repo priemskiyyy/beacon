@@ -1,7 +1,6 @@
 import type { BeaconDiagnosticEvent } from "@priemskiyyy/beacon";
-import { expect, test } from "vitest";
-
 import { EventLog } from "src/utils/EventLog";
+import { expect, test } from "vitest";
 
 const event = (type: string): BeaconDiagnosticEvent => ({
   type: "session-started",

@@ -1,5 +1,4 @@
 import type { RunningRelease } from "@priemskiyyy/beacon";
-
 import { formatValueText } from "src/formatting/formatValueText";
 import { inspectValue } from "src/utils/inspectValue";
 

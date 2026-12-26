@@ -1,6 +1,5 @@
 import { createSignal } from "solid-js";
 import type { Accessor } from "solid-js";
-
 import { Inspector } from "src/components/Panel/Inspector";
 import { useObservableValue } from "src/hooks/useObservableValue";
 import { useRecording } from "src/hooks/useRecording";

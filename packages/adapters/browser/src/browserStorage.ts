@@ -1,6 +1,5 @@
 import { keyValueJournalStorage } from "@priemskiyyy/beacon";
 import type { JournalStorage } from "@priemskiyyy/beacon";
-
 import type { BrowserStorageOptions } from "src/types/BrowserStorageOptions";
 import { openStorage } from "src/utils/openStorage";
 

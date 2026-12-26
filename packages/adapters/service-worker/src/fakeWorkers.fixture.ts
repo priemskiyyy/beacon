@@ -1,5 +1,4 @@
 import { createGate } from "@priemskiyyy/beacon/mock";
-
 import type { ContainerLike } from "src/types/ContainerLike";
 import type { RegistrationLike } from "src/types/RegistrationLike";
 import type { WorkerLike } from "src/types/WorkerLike";

@@ -42,7 +42,7 @@ export const judgeRevision = (
     return { status: "rejected", code: "INVALID_DOCUMENT" };
   }
 
-  if (held === null || held.revision === null) {
+  if (!held?.revision) {
     return ACCEPTED;
   }
 

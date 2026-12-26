@@ -1,18 +1,17 @@
 import { Beacon, minimumBuild } from "@priemskiyyy/beacon";
+import type { ReleaseScope } from "@priemskiyyy/beacon";
 import {
   createMockSource,
   createTestClock,
   settle,
 } from "@priemskiyyy/beacon/mock";
-import type { ReleaseScope } from "@priemskiyyy/beacon";
-import { expect, test } from "vitest";
-
 import { downloading, installEvent } from "src/fakeBridge.fixture";
 import { googlePlay } from "src/googlePlay";
 import { playStore } from "src/playStore";
 import type { PlayBridge } from "src/types/PlayBridge";
 import type { PlayInstallEvent } from "src/types/PlayInstallEvent";
 import type { PlayUpdateInfo } from "src/types/PlayUpdateInfo";
+import { expect, test } from "vitest";
 
 // The stories play the specification's end-to-end cases with the public API of the core and this package: a native device whose state outlives a process, a bridge over it, and what a minimum build asks.
 

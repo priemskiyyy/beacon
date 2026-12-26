@@ -1,10 +1,9 @@
 import { settle } from "src/mock/settle";
-import { expect, test } from "vitest";
-
 import { checkOn } from "src/triggers/checkOn";
 import { createTestBeacon, deploy } from "src/triggers/checkOn.fixture";
 import { fakeNetInfo } from "src/triggers/fakeSources.fixture";
 import { reconnect } from "src/triggers/reconnect";
+import { expect, test } from "vitest";
 
 const create = (isConnected: boolean | null) => {
   const context = createTestBeacon();

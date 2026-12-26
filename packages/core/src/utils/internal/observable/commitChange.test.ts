@@ -1,8 +1,7 @@
-import { expect, test, vi } from "vitest";
-
 import { commitChange } from "src/utils/internal/observable/commitChange";
 import { Listeners } from "src/utils/internal/observable/Listeners";
 import { ValueStore } from "src/utils/internal/observable/ValueStore";
+import { expect, test, vi } from "vitest";
 
 const createStore = <TValue>(value: TValue) =>
   new ValueStore(value, new Listeners(vi.fn()));
@@ -10,7 +9,7 @@ const createStore = <TValue>(value: TValue) =>
 test("CORE-07 a change that throws after it set a store still tells the listeners of what it set, and the error goes on", () => {
   const first = createStore(1);
   const second = createStore("a");
-  const seen: Array<[number, string]> = [];
+  const seen: [number, string][] = [];
 
   first.subscribe(() => seen.push([first.get(), second.get()]));
 

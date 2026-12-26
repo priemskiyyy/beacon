@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { clampLimit } from "src/utils/clampLimit";
+import { expect, test } from "vitest";
 
 test("a limit is kept within 1 through 1000 and cut to a whole number", () => {
   expect(clampLimit(1)).toBe(1);

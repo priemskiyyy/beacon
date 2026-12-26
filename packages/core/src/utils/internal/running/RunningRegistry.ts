@@ -1,24 +1,24 @@
 import type { BeaconClock } from "src/types/BeaconClock";
 import type { BeaconDiagnosticEventType } from "src/types/BeaconDiagnosticEventType";
 import type { DiagnosticDetails } from "src/types/internal/DiagnosticDetails";
+import type { ResolvedRunningReaders } from "src/types/internal/ResolvedRunningReaders";
 import type { Session } from "src/types/internal/Session";
 import type { ObservableValue } from "src/types/ObservableValue";
 import type { ReleaseScope } from "src/types/ReleaseScope";
-import type { ResolvedRunningReaders } from "src/types/internal/ResolvedRunningReaders";
 import type { RunningApplication } from "src/types/RunningApplication";
 import type { RunningFact } from "src/types/RunningFact";
 import type { RunningReader } from "src/types/RunningReader";
 import type { RunningRelease } from "src/types/RunningRelease";
 import type { RunningSubject } from "src/types/RunningSubject";
-import { RUNNING_SUBJECTS } from "src/utils/constants/subjects";
 import { BeaconError } from "src/utils/BeaconError";
+import { RUNNING_SUBJECTS } from "src/utils/constants/subjects";
 import { createDeferred } from "src/utils/internal/common/createDeferred";
 import { isSameData } from "src/utils/internal/common/isSameData";
-import { mapNames } from "src/utils/internal/routes/mapRoutes";
 import { toBeaconError } from "src/utils/internal/errors/toBeaconError";
 import { toErrorInfo } from "src/utils/internal/errors/toErrorInfo";
 import type { Listeners } from "src/utils/internal/observable/Listeners";
 import { ValueStore } from "src/utils/internal/observable/ValueStore";
+import { mapNames } from "src/utils/internal/routes/mapRoutes";
 import { copyRunningRelease } from "src/utils/internal/running/copyRunningRelease";
 
 type RunningRegistryOptions = {

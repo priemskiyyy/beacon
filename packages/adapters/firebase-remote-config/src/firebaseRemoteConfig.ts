@@ -1,7 +1,6 @@
 import { BeaconError } from "@priemskiyyy/beacon";
-import { createReleaseSource } from "@priemskiyyy/beacon/adapter";
 import type { ReleaseSource } from "@priemskiyyy/beacon";
-
+import { createReleaseSource } from "@priemskiyyy/beacon/adapter";
 import type { FirebaseRemoteConfigOptions } from "src/types/FirebaseRemoteConfigOptions";
 import type { RemoteConfigLike } from "src/types/RemoteConfigLike";
 import { createParameters } from "src/utils/createParameters";

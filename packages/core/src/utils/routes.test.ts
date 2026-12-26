@@ -1,24 +1,20 @@
-import { expect, test } from "vitest";
-
 import { createMockSource } from "src/mock/createMockSource";
-import type { SourceReadContext } from "src/types/SourceReadContext";
+import { settle } from "src/mock/settle";
 import type { CandidateDecision } from "src/types/CandidateDecision";
 import type { NoneDecision } from "src/types/NoneDecision";
-import type { RunningSubject } from "src/types/RunningSubject";
 import type { RunningRelease } from "src/types/RunningRelease";
-import { settle } from "src/mock/settle";
+import type { RunningSubject } from "src/types/RunningSubject";
+import type { SourceReadContext } from "src/types/SourceReadContext";
 import {
   buildWebRelease,
   createBeacon,
   createRoutedBeacon,
   SCOPE,
 } from "src/utils/Beacon.fixture";
-import { createUpdateMechanism } from "src/utils/createUpdateMechanism";
-import { buildNativeRelease, candidate } from "src/utils/policy.fixture";
-import { integer } from "src/utils/versions/integer";
-import { newerRoute } from "src/utils/newerRoute";
-import { targetRoute } from "src/utils/targetRoute";
 import { createReleaseSource } from "src/utils/createReleaseSource";
+import { createUpdateMechanism } from "src/utils/createUpdateMechanism";
+import { newerRoute } from "src/utils/newerRoute";
+import { buildNativeRelease, candidate } from "src/utils/policy.fixture";
 import {
   createReloadMechanism,
   createTwoRouteBeacon,
@@ -26,6 +22,9 @@ import {
   target,
 } from "src/utils/routes.fixture";
 import type { Manifest } from "src/utils/routes.fixture";
+import { targetRoute } from "src/utils/targetRoute";
+import { integer } from "src/utils/versions/integer";
+import { expect, test } from "vitest";
 
 type CandidateManifest = { binary: CandidateDecision<number> | NoneDecision };
 
@@ -508,7 +507,7 @@ test("an aborted caller leaves the shared read to the callers still waiting", as
 
 test("a check requested with a reason records it for diagnostics", async () => {
   const context = createWebBeacon();
-  const reasons: Array<string | null> = [];
+  const reasons: (string | null)[] = [];
 
   context.beacon.diagnostics.events.subscribe(({ type, reason }) => {
     reasons.push(type === "check-started" ? reason : null);
@@ -599,7 +598,7 @@ test("a newer route orders a candidate against the running subject of its mechan
 
 test("a check that says it is a retry or an expiry recheck carries that into its diagnostics", async () => {
   const context = createWebBeacon();
-  const reasons: Array<string | null> = [];
+  const reasons: (string | null)[] = [];
 
   context.beacon.diagnostics.events.subscribe(({ type, reason }) => {
     reasons.push(type === "check-started" ? reason : null);

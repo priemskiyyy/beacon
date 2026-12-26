@@ -1,5 +1,4 @@
 import type { SourceRead } from "@priemskiyyy/beacon/adapter";
-
 import type { HttpAnswer } from "src/types/HttpAnswer";
 
 type Changed<TDocument> = Exclude<

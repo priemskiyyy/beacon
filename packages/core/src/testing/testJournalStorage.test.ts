@@ -1,10 +1,9 @@
-import { describe, expect, test, vi } from "vitest";
-
 import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
 import { listFailed, runCollected } from "src/testing/collectChecks.fixture";
 import { testJournalStorage } from "src/testing/testJournalStorage";
 import type { JournalStorageFixture } from "src/testing/types/JournalStorageFixture";
 import type { JournalStorage } from "src/types/JournalStorage";
+import { describe, expect, test, vi } from "vitest";
 
 vi.mock("vitest", async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();

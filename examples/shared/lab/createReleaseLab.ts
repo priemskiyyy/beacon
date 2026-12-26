@@ -2,17 +2,16 @@ import {
   createMockJournalStorage,
   createTestClock,
 } from "@priemskiyyy/beacon/mock";
-
 import { TIMELINE_LENGTH } from "example-shared/lab/constants/lab";
 import type { LabBoot } from "example-shared/lab/types/LabBoot";
 import type { LabControls } from "example-shared/lab/types/LabControls";
 import type { LabDraft } from "example-shared/lab/types/LabDraft";
 import type { LabNative } from "example-shared/lab/types/LabNative";
+import type { LabWorld } from "example-shared/lab/types/LabWorld";
 import type { ReleaseLab } from "example-shared/lab/types/ReleaseLab";
 import type { ReleaseLabOptions } from "example-shared/lab/types/ReleaseLabOptions";
 import type { TimelineBody } from "example-shared/lab/types/TimelineBody";
 import type { TimelineEntry } from "example-shared/lab/types/TimelineEntry";
-import type { LabWorld } from "example-shared/lab/types/LabWorld";
 import type { WorldEvent } from "example-shared/lab/types/WorldEvent";
 import { createDraftParticipant } from "example-shared/lab/utils/createDraftParticipant";
 import { createLabBeacon } from "example-shared/lab/utils/createLabBeacon";

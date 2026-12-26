@@ -1,5 +1,4 @@
 import { createSignal } from "solid-js";
-
 import type { Preferences } from "src/types/internal/Preferences";
 import { PREFERENCES_KEY } from "src/utils/constants/defaults";
 import { parsePreferences } from "src/utils/parsePreferences";

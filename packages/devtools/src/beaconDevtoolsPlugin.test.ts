@@ -1,12 +1,11 @@
 import { settle } from "@priemskiyyy/beacon/mock";
 import { TanStackDevtoolsCore } from "@tanstack/devtools";
 import type { TanStackDevtoolsPlugin } from "@tanstack/devtools";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import { createLabBeacon } from "src/beacon.fixture";
 import { beaconDevtoolsPlugin } from "src/beaconDevtoolsPlugin";
 import { waitForPluginPane } from "src/panelHost.fixture";
 import { spyOnBeacon } from "src/spyOnBeacon.fixture";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 // The shell measures its panes, which jsdom cannot.
 beforeEach(() => {

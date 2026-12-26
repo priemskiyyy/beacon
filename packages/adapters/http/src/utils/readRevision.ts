@@ -1,5 +1,4 @@
 import type { DecisionRevision } from "@priemskiyyy/beacon";
-
 import type { VariantReader } from "src/types/internal/VariantReader";
 import { readField } from "src/utils/readField";
 import { readText } from "src/utils/readText";

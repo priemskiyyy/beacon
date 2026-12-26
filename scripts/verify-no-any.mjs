@@ -1,6 +1,5 @@
 import path from "node:path";
 import ts from "typescript";
-
 import { listPackages, workspace } from "./packWorkspace.mjs";
 
 // ESLint sees only the written keyword. This fails on every name, written type and answer of a function that TypeScript inferred as `any`.

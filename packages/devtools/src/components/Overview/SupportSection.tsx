@@ -1,6 +1,5 @@
 import type { SupportState } from "@priemskiyyy/beacon";
 import { For, Show } from "solid-js";
-
 import { EvidenceFields } from "src/components/Routes/EvidenceFields";
 import { Field } from "src/components/shared/Field";
 import { Fields } from "src/components/shared/Fields";
@@ -49,11 +48,7 @@ export const SupportSection = (props: SupportSectionProps) => (
                     {(reason) => (
                       <li>
                         <code>{boundText(reason.code)}</code>
-                        <small>
-                          {reason.subject === null
-                            ? "no subject"
-                            : reason.subject}
-                        </small>
+                        <small>{reason.subject ?? "no subject"}</small>
                       </li>
                     )}
                   </For>

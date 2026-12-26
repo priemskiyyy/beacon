@@ -1,10 +1,9 @@
 import { Beacon, targetRoute } from "@priemskiyyy/beacon";
 import { createUpdateMechanism } from "@priemskiyyy/beacon/adapter";
 import { createTestClock } from "@priemskiyyy/beacon/mock";
-import { expect, test } from "vitest";
-
 import { fakeBackend, SCOPE } from "src/fakeBackend.fixture";
 import { http } from "src/http";
+import { expect, test } from "vitest";
 
 const createWebBeacon = () => {
   const backend = fakeBackend();

@@ -1,7 +1,4 @@
 import { useRoute, useBeaconStatus } from "@priemskiyyy/beacon-solid";
-import { Show } from "solid-js";
-import type { Component } from "solid-js";
-
 import { formatCheck } from "example-shared/formatting/formatCheck";
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import { formatObservation } from "example-shared/formatting/formatObservation";
@@ -11,6 +8,8 @@ import {
   OPERATION_TONES,
   SESSION_TONES,
 } from "example-shared/ui/constants/tones";
+import type { Component } from "solid-js";
+import { Show } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
 import { Fact } from "src/components/Fact/Fact";
 import { Panel } from "src/components/Panel/Panel";

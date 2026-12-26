@@ -1,7 +1,6 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { Listeners } from "src/utils/internal/observable/Listeners";
 import { reportUnhandledError } from "src/utils/internal/reporting/reportUnhandledError";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();

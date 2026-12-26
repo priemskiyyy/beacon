@@ -1,6 +1,5 @@
 import { createSignal, onCleanup, onMount } from "solid-js";
 import type { Accessor } from "solid-js";
-
 import type { SectionId } from "src/types/SectionId";
 import { SECTION_IDS } from "src/utils/constants/sections";
 

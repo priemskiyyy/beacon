@@ -1,27 +1,26 @@
-import { afterEach, expect, test, vi } from "vitest";
-
+import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
 import { createMockSource } from "src/mock/createMockSource";
+import { settle } from "src/mock/settle";
 import type { DriverEmitter } from "src/types/DriverEmitter";
 import type { ObservationDraft } from "src/types/ObservationDraft";
 import type { ProviderResult } from "src/types/ProviderResult";
 import type { RouteBody } from "src/types/RouteBody";
-import { settle } from "src/mock/settle";
 import {
   buildWebRelease,
   createRoutedBeacon,
   SCOPE,
 } from "src/utils/Beacon.fixture";
+import { createReleaseDriver } from "src/utils/createReleaseDriver";
+import { createUpdateMechanism } from "src/utils/createUpdateMechanism";
 import {
   BODY,
   createDriverBeacon,
   createFakeDriver,
 } from "src/utils/drivers.fixture";
-import { createReleaseDriver } from "src/utils/createReleaseDriver";
-import { createUpdateMechanism } from "src/utils/createUpdateMechanism";
-import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
 import { target } from "src/utils/routes.fixture";
-import { targetRoute } from "src/utils/targetRoute";
 import type { Manifest } from "src/utils/routes.fixture";
+import { targetRoute } from "src/utils/targetRoute";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -722,7 +721,7 @@ test("CORE-05 a progress that is no fraction between 0 and 1 is published as unk
 });
 
 test("CORE-05 a provider that declared it prepares nothing cannot make its route prepare", () => {
-  const emitters: Array<DriverEmitter<RouteBody, RouteBody>> = [];
+  const emitters: DriverEmitter<RouteBody, RouteBody>[] = [];
   const events: string[] = [];
 
   const { beacon } = createRoutedBeacon({
@@ -797,7 +796,7 @@ test("BIND-03 a provider cannot claim a reference: the offer keeps the one Beaco
 });
 
 test("CORE-14 a provider that answers unknown or nothing is published as it said, with itself as the evidence", async () => {
-  const answers: Array<ObservationDraft<RouteBody>> = [
+  const answers: ObservationDraft<RouteBody>[] = [
     { status: "unknown", reason: "unsupported-environment" },
     { status: "none", reason: "no-decision", detail: "up-to-date" },
   ];

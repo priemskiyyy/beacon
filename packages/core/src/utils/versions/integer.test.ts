@@ -1,7 +1,6 @@
 import fc from "fast-check";
-import { expect, test } from "vitest";
-
 import { integer } from "src/utils/versions/integer";
+import { expect, test } from "vitest";
 
 const strategy = integer();
 
@@ -29,7 +28,7 @@ test("VER-08 an unsafe numeric revision fails instead of being rounded", () => {
 });
 
 test("VER-09 signs, fractions, exponents, leading zeros and whitespace are rejected", () => {
-  const rejected: Array<number | string> = [
+  const rejected: (number | string)[] = [
     "",
     "-1",
     "+1",

@@ -1,5 +1,4 @@
 import type { DecisionRevision } from "@priemskiyyy/beacon";
-
 import type { RouteDeclarations } from "src/types/RouteDeclarations";
 import type { StandardManifest } from "src/types/StandardManifest";
 

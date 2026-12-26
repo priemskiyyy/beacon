@@ -73,6 +73,11 @@ export default defineConfig({
     { name: "browser-storage", testMatch: "browser-storage.spec.ts" },
     // The built browser triggers alone, in a page of their own.
     { name: "triggers-browser", testMatch: "triggers-browser.spec.ts" },
+    // A real service worker and a real second origin, against the built adapters.
+    {
+      name: "worker-and-manifest",
+      testMatch: "worker-and-manifest.spec.ts",
+    },
   ],
   // A run of one app starts its own preview and sets this, so it builds nothing else.
   webServer: process.env.EXAMPLE_SERVERS_STARTED === undefined ? servers : [],

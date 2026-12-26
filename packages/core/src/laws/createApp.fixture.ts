@@ -37,13 +37,6 @@ type Document = {
 /** One answer of the authority, as a line in a plain list. */
 type Answer = { account: Account; build: number; expiresAt: number };
 
-type Run = {
-  route: "binary" | "ota";
-  command: string;
-  settled: boolean;
-  settle: (result: ProviderResult<Receipt>) => void;
-};
-
 type Call = { controller: AbortController; settled: number };
 
 const createScope = (account: Account): ReleaseScope => ({
@@ -80,8 +73,8 @@ export const createApp = (inside: Story["inside"]) => {
   const manager = {};
   const problems: string[] = [];
   const calls: Call[] = [];
-  const runs: Run[] = [];
-  const heard: { name: string; last: unknown; get: () => unknown }[] = [];
+  const runs: ((result: ProviderResult<Receipt>) => void)[] = [];
+  const heard: { last: unknown; get: () => unknown }[] = [];
   const answers: Answer[] = [];
   const draft = { isDirty: false, closed: 0 };
   const updater = { open: 0 };
@@ -103,13 +96,13 @@ export const createApp = (inside: Story["inside"]) => {
   };
 
   // What the provider is asked for, held until the story answers it.
-  const dispatch = (route: Run["route"], command: string) =>
+  const dispatch = (route: "binary" | "ota", command: string) =>
     new Promise<ProviderResult<Receipt>>((resolve) => {
       if (command === "reload") {
         checkDispatch(route);
       }
 
-      runs.push({ route, command, settled: false, settle: resolve });
+      runs.push(resolve);
       handleCallback();
     });
 
@@ -157,25 +150,7 @@ export const createApp = (inside: Story["inside"]) => {
           },
         }),
       }),
-      ota: createReleaseDriver<
-        object,
-        RouteBody,
-        RouteBody,
-        {
-          download: {
-            reference: "none";
-            impacts: ["may-activate-on-next-start"];
-            binding: "provider-current";
-            run: () => Promise<ProviderResult<Receipt>>;
-          };
-          reload: {
-            reference: "prepared";
-            impacts: ["javascript-restart"];
-            binding: "provider-current";
-            run: () => Promise<ProviderResult<Receipt>>;
-          };
-        }
-      >({
+      ota: createReleaseDriver({
         name: "updater",
         subject: "native",
         prepares: true,
@@ -232,7 +207,7 @@ export const createApp = (inside: Story["inside"]) => {
   const ota = beacon.route("ota");
 
   // Asked when the provider is: whoever writes has made room, and no other restart is under way.
-  const checkDispatch = (route: Run["route"]) => {
+  const checkDispatch = (route: "binary" | "ota") => {
     if (draft.isDirty) {
       problems.push("a restart over a draft that is not saved");
     }
@@ -251,8 +226,8 @@ export const createApp = (inside: Story["inside"]) => {
     problems.push("two restarts at a time");
   };
 
-  const listen = (name: string, value: ObservableValue<unknown>) => {
-    const entry = { name, last: value.get(), get: value.get };
+  const listen = (value: ObservableValue<unknown>) => {
+    const entry = { last: value.get(), get: value.get };
 
     heard.push(entry);
     value.subscribe(() => {
@@ -261,14 +236,14 @@ export const createApp = (inside: Story["inside"]) => {
     });
   };
 
-  listen("status", beacon.status);
-  listen("running", beacon.running);
-  listen("support", beacon.support);
-  listen("transitions", beacon.transitions);
-  listen("binary", binary.state);
-  listen("binary native", binary.native);
-  listen("ota", ota.state);
-  listen("ota native", ota.native);
+  listen(beacon.status);
+  listen(beacon.running);
+  listen(beacon.support);
+  listen(beacon.transitions);
+  listen(binary.state);
+  listen(binary.native);
+  listen(ota.state);
+  listen(ota.native);
   beacon.diagnostics.events.subscribe(handleCallback);
 
   beacon.disruptions.register({
@@ -339,14 +314,7 @@ export const createApp = (inside: Story["inside"]) => {
   };
 
   const settleRun = (result: ProviderResult<Receipt>) => {
-    const run = runs.find(({ settled }) => !settled);
-
-    if (run === undefined) {
-      return;
-    }
-
-    run.settled = true;
-    run.settle(result);
+    runs.shift()?.(result);
   };
 
   const reload = () => {
@@ -388,10 +356,6 @@ export const createApp = (inside: Story["inside"]) => {
   };
 
   const prepare = () => {
-    if (updater.open === 0) {
-      return;
-    }
-
     emitter?.prepared({
       status: "ready",
       value: { release: { identity: identify(RUNNING + 1) } },
@@ -474,7 +438,6 @@ export const createApp = (inside: Story["inside"]) => {
     ota,
     clock,
     calls,
-    runs,
     heard,
     answers,
     draft,
@@ -483,9 +446,7 @@ export const createApp = (inside: Story["inside"]) => {
     account: () => account,
     callbacks: () => callbacks,
     isDisposed: () => isDisposed,
-    perform: (act: Act) => {
-      performSafely(act);
-    },
+    perform: performSafely,
     // Time that passes inside of a timer makes the next one late, which is due then all the same.
     runDue: () => {
       clock.advance(0);

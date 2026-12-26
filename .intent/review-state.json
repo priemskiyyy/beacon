@@ -1264,6 +1264,18 @@
       "evidence": [
         "Changed: vitest.config.ts at aac98339d60e74e476d2c54bae02439216ad1586"
       ]
+    },
+    "source:scripts/consumers/frameworks.mjs": {
+      "fingerprint": "b93dc3eb67364334a1f69d1592809e4932915fbdfab50774b3a22956e17d16be",
+      "snapshot": {
+        "scripts/consumers/frameworks.mjs": "9d4514bb47a211156b8622d045978bab1d935811b8239c4258e750c822b5e5f6"
+      },
+      "head": "df189a17370eec246e62582f6c38cc93b1f2aec4",
+      "outcome": "no-change",
+      "reason": "One more setting for the packed consumer; the skills name none of it.",
+      "evidence": [
+        "Changed: scripts/consumers/frameworks.mjs at df189a17370eec246e62582f6c38cc93b1f2aec4"
+      ]
     }
   }
 }

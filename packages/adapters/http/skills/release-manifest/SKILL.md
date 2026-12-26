@@ -61,7 +61,7 @@ The build writes the file next to the app, with the id it just shipped:
 
 - A text `identity` on a target route means the authority `scope.application` and the domain `web-artifact`. That is what `webBuild` reads, so the two compare.
 - A route written as `{ "kind": "none", "reason": "up-to-date" }` offers nothing.
-- The source fetches with `cache: "no-cache"` and sends the `ETag` it holds as `If-None-Match`.
+- The source fetches with `cache: "no-cache"` and sends the `ETag` it holds as `If-None-Match`. A server on another origin allows that header with `Access-Control-Allow-Headers: If-None-Match`; without it every read is a whole one.
 - It dates the answer with the Beacon's clock, and refuses anything that is not a valid manifest for the scope.
 
 | Option    | What it is                                                                                           |

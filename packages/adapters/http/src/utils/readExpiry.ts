@@ -4,6 +4,12 @@ import { invalidManifest } from "src/utils/invalidManifest";
 import { readField } from "src/utils/readField";
 import { readTimestamp } from "src/utils/readTimestamp";
 
+type Expiry = {
+  read: { expiresAt: number; holdsFor?: number };
+  /** The time the authority gave, before the limit cut it, or `null` when it gave none. */
+  claimed: number | null;
+};
+
 type ReadExpiryOptions = {
   record: JsonRecord;
   now: number;
@@ -37,7 +43,7 @@ export const readExpiry = ({
   record,
   now,
   limits,
-}: ReadExpiryOptions): { expiresAt: number; holdsFor?: number } => {
+}: ReadExpiryOptions): Expiry => {
   const issuedAt = readOptionalTimestamp(record, "issuedAt");
   const expiresAt = readOptionalTimestamp(record, "expiresAt");
 
@@ -60,12 +66,18 @@ export const readExpiry = ({
   }
 
   if (expiresAt === null) {
-    return { expiresAt: now + limits.lifetime, holdsFor: limits.lifetime };
+    return {
+      read: { expiresAt: now + limits.lifetime, holdsFor: limits.lifetime },
+      claimed: null,
+    };
   }
 
   if (expiresAt <= now) {
     throw invalidManifest("The manifest has already expired.");
   }
 
-  return { expiresAt: Math.min(expiresAt, now + limits.lifetime) };
+  return {
+    read: { expiresAt: Math.min(expiresAt, now + limits.lifetime) },
+    claimed: expiresAt,
+  };
 };

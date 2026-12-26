@@ -330,7 +330,7 @@ Ask for the exact URL you serve: a server that rewrites it, such as by adding a 
 
 A valid manifest becomes a read with its evidence: the `revision` when the manifest numbers its decisions, a `digest` of the routes' decisions without their renewable times, and the narrowest `expiresAt`. The support facts carry a revision of their own, so a policy update under the same decision is a renewal, not a conflict.
 
-The evidence expires at the narrowest of the manifest's `expiresAt` and `now + lifetime`, where `now` is the Beacon's clock when the response was read. A copy that a service worker or a cache served late is never fresher than the authority said, and a manifest that has already expired is refused. A `fetch` cache option does not bypass a service worker or an intermediary, and this reader does not claim it does.
+The evidence expires at the narrowest of the manifest's `expiresAt` and `now + lifetime`, where `now` is the Beacon's clock when the response was read. A `304` is a response too, so it counts the lifetime again and never passes the manifest's own `expiresAt`. A copy that a service worker or a cache served late is never fresher than the authority said, and a manifest that has already expired is refused. A `fetch` cache option does not bypass a service worker or an intermediary, and this reader does not claim it does.
 
 ### Limits
 

@@ -9,7 +9,7 @@ import {
 } from "src/utils/constants/redaction";
 
 const isPlain = (value: object) => {
-  const prototype = Object.getPrototypeOf(value);
+  const prototype: unknown = Object.getPrototypeOf(value);
 
   return prototype === null || prototype === Object.prototype;
 };

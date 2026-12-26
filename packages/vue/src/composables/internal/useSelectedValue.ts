@@ -1,6 +1,6 @@
 import type { ObservableValue, SelectorOptions } from "@priemskiyyy/beacon";
 import { computed, onMounted, onWatcherCleanup, shallowRef, watch } from "vue";
-import type { ComputedRef } from "vue";
+import type { ComputedRef, ShallowRef } from "vue";
 
 /**
  * Reads a selection of an observable as a computed ref. It starts as the
@@ -16,7 +16,7 @@ export const useSelectedValue = <TValue, TSelected>(
 ): ComputedRef<TSelected> => {
   // The last selection is also kept apart from the ref: a listener that read the ref would make an effect that starts a Beacon command depend on it.
   let latest = selector(resolve().getInitial());
-  const selected = shallowRef(latest);
+  const selected: ShallowRef<TSelected> = shallowRef(latest);
 
   const select = (next: TSelected) => {
     if (isEqual(latest, next)) {

@@ -1,5 +1,5 @@
 const isPlainObject = (value: object) => {
-  const prototype = Object.getPrototypeOf(value);
+  const prototype: unknown = Object.getPrototypeOf(value);
 
   return prototype === Object.prototype || prototype === null;
 };
@@ -28,7 +28,9 @@ export const isSameData = (left: unknown, right: unknown): boolean => {
     // `every` would skip a hole, and a hole is a value that is missing.
     return (
       left.length === right.length &&
-      Array.from(left).every((item, index) => isSameData(item, right[index]))
+      Array.from<unknown>(left).every((item, index) =>
+        isSameData(item, right[index]),
+      )
     );
   }
 
@@ -36,7 +38,7 @@ export const isSameData = (left: unknown, right: unknown): boolean => {
     return false;
   }
 
-  const leftEntries = Object.entries(left);
+  const leftEntries: Array<[string, unknown]> = Object.entries(left);
   const rightEntries = new Map<string, unknown>(Object.entries(right));
 
   if (leftEntries.length !== rightEntries.size) {

@@ -39,9 +39,10 @@ export const readLookupResponse = (body: unknown): AppStoreLookupResponse => {
     );
   }
 
+  const candidates: unknown[] = body.results;
   const results: AppStoreLookupEntry[] = [];
 
-  for (const candidate of body.results) {
+  for (const candidate of candidates) {
     const entry = readEntry(candidate);
 
     if (entry === null) {

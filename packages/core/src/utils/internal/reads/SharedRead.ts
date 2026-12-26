@@ -160,7 +160,8 @@ export class SharedRead<TAnswer, TAccepted> {
       );
     }).then(
       (answer) => this.#takeAnswer(flight, answer),
-      (cause) => this.#fail(flight, toBeaconError(cause, errors.failed), cause),
+      (cause: unknown) =>
+        this.#fail(flight, toBeaconError(cause, errors.failed), cause),
     );
   }
 

@@ -174,19 +174,19 @@
       ]
     },
     "skill:packages/core/skills/transition-journal/SKILL.md": {
-      "fingerprint": "fa009639f004ab44a01578be93e6cfbbd8fc54d4613d9e9b1a3bab9452e3ee7a",
+      "fingerprint": "2c7577e55b6b0a928da327d0e2f3ae5c95dedef55b9c80ebbb73484c85a3dd9d",
       "snapshot": {
-        "docs/journal.md": "eaa03495b7a95dc6c7bcad3454b2e0ed8704031fe84e69888eb196879fb4af4f",
-        "packages/core/skills/transition-journal/SKILL.md": "b71fcda06cff7bc0661ae243f206f0f9267b43c6a08bb6fe3af93f1c698edd4b",
+        "docs/journal.md": "8943c1ca0cfedaa5a88cafbed9e6e7c4992ce10b8cf561102cbf94c1b0cb7bb5",
+        "packages/core/skills/transition-journal/SKILL.md": "dfed10989f63c8ad197b2a641b2a2b44d1bf6c8ce8c0a9b63fb691d261f21f4e",
         "packages/core/src/types/JournalOptions.ts": "c6f01160881e701ccc1c963eae8f964d69b3fd7694597889a84ec6f691aeb892",
         "packages/core/src/types/TransitionState.ts": "e15e9df4083aca706cd0a91af5d2fb95418e5131e597de57d81921f9f4377743",
         "packages/core/src/utils/keyValueJournalStorage.ts": "8c7c6759551653b9267418e30de5ea9bb9a96ab474cb4e0dce554e19849039bd"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
+      "head": "8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e",
       "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "reason": "It says that the attempts go on when the record lets its oldest transition go, where it said that they stop at 8",
       "evidence": [
-        "Changed: docs/journal.md, packages/core/skills/transition-journal/SKILL.md at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: docs/journal.md, packages/core/skills/transition-journal/SKILL.md at 8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
@@ -279,7 +279,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "9dcaf4f1e6b6525c48cd4bf09e0e81bb37504185ebe2e36a23f0f9341c895d70",
+      "fingerprint": "dae580185fbdd525d5343a1192c8c70d7511e473725c1a0ce1005fbf6fd91db1",
       "snapshot": {
         "CONTRIBUTING.md": "6e62fc755c5f89467c74bceb594ef192405ecd8cf5f4bee256ace1dbd3e50b20",
         "_artifacts/domain_map.yaml": "56d53075388026a0fefef02b7fce1a32c926b0418f89eb8c0917c84bf7ff6b6f",
@@ -293,7 +293,7 @@
         "docs/expo.md": "e497cafc8b905109efb9461585c37cd9cb4f7df78494d379a7a54bed5ac81542",
         "docs/getting-started.md": "9655f13bad7d96c018f279d7331f25c716fa1bc16e58025f0060a2f765bfff16",
         "docs/http.md": "5cd0e822a40a953a470f254b5d1df63a23849f6e4b28b7589362f51555af1bfa",
-        "docs/journal.md": "eaa03495b7a95dc6c7bcad3454b2e0ed8704031fe84e69888eb196879fb4af4f",
+        "docs/journal.md": "8943c1ca0cfedaa5a88cafbed9e6e7c4992ce10b8cf561102cbf94c1b0cb7bb5",
         "docs/mental-model.md": "55824a591b2ae9182a2d14fd7ef01e5c37cb3f3273021047feaa8cbd3e45fce9",
         "docs/react-native.md": "679746f53e43980bda49782a91c8c6566eda47e52711a1b79c7c539d7f7ae4ee",
         "docs/react.md": "8307960f1d288e5d6496fccbb04f1751c382a1cc3cbd7232c6b3543219e5666f",
@@ -334,7 +334,7 @@
         "packages/core/skills/route-commands/references/capabilities.md": "a5330d3e9350f8f48733afdca1a18e7ec2f7240b80eaa1afa823df5d7162da74",
         "packages/core/skills/support-policy/SKILL.md": "3ce427029febedf32545bfef3acd8685d559beb5f63afa881271f05b7d05b1b0",
         "packages/core/skills/test-beacon/SKILL.md": "41b7c98badb49bef3471ac738383bee75c89c414d046fea4872b6c17a487a291",
-        "packages/core/skills/transition-journal/SKILL.md": "b71fcda06cff7bc0661ae243f206f0f9267b43c6a08bb6fe3af93f1c698edd4b",
+        "packages/core/skills/transition-journal/SKILL.md": "dfed10989f63c8ad197b2a641b2a2b44d1bf6c8ce8c0a9b63fb691d261f21f4e",
         "packages/core/skills/write-adapter/SKILL.md": "2aed6ed9f9bc557e9374852e1ed7e4b4430b68a876d807c7a2352e3f1b4139e8",
         "packages/core/src/adapter.ts": "abf09f5138c03ae6f4e83ca5794bdf0fa7ff864e4f3f7e93d817bbf88d8f9b6b",
         "packages/core/src/mock.ts": "5e711fab31d2c5779464ec504ead42324433d45e2c08c2a7024f132354d98e8f",
@@ -370,11 +370,11 @@
         "packages/vue/skills/vue-beacon/SKILL.md": "8496654380cb39014d5c6b57db20041358612571f2c7c0ec5294fe0135ccc487",
         "packages/vue/src/index.ts": "eebf43922f35f7676dfb7e068b9db4318933ca8dd80ab281376b3750c2babd47"
       },
-      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
+      "head": "8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e",
       "outcome": "no-change",
-      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
+      "reason": "The sources and the tasks of the skills are the same",
       "evidence": [
-        "Changed: docs/http.md, packages/adapters/http/src/standardManifestSource.ts at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
+        "Changed: docs/journal.md, packages/core/skills/transition-journal/SKILL.md at 8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e"
       ]
     },
     "source:scripts/verify-packages.mjs": {
@@ -426,27 +426,27 @@
       ]
     },
     "source:scripts/verify-snippets.mjs": {
-      "fingerprint": "ae09b0af237c5501679ed718160800d6c6c4d22332ef4fffddbd58b55332c215",
+      "fingerprint": "51f2da4ffd216f8710c7aae6623bae04956adaf5287aa538a6a6b7452ab26780",
       "snapshot": {
-        "scripts/verify-snippets.mjs": "ee9aab88f7a4b49951641e50b32b859f84e362f6b1728a46c5af92b6ae8acd59"
+        "scripts/verify-snippets.mjs": "c4add76c160f59c4730a5dc29bd6cbd1458f0accf8632c4e0112e12f24899deb"
       },
-      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "head": "ca12b57db81376af4ce2b3a01192fca335632903",
       "outcome": "no-change",
-      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: scripts/verify-snippets.mjs at aac98339d60e74e476d2c54bae02439216ad1586"
+        "Changed: scripts/verify-snippets.mjs at ca12b57db81376af4ce2b3a01192fca335632903"
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "47be7642dacdfed3d7eb16805cea9575ca4e466921f0dee2b9b86a6788e864ea",
+      "fingerprint": "30d470702d72ae9ed1d1cdee0d797e409308edb2670eeeaab9a3dd5dfb8bc2cc",
       "snapshot": {
-        "CHANGELOG.md": "11eea3ea04d59a06332bcc24bca6070d4d4723fa3475317ca85a053309347aaf"
+        "CHANGELOG.md": "8ac65f235d32f549763f781ba7db489d22b9a788269cf8208ad8c324f76f15ef"
       },
-      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
+      "head": "8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e",
       "outcome": "no-change",
-      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: CHANGELOG.md at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
+        "Changed: CHANGELOG.md at 8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e"
       ]
     },
     "source:SECURITY.md": {
@@ -1170,15 +1170,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "98dcfd42b1670e6d05a576a7ab32ad19e24823e100634ed2e223b910ce78182a",
+      "fingerprint": "db3dce1f2536013aec26cda59f1153bb1010beecfeb325dffed546c1555f9ad8",
       "snapshot": {
-        "scripts/mutants.mjs": "a392c42281167c008663d095d5a12ef410c000d49f056e966c82fe892c6380fd"
+        "scripts/mutants.mjs": "c7eee0e870397355756683e82f772a2f20c5d5dee64ef2f398fcaec952842b3b"
       },
-      "head": "8f8f37ff061a897c9466f6f7e8a045d74bcad1b3",
+      "head": "8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e",
       "outcome": "no-change",
-      "reason": "Three tests and three planted mistakes. No code of a package changed.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 8f8f37ff061a897c9466f6f7e8a045d74bcad1b3"
+        "Changed: scripts/mutants.mjs at 8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -1218,15 +1218,15 @@
       ]
     },
     "source:scripts/verify-jsdoc.mjs": {
-      "fingerprint": "e08e9894318106f2268d6a1b0a695bac501ee0c23181dcd58b159d5e01aab72a",
+      "fingerprint": "409c30e3fc71a05b96840f64743f346bc7049126d36f1d391246f1f3cc491771",
       "snapshot": {
-        "scripts/verify-jsdoc.mjs": "edaae373851114ff502015bfb161e761f41f6021329c28f8e5353890824dd192"
+        "scripts/verify-jsdoc.mjs": "3c3cef57489d9026c60f456a8f5287af80183b42a7b273901b775ffc3207d284"
       },
-      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "head": "ca12b57db81376af4ce2b3a01192fca335632903",
       "outcome": "no-change",
-      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: scripts/verify-jsdoc.mjs at aac98339d60e74e476d2c54bae02439216ad1586"
+        "Changed: scripts/verify-jsdoc.mjs at ca12b57db81376af4ce2b3a01192fca335632903"
       ]
     },
     "source:scripts/verify-no-any.mjs": {
@@ -5514,15 +5514,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/journal/Journal.ts": {
-      "fingerprint": "290576485259d9d604bfde0b38ebb8dc36cd9d79ba8a36caefa7dd587fb69256",
+      "fingerprint": "93e9b06686384abca9986ac0e453ace8cda890819533d345b1621a7fa2f95888",
       "snapshot": {
-        "packages/core/src/utils/internal/journal/Journal.ts": "e0dbb165bca7a755ab4bc2d501b62cd1fe399f759a31c04edf21c71f05a57f91"
+        "packages/core/src/utils/internal/journal/Journal.ts": "f8ec667228d5051f959cc5e7d914061d79169149e98911b0902974f97db67ad4"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "aeb475b6d9f561a81f2bb929071a78a9f37994cb",
+      "outcome": "no-change",
+      "reason": "Inside the journal; what can be seen of it is in transition-journal",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/journal/Journal.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/core/src/utils/internal/journal/Journal.ts at aeb475b6d9f561a81f2bb929071a78a9f37994cb"
       ]
     },
     "source:packages/core/src/utils/internal/journal/countAttempts.test.ts": {
@@ -5946,15 +5946,15 @@
       ]
     },
     "source:packages/core/src/utils/journal.test.ts": {
-      "fingerprint": "c7ea1e68d6413b9700406ac01be1d7d4c2d277f9531d7e3a964385e27573064e",
+      "fingerprint": "479e59734c320d23491d6e771d8b4eb0ee0c8aecff236e6b5b036fc79a3315cf",
       "snapshot": {
-        "packages/core/src/utils/journal.test.ts": "60ea7b60d4f20a91a7f59a2f87b17947bd9fb0be9cc38d0cf9b512f861f38fc3"
+        "packages/core/src/utils/journal.test.ts": "85f546f826887e4f6eb5951c889d0a2d58cbfd6b49242fed10c4c3fe028e33b5"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "ca12b57db81376af4ce2b3a01192fca335632903",
+      "outcome": "no-change",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: packages/core/src/utils/journal.test.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/core/src/utils/journal.test.ts at ca12b57db81376af4ce2b3a01192fca335632903"
       ]
     },
     "source:packages/core/src/utils/keyValueJournalStorage.test.ts": {
@@ -8343,6 +8343,30 @@
       "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
       "evidence": [
         "Changed: scripts/attack.mjs at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
+      ]
+    },
+    "source:packages/core/src/utils/internal/journal/countAttempts.ts": {
+      "fingerprint": "66eb313719fdab32d06d6bc6c1da1c6ac34af117d0afd9501b38c1ecdd1f4c19",
+      "snapshot": {
+        "packages/core/src/utils/internal/journal/countAttempts.ts": "247bac4e991e207e29e59ece775c8a4fadf6de05f7c4de9338a30842a9c6fe11"
+      },
+      "head": "8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e",
+      "outcome": "no-change",
+      "reason": "Inside the journal; what can be seen of it is in transition-journal",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/journal/countAttempts.ts at 8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e"
+      ]
+    },
+    "source:scripts/runInTurns.mjs": {
+      "fingerprint": "1843fd116eb188a0daed87396e9aa6f1df2bce8307076d5e84af52f5a2623302",
+      "snapshot": {
+        "scripts/runInTurns.mjs": "daf95c7d4d60c47ec23989eb95eb3310f8ac683d23c01adf16d869d6eb43e312"
+      },
+      "head": "ca12b57db81376af4ce2b3a01192fca335632903",
+      "outcome": "no-change",
+      "reason": "For the repository only, no skill speaks about it",
+      "evidence": [
+        "Changed: scripts/runInTurns.mjs at ca12b57db81376af4ce2b3a01192fca335632903"
       ]
     }
   }

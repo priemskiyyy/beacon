@@ -159,7 +159,7 @@ The record lives under one key for each scope, `beacon/v1/<application>/<environ
 - With `required`, the command stops before the provider is asked and settles as `failed` with `JOURNAL_FAILED`.
 - With `best-effort`, the command goes on, the journal is `degraded`, and the intent lives in memory only. It correlates this boot and no later one.
 - Every call to your storage is bounded by `timeouts.journal` (10,000 milliseconds by default). A call that does not answer in time counts as failed, and its late answer is ignored and counted as a `late-callback`. A slow write that was abandoned may still land in storage later, so a storage should not hold on to a write it was told to forget.
-- A record that could not be read is not replaced by one that knows nothing of it. The journal says `degraded` and the write fails the same way.
+- A record that could not be read is not replaced by one that knows nothing of it. The journal says `degraded` and the write fails the same way. With `best-effort`, the intent waits in memory and joins the record when a later session of this boot can read it.
 
 ## What the next boot says
 
@@ -246,7 +246,7 @@ A budget that is not a positive whole number, and a retention that is not a posi
 
 `attempts` counts the boots in a row that left the same target unreached, this one included once it is known to have. The same attempt is the same command on the same route at the same target. Any other outcome, or a different target, starts the count again, so a new deployment decision is never charged for an old one. Several intents of one boot are one boot.
 
-`exhausted` becomes true when `attempts` reaches the budget. The record holds 8 transitions, so `attempts` counts no further than 8, and a budget above that is never spent.
+`exhausted` becomes true when `attempts` reaches the budget. The record holds 8 transitions, and the count goes on when it lets the oldest one go.
 
 ```ts
 const { latest } = beacon.transitions.get();

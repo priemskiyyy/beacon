@@ -113,7 +113,7 @@ export const shouldStopRetrying = () => {
 ```
 
 - `attempts` counts boots in a row that left the same command on the same route at the same target unreached.
-- `exhausted` turns true at `budget`, and `attempts` counts no further than 8.
+- `exhausted` turns true at `budget`. `attempts` goes on counting when the record lets its oldest transition go.
 - Nothing in Beacon gates on it: use it to stop reloading by yourself, and ask the user.
 
 ### Report readiness checkpoints

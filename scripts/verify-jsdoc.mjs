@@ -9,6 +9,7 @@ import {
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readWorkspacePackages } from "./readWorkspacePackages.mjs";
+import { runInTurns } from "./runInTurns.mjs";
 
 // Every `ts` and `tsx` fence in a JSDoc block of a workspace package's source,
 // such as an `@example`, compiles against the built declarations of the
@@ -387,7 +388,7 @@ const compile = async (program) => {
 // First compile without imports, to learn which names each example leaves out.
 await Promise.all(programs.map((program) => writeProgram(program, new Map())));
 
-const first = (await Promise.all(programs.map(compile))).flat();
+const first = (await runInTurns(programs, compile)).flat();
 
 // The entry an example's name comes from: its own package's, else the core's, else the only other that exports it.
 const toImport = (snippet, name) => {
@@ -431,7 +432,7 @@ for (const { snippet, missing } of first) {
 
 await Promise.all(programs.map((program) => writeProgram(program, imports)));
 
-const diagnostics = (await Promise.all(programs.map(compile))).flat();
+const diagnostics = (await runInTurns(programs, compile)).flat();
 const used = new Set();
 const problems = [];
 

@@ -300,6 +300,29 @@ export const mutants = [
   },
   {
     file: `${core}/internal/journal/Journal.ts`,
+    find: "return [...read, ...held];",
+    replace: "return read;",
+    project: "core",
+    describes:
+      "an intent held in memory lost when the record can be read again",
+  },
+  {
+    file: `${core}/internal/journal/Journal.ts`,
+    find: "const forgotten = isFull ? transition.attempts : 0;",
+    replace: "const forgotten = 0;",
+    project: "core",
+    describes:
+      "a budget that several commands of one boot keep from being spent",
+  },
+  {
+    file: `${core}/internal/journal/countAttempts.ts`,
+    find: "return Math.max(boots.size, newest.attempts);",
+    replace: "return boots.size;",
+    project: "core",
+    describes: "attempts that a full journal stops counting",
+  },
+  {
+    file: `${core}/internal/journal/Journal.ts`,
     find: "return await Promise.race([answer, expired.promise]);",
     replace: "return await answer;",
     project: "core",

@@ -842,6 +842,43 @@ test("JOURNAL-11 boots in a row that leave the same target unreached use up the 
   });
 });
 
+test.each([
+  { reloads: 1, budget: 10 },
+  { reloads: 4, budget: 3 },
+])(
+  "JOURNAL-11 a budget of $budget is spent although the record forgets, with $reloads reloads in each boot",
+  async ({ reloads, budget }) => {
+    const memory = createMockJournalStorage();
+    const attempts: number[] = [];
+    const exhausted: boolean[] = [];
+
+    for (let boot = 0; boot <= budget; boot += 1) {
+      const context = createWebCommandBeacon({
+        boot: `boot-${boot}`,
+        journal: { mode: "required", storage: memory, budget },
+      });
+
+      const offer = await startWithOffer(context);
+      const { latest } = context.beacon.transitions.get();
+
+      attempts.push(latest?.attempts ?? 0);
+      exhausted.push(latest?.exhausted ?? false);
+
+      for (let index = 0; index < reloads; index += 1) {
+        await reload(context, offer);
+        context.beacon.route("web").acknowledge();
+      }
+
+      context.beacon.dispose();
+    }
+
+    expect(attempts).toEqual(
+      Array.from({ length: budget + 1 }, (_, index) => index),
+    );
+    expect(exhausted.indexOf(true)).toBe(budget);
+  },
+);
+
 test("a scope with text that is not well formed in it starts, and its record is read", async () => {
   const memory = createMockJournalStorage();
   const context = createJournaled(memory);
@@ -1270,6 +1307,50 @@ test("JOURNAL-07 a retention or budget that cannot work is refused when the Beac
       }),
     ).toThrow(expect.objectContaining({ code: "INVALID_CONFIGURATION" }));
   }
+});
+
+test("JOURNAL-08 an intent held in memory while the record could not be read joins the record once it can be", async () => {
+  const memory = createMockJournalStorage();
+
+  const older = buildStored(
+    buildIntent({ boot: { id: "boot-0" }, operation: { id: 7 } }),
+    "target-running",
+  );
+
+  seed(memory, [older]);
+  memory.failReads();
+
+  const context = createJournaled(memory, "best-effort", { boot: "boot-1" });
+  const offer = await startWithOffer(context);
+
+  await reload(context, offer);
+
+  const held = context.beacon.transitions.get().latest;
+
+  expect(held).toMatchObject({ outcome: "same-boot" });
+  context.beacon.stop();
+  memory.failReads(null);
+  context.beacon.start();
+  await settle();
+
+  expect(context.beacon.transitions.get()).toMatchObject({
+    journal: "ready",
+    latest: held,
+    dropped: 0,
+  });
+  expect(readRecord(memory)).toHaveLength(2);
+  expect(readRecord(memory)[0]).toEqual(older);
+
+  // The next boot learns what became of it.
+  const next = createJournaled(memory, "best-effort", { boot: "boot-2" });
+
+  next.beacon.start();
+  await settle();
+
+  expect(next.beacon.transitions.get().latest).toMatchObject({
+    intent: held?.intent,
+    outcome: "target-not-running",
+  });
 });
 
 test("JOURNAL-08 a record that could not be read is not replaced by an intent that knows nothing of it", async () => {

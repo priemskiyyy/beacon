@@ -11,6 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compileScript, parse as parseSfc } from "vue/compiler-sfc";
 import { readWorkspacePackages } from "./readWorkspacePackages.mjs";
+import { runInTurns } from "./runInTurns.mjs";
 
 // Every ts, tsx, vue and svelte fence a reader could copy compiles against the
 // built declarations of the workspace packages, as an installed package would
@@ -816,7 +817,7 @@ const compile = (program) => {
   );
 };
 
-const results = await Promise.all([...programs.values()].map(compile));
+const results = await runInTurns(programs.values(), compile);
 
 // The two shapes a checker reports: `svelte-check --output machine` and tsc.
 const readDiagnostic = (line, program) => {

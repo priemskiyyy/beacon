@@ -426,15 +426,15 @@
       ]
     },
     "source:scripts/verify-snippets.mjs": {
-      "fingerprint": "ae09b0af237c5501679ed718160800d6c6c4d22332ef4fffddbd58b55332c215",
+      "fingerprint": "51f2da4ffd216f8710c7aae6623bae04956adaf5287aa538a6a6b7452ab26780",
       "snapshot": {
-        "scripts/verify-snippets.mjs": "ee9aab88f7a4b49951641e50b32b859f84e362f6b1728a46c5af92b6ae8acd59"
+        "scripts/verify-snippets.mjs": "c4add76c160f59c4730a5dc29bd6cbd1458f0accf8632c4e0112e12f24899deb"
       },
-      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "head": "ca12b57db81376af4ce2b3a01192fca335632903",
       "outcome": "no-change",
-      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: scripts/verify-snippets.mjs at aac98339d60e74e476d2c54bae02439216ad1586"
+        "Changed: scripts/verify-snippets.mjs at ca12b57db81376af4ce2b3a01192fca335632903"
       ]
     },
     "source:CHANGELOG.md": {
@@ -1218,15 +1218,15 @@
       ]
     },
     "source:scripts/verify-jsdoc.mjs": {
-      "fingerprint": "e08e9894318106f2268d6a1b0a695bac501ee0c23181dcd58b159d5e01aab72a",
+      "fingerprint": "409c30e3fc71a05b96840f64743f346bc7049126d36f1d391246f1f3cc491771",
       "snapshot": {
-        "scripts/verify-jsdoc.mjs": "edaae373851114ff502015bfb161e761f41f6021329c28f8e5353890824dd192"
+        "scripts/verify-jsdoc.mjs": "3c3cef57489d9026c60f456a8f5287af80183b42a7b273901b775ffc3207d284"
       },
-      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "head": "ca12b57db81376af4ce2b3a01192fca335632903",
       "outcome": "no-change",
-      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: scripts/verify-jsdoc.mjs at aac98339d60e74e476d2c54bae02439216ad1586"
+        "Changed: scripts/verify-jsdoc.mjs at ca12b57db81376af4ce2b3a01192fca335632903"
       ]
     },
     "source:scripts/verify-no-any.mjs": {
@@ -5514,15 +5514,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/journal/Journal.ts": {
-      "fingerprint": "15e6c355c5608632cbb0a7998d6b933f41209e2857d92d40c7dadd1282d8c0ef",
+      "fingerprint": "93e9b06686384abca9986ac0e453ace8cda890819533d345b1621a7fa2f95888",
       "snapshot": {
-        "packages/core/src/utils/internal/journal/Journal.ts": "1eb8bb22881f14dedae83f1d55bd9209f0f7107c01de536da818e1783fe4162e"
+        "packages/core/src/utils/internal/journal/Journal.ts": "f8ec667228d5051f959cc5e7d914061d79169149e98911b0902974f97db67ad4"
       },
-      "head": "8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e",
+      "head": "aeb475b6d9f561a81f2bb929071a78a9f37994cb",
       "outcome": "no-change",
       "reason": "Inside the journal; what can be seen of it is in transition-journal",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/journal/Journal.ts at 8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e"
+        "Changed: packages/core/src/utils/internal/journal/Journal.ts at aeb475b6d9f561a81f2bb929071a78a9f37994cb"
       ]
     },
     "source:packages/core/src/utils/internal/journal/countAttempts.test.ts": {
@@ -5946,15 +5946,15 @@
       ]
     },
     "source:packages/core/src/utils/journal.test.ts": {
-      "fingerprint": "2f2cd343e73f712103fab2a5764cacf51d11272d64dab4b7395088cb8cbc1761",
+      "fingerprint": "479e59734c320d23491d6e771d8b4eb0ee0c8aecff236e6b5b036fc79a3315cf",
       "snapshot": {
-        "packages/core/src/utils/journal.test.ts": "de75ea40a82a55c54dd062407f2964937b6582928ae2f0134cfc671c23c766c9"
+        "packages/core/src/utils/journal.test.ts": "85f546f826887e4f6eb5951c889d0a2d58cbfd6b49242fed10c4c3fe028e33b5"
       },
-      "head": "8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e",
+      "head": "ca12b57db81376af4ce2b3a01192fca335632903",
       "outcome": "no-change",
       "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: packages/core/src/utils/journal.test.ts at 8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e"
+        "Changed: packages/core/src/utils/journal.test.ts at ca12b57db81376af4ce2b3a01192fca335632903"
       ]
     },
     "source:packages/core/src/utils/keyValueJournalStorage.test.ts": {
@@ -8355,6 +8355,18 @@
       "reason": "Inside the journal; what can be seen of it is in transition-journal",
       "evidence": [
         "Changed: packages/core/src/utils/internal/journal/countAttempts.ts at 8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e"
+      ]
+    },
+    "source:scripts/runInTurns.mjs": {
+      "fingerprint": "1843fd116eb188a0daed87396e9aa6f1df2bce8307076d5e84af52f5a2623302",
+      "snapshot": {
+        "scripts/runInTurns.mjs": "daf95c7d4d60c47ec23989eb95eb3310f8ac683d23c01adf16d869d6eb43e312"
+      },
+      "head": "ca12b57db81376af4ce2b3a01192fca335632903",
+      "outcome": "no-change",
+      "reason": "For the repository only, no skill speaks about it",
+      "evidence": [
+        "Changed: scripts/runInTurns.mjs at ca12b57db81376af4ce2b3a01192fca335632903"
       ]
     }
   }

@@ -372,7 +372,9 @@ export class Journal {
     const reconciled: StoredTransition[] = [];
 
     for (const transition of recent) {
-      reconciled.push(this.#judge(transition, reconciled, running, isFull));
+      reconciled.push(
+        this.#judge(transition, { earlier: reconciled, running, isFull }),
+      );
     }
 
     const changed = !isSameData(read, reconciled);
@@ -406,9 +408,15 @@ export class Journal {
   // An intent from an earlier boot gets its outcome now; one from this boot stays pending, since nothing new was observed.
   #judge(
     transition: StoredTransition,
-    earlier: StoredTransition[],
-    running: RunningApplication,
-    isFull: boolean,
+    {
+      earlier,
+      running,
+      isFull,
+    }: {
+      earlier: StoredTransition[];
+      running: RunningApplication;
+      isFull: boolean;
+    },
   ): StoredTransition {
     if (transition.outcome !== null) {
       return transition;

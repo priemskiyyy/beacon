@@ -1311,6 +1311,7 @@ test("JOURNAL-07 a retention or budget that cannot work is refused when the Beac
 
 test("JOURNAL-08 an intent held in memory while the record could not be read joins the record once it can be", async () => {
   const memory = createMockJournalStorage();
+
   const older = buildStored(
     buildIntent({ boot: { id: "boot-0" }, operation: { id: 7 } }),
     "target-running",

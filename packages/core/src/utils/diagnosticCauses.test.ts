@@ -8,7 +8,10 @@ import type { CommandMap } from "src/types/CommandMap";
 import type { JournalStorage } from "src/types/JournalStorage";
 import type { ProviderResult } from "src/types/ProviderResult";
 import type { RouteBody } from "src/types/RouteBody";
-import { createRoutedBeacon } from "src/utils/Beacon.fixture";
+import {
+  createBrokenClock,
+  createRoutedBeacon,
+} from "src/utils/Beacon.fixture";
 import { BeaconError } from "src/utils/BeaconError";
 import {
   createWebCommandBeacon,
@@ -19,7 +22,11 @@ import { createReleaseDriver } from "src/utils/createReleaseDriver";
 import { createUpdateMechanism } from "src/utils/createUpdateMechanism";
 import { createDriverBeacon } from "src/utils/drivers.fixture";
 import { buildIntent, buildStored, seed } from "src/utils/journal.fixture";
-import { createPolicyBeacon } from "src/utils/policy.fixture";
+import { minimumBuild } from "src/utils/minimumBuild";
+import {
+  buildNativeRelease,
+  createPolicyBeacon,
+} from "src/utils/policy.fixture";
 import { target } from "src/utils/routes.fixture";
 import type { Manifest } from "src/utils/routes.fixture";
 import { targetRoute } from "src/utils/targetRoute";
@@ -503,4 +510,54 @@ test("a provider command that throws leaves its raw error on the command-settled
     failure,
     null,
   ]);
+});
+
+test("POL-03 a clock that cannot arm the timer of a kept verdict is reported, and the verdict still lapses with the next change", async () => {
+  const mock = createMockSource<{ minimum: string }>({ name: "remote-config" });
+  const { clock, state } = createBrokenClock();
+
+  state.broken = false;
+
+  const { beacon } = createRoutedBeacon(
+    {},
+    {
+      clock,
+      running: {
+        boot: { id: "boot-1" },
+        native: () => buildNativeRelease(100),
+      },
+      policy: minimumBuild({
+        source: mock.source.select((document) => document.minimum),
+      }),
+    },
+  );
+
+  const heard = listen(beacon.diagnostics);
+
+  beacon.start();
+
+  const first = beacon.check();
+
+  await settle();
+  mock.resolve({ document: { minimum: "112" }, expiresAt: 61_000 });
+  await first;
+
+  const second = beacon.check();
+
+  await settle();
+  state.broken = true;
+  mock.resolve({ document: { minimum: "1.1.2" }, expiresAt: 86_400_000 });
+  await second;
+
+  expect(beacon.support.get().status).toBe("unsupported");
+  expect(heard.of("policy-failed")).toMatchObject([
+    { reason: "INVALID_VERSION" },
+    { reason: "POLICY_FAILED", cause: expect.any(Error) },
+  ]);
+
+  state.broken = false;
+  clock.advance(3_600_000);
+  mock.answer({ document: { minimum: "1.1.2" }, expiresAt: 86_400_000 });
+  await beacon.check();
+  expect(beacon.support.get().status).toBe("unknown");
 });

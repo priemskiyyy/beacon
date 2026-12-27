@@ -35,6 +35,17 @@ Every provider SDK, the clock and the network are faked in process. The Expo (Up
 
 ## What they are not
 
-Nothing has run on a device, against a real Play or App Store distribution, or against a Firebase project, and a fake bridge verifies state handling, not installation. A real browser has run three things, Chromium under Playwright: the minimal React app against a real build and a served manifest, the release labs over a scripted release lab, and the browser package's `browserStorage` and `webBuild`. The minimal Expo app is rendered against fake modules through react-native-web and bundled by Metro for both platforms, which is no device either. What a stable release of each adapter still needs is in [the decision record](decisions.md#not-verified-on-a-device).
+Nothing has run on a device, against a real Play or App Store distribution, or against a Firebase project, and a fake bridge verifies state handling, not installation. A real browser has run five things, Chromium under Playwright: the minimal React app against a real build and a served manifest, the release labs over a scripted release lab, the browser package's `browserStorage` and `webBuild`, one takeover of a real service worker with its reload, and a manifest on another origin whose server allows the validator or refuses it. The minimal Expo app is rendered against fake modules through react-native-web and bundled by Metro for both platforms, which is no device either. What a stable release of each adapter still needs is in [the decision record](decisions.md#not-verified-on-a-device).
 
 The 11 rows without a test are each a feature that is not built yet, or need a device to prove: `HTTP-11` (a `Retry-After` is not honoured), `POL-12` (dismissals), `WEB-08` (reload recovery for a stale chunk), `SW-06` (Workbox), `SW-10` (cross-tab acknowledgments), `SW-11` (the worker identity handshake), `EXPO-12` to `EXPO-15` (the hook bridge) and `PLAY-06` (an Activity recreated under a real native bridge). [The decision record](decisions.md#not-built-yet) lists what is not built. A row with a test is a row a test of this repository proves in process, and some of them are proven by a script or a document that states the limit, such as `SEC-11`, which a device could not add to.
+
+## Ten minutes with a real phone
+
+What no test here can show, shortest first. Write down the phone, the version of the SDK and what you saw, and only then move a line out of [the decision record](decisions.md#not-verified-on-a-device).
+
+1. Expo, a preview build with a journal over `expo-sqlite/kv-store`: publish an update, press Update in the app, and look at `beacon.transitions` after the restart. `latest.outcome` is `target-running`, and `judgedHere` is true once.
+2. The same with text in a field that a participant guards: the restart is `blocked`, and the text is still there.
+3. Publish an update that throws at its first line, and restart into it. The app falls back, `latest.outcome` is `target-not-running`, and the next check offers nothing.
+4. Put the app away for longer than `minAway`, and again for less: one check, and none.
+5. Turn on flight mode, open the app and come back online: the check fails, support stays what it was, and `reconnect` asks again.
+6. The store button on an iPhone and on an Android phone with and without the Play Store: the page of the app opens, and the route says no more than that it was asked for.

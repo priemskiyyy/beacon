@@ -149,6 +149,9 @@ const run = ({ project, mutant, patience, only = [] }) =>
         "**/*.property.test.ts",
         "--exclude",
         "**/*.model.test.ts",
+        // The laws take ten times as long as the rest, and the fixed test of a rule says more.
+        "--exclude",
+        "**/laws/**",
         "--passWithNoTests",
         // One red test has noticed it.
         "--bail",

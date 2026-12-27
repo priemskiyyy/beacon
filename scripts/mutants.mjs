@@ -2316,6 +2316,13 @@ export const mutants = [
     describes: "a kept verdict that lapsed while the Beacon was stopped",
   },
   {
+    file: "packages/core/src/utils/internal/routes/RouteRegistry.ts",
+    find: 'this.#record("policy-failed", { reason: "POLICY_FAILED", cause });',
+    replace: "",
+    project: "core",
+    describes: "a refused timer of a kept verdict that nobody hears of",
+  },
+  {
     file: `${core}/internal/journal/Journal.ts`,
     find: '        if (claim.generation !== this.#generation) {\n          this.#config.record("journal-failed", { reason: "write", cause });\n\n          return { status: "skipped" };\n        }\n\n',
     replace: "",
@@ -2402,10 +2409,45 @@ export const mutants = [
   },
   {
     file: `${http}/standardManifestSource.ts`,
-    find: 'condition = "refused";',
-    replace: "",
+    find: 'condition = refusals > 1 ? "refused" : "untried";',
+    replace: 'condition = "untried";',
     project: "http",
     describes: "a header the server refuses sent with every read",
+  },
+  {
+    file: `${http}/standardManifestSource.ts`,
+    find: "refusals > 1",
+    replace: "refusals > 0",
+    project: "http",
+    describes: "one dead connection taken for a refused validator for good",
+  },
+  {
+    file: `${http}/standardManifestSource.ts`,
+    find: "const whole = await ask(headers);\n\n          refusals += 1;",
+    replace: "refusals += 1;\n\n          const whole = await ask(headers);",
+    project: "http",
+    describes: "a network that is gone counted as a refused validator",
+  },
+  {
+    file: "packages/core/src/utils/internal/runtime/BeaconRuntime.ts",
+    find: "const phase = this.#phase;\n\n    this.#next = null;",
+    replace: "const phase = this.#phase;",
+    project: "core",
+    describes: "a stop that leaves a start waiting",
+  },
+  {
+    file: "packages/core/src/utils/internal/routes/RouteRegistry.ts",
+    find: "#watchKept() {\n    this.#cancelKept();",
+    replace: "#watchKept() {",
+    project: "core",
+    describes: "one more timer of a kept verdict with every change",
+  },
+  {
+    file: "packages/core/src/triggers/browser/foreground.ts",
+    find: "(!away && isJustShown())",
+    replace: "isJustShown()",
+    project: "core",
+    describes: "a page hidden right after it was shown that is never back",
   },
   {
     file: `${http}/standardManifestSource.ts`,
@@ -2424,10 +2466,26 @@ export const mutants = [
   },
   {
     file: "packages/adapters/code-push/src/utils/CodePushSession.ts",
-    find: "await this.reconcile().catch(() => {});",
-    replace: "",
+    find: "const pending = await this.#readPending().catch(() => null);",
+    replace: "const pending = null;",
     project: "code-push",
     describes: "a pending package that no check finds",
+  },
+  {
+    file: "packages/adapters/code-push/src/utils/CodePushSession.ts",
+    find: "const pending = await this.#readPending().catch(() => null);",
+    replace: "const pending = await this.#readPending();",
+    project: "code-push",
+    describes:
+      "a check that found nothing failed by a package that cannot be read",
+  },
+  {
+    file: "packages/adapters/code-push/src/utils/CodePushSession.ts",
+    find: "pending !== null && !this.#disposed",
+    replace: "pending !== null",
+    project: "code-push",
+    describes:
+      "a pending package told to a session that ended during the check",
   },
   {
     file: "packages/vue/src/composables/internal/useSelectedValue.ts",

@@ -932,6 +932,38 @@ test("POL-03 the last valid verdict kept beside a failed evaluation lapses at it
   expect(heard).toEqual(["unknown"]);
 });
 
+test("POL-03 a verdict kept beside a failed evaluation has one timer, however often its routes change", async () => {
+  const mock = createMockSource<{ minimum: string }>({ name: "remote-config" });
+
+  const { beacon, clock } = createRoutedBeacon(
+    {},
+    {
+      running: {
+        boot: { id: "boot-1" },
+        native: () => buildNativeRelease(100),
+      },
+      policy: minimumBuild({
+        source: mock.source.select((document) => document.minimum),
+      }),
+    },
+  );
+
+  mock.answer({ document: { minimum: "112" }, expiresAt: 61_000 });
+  beacon.start();
+  await beacon.check();
+  mock.answer({ document: { minimum: "1.1.2" }, expiresAt: 86_400_000 });
+  await beacon.check();
+
+  const armed = clock.pendingTimers();
+
+  await beacon.check();
+  await beacon.check();
+  await beacon.check();
+
+  expect(beacon.support.get().status).toBe("unsupported");
+  expect(clock.pendingTimers()).toBe(armed);
+});
+
 test("POL-03 a verdict kept beside a failed evaluation that lapsed while the Beacon was stopped is unknown once it starts again", async () => {
   const mock = createMockSource<{ minimum: string }>({ name: "remote-config" });
 

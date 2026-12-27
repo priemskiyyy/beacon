@@ -113,6 +113,22 @@ test("TRIG-20 a page restored after being shown by its visibility is one return,
   expect(mock.stats().reads).toBe(1);
 });
 
+test("TRIG-20 a page that is hidden again right after it was shown, and then restored, is back", async () => {
+  const { page, mock, clock } = create();
+
+  page.hide();
+  clock.advance(10);
+  page.show();
+  await settle();
+  clock.advance(10);
+  page.hide();
+  clock.advance(10);
+  page.restore(true);
+  await settle();
+
+  expect(mock.stats().reads).toBe(2);
+});
+
 test("TRIG-22 a return after less than minAway is skipped, an absence nobody saw begin never is, and a long one checks", async () => {
   const { page, mock, clock } = create("hidden", 30_000);
 

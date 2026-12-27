@@ -183,4 +183,4 @@ addEventListener("pageshow", (event) => {
 
 It names no build. Without an identity handshake the release of an update stays unknown, and the interface can say that an update is ready and nothing more. It registers, unregisters and replaces no worker, and it coordinates no other tab. See [decisions](decisions.md).
 
-It is tested against fakes of the registration, the container and the workers, and no real browser has run it: no real waiting worker, no `controllerchange` of a real page, no page restored from the back-forward cache by a real browser and no second tab. Only Chromium runs anything of Beacon in a real browser, and not this adapter. See [verification](verification.md).
+It is tested against fakes of the registration, the container and the workers. Chromium has run one story with a real worker: a second version waits, is offered, takes over when it is asked, and the reload brings the page under it. No real browser has restored a page from the back-forward cache for it or opened a second tab, and neither Safari nor Firefox has run it. See [verification](verification.md).

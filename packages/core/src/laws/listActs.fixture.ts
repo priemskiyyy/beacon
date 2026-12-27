@@ -1,0 +1,27 @@
+const listActs = <TAct extends string>(...acts: TAct[]) => acts;
+
+export const ACTS = listActs(
+  "start",
+  "stop",
+  "check",
+  "check after",
+  "a newer build",
+  "an older build",
+  "no answer",
+  "switch account",
+  "reload",
+  "download",
+  "accept",
+  "refuse",
+  "lose",
+  "prepare",
+  "give up",
+  "acknowledge",
+  "type",
+  "save",
+  "time",
+  "storage hangs",
+  "storage answers",
+  "clear journal",
+  "dispose",
+);

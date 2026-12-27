@@ -374,7 +374,7 @@ describe("a server that may refuse the validator", () => {
     return () => ({ ...context, signal: new AbortController().signal });
   };
 
-  test("a manifest of another origin that exposes its ETag and allows no If-None-Match is read again without it, and the header is not tried twice", async () => {
+  test("a manifest of another origin that exposes its ETag and allows no If-None-Match is read again without it, and the header is not tried a third time", async () => {
     const { state, conditional, source } = createServer();
     const next = createRead();
 
@@ -387,7 +387,38 @@ describe("a server that may refuse the validator", () => {
     await source.read(next());
     await source.read(next());
 
-    expect(conditional).toEqual([false, true, false, false, false]);
+    expect(conditional).toEqual([false, true, false, true, false, false]);
+  });
+
+  test("one request that failed on a dead connection does not cost the validator for good", async () => {
+    const { state, conditional, source } = createServer();
+    const next = createRead();
+
+    await source.read(next());
+    state.refuses = true;
+    await source.read(next());
+    state.refuses = false;
+    await source.read(next());
+    await source.read(next());
+
+    expect(conditional).toEqual([false, true, false, true, true]);
+  });
+
+  test("a network that was gone is no refusal, so one request that is lost later does not cost the validator", async () => {
+    const { state, conditional, source } = createServer();
+    const next = createRead();
+
+    await source.read(next());
+    state.isDown = true;
+    await expect(source.read(next())).rejects.toThrow("Failed to fetch");
+    state.isDown = false;
+    await source.read(next());
+    state.refuses = true;
+    await source.read(next());
+    state.refuses = false;
+    await source.read(next());
+
+    expect(conditional).toEqual([false, true, false, false, true, false, true]);
   });
 
   test("a server that has answered the header once is asked once for each read, also while it is gone", async () => {

@@ -26,6 +26,12 @@ import { serializeJournal } from "src/utils/internal/journal/serializeJournal";
 import { commitChange } from "src/utils/internal/observable/commitChange";
 import { ValueStore } from "src/utils/internal/observable/ValueStore";
 
+const keepRecent = (transitions: StoredTransition[]) => {
+  const overflow = Math.max(0, transitions.length - JOURNAL_CAPACITY);
+
+  return { recent: transitions.slice(overflow), overflow };
+};
+
 /**
  * Owns the transition journal: the intents written before a command replaces
  * the realm, what a later boot says about them, and the readiness checkpoints
@@ -351,7 +357,7 @@ export class Journal {
   ) {
     const { clock, record } = this.#config;
 
-    const loaded = read ?? this.#transitions;
+    const loaded = this.#join(read ?? []);
     const now = clock.now();
 
     // An intent that lives longer than two retentions from now was made by a clock far ahead, or edited: kept, it would hold a spent budget for as long as that clock said. A clock set back since the write, as a time sync does, is no reason to forget an intent, so one retention of skew is allowed.
@@ -361,14 +367,16 @@ export class Journal {
       ({ intent }) => intent.expiresAt > now && intent.expiresAt <= latest,
     );
 
+    const { recent, overflow } = keepRecent(kept);
+    const isFull = recent.length === JOURNAL_CAPACITY;
     const reconciled: StoredTransition[] = [];
 
-    for (const transition of kept) {
-      reconciled.push(this.#judge(transition, reconciled, running));
+    for (const transition of recent) {
+      reconciled.push(this.#judge(transition, reconciled, running, isFull));
     }
 
-    const changed = !isSameData(loaded, reconciled);
-    const dropped = loaded.length - kept.length;
+    const changed = !isSameData(read, reconciled);
+    const dropped = loaded.length - kept.length + overflow;
 
     this.#transitions = reconciled;
     this.#publish({
@@ -400,6 +408,7 @@ export class Journal {
     transition: StoredTransition,
     earlier: StoredTransition[],
     running: RunningApplication,
+    isFull: boolean,
   ): StoredTransition {
     if (transition.outcome !== null) {
       return transition;
@@ -413,27 +422,42 @@ export class Journal {
 
     this.#judgedHere.add(transition.intent);
 
+    if (outcome !== "target-not-running") {
+      return { intent: transition.intent, outcome, attempts: 0 };
+    }
+
+    // What the intent counted when it was written holds the boots that a full record has forgotten since.
+    const forgotten = isFull ? transition.attempts : 0;
+    const counted = countAttempts(transition.intent, earlier);
+
     return {
       intent: transition.intent,
       outcome,
-      attempts:
-        outcome === "target-not-running"
-          ? countAttempts(transition.intent, earlier) + 1
-          : 0,
+      attempts: Math.max(counted, forgotten) + 1,
     };
+  }
+
+  // The record, and behind it what this boot holds in memory alone, because it could not be read or written before.
+  #join(read: StoredTransition[]) {
+    const held = this.#transitions.filter(
+      ({ intent }) => !read.some((stored) => isSameData(stored.intent, intent)),
+    );
+
+    return [...read, ...held];
   }
 
   #append(intent: StoredTransition["intent"]) {
     const entry: StoredTransition = {
       intent,
       outcome: null,
-      attempts: countAttempts(intent, this.#transitions),
+      attempts: countAttempts(intent, this.#transitions, {
+        isFull: this.#transitions.length === JOURNAL_CAPACITY,
+      }),
     };
 
-    const all = [...this.#transitions, entry];
-    const overflow = Math.max(0, all.length - JOURNAL_CAPACITY);
+    const { recent, overflow } = keepRecent([...this.#transitions, entry]);
 
-    return { transitions: all.slice(overflow), overflow };
+    return { transitions: recent, overflow };
   }
 
   #answerFailedWrite({

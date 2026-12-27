@@ -20,15 +20,20 @@ const isSameAttempt = (left: TransitionIntent, right: TransitionIntent) => {
  * unreached. Only an unreached target counts, and any other outcome, or
  * another target, starts the count again, so a legitimate new decision is
  * never charged for an old one. Several intents of one boot are one boot, and
- * an intent of the boot being judged is not an earlier one.
+ * an intent of the boot being judged is not an earlier one. A record that is
+ * full forgets its oldest boots, and what its newest attempt counted still
+ * holds them.
  */
 export const countAttempts = (
   intent: TransitionIntent,
   history: StoredTransition[],
+  { isFull = false } = {},
 ) => {
   const boots = new Set<string>();
 
-  for (const earlier of [...history].reverse()) {
+  const newestFirst = [...history].reverse();
+
+  for (const earlier of newestFirst) {
     if (earlier.intent.boot.id === intent.boot.id) {
       continue;
     }
@@ -44,5 +49,19 @@ export const countAttempts = (
     boots.add(earlier.intent.boot.id);
   }
 
-  return boots.size;
+  if (!isFull) {
+    return boots.size;
+  }
+
+  const newest = newestFirst.find(
+    (earlier) =>
+      earlier.intent.boot.id !== intent.boot.id ||
+      isSameAttempt(earlier.intent, intent),
+  );
+
+  if (newest === undefined || !isSameAttempt(newest.intent, intent)) {
+    return boots.size;
+  }
+
+  return Math.max(boots.size, newest.attempts);
 };

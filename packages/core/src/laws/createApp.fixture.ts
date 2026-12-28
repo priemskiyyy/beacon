@@ -339,6 +339,20 @@ export const createApp = (inside: Story["inside"]) => {
     });
   };
 
+  /** The questions the authority is asked right now, without those that were given up. */
+  const countReads = () => {
+    const { held } = mock.stats();
+
+    if (held === 0) {
+      return 0;
+    }
+
+    return mock
+      .contexts()
+      .slice(-held)
+      .filter(({ signal }) => !signal.aborted).length;
+  };
+
   const settleRun = (result: ProviderResult<Receipt>) => {
     runs.shift()?.(result);
   };
@@ -495,6 +509,7 @@ export const createApp = (inside: Story["inside"]) => {
     problems,
     account: () => account,
     callbacks: () => callbacks,
+    countReads,
     isDisposed: () => isDisposed,
     perform: performSafely,
     // Time that passes inside of a timer makes the next one late, which is due then all the same.

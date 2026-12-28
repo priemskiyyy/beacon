@@ -89,6 +89,26 @@ const LAWS: Law[] = [
     },
   },
   {
+    // docs/routes.md: `join` shares a read already under way, and `after-current` asks for one trailing read after it.
+    says: "the authority is asked one question at a time",
+    holds: ({ countReads }) => countReads() <= 1,
+  },
+  {
+    // docs/routes.md: `checking` means that a read is under way.
+    says: "a route is checking only while its authority is asked",
+    holds: ({ binary, ota, countReads, isDisposed }) => {
+      // The end can come between the answer and its installation, and changes nothing after it.
+      if (isDisposed()) {
+        return true;
+      }
+
+      return (
+        ota.state.get().check.state !== "checking" &&
+        (binary.state.get().check.state === "checking") === countReads() > 0
+      );
+    },
+  },
+  {
     // docs/journal.md: `reportReady` records the checkpoint, once.
     says: "every checkpoint that was reported is recorded, in its order",
     holds: ({ beacon, reported }) =>

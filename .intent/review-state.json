@@ -438,15 +438,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "2a1b234ca128e7b40abc0b2cd3adf07db5d7bf5830012c1e230cd7b4e3b0e680",
+      "fingerprint": "3d886fc2375d24c762e1066c92c29757379f8d52297ba3628ffc0d05b489a28a",
       "snapshot": {
-        "CHANGELOG.md": "e64811ca65d3a7697a8492b2cccfb7e87346f7ae264cc8bc1ee5b744a3c2ceb0"
+        "CHANGELOG.md": "6e1dfc3e4b056ac3ff616252030c864d8a8da922da0a951debc0b14d14d91390"
       },
-      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
+      "head": "38087bb82db0aabe76e9420e1865ad73c4d789c7",
       "outcome": "no-change",
-      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
+      "reason": "Internal: a read whose start ended its session no longer marks the routes as checking. No name, option or type changed, and the skills say the same as before.",
       "evidence": [
-        "Changed: CHANGELOG.md at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
+        "Changed: CHANGELOG.md at 38087bb82db0aabe76e9420e1865ad73c4d789c7"
       ]
     },
     "source:SECURITY.md": {
@@ -1002,15 +1002,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/reads/SharedRead.ts": {
-      "fingerprint": "acf3baa67efc76bfaac8ead7d88a10fe094af3ff64460c4adf993a2f6fc3ad41",
+      "fingerprint": "ab3880f3bcfdf6e422be06511a5c36f41ab2eca63b9be4ed1d405a9648b94ea5",
       "snapshot": {
-        "packages/core/src/utils/internal/reads/SharedRead.ts": "7e9c3e349f0754631f08e7c2df45e9ac24ed548e592aff979aaa7f91b2c9cc84"
+        "packages/core/src/utils/internal/reads/SharedRead.ts": "bf05fff89ab97461a740fc4ae628abb5191a4effba75ee24971a722181834f8e"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "38087bb82db0aabe76e9420e1865ad73c4d789c7",
+      "outcome": "no-change",
+      "reason": "Internal: a read whose start ended its session no longer marks the routes as checking. No name, option or type changed, and the skills say the same as before.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/reads/SharedRead.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/core/src/utils/internal/reads/SharedRead.ts at 38087bb82db0aabe76e9420e1865ad73c4d789c7"
       ]
     },
     "source:packages/core/src/utils/internal/routes/DriverRoutes.ts": {
@@ -1170,15 +1170,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "b08526f400e4c4a6c143a1223f389886f48c69a2a5edae6473256c6ad935c549",
+      "fingerprint": "034ee75ee89eb9f946e732566a9afc35006a16ec8cfbbbe8c7b3c4328699012c",
       "snapshot": {
-        "scripts/mutants.mjs": "9e3ee2f5ba2bb5f0df63e9f7c8805178b254765989b1183cb801e702d7bccd84"
+        "scripts/mutants.mjs": "d21619a9de2da4a456d57b4d711f902259908d7c93924e6c23e39f53812b24b6"
       },
-      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
+      "head": "38087bb82db0aabe76e9420e1865ad73c4d789c7",
       "outcome": "no-change",
-      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
+      "reason": "Internal: a read whose start ended its session no longer marks the routes as checking. No name, option or type changed, and the skills say the same as before.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
+        "Changed: scripts/mutants.mjs at 38087bb82db0aabe76e9420e1865ad73c4d789c7"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -6066,15 +6066,15 @@
       ]
     },
     "source:packages/core/src/utils/routes.test.ts": {
-      "fingerprint": "a38036ce18da680dc66e0d8635e535271dbe5efba5f6bd9292d35c022bb7e214",
+      "fingerprint": "b48b1cba08e9ecace8fad5fcca5c215bcc23274748d94abe1556a1c4d96ad2a8",
       "snapshot": {
-        "packages/core/src/utils/routes.test.ts": "24e4a9daf49268fff75d09965f8fea86cd0efaa3657f89363a7d2b887c28fa7a"
+        "packages/core/src/utils/routes.test.ts": "e299694be9821580a856e5bc45bc52f320c732aaa8b0dddf0f3b45be6a267254"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "38087bb82db0aabe76e9420e1865ad73c4d789c7",
+      "outcome": "no-change",
+      "reason": "Internal: a read whose start ended its session no longer marks the routes as checking. No name, option or type changed, and the skills say the same as before.",
       "evidence": [
-        "Changed: packages/core/src/utils/routes.test.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/core/src/utils/routes.test.ts at 38087bb82db0aabe76e9420e1865ad73c4d789c7"
       ]
     },
     "source:packages/core/src/utils/running.test.ts": {
@@ -8202,27 +8202,27 @@
       ]
     },
     "source:packages/core/src/laws/createApp.fixture.ts": {
-      "fingerprint": "f800f2e68a220d95ff8b8edb47e3a7e64db7ed19693f5fa3744af2e0379bdabd",
+      "fingerprint": "5ce7148eb8e271d9bf7b99078c55394130c31445764141b1116e5aee7ce9b00e",
       "snapshot": {
-        "packages/core/src/laws/createApp.fixture.ts": "acf35009ec83e4d616e97bc67a3be2e1e6ca5b58aa784ad26351d92c2cbee3b3"
+        "packages/core/src/laws/createApp.fixture.ts": "a0e2e75304a1c614ac42c4422f5fde8d3283ec70fc6046ae0c1c49cc382965f9"
       },
-      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
+      "head": "38087bb82db0aabe76e9420e1865ad73c4d789c7",
       "outcome": "no-change",
-      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
+      "reason": "Internal: a read whose start ended its session no longer marks the routes as checking. No name, option or type changed, and the skills say the same as before.",
       "evidence": [
-        "Changed: packages/core/src/laws/createApp.fixture.ts at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
+        "Changed: packages/core/src/laws/createApp.fixture.ts at 38087bb82db0aabe76e9420e1865ad73c4d789c7"
       ]
     },
     "source:packages/core/src/laws/findBroken.fixture.ts": {
-      "fingerprint": "c7d934fa4b352a2f115d45b59dfcf85e3e591076638c7da365e4c82a8e5f39f1",
+      "fingerprint": "504fbdcdbd9e33b03396edce4bf02ea227f9a2ea26fde6c86d040081e216a8bf",
       "snapshot": {
-        "packages/core/src/laws/findBroken.fixture.ts": "d2ae8cdbb2b35977a55c0a28fe1e9ac0ad2a69f4631f0a086aedb3a8e41083e5"
+        "packages/core/src/laws/findBroken.fixture.ts": "94afacd3295f2be88ec054f76079596746c6c68b785c053366a3c3098bc82ec3"
       },
-      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
+      "head": "38087bb82db0aabe76e9420e1865ad73c4d789c7",
       "outcome": "no-change",
-      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
+      "reason": "Internal: a read whose start ended its session no longer marks the routes as checking. No name, option or type changed, and the skills say the same as before.",
       "evidence": [
-        "Changed: packages/core/src/laws/findBroken.fixture.ts at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
+        "Changed: packages/core/src/laws/findBroken.fixture.ts at 38087bb82db0aabe76e9420e1865ad73c4d789c7"
       ]
     },
     "source:packages/core/src/laws/flush.fixture.ts": {

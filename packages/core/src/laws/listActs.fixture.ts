@@ -7,6 +7,7 @@ export const ACTS = listActs(
   "check after",
   "a newer build",
   "an older build",
+  "a broken answer",
   "no answer",
   "switch account",
   "reload",
@@ -21,7 +22,9 @@ export const ACTS = listActs(
   "save",
   "time",
   "storage hangs",
+  "storage refuses",
   "storage answers",
   "clear journal",
+  "report ready",
   "dispose",
 );

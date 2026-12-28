@@ -69,21 +69,21 @@
       ]
     },
     "skill:packages/core/skills/beacon-runtime/SKILL.md": {
-      "fingerprint": "08035f0b87de329e80aef3887ffc1e2a9aefee8b129f27392becfe528acdfa54",
+      "fingerprint": "34712c0429d2e6d90043a3fcf4e4630e11060af5ec58706d7c271e05feed797a",
       "snapshot": {
         "docs/routes.md": "2cfb3e7ade52a095fa6eea237adb976c8bb56e8326e186a1301a0bd91c1462c9",
         "docs/scopes.md": "9eefd83a8de2351dd2fdcd0914e4da88108d4dfb92922c72a04e1c19f749a6ae",
-        "docs/sessions.md": "b4fac968fc266ceb193db8bc9f66de11973d0837860255b5cb7f14f71f1e8457",
+        "docs/sessions.md": "7806c2a359093512991257839fc4cbcc4238aaa5147f34e776913ddd13da4cd2",
         "docs/troubleshooting.md": "fe51cb2d354a3c9d6b511c86f0a1e482de3225051171a74e2874a04c8a9c8893",
         "packages/core/skills/beacon-runtime/SKILL.md": "4b1c469bed74ff021915e58c016868a480e4869b3ae7744ee484a66208c31252",
         "packages/core/src/types/ObservableValue.ts": "8078314bddc3ad4f5a2364d560505bb58d75b629a1501acc29c4aa67a98a8dba",
-        "packages/core/src/utils/Beacon.ts": "c9f09be360fa971a870fe8b095643130a8f64a8a79b65e1ca6e6014f39991b8c"
+        "packages/core/src/utils/Beacon.ts": "ea98671e48fa229707c1212b954e48042f5a286667d443180b0c95d52e33ff6b"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
+      "outcome": "no-change",
+      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
       "evidence": [
-        "Changed: packages/core/src/utils/Beacon.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: docs/sessions.md, packages/core/src/utils/Beacon.ts at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
       ]
     },
     "skill:packages/core/skills/check-triggers/SKILL.md": {
@@ -103,23 +103,23 @@
       ]
     },
     "skill:packages/core/skills/declare-beacon/SKILL.md": {
-      "fingerprint": "81dffa7acebfe99cefe4f7f551bc811830235cd4529ae786e594bc52c015958b",
+      "fingerprint": "975cbbe30cb63ffa687d919977696e56e59cf8cee70fbe04a77c74e4f0dbb67f",
       "snapshot": {
         "docs/mental-model.md": "55824a591b2ae9182a2d14fd7ef01e5c37cb3f3273021047feaa8cbd3e45fce9",
         "docs/routes.md": "2cfb3e7ade52a095fa6eea237adb976c8bb56e8326e186a1301a0bd91c1462c9",
         "docs/scopes.md": "9eefd83a8de2351dd2fdcd0914e4da88108d4dfb92922c72a04e1c19f749a6ae",
         "packages/core/skills/declare-beacon/SKILL.md": "6ba56ca30dc3587291eecfa41d2de07d041084f07dae10600ccb0eb4f550c583",
         "packages/core/skills/declare-beacon/references/newer-route.md": "c0ebb2e544160dbe6f214a062683b29719a44ee829c87a0162c64c65ed1bb17a",
-        "packages/core/src/utils/Beacon.ts": "c9f09be360fa971a870fe8b095643130a8f64a8a79b65e1ca6e6014f39991b8c",
+        "packages/core/src/utils/Beacon.ts": "ea98671e48fa229707c1212b954e48042f5a286667d443180b0c95d52e33ff6b",
         "packages/core/src/utils/createReleaseSource.ts": "6f37ea2afee964999bee2c3e3e82725e1b8a144a9f7641d9c3f51a0f90403a8c",
         "packages/core/src/utils/newerRoute.ts": "3bb31cbb1fa347d0c56b6c7d93a1d6797d1e9bd239e3d1035c8ad29a1afed600",
         "packages/core/src/utils/targetRoute.ts": "4ed2172d379109662d0adf6fd2cb979b4d283feb282bef9447e2824d1f9c99e1"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
+      "outcome": "no-change",
+      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
       "evidence": [
-        "Changed: packages/core/src/utils/Beacon.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/core/src/utils/Beacon.ts at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
       ]
     },
     "skill:packages/core/skills/route-commands/SKILL.md": {
@@ -279,7 +279,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "dae580185fbdd525d5343a1192c8c70d7511e473725c1a0ce1005fbf6fd91db1",
+      "fingerprint": "fd9e5594b6f90837d531f15ae5388e5c281e1c0b60126dcbef5d1e9d554fcc00",
       "snapshot": {
         "CONTRIBUTING.md": "6e62fc755c5f89467c74bceb594ef192405ecd8cf5f4bee256ace1dbd3e50b20",
         "_artifacts/domain_map.yaml": "56d53075388026a0fefef02b7fce1a32c926b0418f89eb8c0917c84bf7ff6b6f",
@@ -301,7 +301,7 @@
         "docs/routes.md": "2cfb3e7ade52a095fa6eea237adb976c8bb56e8326e186a1301a0bd91c1462c9",
         "docs/scopes.md": "9eefd83a8de2351dd2fdcd0914e4da88108d4dfb92922c72a04e1c19f749a6ae",
         "docs/service-worker.md": "4932e47fa3daff137443b3ba354d48441c35efc8b615c12739b3e3abee099415",
-        "docs/sessions.md": "b4fac968fc266ceb193db8bc9f66de11973d0837860255b5cb7f14f71f1e8457",
+        "docs/sessions.md": "7806c2a359093512991257839fc4cbcc4238aaa5147f34e776913ddd13da4cd2",
         "docs/solid.md": "5427a100cc5796d8e70cbd866bea13320c1ec4f91f951e53f0637ae9002e938e",
         "docs/support.md": "d8f4b64799eeaf477209e802526ad381a64519d2655ed4075c6dd167050ec3c1",
         "docs/svelte.md": "b6a6bdbd52f64b6331449a08ca731d6c5bf510db229f3654cfebade2fa96a77e",
@@ -348,7 +348,7 @@
         "packages/core/src/types/ObservableValue.ts": "8078314bddc3ad4f5a2364d560505bb58d75b629a1501acc29c4aa67a98a8dba",
         "packages/core/src/types/RouteHandle.ts": "294c69743d3a463955e0b993cafafafdcb9cf8df99706bfc3ff20ae796430507",
         "packages/core/src/types/TransitionState.ts": "e15e9df4083aca706cd0a91af5d2fb95418e5131e597de57d81921f9f4377743",
-        "packages/core/src/utils/Beacon.ts": "c9f09be360fa971a870fe8b095643130a8f64a8a79b65e1ca6e6014f39991b8c",
+        "packages/core/src/utils/Beacon.ts": "ea98671e48fa229707c1212b954e48042f5a286667d443180b0c95d52e33ff6b",
         "packages/core/src/utils/createReleaseSource.ts": "6f37ea2afee964999bee2c3e3e82725e1b8a144a9f7641d9c3f51a0f90403a8c",
         "packages/core/src/utils/keyValueJournalStorage.ts": "8c7c6759551653b9267418e30de5ea9bb9a96ab474cb4e0dce554e19849039bd",
         "packages/core/src/utils/minimumBuild.ts": "2b40cb0c630dcef4f1e08aad0016456adf39a34f6106168fa4873567267c1bc0",
@@ -370,11 +370,11 @@
         "packages/vue/skills/vue-beacon/SKILL.md": "8496654380cb39014d5c6b57db20041358612571f2c7c0ec5294fe0135ccc487",
         "packages/vue/src/index.ts": "eebf43922f35f7676dfb7e068b9db4318933ca8dd80ab281376b3750c2babd47"
       },
-      "head": "8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e",
+      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
       "outcome": "no-change",
-      "reason": "The sources and the tasks of the skills are the same",
+      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
       "evidence": [
-        "Changed: docs/journal.md, packages/core/skills/transition-journal/SKILL.md at 8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e"
+        "Changed: docs/sessions.md, packages/core/src/utils/Beacon.ts at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
       ]
     },
     "source:scripts/verify-packages.mjs": {
@@ -438,15 +438,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "30d470702d72ae9ed1d1cdee0d797e409308edb2670eeeaab9a3dd5dfb8bc2cc",
+      "fingerprint": "2a1b234ca128e7b40abc0b2cd3adf07db5d7bf5830012c1e230cd7b4e3b0e680",
       "snapshot": {
-        "CHANGELOG.md": "8ac65f235d32f549763f781ba7db489d22b9a788269cf8208ad8c324f76f15ef"
+        "CHANGELOG.md": "e64811ca65d3a7697a8492b2cccfb7e87346f7ae264cc8bc1ee5b744a3c2ceb0"
       },
-      "head": "8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e",
+      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
       "outcome": "no-change",
-      "reason": "For the repository only, no skill speaks about it",
+      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
       "evidence": [
-        "Changed: CHANGELOG.md at 8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e"
+        "Changed: CHANGELOG.md at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
       ]
     },
     "source:SECURITY.md": {
@@ -1170,15 +1170,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "db3dce1f2536013aec26cda59f1153bb1010beecfeb325dffed546c1555f9ad8",
+      "fingerprint": "b08526f400e4c4a6c143a1223f389886f48c69a2a5edae6473256c6ad935c549",
       "snapshot": {
-        "scripts/mutants.mjs": "c7eee0e870397355756683e82f772a2f20c5d5dee64ef2f398fcaec952842b3b"
+        "scripts/mutants.mjs": "9e3ee2f5ba2bb5f0df63e9f7c8805178b254765989b1183cb801e702d7bccd84"
       },
-      "head": "8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e",
+      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
       "outcome": "no-change",
-      "reason": "For the repository only, no skill speaks about it",
+      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e"
+        "Changed: scripts/mutants.mjs at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -5094,15 +5094,15 @@
       ]
     },
     "source:packages/core/src/types/internal/RouteRegistryOptions.ts": {
-      "fingerprint": "3185e3ce29dde172dfd62c4ee29d806c0735e9a81c62ea7cd2fec4b5bfc7f7cf",
+      "fingerprint": "45f4a431d826224cd4585dafa3c865267c5b2dc8cefa594d36440281afe98433",
       "snapshot": {
-        "packages/core/src/types/internal/RouteRegistryOptions.ts": "516717ee7daa41970b5dcaff93e69a81681827ad57df046e2c5724aedd6f9e7b"
+        "packages/core/src/types/internal/RouteRegistryOptions.ts": "343223767a45aac91272573269a7535dd46798494a1d4ce37a0e17a618745b0a"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
+      "outcome": "no-change",
+      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
       "evidence": [
-        "Changed: packages/core/src/types/internal/RouteRegistryOptions.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/core/src/types/internal/RouteRegistryOptions.ts at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
       ]
     },
     "source:packages/core/src/utils/Beacon.fixture.ts": {
@@ -5502,27 +5502,27 @@
       ]
     },
     "source:packages/core/src/utils/internal/journal/Journal.test.ts": {
-      "fingerprint": "8380a658b708514a0d262117482956eb2ef1bc2856db5024afdff5bbca9f5651",
+      "fingerprint": "b471dd3b633d54cbf0a034d796171481e538d08e0d2a8cc045c488c817b2137f",
       "snapshot": {
-        "packages/core/src/utils/internal/journal/Journal.test.ts": "ca8744bfda8530bc119119ad4dd50c3f36d1c437ff5a72b183046a176dfe39c9"
+        "packages/core/src/utils/internal/journal/Journal.test.ts": "4ddb0fa2b61a81d074e7cd439bcd56d4fe095be5ea0431f16344b117826e6f6b"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
+      "outcome": "no-change",
+      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/journal/Journal.test.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/core/src/utils/internal/journal/Journal.test.ts at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
       ]
     },
     "source:packages/core/src/utils/internal/journal/Journal.ts": {
-      "fingerprint": "93e9b06686384abca9986ac0e453ace8cda890819533d345b1621a7fa2f95888",
+      "fingerprint": "08ebfd71b51baa7554350bcf6fe9257718a5e5cfd51ae8ca1fde15231734a645",
       "snapshot": {
-        "packages/core/src/utils/internal/journal/Journal.ts": "f8ec667228d5051f959cc5e7d914061d79169149e98911b0902974f97db67ad4"
+        "packages/core/src/utils/internal/journal/Journal.ts": "257b763914f63c26cc89500393e3af1a7f3ecfb652039f946d211ae9fbf2cf0a"
       },
-      "head": "aeb475b6d9f561a81f2bb929071a78a9f37994cb",
+      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
       "outcome": "no-change",
-      "reason": "Inside the journal; what can be seen of it is in transition-journal",
+      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/journal/Journal.ts at aeb475b6d9f561a81f2bb929071a78a9f37994cb"
+        "Changed: packages/core/src/utils/internal/journal/Journal.ts at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
       ]
     },
     "source:packages/core/src/utils/internal/journal/countAttempts.test.ts": {
@@ -5790,15 +5790,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/routes/RouteRegistry.ts": {
-      "fingerprint": "461a4dee43db5bba27a660cb1717f58f24dca515732dfcd0defda5b45372de11",
+      "fingerprint": "81937c4e1e71f7ac7a095e63bae8c89321a021c1538fc2ec35a303fb56cce0c9",
       "snapshot": {
-        "packages/core/src/utils/internal/routes/RouteRegistry.ts": "4df7e23cb34edb18ecc38aed580b0bee123136dca7097d2fa1ddc4ccf23e871b"
+        "packages/core/src/utils/internal/routes/RouteRegistry.ts": "2a836605cb76be9f7986de81eecd9cffe59c2125d46a9ee51ba9358546b5f558"
       },
-      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
+      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
       "outcome": "no-change",
-      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
+      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/routes/RouteRegistry.ts at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
+        "Changed: packages/core/src/utils/internal/routes/RouteRegistry.ts at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
       ]
     },
     "source:packages/core/src/utils/internal/routes/isSameRelease.test.ts": {
@@ -5946,15 +5946,15 @@
       ]
     },
     "source:packages/core/src/utils/journal.test.ts": {
-      "fingerprint": "479e59734c320d23491d6e771d8b4eb0ee0c8aecff236e6b5b036fc79a3315cf",
+      "fingerprint": "5f6f74f52318dfd15b039190305488306920e5aa272ccd66b0878fba1d070999",
       "snapshot": {
-        "packages/core/src/utils/journal.test.ts": "85f546f826887e4f6eb5951c889d0a2d58cbfd6b49242fed10c4c3fe028e33b5"
+        "packages/core/src/utils/journal.test.ts": "a6d50e53311f5cf7b31a20d040bf0a9bf6dafdf4dc5da0a6cffd0c86522468f6"
       },
-      "head": "ca12b57db81376af4ce2b3a01192fca335632903",
+      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
       "outcome": "no-change",
-      "reason": "For the repository only, no skill speaks about it",
+      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
       "evidence": [
-        "Changed: packages/core/src/utils/journal.test.ts at ca12b57db81376af4ce2b3a01192fca335632903"
+        "Changed: packages/core/src/utils/journal.test.ts at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
       ]
     },
     "source:packages/core/src/utils/keyValueJournalStorage.test.ts": {
@@ -6090,15 +6090,15 @@
       ]
     },
     "source:packages/core/src/utils/scope.test.ts": {
-      "fingerprint": "c7b828ea9ad2f357cf024f5911f2f1acc859e3f0fb4c1abedf9c7ab3fb26d859",
+      "fingerprint": "2d64a26a7a66ea03eb4c0b5d761d85f16c53d75e25732a51a63bd5c6600aedb1",
       "snapshot": {
-        "packages/core/src/utils/scope.test.ts": "a36db71f5175df8f2d5b069037a5b8484ec7164d5b58fbe23e08179e99932d37"
+        "packages/core/src/utils/scope.test.ts": "4604e51784d46945dffcb3fd76a20b0a3f1434939842ba9b65bab88a2af49e56"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
+      "outcome": "no-change",
+      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
       "evidence": [
-        "Changed: packages/core/src/utils/scope.test.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/core/src/utils/scope.test.ts at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
       ]
     },
     "source:packages/core/src/utils/security.test.ts": {
@@ -8202,27 +8202,27 @@
       ]
     },
     "source:packages/core/src/laws/createApp.fixture.ts": {
-      "fingerprint": "3f345513d6642c31a8f5b9d09614e205466e7ebe722fa5ba0d44cae10620948d",
+      "fingerprint": "f800f2e68a220d95ff8b8edb47e3a7e64db7ed19693f5fa3744af2e0379bdabd",
       "snapshot": {
-        "packages/core/src/laws/createApp.fixture.ts": "ec6d3248099658c3d0eab84ba09694a93a488d6ed79ffd2d7c5e490d14e6039d"
+        "packages/core/src/laws/createApp.fixture.ts": "acf35009ec83e4d616e97bc67a3be2e1e6ca5b58aa784ad26351d92c2cbee3b3"
       },
-      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
+      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
       "outcome": "no-change",
-      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
+      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
       "evidence": [
-        "Changed: packages/core/src/laws/createApp.fixture.ts at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
+        "Changed: packages/core/src/laws/createApp.fixture.ts at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
       ]
     },
     "source:packages/core/src/laws/findBroken.fixture.ts": {
-      "fingerprint": "1ec4e9b130e33814d5ed5008c4559dcd699f16856917d115bf7262b18c454484",
+      "fingerprint": "c7d934fa4b352a2f115d45b59dfcf85e3e591076638c7da365e4c82a8e5f39f1",
       "snapshot": {
-        "packages/core/src/laws/findBroken.fixture.ts": "1ec182361b4990cc7c1525f5cff5c2acc608c1c70305c950bf9bd17eb1354ce3"
+        "packages/core/src/laws/findBroken.fixture.ts": "d2ae8cdbb2b35977a55c0a28fe1e9ac0ad2a69f4631f0a086aedb3a8e41083e5"
       },
-      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
       "outcome": "no-change",
-      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
       "evidence": [
-        "Changed: packages/core/src/laws/findBroken.fixture.ts at 61768abf3c584caed6860b1ab8de59f5a300c362"
+        "Changed: packages/core/src/laws/findBroken.fixture.ts at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
       ]
     },
     "source:packages/core/src/laws/flush.fixture.ts": {
@@ -8238,15 +8238,15 @@
       ]
     },
     "source:packages/core/src/laws/listActs.fixture.ts": {
-      "fingerprint": "85430624c4ddc7adf603fe45c180f76b934b89c58e4caf6068d9c6aff6e6d16c",
+      "fingerprint": "631011668b3d17649d447f49e70e51d50e084af929221e98eed8e25d4653252d",
       "snapshot": {
-        "packages/core/src/laws/listActs.fixture.ts": "90df4fab7d08b5663f0995d62c1ca97e42847672c2f77cef016b54e11de03df6"
+        "packages/core/src/laws/listActs.fixture.ts": "a592c17d32a016c3dcd1662e87c04dff6b6a07e1e28d0607bcba432eb6766f25"
       },
-      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
+      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
       "outcome": "no-change",
-      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
+      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
       "evidence": [
-        "Changed: packages/core/src/laws/listActs.fixture.ts at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
+        "Changed: packages/core/src/laws/listActs.fixture.ts at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
       ]
     },
     "source:packages/core/src/laws/listOrders.fixture.ts": {
@@ -8262,15 +8262,15 @@
       ]
     },
     "source:packages/core/src/laws/orders.test.ts": {
-      "fingerprint": "9530077bb6ce2f9a6de54171f77fb1f3c36a92ab66f2bb65770765c141a7e388",
+      "fingerprint": "ea8a8c3cad9d56afb693fa831238b22cb8d32405946a3c4e9a3d87273de6837e",
       "snapshot": {
-        "packages/core/src/laws/orders.test.ts": "bcaa5ad214bf39fa4f8098947416033ef81c21054324513b40d904880d9d1e71"
+        "packages/core/src/laws/orders.test.ts": "054e20032f14b6f9925a92665f85d72d831480dfb29137083b9cd8a6f8543017"
       },
-      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
+      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
       "outcome": "no-change",
-      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
+      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
       "evidence": [
-        "Changed: packages/core/src/laws/orders.test.ts at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
+        "Changed: packages/core/src/laws/orders.test.ts at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
       ]
     },
     "source:packages/core/src/laws/playStory.fixture.ts": {
@@ -8367,6 +8367,18 @@
       "reason": "For the repository only, no skill speaks about it",
       "evidence": [
         "Changed: scripts/runInTurns.mjs at ca12b57db81376af4ce2b3a01192fca335632903"
+      ]
+    },
+    "source:packages/core/src/types/internal/JournalConfig.ts": {
+      "fingerprint": "19b551d490e65893d733f1ae259f825375c91456461607113090bb5a2e49f784",
+      "snapshot": {
+        "packages/core/src/types/internal/JournalConfig.ts": "facc06dad3a901799d671224c0f54424a9e2ec4c12e88b46b9941a7ebe472481"
+      },
+      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
+      "outcome": "no-change",
+      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
+      "evidence": [
+        "Changed: packages/core/src/types/internal/JournalConfig.ts at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
       ]
     }
   }

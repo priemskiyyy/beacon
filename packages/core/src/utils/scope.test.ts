@@ -469,3 +469,107 @@ test("a route that learned nothing is not told that it forgot it", () => {
   expect(heard).toEqual([]);
   expect(web.state.get()).toBe(held);
 });
+
+test("a listener that replaces the scope as it hears that one route could not select leaves no offer of the last scope on another", async () => {
+  const context = createPolicyBeacon();
+  const { beacon } = context;
+
+  beacon.diagnostics.events.subscribe(({ type }) => {
+    if (type !== "route-failed") {
+      return;
+    }
+
+    beacon.replaceScope(STAGING);
+  });
+  beacon.start();
+  await settle();
+
+  const checked = beacon.check();
+
+  await settle();
+  answer(context.mock, {
+    ...buildDocument(),
+    get web(): never {
+      throw new Error("This part of the manifest cannot be read.");
+    },
+  });
+  await checked;
+
+  expect(beacon.route("web").state.get()).toMatchObject({
+    check: { state: "idle" },
+    observation: { status: "unknown", reason: "not-checked" },
+  });
+  expect(beacon.route("binary").state.get().observation).toMatchObject({
+    status: "unknown",
+    reason: "not-checked",
+  });
+  expect(beacon.support.get()).toMatchObject({
+    status: "unknown",
+    reason: "not-checked",
+  });
+});
+
+test("a listener that replaces the scope as it hears that the policy failed leaves no failure of the last scope in the next", async () => {
+  const context = createPolicyBeacon({
+    evaluate: () => {
+      throw new Error("This policy cannot be read.");
+    },
+  });
+
+  const { beacon } = context;
+
+  beacon.diagnostics.events.subscribe(({ type }) => {
+    if (type !== "policy-failed") {
+      return;
+    }
+
+    beacon.replaceScope(STAGING);
+  });
+  beacon.start();
+  await settle();
+
+  const checked = beacon.check();
+
+  await settle();
+  answer(context.mock, buildDocument());
+  await checked;
+
+  expect(beacon.support.get()).toMatchObject({
+    status: "unknown",
+    reason: "not-checked",
+    error: null,
+  });
+  expect(beacon.route("binary").state.get().observation).toMatchObject({
+    status: "unknown",
+    reason: "not-checked",
+  });
+});
+
+test("whoever hears that a route could not select reads what the same answer brought to the others", async () => {
+  const context = createPolicyBeacon();
+  const { beacon } = context;
+  const heard: string[] = [];
+
+  beacon.diagnostics.events.subscribe(({ type }) => {
+    if (type !== "route-failed") {
+      return;
+    }
+
+    heard.push(beacon.route("binary").state.get().observation.status);
+  });
+  beacon.start();
+  await settle();
+
+  const checked = beacon.check();
+
+  await settle();
+  answer(context.mock, {
+    ...buildDocument(),
+    get web(): never {
+      throw new Error("This part of the manifest cannot be read.");
+    },
+  });
+  await checked;
+
+  expect(heard).toEqual(["available"]);
+});

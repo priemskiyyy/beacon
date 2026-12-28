@@ -3,7 +3,8 @@
 ## Unreleased
 
 - `@priemskiyyy/beacon`: a support verdict that is kept beside a policy that cannot be evaluated becomes `unknown` when its own evidence lapses, instead of staying in force.
-- `@priemskiyyy/beacon`: nothing of a scope that was replaced reaches the next one: not the intent of a journal write that fails late, and not a document or a failure whose event made a listener replace the scope.
+- `@priemskiyyy/beacon`: nothing of a scope that was replaced reaches the next one: not the intent of a journal write that fails late, and not a document or a failure whose event made a listener replace the scope. A listener hears of `route-failed`, `policy-failed` and a failed write once the whole change is made. Before, the next account could see the offer of another route, the failure of the policy or the intent of the last one.
+- `@priemskiyyy/beacon`: a checkpoint that a listener reports as it hears of another is kept, where the first one replaced it.
 - `@priemskiyyy/beacon`: a `start()` or a `replaceScope()` from inside of a callback that opens or closes a session waits until that is done, so the next session has its providers. A `stop()` during a replacement holds, and `dispose()` ends also when a listener starts the Beacon at every stop: the second such `start()` throws `DISPOSED`.
 - `@priemskiyyy/beacon`: `attempts` goes on when the journal lets its oldest transition go. A budget above 8 was never spent, and neither was one of 3 when each boot sent four commands.
 - `@priemskiyyy/beacon`: an intent that is held in memory because the record could not be read joins the record once it can be, instead of being lost.

@@ -66,13 +66,33 @@ const LAWS: Law[] = [
       }
 
       const holding = listOwnAnswers(app).filter(
-        ({ expiresAt }) => expiresAt > app.clock.now(),
+        ({ isBroken, expiresAt }) => !isBroken && expiresAt > app.clock.now(),
       );
 
       return holding.some(
         ({ build }) => build <= RUNNING === (status === "supported"),
       );
     },
+  },
+  {
+    // docs/support.md: a policy that fails to evaluate reports it. docs/scopes.md: what a scope taught is forgotten with it.
+    says: "a policy that cannot be read is one that this account was answered",
+    holds: (app) => {
+      if (
+        app.isDisposed() ||
+        app.beacon.support.get().error?.code !== "POLICY_FAILED"
+      ) {
+        return true;
+      }
+
+      return listOwnAnswers(app).some(({ isBroken }) => isBroken);
+    },
+  },
+  {
+    // docs/journal.md: `reportReady` records the checkpoint, once.
+    says: "every checkpoint that was reported is recorded, in its order",
+    holds: ({ beacon, reported }) =>
+      beacon.transitions.get().checkpoints.join() === reported.join(),
   },
   {
     // docs/scopes.md: the intents of the journal held in memory are forgotten, and the next session reads the record of its own scope.

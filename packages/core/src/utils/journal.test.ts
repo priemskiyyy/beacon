@@ -1740,3 +1740,85 @@ test("JOURNAL-12 a judged record of the last scope that cannot be written back d
 
   expect(beacon.transitions.get().journal).toBe("reading");
 });
+
+test.each<Mode>(["best-effort", "required"])(
+  "JOURNAL-12 a listener that replaces the scope as it hears of a failed %s write leaves nothing of the last scope in the next",
+  async (mode) => {
+    const storage = createMockJournalStorage();
+    const context = createJournaled(storage, mode);
+    const { beacon } = context;
+    const offer = await startWithOffer(context);
+    const next = { ...SCOPE, partition: "user-2" };
+    const states: string[] = [];
+
+    storage.holdWrites();
+
+    const controller = new AbortController();
+
+    const pending = beacon
+      .route("web")
+      .reload({ offer, signal: controller.signal });
+
+    await settle();
+    controller.abort();
+    await pending;
+
+    beacon.transitions.subscribe(() => {
+      states.push(beacon.transitions.get().journal);
+    });
+    beacon.diagnostics.events.subscribe(({ type }) => {
+      if (type !== "journal-failed") {
+        return;
+      }
+
+      storage.failWrites(null);
+      beacon.replaceScope(next);
+    });
+    storage.failWrites();
+    storage.releaseWrites();
+    await settle();
+    await settle();
+
+    expect(states).toEqual(["degraded", "reading", "ready"]);
+    expect(beacon.transitions.get().latest).toBeNull();
+    expect(storage.records.get(createJournalKey(next))).toBeUndefined();
+  },
+);
+
+test("JOURNAL-07 a checkpoint that a listener reports as it hears of another is kept, and each is announced once", () => {
+  const { beacon } = createJournaled(createMockJournalStorage());
+  const announced: (string | null)[] = [];
+
+  beacon.diagnostics.events.subscribe(({ type, reason }) => {
+    if (type !== "ready-reported") {
+      return;
+    }
+
+    announced.push(reason);
+    beacon.reportReady({ checkpoint: "shell" });
+    beacon.reportReady({ checkpoint: "first-list" });
+  });
+  beacon.reportReady({ checkpoint: "shell" });
+
+  expect(beacon.transitions.get().checkpoints).toEqual(["shell", "first-list"]);
+  expect(announced).toEqual(["shell", "first-list"]);
+});
+
+test("JOURNAL-07 a checkpoint reported by whoever sees another is announced after it", () => {
+  const { beacon } = createJournaled(createMockJournalStorage());
+  const announced: (string | null)[] = [];
+
+  beacon.diagnostics.events.subscribe(({ type, reason }) => {
+    if (type !== "ready-reported") {
+      return;
+    }
+
+    announced.push(reason);
+  });
+  beacon.transitions.subscribe(() => {
+    beacon.reportReady({ checkpoint: "first-list" });
+  });
+  beacon.reportReady({ checkpoint: "shell" });
+
+  expect(announced).toEqual(["shell", "first-list"]);
+});

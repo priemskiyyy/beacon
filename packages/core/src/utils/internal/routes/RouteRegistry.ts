@@ -36,6 +36,7 @@ export class RouteRegistry {
   #policyFailure: CheckFailure | null = null;
   #timers: BeaconClock;
   #record: RouteRegistryOptions["record"];
+  #holdEvents: RouteRegistryOptions["holdEvents"];
   #session: Session | null = null;
   #cancelKept = () => {};
 
@@ -43,6 +44,7 @@ export class RouteRegistry {
     this.#running = options.running;
     this.#timers = boundTimers(options.clock);
     this.#record = options.record;
+    this.#holdEvents = options.holdEvents;
 
     const group = {
       clock: options.clock,
@@ -214,12 +216,14 @@ export class RouteRegistry {
     );
   }
 
-  // The support policy reads routes to say which remediation is usable, so it follows every change of one.
+  // The support policy reads routes to say which remediation is usable, so it follows every change of one. A selection or a policy that fails is told once every route has the answer: a listener that replaces the scope before would find the rest of it installed into the next one.
   #commit(apply: (transaction: Transaction) => void) {
-    commitChange((transaction) => {
-      apply(transaction);
-      this.#updatePolicy(transaction);
-    });
+    commitChange((transaction) =>
+      this.#holdEvents(() => {
+        apply(transaction);
+        this.#updatePolicy(transaction);
+      }),
+    );
   }
 
   #updatePolicy(transaction: Transaction) {

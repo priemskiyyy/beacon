@@ -26,6 +26,7 @@ test("a hydration that fails leaves the queue working for what is queued behind 
     clock: createTestClock({ now: 1_000 }),
     listeners: new Listeners(() => {}),
     record: () => {},
+    holdEvents: (work) => work(),
   });
 
   const session = { id: 1, resources: new ResourceScope(() => {}) };

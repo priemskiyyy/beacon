@@ -20,4 +20,6 @@ export type JournalConfig = {
     type: BeaconDiagnosticEventType,
     details?: DiagnosticDetails,
   ) => void;
+  /** Runs a change and tells its events once the whole change is made: whoever hears of one can replace the scope. */
+  holdEvents: (work: () => void) => void;
 };

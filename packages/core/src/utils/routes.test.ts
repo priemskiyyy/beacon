@@ -313,6 +313,33 @@ test("HTTP-05 one check that asks for a read after the current one reads a share
   expect(mock.stats().reads).toBe(3);
 });
 
+test.each(["stop", "replace"])(
+  "LIFE-01 a listener that ends the session as a read starts (%s) leaves no route checking",
+  async (end) => {
+    const { beacon, mock } = createWebBeacon();
+    const web = beacon.route("web");
+
+    beacon.start();
+    beacon.diagnostics.events.subscribe(({ type }) => {
+      if (type !== "read-started") {
+        return;
+      }
+
+      if (end === "stop") {
+        beacon.stop();
+
+        return;
+      }
+
+      beacon.replaceScope({ ...SCOPE, environment: "staging" });
+    });
+
+    await expect(web.check()).resolves.toEqual({ status: "superseded" });
+    expect(web.state.get().check).toEqual({ state: "idle" });
+    expect(mock.stats().reads).toBe(0);
+  },
+);
+
 test("CORE-06 a snapshot, its offer and its evidence are frozen, and the release in the offer is the source's own object, kept as it is", async () => {
   const context = createWebBeacon();
   const decision = target("web-build-a");

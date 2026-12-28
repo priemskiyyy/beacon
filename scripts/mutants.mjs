@@ -624,6 +624,15 @@ export const mutants = [
   },
   {
     file: `${core}/internal/reads/SharedRead.ts`,
+    find: "attempt: flight.attempt });\n\n    // A listener told",
+    replace:
+      "attempt: flight.attempt });\n    hooks.started(flight.attempt);\n\n    // A listener told",
+    project: "core",
+    describes:
+      "a route that checks for ever after a listener ended the session",
+  },
+  {
+    file: `${core}/internal/reads/SharedRead.ts`,
     find: "if (own !== undefined && this.#isWaiting(own)) {",
     replace: "if (false) {",
     project: "core",

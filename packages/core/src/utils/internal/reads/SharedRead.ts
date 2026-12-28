@@ -133,9 +133,14 @@ export class SharedRead<TAnswer, TAccepted> {
     flight.stops.push(session.resources.add(() => this.#end(flight)));
 
     hooks.record("read-started", { attempt: flight.attempt });
+
+    // A listener told about the start may have ended the session, and then nothing is being checked.
+    if (flight.finished) {
+      return;
+    }
+
     hooks.started(flight.attempt);
 
-    // A listener told about the start may have ended the session.
     if (flight.finished) {
       return;
     }

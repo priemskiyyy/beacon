@@ -475,9 +475,11 @@ test("a listener that replaces the scope as it hears that one route could not se
   const { beacon } = context;
 
   beacon.diagnostics.events.subscribe(({ type }) => {
-    if (type === "route-failed") {
-      beacon.replaceScope(STAGING);
+    if (type !== "route-failed") {
+      return;
     }
+
+    beacon.replaceScope(STAGING);
   });
   beacon.start();
   await settle();
@@ -517,9 +519,11 @@ test("a listener that replaces the scope as it hears that the policy failed leav
   const { beacon } = context;
 
   beacon.diagnostics.events.subscribe(({ type }) => {
-    if (type === "policy-failed") {
-      beacon.replaceScope(STAGING);
+    if (type !== "policy-failed") {
+      return;
     }
+
+    beacon.replaceScope(STAGING);
   });
   beacon.start();
   await settle();
@@ -547,9 +551,11 @@ test("whoever hears that a route could not select reads what the same answer bro
   const heard: string[] = [];
 
   beacon.diagnostics.events.subscribe(({ type }) => {
-    if (type === "route-failed") {
-      heard.push(beacon.route("binary").state.get().observation.status);
+    if (type !== "route-failed") {
+      return;
     }
+
+    heard.push(beacon.route("binary").state.get().observation.status);
   });
   beacon.start();
   await settle();

@@ -1809,9 +1809,11 @@ test("JOURNAL-07 a checkpoint reported by whoever sees another is announced afte
   const announced: (string | null)[] = [];
 
   beacon.diagnostics.events.subscribe(({ type, reason }) => {
-    if (type === "ready-reported") {
-      announced.push(reason);
+    if (type !== "ready-reported") {
+      return;
     }
+
+    announced.push(reason);
   });
   beacon.transitions.subscribe(() => {
     beacon.reportReady({ checkpoint: "first-list" });

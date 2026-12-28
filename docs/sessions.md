@@ -130,6 +130,8 @@ Events never replay, and one is built only while someone listens. An event has a
 
 A listener hears `session-stopped` after the session's own cleanups ran: a provider's handle is released and its native claim is let go. A listener that restarts the session or disposes the Beacon on that event finds nothing of the old session held.
 
+It hears of `route-failed`, `policy-failed` and a journal write that failed once the whole change is made: every route has the answer that one of them could not read. A listener that replaces the scope on such an event leaves nothing of the last scope in the next one.
+
 Twenty-two types name what Beacon did, in seven groups.
 
 | Group     | Types                                                                                             |

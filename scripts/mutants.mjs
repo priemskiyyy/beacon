@@ -752,9 +752,9 @@ export const mutants = [
   },
   {
     file: `${core}/internal/journal/Journal.ts`,
-    find: 'this.#config.record("journal-failed", { reason: "write", cause });\n\n    if (mode',
+    find: 'this.#config.record("journal-failed", { reason: "write", cause });\n\n      if (mode',
     replace:
-      'this.#config.record("journal-failed", { reason: "write" });\n\n    if (mode',
+      'this.#config.record("journal-failed", { reason: "write" });\n\n      if (mode',
     project: "core",
     describes:
       "a journal write that fails leaving its error off the diagnostic event",
@@ -2351,6 +2351,49 @@ export const mutants = [
     replace: "",
     project: "core",
     describes: "an intent of the last account shown in the next scope",
+  },
+  {
+    file: `${core}/internal/journal/Journal.ts`,
+    find: '    this.#config.holdEvents(() => {\n      this.#config.record("journal-failed", { reason: "write", cause });',
+    replace:
+      '    ((work) => work())(() => {\n      this.#config.record("journal-failed", { reason: "write", cause });',
+    project: "core",
+    describes:
+      "an intent of the last account given to whoever replaces the scope as its write fails",
+  },
+  {
+    file: `${core}/internal/journal/Journal.ts`,
+    find: '    this.#config.holdEvents(() => {\n      this.#config.record("ready-reported", { reason: checkpoint });\n      this.#publish({ checkpoints: freezeList([...checkpoints, checkpoint]) });\n    });',
+    replace:
+      '    this.#config.record("ready-reported", { reason: checkpoint });\n    this.#publish({ checkpoints: freezeList([...checkpoints, checkpoint]) });',
+    project: "core",
+    describes: "a checkpoint lost when a listener reports it beside another",
+  },
+  {
+    file: `${core}/internal/journal/Journal.ts`,
+    find: '      this.#config.record("ready-reported", { reason: checkpoint });\n      this.#publish({ checkpoints: freezeList([...checkpoints, checkpoint]) });',
+    replace:
+      '      this.#publish({ checkpoints: freezeList([...checkpoints, checkpoint]) });\n      this.#config.record("ready-reported", { reason: checkpoint });',
+    project: "core",
+    describes: "a checkpoint announced behind the one that it brought about",
+  },
+  {
+    file: `${core}/internal/routes/RouteRegistry.ts`,
+    find: "      this.#holdEvents(() => {\n        apply(transaction);\n        this.#updatePolicy(transaction);\n      }),",
+    replace:
+      "      {\n        apply(transaction);\n        this.#holdEvents(() => this.#updatePolicy(transaction));\n      },",
+    project: "core",
+    describes:
+      "an offer of the last account given to whoever replaces the scope as another route fails",
+  },
+  {
+    file: `${core}/internal/routes/RouteRegistry.ts`,
+    find: "        apply(transaction);\n        this.#updatePolicy(transaction);\n      }),",
+    replace:
+      "        apply(transaction);\n      }) ?? this.#updatePolicy(transaction),",
+    project: "core",
+    describes:
+      "a failure of the last account's policy given to whoever replaces the scope as it hears of it",
   },
   {
     file: `${core}/internal/runtime/BeaconRuntime.ts`,

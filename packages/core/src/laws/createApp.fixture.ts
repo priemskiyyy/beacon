@@ -15,6 +15,7 @@ import { createReleaseDriver } from "src/utils/createReleaseDriver";
 import { createUpdateMechanism } from "src/utils/createUpdateMechanism";
 import { minimumBuild } from "src/utils/minimumBuild";
 import { newerRoute } from "src/utils/newerRoute";
+import { targetRoute } from "src/utils/targetRoute";
 import { integer } from "src/utils/versions/integer";
 
 /** The build that runs, and stays: nothing here installs anything. */
@@ -30,12 +31,18 @@ type Account = "ada" | "bob";
 type Receipt = { kind: "done" };
 
 type Document = {
+  isBroken: boolean;
   binary: CandidateDecision<string>;
   minimum: string;
 };
 
-/** One answer of the authority, as a line in a plain list. */
-type Answer = { account: Account; build: number; expiresAt: number };
+/** One answer of the authority, as a line in a plain list. A broken one offers its build, and what else it holds cannot be read. */
+type Answer = {
+  account: Account;
+  build: number;
+  isBroken: boolean;
+  expiresAt: number;
+};
 
 type Call = { controller: AbortController; settled: number };
 
@@ -76,11 +83,13 @@ export const createApp = (inside: Story["inside"]) => {
   const runs: ((result: ProviderResult<Receipt>) => void)[] = [];
   const heard: { last: unknown; get: () => unknown }[] = [];
   const answers: Answer[] = [];
+  const reported: string[] = [];
   const draft = { isDirty: false, closed: 0 };
   const updater = { open: 0 };
   let emitter: DriverEmitter<RouteBody, RouteBody> | null = null;
   let account: Account = "ada";
   let callbacks = 0;
+  let checkpoints = 0;
   let isDisposed = false;
 
   const handleCallback = () => {
@@ -122,6 +131,22 @@ export const createApp = (inside: Story["inside"]) => {
       },
     },
     routes: {
+      // Asked before the store is: what one route cannot read says nothing about the next one.
+      notice: targetRoute({
+        source: mock.source.select(({ isBroken }) => {
+          if (isBroken) {
+            throw new Error("The notice cannot be read.");
+          }
+
+          return { kind: "none", reason: "no-notice" };
+        }),
+        mechanism: createUpdateMechanism({
+          name: "notice",
+          subject: "native",
+          open: () => ({ native: {} }),
+          commands: {},
+        }),
+      }),
       binary: newerRoute({
         source: mock.source.select((document) => document.binary),
         version: integer(),
@@ -286,7 +311,7 @@ export const createApp = (inside: Story["inside"]) => {
     );
   };
 
-  const answer = (kind: "newer" | "older") => {
+  const answer = (kind: "newer" | "older", isBroken = false) => {
     if (mock.stats().held === 0) {
       return;
     }
@@ -298,16 +323,17 @@ export const createApp = (inside: Story["inside"]) => {
 
     // A read that was given up on is not listened to any more.
     if (asked?.signal.aborted === false) {
-      answers.push({ account: asker, build, expiresAt });
+      answers.push({ account: asker, build, isBroken, expiresAt });
     }
 
     mock.resolve({
       document: {
+        isBroken,
         binary: {
           kind: "candidate",
           release: { identity: identify(build), order: String(build) },
         },
-        minimum: String(build),
+        minimum: isBroken ? "soon" : String(build),
       },
       expiresAt,
     });
@@ -376,6 +402,7 @@ export const createApp = (inside: Story["inside"]) => {
       wait((signal) => beacon.check({ signal, mode: "after-current" })),
     "a newer build": () => answer("newer"),
     "an older build": () => answer("older"),
+    "a broken answer": () => answer("newer", true),
     "no answer": () => {
       if (mock.stats().held === 0) {
         return;
@@ -413,11 +440,33 @@ export const createApp = (inside: Story["inside"]) => {
       storage.holdReads();
       storage.holdWrites();
     },
+    // Also what hangs is refused then.
+    "storage refuses": () => {
+      storage.failReads();
+      storage.failWrites();
+      storage.releaseReads();
+      storage.releaseWrites();
+    },
     "storage answers": () => {
+      storage.failReads(null);
+      storage.failWrites(null);
       storage.releaseReads();
       storage.releaseWrites();
     },
     "clear journal": () => wait(() => beacon.clearJournal()),
+    "report ready": () => {
+      if (isDisposed) {
+        return;
+      }
+
+      checkpoints += 1;
+
+      // Counted before it is reported, so one that is reported inside of it has another name.
+      const checkpoint = `screen-${checkpoints}`;
+
+      reported.push(checkpoint);
+      beacon.reportReady({ checkpoint });
+    },
     dispose: () => {
       isDisposed = true;
       beacon.dispose();
@@ -440,6 +489,7 @@ export const createApp = (inside: Story["inside"]) => {
     calls,
     heard,
     answers,
+    reported,
     draft,
     updater,
     problems,

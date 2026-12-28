@@ -245,6 +245,7 @@ export class Beacon<
       timeout: checkTimeout,
       createListeners,
       record: this.#diagnostics.record,
+      holdEvents: this.#diagnostics.holdEvents,
     });
 
     this.#running.state.subscribe(this.#routes.reselect);
@@ -262,6 +263,7 @@ export class Beacon<
       clock: timers,
       listeners: createListeners(),
       record: this.#diagnostics.record,
+      holdEvents: this.#diagnostics.holdEvents,
     });
 
     this.#commands = new CommandCoordinator({

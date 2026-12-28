@@ -173,8 +173,10 @@ export class Journal {
       return { status: "already-recorded", checkpoint };
     }
 
-    this.#config.record("ready-reported", { reason: checkpoint });
-    this.#publish({ checkpoints: freezeList([...checkpoints, checkpoint]) });
+    this.#config.holdEvents(() => {
+      this.#config.record("ready-reported", { reason: checkpoint });
+      this.#publish({ checkpoints: freezeList([...checkpoints, checkpoint]) });
+    });
 
     return { status: "recorded", checkpoint };
   };
@@ -479,11 +481,24 @@ export class Journal {
     overflow: number;
     cause: unknown;
   }): JournalWrite {
-    this.#config.record("journal-failed", { reason: "write", cause });
+    this.#config.holdEvents(() => {
+      this.#config.record("journal-failed", { reason: "write", cause });
+
+      if (mode === "required") {
+        this.#publish({ journal: "degraded" });
+
+        return;
+      }
+
+      // Best effort goes on with the intent in memory only, so it correlates this boot and no later one.
+      this.#transitions = transitions;
+      this.#publish({
+        journal: "degraded",
+        dropped: this.#getDropped() + overflow,
+      });
+    });
 
     if (mode === "required") {
-      this.#publish({ journal: "degraded" });
-
       return {
         status: "failed",
         error: new BeaconError({
@@ -493,13 +508,6 @@ export class Journal {
         }),
       };
     }
-
-    // Best effort goes on with the intent in memory only, so it correlates this boot and no later one.
-    this.#transitions = transitions;
-    this.#publish({
-      journal: "degraded",
-      dropped: this.#getDropped() + overflow,
-    });
 
     return { status: "degraded" };
   }

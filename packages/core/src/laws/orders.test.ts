@@ -23,6 +23,16 @@ const BEGINNINGS: { acts: Act[] }[] = [
   { acts: ["start", "check", "a newer build"] },
   { acts: ["start", "check", "a newer build", "reload"] },
   { acts: ["start", "prepare", "reload", "accept"] },
+  {
+    acts: [
+      "start",
+      "check",
+      "a newer build",
+      "storage hangs",
+      "reload",
+      "give up",
+    ],
+  },
 ];
 
 const expectPromises = async (story: Story) => {

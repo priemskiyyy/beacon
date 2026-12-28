@@ -495,8 +495,8 @@ Lint forbids each of these in the packages that ship, and `pnpm test:unit` runs 
 
 Everything here is tested in process, and the packages were also run on the two Hermes builds that React Native ships, V1 and classic, with a fake update module. No device, simulator or store has run a line of it. Still to be seen on each:
 
-- `expo-updates` downloading, selecting and launching an update, and the next boot reading the journal.
-- `Updates.reloadAsync()` replacing the runtime, and what an `AppState` listener does as it goes.
+- The boot after an Expo update reading the journal. Without a journal, [an update ran on two phones](verification.md#an-expo-update-on-two-phones).
+- What an `AppState` listener does as `Updates.reloadAsync()` replaces the runtime.
 - `AppState` on a device: a system dialog taking iOS to `inactive` and back, and any pause taking Android to `background`. The check on return follows what React Native documents, not what a device was seen to send.
 - NetInfo on a device: the state it reports as soon as it is subscribed to, and across a real change of network, which `reconnect` reads as a reconnect only when it saw the network lost first.
 - Timers while the app is in the background: iOS suspending JavaScript, Android throttling it, and an `interval` that resumes at the return.

@@ -1,21 +1,72 @@
 # Changelog
 
-## Unreleased
+## @priemskiyyy/beacon 0.1.2 - 2026-12-29
 
-- `@priemskiyyy/beacon`: a support verdict that is kept beside a policy that cannot be evaluated becomes `unknown` when its own evidence lapses, instead of staying in force.
-- `@priemskiyyy/beacon`: nothing of a scope that was replaced reaches the next one: not the intent of a journal write that fails late, and not a document or a failure whose event made a listener replace the scope. A listener hears of `route-failed`, `policy-failed` and a failed write once the whole change is made. Before, the next account could see the offer of another route, the failure of the policy or the intent of the last one.
-- `@priemskiyyy/beacon`: a checkpoint that a listener reports as it hears of another is kept, where the first one replaced it.
-- `@priemskiyyy/beacon`: a listener that ends the session or replaces the scope as it hears of `read-started` no longer leaves the routes `checking` with nothing being read.
-- `@priemskiyyy/beacon`: a `start()` or a `replaceScope()` from inside of a callback that opens or closes a session waits until that is done, so the next session has its providers. A `stop()` during a replacement holds, and `dispose()` ends also when a listener starts the Beacon at every stop: the second such `start()` throws `DISPOSED`.
-- `@priemskiyyy/beacon`: `attempts` goes on when the journal lets its oldest transition go. A budget above 8 was never spent, and neither was one of 3 when each boot sent four commands.
-- `@priemskiyyy/beacon`: an intent that is held in memory because the record could not be read joins the record once it can be, instead of being lost.
-- `@priemskiyyy/beacon`: a driver session and a reservation are asked as the objects they are, so a class works as one, and a participant that stops the session while it reserves leaves no timer.
-- `@priemskiyyy/beacon/triggers`: `whileFresh: "skip"` asks the clock and not a timer that slept, a return is not skipped because the clock was set back, a page that the back-forward cache brings back is one return, and a gate whose session ended while it opened is closed.
-- `@priemskiyyy/beacon-http`: a `304` renews the evidence of a manifest with an `expiresAt` of its own, up to that time. A server on another origin that refuses `If-None-Match` is asked without it once it did so twice, where every read after the first one failed.
-- `@priemskiyyy/beacon-service-worker`: a page that starts its session again after a new worker took over still has the reload to offer.
-- `@priemskiyyy/beacon-code-push`: a check that finds nothing also prepares a package that is pending.
-- `@priemskiyyy/beacon-vue`: a ref misses no change while it takes its first live value, and what a selector reads is not tracked by the effect that made Beacon report.
-- `@priemskiyyy/beacon-devtools`: a `DOMException` is shown with its name and message, and a thrown value that refuses to be read no longer throws into the page.
+- A support verdict that is kept beside a policy that cannot be evaluated becomes `unknown` when its own evidence lapses, instead of staying in force.
+- Nothing of a scope that was replaced reaches the next one: not the intent of a journal write that fails late, and not a document or a failure whose event made a listener replace the scope. A listener hears of `route-failed`, `policy-failed` and a failed write once the whole change is made. Before, the next account could see the offer of another route, the failure of the policy or the intent of the last one.
+- A checkpoint that a listener reports as it hears of another is kept, where the first one replaced it.
+- A listener that ends the session or replaces the scope as it hears of `read-started` no longer leaves the routes `checking` with nothing being read.
+- A `start()` or a `replaceScope()` from inside of a callback that opens or closes a session waits until that is done, so the next session has its providers. A `stop()` during a replacement holds, and `dispose()` ends also when a listener starts the Beacon at every stop: the second such `start()` throws `DISPOSED`.
+- `attempts` goes on when the journal lets its oldest transition go. A budget above 8 was never spent, and neither was one of 3 when each boot sent four commands.
+- An intent that is held in memory because the record could not be read joins the record once it can be, instead of being lost.
+- A driver session and a reservation are asked as the objects they are, so a class works as one, and a participant that stops the session while it reserves leaves no timer.
+- `whileFresh: "skip"` asks the clock and not a timer that slept, a return is not skipped because the clock was set back, a page that the back-forward cache brings back is one return, and a gate whose session ended while it opened is closed.
+
+## @priemskiyyy/beacon-http 0.1.2 - 2026-12-29
+
+- A `304` renews the evidence of a manifest with an `expiresAt` of its own, up to that time. A server on another origin that refuses `If-None-Match` is asked without it once it did so twice, where every read after the first one failed.
+
+## @priemskiyyy/beacon-service-worker 0.1.2 - 2026-12-29
+
+- A page that starts its session again after a new worker took over still has the reload to offer.
+
+## @priemskiyyy/beacon-code-push 0.1.2 - 2026-12-29
+
+- A check that finds nothing also prepares a package that is pending.
+
+## @priemskiyyy/beacon-vue 0.1.2 - 2026-12-29
+
+- A ref misses no change while it takes its first live value, and what a selector reads is not tracked by the effect that made Beacon report.
+
+## @priemskiyyy/beacon-devtools 0.1.2 - 2026-12-29
+
+- A `DOMException` is shown with its name and message, and a thrown value that refuses to be read no longer throws into the page.
+
+## @priemskiyyy/beacon-app-store 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/beacon-browser 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/beacon-device-info 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/beacon-expo 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/beacon-firebase-remote-config 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/beacon-google-play 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/beacon-react 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/beacon-solid 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/beacon-svelte 0.1.2 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
 
 ## @priemskiyyy/beacon 0.1.1 - 2026-12-14
 

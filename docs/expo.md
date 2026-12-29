@@ -269,7 +269,7 @@ The Play route writes an intent before `update` or `restart`, naming the build i
 
 It does not read `expo-constants`, whose manifest values can come from an update, where the native values are fixed for a binary. It does not name the JavaScript bundle: `expoBundle` reads that, and an over-the-air update changes it without changing the build number. It reads the module when a session asks for the running facts, and again only when a session opens again.
 
-What no device has run: what `expo-application` returns in Expo Go, in a development build and in a release build, in particular that Expo Go answers with its own application id and that `nativeBuildVersion` is the version code on Android and the build number on iOS for each flavor. See [React Native](react-native.md#what-no-device-has-run).
+What no device has run: what `expo-application` returns in Expo Go and in a development build, in particular that Expo Go answers with its own application id and that `nativeBuildVersion` is the version code on Android and the build number on iOS for each flavor. See [React Native](react-native.md#what-no-device-has-run).
 
 ## A fake for development and tests
 

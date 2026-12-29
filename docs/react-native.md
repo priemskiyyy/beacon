@@ -506,19 +506,19 @@ Lint forbids each of these in the packages that ship, and `pnpm test:unit` runs 
 
 ### What no device has run
 
-Everything here is tested in process, and the packages were also run on the two Hermes builds that React Native ships, V1 and classic, with a fake update module. No device, simulator or store has run a line of it. Still to be seen on each:
+Everything here is tested in process, and the packages were also run on the two Hermes builds that React Native ships, V1 and classic, with a fake update module. On an iPhone and an Android phone the example app took [an update](verification.md#an-expo-update-on-two-phones), and showed [a check on return and a forced upgrade](verification.md#a-return-and-a-forced-upgrade-on-two-phones). Still to be seen on each:
 
-- The boot after an Expo update reading the journal. Without a journal, [an update ran on two phones](verification.md#an-expo-update-on-two-phones).
+- The boot after an Expo update reading the journal, which the example app does not have.
 - What an `AppState` listener does as `Updates.reloadAsync()` replaces the runtime.
-- A check from a Pulse on a device: a system dialog taking iOS to `inactive` and back, which checks nothing, and any pause taking Android to `background`.
+- A system dialog over an app with a Pulse: it takes iOS to `inactive` and back, which checks nothing, and any pause takes Android to `background`.
 - NetInfo on a device: the state it reports as soon as it is subscribed to, and across a real change of network, which `reconnect` reads as a reconnect only when it saw the network lost first.
 - Timers while the app is in the background: iOS suspending JavaScript, Android throttling it, and an `interval` that resumes at the return.
-- What `expo-application` gives in Expo Go, in a development build and in a release build, in particular that Expo Go answers with its own application id, and that `nativeBuildVersion` is the version code on Android and the build number on iOS for each flavor, and what `react-native-device-info` gives on a device.
+- What `expo-application` gives in Expo Go and in a development build, in particular that Expo Go answers with its own application id, and that `nativeBuildVersion` is the version code on Android and the build number on iOS for each flavor, and what `react-native-device-info` gives on a device.
 - The journal's storage under a kill during a write.
 - Play's flows through a real bridge, and the install events of a flexible update.
 - A CodePush package downloaded, installed for the next start and listed as pending by a real module, `restartApp(true)` replacing the runtime, the rollback when `notifyAppReady()` is missing, and each fork's server giving one hash to a package throughout. [CodePush](code-push.md#what-no-device-has-run) has the list.
-- The App Store page opened by `Linking.openURL`, and the lookup over a real connection.
-- The Play Store page opened by `Linking.openURL` with the `market://` link, and the web page it falls back to where no Play Store app handles it.
+- The App Store lookup over a real connection.
+- The Play Store page in the browser, where no Play Store app takes its link.
 - Firebase Remote Config: `fetchAndActivate` on a device, the fetch time of 0 that iOS answers before any fetch, throttling, and when activation reaches the screens ([Firebase Remote Config](firebase-remote-config.md)).
 - `fetch` on iOS keeping a cached answer and never giving a `304` to JavaScript, and `response.url` after a redirect on each platform.
 - Fast Refresh in a running Metro session. A re-mount and a new Beacon are tested with a test renderer, not with Metro.

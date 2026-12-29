@@ -35,7 +35,7 @@ Every provider SDK, the clock and the network are faked in process. The Expo (Up
 
 ## What they are not
 
-Of the adapters, only Expo has run on a device: see [an Expo update on two phones](#an-expo-update-on-two-phones). Nothing has run against a real Play or App Store distribution or a Firebase project, and a fake bridge verifies state handling, not installation. A real browser has run five things, Chromium under Playwright: the minimal React app against a real build and a served manifest, the release labs over a scripted release lab, the browser package's `browserStorage` and `webBuild`, one takeover of a real service worker with its reload, and a manifest on another origin whose server allows the validator or refuses it. The minimal Expo app is rendered against fake modules through react-native-web and bundled by Metro for both platforms, which is no device either. What a stable release of each adapter still needs is in [the decision record](decisions.md#not-verified-on-a-device).
+Of the adapters, only Expo and the two store routes have run on a device: see [an Expo update](#an-expo-update-on-two-phones) and [a return and a forced upgrade](#a-return-and-a-forced-upgrade-on-two-phones) on two phones. Nothing has run against a real Play or App Store distribution or a Firebase project, and a fake bridge verifies state handling, not installation. A real browser has run five things, Chromium under Playwright: the minimal React app against a real build and a served manifest, the release labs over a scripted release lab, the browser package's `browserStorage` and `webBuild`, one takeover of a real service worker with its reload, and a manifest on another origin whose server allows the validator or refuses it. The minimal Expo app is rendered against fake modules through react-native-web and bundled by Metro for both platforms, which is no device either. What a stable release of each adapter still needs is in [the decision record](decisions.md#not-verified-on-a-device).
 
 The 11 rows without a test are each a feature that is not built yet, or need a device to prove: `HTTP-11` (a `Retry-After` is not honoured), `POL-12` (dismissals), `WEB-08` (reload recovery for a stale chunk), `SW-06` (Workbox), `SW-10` (cross-tab acknowledgments), `SW-11` (the worker identity handshake), `EXPO-12` to `EXPO-15` (the hook bridge) and `PLAY-06` (an Activity recreated under a real native bridge). [The decision record](decisions.md#not-built-yet) lists what is not built. A row with a test is a row a test of this repository proves in process, and some of them are proven by a script or a document that states the limit, such as `SEC-11`, which a device could not add to.
 
@@ -64,3 +64,19 @@ On 28 December 2026 the example app ran as a release build on an iPhone 12 Pro w
 | The build is below the minimum      | The screen for it, instead of the app                                                         | The same, and the button asks which app shall open the store page                                                                 |
 
 What happens after a broken version is the work of `expo-updates` and not of Beacon. On Android it keeps only the version that runs and the newest one before it, whether that one ever started or not. So never publish a second fix on top of a broken version that nobody has started: roll back first.
+
+## A return and a forced upgrade on two phones
+
+On 29 December 2026 the example app ran on the same two phones, as a release build of commit `effb628`, where `foreground` takes a Pulse. A small update server counted every request, and `checkAutomatically` was `NEVER`, so each one came from Beacon. The server had nothing new.
+
+| What                                                                             | iPhone 12 Pro                                                      | Galaxy A14                                                                              |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| The app starts                                                                   | One check, after 0.6 s                                             | One check, after 1.0 s                                                                  |
+| Notification Centre or the notification shade over the app for 18 s, then closed | No check                                                           | No check                                                                                |
+| 19 s in the background                                                           | No check                                                           | No check                                                                                |
+| Back in the app                                                                  | One check, after 0.8 s with the time of the command that opened it | One check, after 0.1 s                                                                  |
+| The build is below the minimum                                                   | The screen for it, and its button opens the App Store              | The screen for it, and its button makes Android ask: the Play Store or the Galaxy Store |
+
+The question on the Galaxy came from the `market://` link that `playStore` opened then. The `https` address that it opens now went straight to the Play Store app on the same phone.
+
+An update on offer, `interval` and an app that starts in the background were not tried with this build.

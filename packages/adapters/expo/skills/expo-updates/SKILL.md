@@ -294,6 +294,7 @@ export const UpdateStatus = () => {
 | updates are off, Expo Go, or a refusing development client | `unknown` with `unsupported-environment`. Commands are `unsupported` with `updates-disabled`.                 |
 | a rejection, such as a timeout or a network error          | The check fails, and the last observation stays.                                                              |
 
+- On iOS `expo-updates` keeps a request that the server never answers open for 60 seconds, and later checks, downloads and reloads wait behind it. Beacon's check fails with `SOURCE_TIMEOUT` after 10. Checks work again by themselves after that minute. Source: docs/expo.md#a-server-that-does-not-answer.
 - The server only answers for the build's own runtime version and channel, so `none` says nothing about releases for other runtimes.
 - A binary too old for any update is a support question: use `minimumBuild` over the `native` fact and a store route (support-policy skill).
 

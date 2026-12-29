@@ -113,7 +113,7 @@ Beacon judges a decision's revision before it accepts the document, and the acce
 
 ### SOURCE_TIMEOUT
 
-The source or provider took longer than `timeouts.check`, 10,000 milliseconds by default. The last observation stays. Raise `timeouts.check` if the authority is slow, and fix a source that does not honor its `signal`.
+The source or provider took longer than `timeouts.check`, 10,000 milliseconds by default. The last observation stays. Raise `timeouts.check` if the authority is slow, and fix a source that does not honor its `signal`. If every check of an Expo route on iOS fails like this for up to a minute, its update server took a request and did not answer: see [Expo](expo.md#a-server-that-does-not-answer).
 
 ## Commands
 

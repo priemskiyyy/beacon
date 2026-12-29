@@ -19,20 +19,20 @@
       "evidence": ["docs/getting-started.md"]
     },
     "skill:packages/adapters/expo/skills/expo-updates/SKILL.md": {
-      "fingerprint": "c6459616c7244e2a1b4d04adf23a1d13acbd0098e0c46fba59437bc7761ee796",
+      "fingerprint": "76ace10b9be14cdfd87f05defe468fc499292eb3ebff94adbcffcd3ae1db5f9e",
       "snapshot": {
-        "docs/expo.md": "e497cafc8b905109efb9461585c37cd9cb4f7df78494d379a7a54bed5ac81542",
-        "docs/react-native.md": "3c69303b5e32c1a8ee3329a90874ff7551c1c9f33741fcf53d1b91aa7ea7fa94",
+        "docs/expo.md": "7c7e0d988df916c689f23a6777bd7c34fa3ebfc1e993e50bae1f140b02ee9737",
+        "docs/react-native.md": "1760266a67cdd71ba029f8b62dc66f2c848bb311f31769e20dfc7c402d2d9f91",
         "packages/adapters/expo/skills/expo-updates/SKILL.md": "31a06e9df8cc927bbd50cc970aea1ebffcca93590a5a1951de2e848a9a5c2b94",
         "packages/adapters/expo/src/applyUpdate.ts": "ac8f969ff971df36c4e9ca9b8bcb7e6edff98242b58072074c3ad32a871b8040",
         "packages/adapters/expo/src/expoApplication.ts": "c96b4431bb79080fbcda25d015ae7d70dd05d95ef09033b8baad25c8d24600d0",
         "packages/adapters/expo/src/expoUpdates.ts": "453f2493e544b1253bb31226723bce349d7c1e970715afdfba5c98c0f88570f3",
         "packages/adapters/expo/src/mock.ts": "84489d73cd9f4ee04a08a9fc4b94cda24edeec4e4e0b4a7833cbf2fc65ba8fdd"
       },
-      "head": "6802758c4ffe53ab517650269953a0f1754bc30d",
+      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
       "outcome": "no-change",
-      "reason": "The skill says nothing about what changed, and its examples compile.",
-      "evidence": ["docs/react-native.md"]
+      "reason": "It says nothing about what changed in these files.",
+      "evidence": ["docs/expo.md", "docs/react-native.md"]
     },
     "skill:packages/adapters/http/skills/release-manifest/SKILL.md": {
       "fingerprint": "2649e632c789cb4896d6d6ad50f1fd1ea411e5aa766c232ac54c512e7437ad1c",
@@ -83,22 +83,18 @@
       ]
     },
     "skill:packages/core/skills/check-triggers/SKILL.md": {
-      "fingerprint": "8401b87d952e9161997df88bc26817ffcc9dbda089cf175b14a9cca19f6ab091",
+      "fingerprint": "cc45b0da8af63cb9ed1c196aa7bde658e2e1de0dbf18e1895cc26d4516dc329c",
       "snapshot": {
-        "docs/triggers.md": "1c7e2a4cd2e81df5592322463ab875cf6fe4c5eeee76250b946ce44d71f56986",
+        "docs/triggers.md": "21ad53e7b963fbc464bd215a41fd23d81d9a9c0d93465575da351286e780433e",
         "packages/core/skills/check-triggers/SKILL.md": "c13aad787f96b89f1b318e09ffc7616773622d5130bec727be5739f17af29234",
         "packages/core/src/triggers/browser/reconnect.ts": "2a8827b028916e28794d872a660c2e22887b862c19662a98519da6e549d9d4f2",
         "packages/core/src/triggers/checkOn.ts": "5d49dcf95ca599b1af1fb1e12a5637eb6a38412dabe1b1b418cda36427b3c562",
         "packages/core/src/triggers/foreground.ts": "5e0dfbacd1670c194f010860e3b15c2f07e12a2a426efc339d4c55c0ad3d4faf"
       },
-      "head": "6802758c4ffe53ab517650269953a0f1754bc30d",
-      "outcome": "updated",
-      "reason": "foreground takes a Pulse, on the web and in React Native. The skills that show it are updated.",
-      "evidence": [
-        "docs/triggers.md",
-        "packages/core/skills/check-triggers/SKILL.md",
-        "packages/core/src/triggers/foreground.ts"
-      ]
+      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
+      "outcome": "no-change",
+      "reason": "It says nothing about what changed in these files.",
+      "evidence": ["docs/triggers.md"]
     },
     "skill:packages/core/skills/declare-beacon/SKILL.md": {
       "fingerprint": "975cbbe30cb63ffa687d919977696e56e59cf8cee70fbe04a77c74e4f0dbb67f",
@@ -140,9 +136,9 @@
       ]
     },
     "skill:packages/core/skills/support-policy/SKILL.md": {
-      "fingerprint": "5e5e366969b470f8be6afc32607d7ee7fe21721f8120b6eb77654aaceec52707",
+      "fingerprint": "6eb13b76ffedb15d32e9123a800b3354d1466a5486a0699a3d11e7582fa570cb",
       "snapshot": {
-        "docs/react-native.md": "3c69303b5e32c1a8ee3329a90874ff7551c1c9f33741fcf53d1b91aa7ea7fa94",
+        "docs/react-native.md": "1760266a67cdd71ba029f8b62dc66f2c848bb311f31769e20dfc7c402d2d9f91",
         "docs/recipes.md": "a4d3246e29287ff601aba9a5f7f961798a5713e83b2e4e4efbd72455ec9e7786",
         "docs/support.md": "d8f4b64799eeaf477209e802526ad381a64519d2655ed4075c6dd167050ec3c1",
         "packages/core/skills/support-policy/SKILL.md": "f863cc0c280d1c2779c422b6e3d609d1224f8b0d0a44169bb0784813409dd2d5",
@@ -150,10 +146,10 @@
         "packages/core/src/utils/supportPolicy.ts": "6bee36f05a096cf3cee0a47062b20f49828d30571d4ad9244d9736b2db78dc46",
         "packages/core/src/versions.ts": "ce518519acd6683f1a21cf42b7f3906529ea9ee2d59bff9e38a18d644b01c6d7"
       },
-      "head": "6802758c4ffe53ab517650269953a0f1754bc30d",
+      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
       "outcome": "no-change",
-      "reason": "The skill says nothing about what changed, and its examples compile.",
-      "evidence": ["docs/react-native.md", "docs/recipes.md"]
+      "reason": "It says nothing about what changed in these files.",
+      "evidence": ["docs/react-native.md"]
     },
     "skill:packages/core/skills/test-beacon/SKILL.md": {
       "fingerprint": "192010115942fae6e9c94c1192888fcbd979bcabb2392dd78ce4f867594a0342",
@@ -276,7 +272,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "3d1b8af727ff0c7a5f51cee96ce45a1b883aa239a9d6d10dfed4e86a95fbfda2",
+      "fingerprint": "6087d8e08a47ea4c6c3379a148dd9114cb63c25d3d5fda6be54986acca1fb389",
       "snapshot": {
         "CONTRIBUTING.md": "6e62fc755c5f89467c74bceb594ef192405ecd8cf5f4bee256ace1dbd3e50b20",
         "_artifacts/domain_map.yaml": "a65caaae8c24a0268acf676ab5fc06e2267fdb06ae3e1879e08a48cb302b6c23",
@@ -287,12 +283,12 @@
         "docs/custom-adapters.md": "de97585eb3b88eb8d1548417df8795b855b0f5c9e536b9fa0f6e4f61f7964712",
         "docs/devtools.md": "1e70e5a0fe6a770da2d81b3c4f7037eaa4f3399c0980704aa7e9d2ea021bdf51",
         "docs/disruptions.md": "4e118186901a0bfdf2752532cadcb7d8149216e4127ddfc05c2c3721972f6959",
-        "docs/expo.md": "e497cafc8b905109efb9461585c37cd9cb4f7df78494d379a7a54bed5ac81542",
+        "docs/expo.md": "7c7e0d988df916c689f23a6777bd7c34fa3ebfc1e993e50bae1f140b02ee9737",
         "docs/getting-started.md": "46d8528e1535166f2629b8e8f672202765b8837107e3e373bacfe27e98bef0dd",
         "docs/http.md": "5cd0e822a40a953a470f254b5d1df63a23849f6e4b28b7589362f51555af1bfa",
         "docs/journal.md": "8943c1ca0cfedaa5a88cafbed9e6e7c4992ce10b8cf561102cbf94c1b0cb7bb5",
         "docs/mental-model.md": "55824a591b2ae9182a2d14fd7ef01e5c37cb3f3273021047feaa8cbd3e45fce9",
-        "docs/react-native.md": "3c69303b5e32c1a8ee3329a90874ff7551c1c9f33741fcf53d1b91aa7ea7fa94",
+        "docs/react-native.md": "1760266a67cdd71ba029f8b62dc66f2c848bb311f31769e20dfc7c402d2d9f91",
         "docs/react.md": "404403ace13f2f365762cc704f0932c5e1f3a90fa914ddffb8a095ef8932fd22",
         "docs/recipes.md": "a4d3246e29287ff601aba9a5f7f961798a5713e83b2e4e4efbd72455ec9e7786",
         "docs/routes.md": "2cfb3e7ade52a095fa6eea237adb976c8bb56e8326e186a1301a0bd91c1462c9",
@@ -303,7 +299,7 @@
         "docs/support.md": "d8f4b64799eeaf477209e802526ad381a64519d2655ed4075c6dd167050ec3c1",
         "docs/svelte.md": "b6a6bdbd52f64b6331449a08ca731d6c5bf510db229f3654cfebade2fa96a77e",
         "docs/testing.md": "4d10a5795e93bd5645f782ad5afd52d99d4e816b6f289832cb8be3df37f7bef3",
-        "docs/triggers.md": "1c7e2a4cd2e81df5592322463ab875cf6fe4c5eeee76250b946ce44d71f56986",
+        "docs/triggers.md": "21ad53e7b963fbc464bd215a41fd23d81d9a9c0d93465575da351286e780433e",
         "docs/troubleshooting.md": "fe51cb2d354a3c9d6b511c86f0a1e482de3225051171a74e2874a04c8a9c8893",
         "docs/vue.md": "9d6eef531c2934fc37fd61d8538db0cd7f0fda1a19fb8c73362b3b35d1e14083",
         "packages/adapters/browser/skills/web-reload/SKILL.md": "f3942c8ad35e089be7f56eba6caa010bff7f94051e1cec88b8a22e942fbbe574",
@@ -367,22 +363,10 @@
         "packages/vue/skills/vue-beacon/SKILL.md": "b2500455eefe7db8debdd4a4217f8da52c861b4ed7d4cfbd7ef013a489d22ce1",
         "packages/vue/src/index.ts": "eebf43922f35f7676dfb7e068b9db4318933ca8dd80ab281376b3750c2babd47"
       },
-      "head": "6802758c4ffe53ab517650269953a0f1754bc30d",
-      "outcome": "updated",
-      "reason": "foreground takes a Pulse, on the web and in React Native. The skills that show it are updated.",
-      "evidence": [
-        "_artifacts/domain_map.yaml",
-        "_artifacts/skill_spec.md",
-        "_artifacts/skill_tree.yaml",
-        "docs/getting-started.md",
-        "docs/react-native.md",
-        "docs/react.md",
-        "docs/recipes.md",
-        "docs/triggers.md",
-        "packages/core/skills/check-triggers/SKILL.md",
-        "packages/core/src/triggers/foreground.ts",
-        "packages/react/skills/react-beacon/SKILL.md"
-      ]
+      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
+      "outcome": "no-change",
+      "reason": "It says nothing about what changed in these files.",
+      "evidence": ["docs/expo.md", "docs/react-native.md", "docs/triggers.md"]
     },
     "source:scripts/verify-packages.mjs": {
       "fingerprint": "69de96b7ee047d1ddb3257c89ea9dc74a5254acb860217c7b7e9a3122862ed45",
@@ -445,13 +429,13 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "656e4bd7826979b2768192949dcd1b281349f13f50b835c301d1f51d45394a30",
+      "fingerprint": "0e4450dd553170a87645254736673086b03d43ca60440d68eb6500397563a8cf",
       "snapshot": {
-        "CHANGELOG.md": "2440972443d938e75b821d48a4b279a8d776da67f91339709aa35028c0e4ea50"
+        "CHANGELOG.md": "de908601e68c21c5130e6fa23d5e0fb0ef30556895b248032702c91e82c76511"
       },
-      "head": "6802758c4ffe53ab517650269953a0f1754bc30d",
+      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
       "outcome": "updated",
-      "reason": "foreground takes a Pulse, on the web and in React Native. The skills that show it are updated.",
+      "reason": "Says what openStore opens now, and what the example app did on two phones on 29 December 2026.",
       "evidence": ["CHANGELOG.md"]
     },
     "source:SECURITY.md": {
@@ -539,16 +523,14 @@
       ]
     },
     "source:packages/adapters/google-play/README.md": {
-      "fingerprint": "ea7e5b60edcd45e51c065edc04d19c0ed491d1df96868a479c52fb64d9a91dc6",
+      "fingerprint": "1e5f85c145466876209a9c1b19fd93dc7c824ed11d3c66aa27e7f1a2b7f6591a",
       "snapshot": {
-        "packages/adapters/google-play/README.md": "7830e2b031dc4bda2069af4bfd8315a7e2a0290d167adf49e177729921e9c1a6"
+        "packages/adapters/google-play/README.md": "5f5de8db1b4f0626fe98b5a781e078557e32621c1c18694bcd47f32f3b9a9fda"
       },
-      "head": "d861e121d58a045a0f22286b87a57cf94e4c505b",
-      "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
-      "evidence": [
-        "Changed: packages/adapters/google-play/README.md at d861e121d58a045a0f22286b87a57cf94e4c505b"
-      ]
+      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
+      "outcome": "updated",
+      "reason": "Says what openStore opens now, and what the example app did on two phones on 29 December 2026.",
+      "evidence": ["packages/adapters/google-play/README.md"]
     },
     "source:packages/adapters/http/README.md": {
       "fingerprint": "96743f0fd0108b9f6a09e1aaebbe1a0c691d4186ad3841f660918c9546717d9c",
@@ -669,16 +651,14 @@
       ]
     },
     "source:RELEASING.md": {
-      "fingerprint": "355fd794754794316e038d1ea66709b6a9d5e58aba18d75a9ddcb3a9af192670",
+      "fingerprint": "2e0958e27e8baa4ae1825e582353efc8fc014a8aa07dcc517ed7daebe698e151",
       "snapshot": {
-        "RELEASING.md": "30f05a18275c100c9b67e5dcd9e4ca5d7d07c22cfcd08423d14db2c937ef45b7"
+        "RELEASING.md": "ac520d31dabb179b74242aa69413b48b584335469abf6318830a1a9c687de6cb"
       },
-      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
-      "outcome": "no-change",
-      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
-      "evidence": [
-        "Changed: RELEASING.md at aac98339d60e74e476d2c54bae02439216ad1586"
-      ]
+      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
+      "outcome": "updated",
+      "reason": "Says what openStore opens now, and what the example app did on two phones on 29 December 2026.",
+      "evidence": ["RELEASING.md"]
     },
     "source:examples/expo-lab/tsconfig.json": {
       "fingerprint": "3c85129b9560f2ee224493de7a0025b6b170c2cf63c22e15dd36a2b1211e3167",
@@ -1169,13 +1149,13 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "deb3bde9c9566d0851209aafd0e3a388c28d6d46b3dbd2e147e01596bdcc2fce",
+      "fingerprint": "49044f9cbc153c3ee3954067e4f1317db54d3c4eb6dfceaf1c8a79a0ce3634be",
       "snapshot": {
-        "scripts/mutants.mjs": "8ca622f4ce83663de8e0e9a2e1d3e3d217bc30941a7157715991abbaa3a7fbdb"
+        "scripts/mutants.mjs": "5634e7026de03b14cdd2b159cef862848890d50f4a8e98e6f3fc76cbc1d8fc43"
       },
-      "head": "6802758c4ffe53ab517650269953a0f1754bc30d",
+      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
       "outcome": "updated",
-      "reason": "foreground takes a Pulse, on the web and in React Native. The skills that show it are updated.",
+      "reason": "Says what openStore opens now, and what the example app did on two phones on 29 December 2026.",
       "evidence": ["scripts/mutants.mjs"]
     },
     "source:scripts/mutate.config.mjs": {
@@ -3895,40 +3875,34 @@
       ]
     },
     "source:packages/adapters/google-play/src/playStore.test.ts": {
-      "fingerprint": "339aba5b67672ce7a98a40a2988af7ce8a5b9ae9a9b5d6f7d31ef78b67c6df17",
+      "fingerprint": "90b8b06d214ff845b71b87048a95f536f3c7dfc0e3ebb582844c28f17df3cba6",
       "snapshot": {
-        "packages/adapters/google-play/src/playStore.test.ts": "135712c87dd503944df7aef489fb934caa9d2d41902a1cdec30a27a047abd5be"
+        "packages/adapters/google-play/src/playStore.test.ts": "4d7037a4c9f56165921a91c2619ca5fc903c77fe1a410a2141485a7b67f2e939"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
+      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
       "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
-      "evidence": [
-        "Changed: packages/adapters/google-play/src/playStore.test.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
-      ]
+      "reason": "Says what openStore opens now, and what the example app did on two phones on 29 December 2026.",
+      "evidence": ["packages/adapters/google-play/src/playStore.test.ts"]
     },
     "source:packages/adapters/google-play/src/playStore.ts": {
-      "fingerprint": "2be517285f2e5427b6288f9cdf62a43c9ceefc9583120fbbbd61e64b6529c9ff",
+      "fingerprint": "dd675e87b5c6f0a009898364ce4a45abdb58c1675504dff834710f35b69c5f40",
       "snapshot": {
-        "packages/adapters/google-play/src/playStore.ts": "6f325285a151c9fd39d081a550d7cb53a49756b610d7460d18fe5deb61d65338"
+        "packages/adapters/google-play/src/playStore.ts": "8e2cdaf99c8ce7f179b2d0beb202941633db018e503e8d6b7062f2ee28a91a30"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
+      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
       "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
-      "evidence": [
-        "Changed: packages/adapters/google-play/src/playStore.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
-      ]
+      "reason": "Says what openStore opens now, and what the example app did on two phones on 29 December 2026.",
+      "evidence": ["packages/adapters/google-play/src/playStore.ts"]
     },
     "source:packages/adapters/google-play/src/storeRoutes.test.ts": {
-      "fingerprint": "d2103a993a32b661f511b7cc2028975e5ec0575a2d58295ebb4bf7818df893cb",
+      "fingerprint": "be0d16289097cade2828a8dc406af463b8f33ef239dfd8fdc306d5f48b31e78e",
       "snapshot": {
-        "packages/adapters/google-play/src/storeRoutes.test.ts": "e76a74b7cc7523a58a031cb23da63234bb32fb5efde54e8df669c9c9fdaf9614"
+        "packages/adapters/google-play/src/storeRoutes.test.ts": "c6efa43047731962f3efd592a5b9c3af48aacc9b1bd4aa253b4cab60c58e13e2"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
+      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
       "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
-      "evidence": [
-        "Changed: packages/adapters/google-play/src/storeRoutes.test.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
-      ]
+      "reason": "Says what openStore opens now, and what the example app did on two phones on 29 December 2026.",
+      "evidence": ["packages/adapters/google-play/src/storeRoutes.test.ts"]
     },
     "source:packages/adapters/google-play/src/stories.test.ts": {
       "fingerprint": "270551686a53723163a070267be28f6ebb4ea5e605724d2146b7339d03d04837",
@@ -7999,23 +7973,23 @@
       ]
     },
     "source:docs/decisions.md": {
-      "fingerprint": "be16443169f45e6fcfaeeef58a097ff86c69627c37e21ce00cc513cb80a455a8",
+      "fingerprint": "6d7c0adc922d98b683ec672801fbde0fd6eb2384faf5c637b64e038bd3068c93",
       "snapshot": {
-        "docs/decisions.md": "98fef43f7f1a8f9ad4a04494791cd74e67c173d5ae89460bcdc4e3cbe7355074"
+        "docs/decisions.md": "416c425a8f7b08ceeaf09447f2326a1a88cfdb629e3b7d4a87ae71c1eff4cd95"
       },
-      "head": "6802758c4ffe53ab517650269953a0f1754bc30d",
+      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
       "outcome": "updated",
-      "reason": "foreground takes a Pulse, on the web and in React Native. The skills that show it are updated.",
+      "reason": "Says what openStore opens now, and what the example app did on two phones on 29 December 2026.",
       "evidence": ["docs/decisions.md"]
     },
     "source:docs/verification.md": {
-      "fingerprint": "fe6157647e97210a3599059b6b34e78f3f6fb295dd8095c1b048b3c703fe111e",
+      "fingerprint": "f7aa6d0a42ae0f694c9c3e2eedeb261914954a9dd0bbb082d2071e626d4a0fe4",
       "snapshot": {
-        "docs/verification.md": "a5815dcbd70b41828c56f4f1920cb182c6841e0bc3a8aad6c26c1ae97484b0a2"
+        "docs/verification.md": "b495b451535e7573bda70b86ebbc6fa9bd42ca4650acc2b37920fa1c876fd9a3"
       },
-      "head": "6802758c4ffe53ab517650269953a0f1754bc30d",
+      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
       "outcome": "updated",
-      "reason": "foreground takes a Pulse, on the web and in React Native. The skills that show it are updated.",
+      "reason": "Says what openStore opens now, and what the example app did on two phones on 29 December 2026.",
       "evidence": ["docs/verification.md"]
     },
     "source:evals/README.md": {
@@ -8355,13 +8329,13 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "18f53696bf55c6d8930abde7f7573bf46953b4fa7ba7eba8263bfbb8db6c255f",
+      "fingerprint": "bed30ba4ec5ff65ac736dce59583f9f07a2650a248a7f90a0f7194f8acda3ce1",
       "snapshot": {
-        "README.md": "8c535f84258b498eb0d1bc74cc26dda3b3c3518f1ce22ed1771e272cffe46ef1"
+        "README.md": "12353958e0fddc8221edcc18875b76e24ba2c89c32ec459658232f219c4941a4"
       },
-      "head": "6802758c4ffe53ab517650269953a0f1754bc30d",
+      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
       "outcome": "updated",
-      "reason": "foreground takes a Pulse, on the web and in React Native. The skills that show it are updated.",
+      "reason": "Says what openStore opens now, and what the example app did on two phones on 29 December 2026.",
       "evidence": ["README.md"]
     },
     "source:docs/api.md": {
@@ -8425,13 +8399,13 @@
       "evidence": ["examples/expo-lab/src/lab/sdk.contracts.ts"]
     },
     "source:examples/expo/README.md": {
-      "fingerprint": "d195fbc45685f7a446b04799111cc438ac29919774df6158b1fb1d0dc92d79a4",
+      "fingerprint": "2cfdc70b879247a5e3e2dd1dec891d686257547d0f3433e81b762a3f1aeaab4b",
       "snapshot": {
-        "examples/expo/README.md": "af7c0d164190b2dbb419c5ee365918aecfad8d924b691cce6631fe54a9984d80"
+        "examples/expo/README.md": "9c494f4bd070130c74ee27b625b1e165bf9dbbd9e16ddae2d614bae1c526c822"
       },
-      "head": "6802758c4ffe53ab517650269953a0f1754bc30d",
+      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
       "outcome": "updated",
-      "reason": "foreground takes a Pulse, on the web and in React Native. The skills that show it are updated.",
+      "reason": "Says what openStore opens now, and what the example app did on two phones on 29 December 2026.",
       "evidence": ["examples/expo/README.md"]
     },
     "source:examples/expo/src/App.tsx": {
@@ -8635,6 +8609,56 @@
       "outcome": "updated",
       "reason": "foreground takes a Pulse, on the web and in React Native. The skills that show it are updated.",
       "evidence": ["scripts/verify-lint-rules.mjs"]
+    },
+    "source:SUPPORT.md": {
+      "fingerprint": "9c60c12c1ded6dabe3f8df105e59f70def99fb865eb71372c8e9e110206d31dd",
+      "snapshot": {
+        "SUPPORT.md": "f522db47730295d0e2f10715bd946cc6a4dca6a35d516bf098aaedc78e5271f5"
+      },
+      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
+      "outcome": "updated",
+      "reason": "Says what openStore opens now, and what the example app did on two phones on 29 December 2026.",
+      "evidence": ["SUPPORT.md"]
+    },
+    "source:docs/google-play.md": {
+      "fingerprint": "c47b95bc91e31d5b81397f6b985b4647c7903360ad4da7d50b86b1aaa5519283",
+      "snapshot": {
+        "docs/google-play.md": "6bf7375e9285d5246e8db84c1e802d237566c121bac3a21b12a87768a1315c2c"
+      },
+      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
+      "outcome": "updated",
+      "reason": "Says what openStore opens now, and what the example app did on two phones on 29 December 2026.",
+      "evidence": ["docs/google-play.md"]
+    },
+    "source:docs/index.md": {
+      "fingerprint": "d0eead195a4e7bd4b654b31ec19442912bca2fc06c07e804c54b695c04026333",
+      "snapshot": {
+        "docs/index.md": "4a74fd318116335e1a8e952952a176077f29d2e9145051ff9675bb2d1b30d179"
+      },
+      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
+      "outcome": "updated",
+      "reason": "Says what openStore opens now, and what the example app did on two phones on 29 December 2026.",
+      "evidence": ["docs/index.md"]
+    },
+    "source:examples/expo/src/App.test.tsx": {
+      "fingerprint": "da20b99ea14767836c4a01da93703f9db2f5cde9f4317809825ee81dd33a9778",
+      "snapshot": {
+        "examples/expo/src/App.test.tsx": "a8a6fb2a050866f0384342752a6d197bf4d7030a330128d01baffafd49b18733"
+      },
+      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
+      "outcome": "updated",
+      "reason": "Says what openStore opens now, and what the example app did on two phones on 29 December 2026.",
+      "evidence": ["examples/expo/src/App.test.tsx"]
+    },
+    "source:packages/adapters/google-play/src/utils/constants/store.ts": {
+      "fingerprint": "11b2b5a188d0b8bf1cad7c32ffd40223c70616b2e2aad9840b43f5a9dedd0e10",
+      "snapshot": {
+        "packages/adapters/google-play/src/utils/constants/store.ts": "714bc8ce60026522bea357a14925a293ab2926963173f71fdd50b46bb476cea1"
+      },
+      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
+      "outcome": "updated",
+      "reason": "Says what openStore opens now, and what the example app did on two phones on 29 December 2026.",
+      "evidence": ["packages/adapters/google-play/src/utils/constants/store.ts"]
     }
   }
 }

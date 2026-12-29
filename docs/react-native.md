@@ -512,7 +512,7 @@ Everything here is tested in process, and the packages were also run on the two 
 - What an `AppState` listener does as `Updates.reloadAsync()` replaces the runtime.
 - A system dialog over an app with a Pulse: it takes iOS to `inactive` and back, which checks nothing, and any pause takes Android to `background`.
 - NetInfo on a device: the state it reports as soon as it is subscribed to, and across a real change of network, which `reconnect` reads as a reconnect only when it saw the network lost first.
-- Timers while the app is in the background: iOS suspending JavaScript, Android throttling it, and an `interval` that resumes at the return.
+- Timers while the app is in the background: iOS suspending JavaScript, and Android throttling it.
 - What `expo-application` gives in Expo Go and in a development build, in particular that Expo Go answers with its own application id, and that `nativeBuildVersion` is the version code on Android and the build number on iOS for each flavor, and what `react-native-device-info` gives on a device.
 - The journal's storage under a kill during a write.
 - Play's flows through a real bridge, and the install events of a flexible update.

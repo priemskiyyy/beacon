@@ -79,4 +79,19 @@ On 29 December 2026 the example app ran on the same two phones, as a release bui
 
 The question on the Galaxy came from the `market://` link that `playStore` opened then. It opens an `https` address now, and with a release build of commit `67a746d` the button went straight to the Play Store app on the same phone.
 
-An update on offer, `interval` and an app that starts in the background were not tried with this build.
+An app that starts in the background was not tried.
+
+## An interval and an update on two phones
+
+On 29 December 2026 the example app also ran on these two phones as a release build of commit `67a746d`, with `interval({ every: 15_000 })` added beside `foreground({ source: pulse })`. The update server on the same network, in place of EAS, wrote down when each request came. Both phones did the same.
+
+| What                                              | What happened                                                                                                                                  |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| The app starts and stays open                     | One check at once, and then one every 15 s: after 15.1 s and 30.4 s on the Galaxy, after 15.1 s and 30.6 s on the iPhone                       |
+| The server offers an update while the app is open | The banner shows within 17 s, without a touch                                                                                                  |
+| 34 s in the background, with the update waiting   | No request                                                                                                                                     |
+| Back in the app                                   | One check in the same second, and the banner is there at the next look, 2.5 s later                                                            |
+| Back in the app after 22 s in the background      | One check at once, and then one every 15 s again: after 15.1 s, 30.6 s and 45.7 s on the Galaxy, after 15.1 s, 30.7 s and 45.8 s on the iPhone |
+| Update is pressed                                 | The app loads the bundle, reloads and runs the new version, which checks once after its start                                                  |
+
+Not run on a phone: `reconnect`, `invalidation` by a push, `jitter`, a network that is off, and EAS itself.

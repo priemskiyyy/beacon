@@ -2,7 +2,7 @@
 
 **Release awareness and update coordination for React and React Native apps.**
 
-Version 0.1.2 is an initial preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/beacon/blob/main/docs/verification.md) before adopting an adapter.
+Version 0.2.0 is an initial preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/beacon/blob/main/docs/verification.md) before adopting an adapter.
 
 [Documentation](https://priemskiyyy.github.io/beacon/) · [Changelog](CHANGELOG.md)
 

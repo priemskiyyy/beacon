@@ -77,6 +77,6 @@ On 29 December 2026 the example app ran on the same two phones, as a release bui
 | Back in the app                                                                  | One check, after 0.8 s with the time of the command that opened it | One check, after 0.1 s                                                                  |
 | The build is below the minimum                                                   | The screen for it, and its button opens the App Store              | The screen for it, and its button makes Android ask: the Play Store or the Galaxy Store |
 
-The question on the Galaxy came from the `market://` link that `playStore` opened then. The `https` address that it opens now went straight to the Play Store app on the same phone.
+The question on the Galaxy came from the `market://` link that `playStore` opened then. It opens an `https` address now, and with a release build of commit `67a746d` the button went straight to the Play Store app on the same phone.
 
 An update on offer, `interval` and an app that starts in the background were not tried with this build.

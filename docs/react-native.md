@@ -512,12 +512,13 @@ Lint forbids each of these in the packages that ship, and `pnpm test:unit` runs 
 
 ### What no device has run
 
-Everything here is tested in process, and the packages were also run on the two Hermes builds that React Native ships, V1 and classic, with a fake update module. On an iPhone and an Android phone the example app took [an update](verification.md#an-expo-update-on-two-phones), and showed [a check on return and a forced upgrade](verification.md#a-return-and-a-forced-upgrade-on-two-phones). Still to be seen on each:
+Everything here is tested in process, and the packages were also run on the two Hermes builds that React Native ships, V1 and classic, with a fake update module. On an iPhone and an Android phone the example app took [an update](verification.md#an-expo-update-on-two-phones), and showed [a check on return and a forced upgrade](verification.md#a-return-and-a-forced-upgrade-on-two-phones), and [an invalidation, jitter and, on the Android phone, a reconnect](verification.md#a-reconnect-an-invalidation-and-a-silent-server-on-two-phones). Still to be seen on each:
 
 - The boot after an Expo update reading the journal, which the example app does not have.
 - What an `AppState` listener does as `Updates.reloadAsync()` replaces the runtime.
 - A system dialog over an app with a Pulse: it takes iOS to `inactive` and back, which checks nothing, and any pause takes Android to `background`.
-- NetInfo on a device: the state it reports as soon as it is subscribed to, and across a real change of network, which `reconnect` reads as a reconnect only when it saw the network lost first.
+- NetInfo on an iPhone that loses its network, and on either phone a start without one.
+- An `invalidation` by a push service, such as APNs or FCM.
 - Timers while the app is in the background: iOS suspending JavaScript, and Android throttling it.
 - What `expo-application` gives in Expo Go and in a development build, in particular that Expo Go answers with its own application id, and that `nativeBuildVersion` is the version code on Android and the build number on iOS for each flavor, and what `react-native-device-info` gives on a device.
 - The journal's storage under a kill during a write.

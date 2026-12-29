@@ -114,6 +114,7 @@ export const stopChecks = checkOn(beacon, {
 ```
 
 - The Pulse already handles the `AppState` traps: an iOS dialog (`inactive` and back) is not a return.
+- If the app has a web build, use `Platform.OS === "web" ? browser() : reactNative(...)`, with `browser` from `@priemskiyyy/pulse/browser`. `reactNative()` stays `unknown` there without an error, and no return is checked.
 - Each Android pause is `background`, so each return from it counts.
 - `reconnect` ignores NetInfo's first call, so a launch while online is not a reconnect.
 - `@react-native-community/netinfo` is the app's own dependency.

@@ -15,7 +15,7 @@ const launch = async ({
 }: {
   updates: ReturnType<typeof createFakeUpdates>;
   application?: { applicationId: string; build: string };
-  platform?: "ios" | "android";
+  platform?: "ios" | "android" | "web";
 }) => {
   const openURL = vi.fn(async () => undefined);
 
@@ -137,4 +137,16 @@ test("Expo Go, where updates are disabled and the binary is another app, says no
   expect(screen.getByPlaceholderText("Write a note")).toBeTruthy();
   expect(screen.queryByText("A new version is ready.")).toBeNull();
   expect(screen.queryByText("This version is no longer supported.")).toBeNull();
+});
+
+test("in a web build the Pulse reads the page, so a return is seen there too", async () => {
+  await launch({ updates: createFakeUpdates(), platform: "web" });
+
+  const { pulse } = await import("./pulse");
+
+  pulse.start();
+
+  expect(pulse.state.get().phase).toBe("foreground");
+
+  pulse.dispose();
 });

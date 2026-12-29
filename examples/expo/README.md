@@ -16,7 +16,7 @@ The packages are linked from the workspace, so build them first. In an applicati
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `src/beacon.ts`         | The Beacon: the scope, the `ota` route from `expoUpdates`, the installed build from `expoApplication`, the `store` route (`appStore` on iOS, `playStore` on Android), the `minimumBuild` policy and the `Register` line. |
 | `src/App.tsx`           | `BeaconProvider`, which starts the session, and `checkOn` with `foreground({ source: pulse })`, which also checks when the app starts.                                                                                   |
-| `src/pulse.ts`          | The Pulse, which reads from `AppState` whether the app is in the foreground.                                                                                                                                             |
+| `src/pulse.ts`          | The Pulse, which reads from `AppState`, or in a web build from the page, whether the app is in the foreground.                                                                                                           |
 | `src/UpdateBanner.tsx`  | `useRoute("ota")` and `applyUpdate`: the banner shows while an update is on offer, and says why when the update is blocked.                                                                                              |
 | `src/DraftForm.tsx`     | The guard: `useDisruption` answers `blocked` while the note is not saved, so a reload cannot reach it.                                                                                                                   |
 | `src/ForcedUpgrade.tsx` | `useSupport`: below the minimum build it replaces the app with a button that calls `openStore` on the `store` route.                                                                                                     |
@@ -39,6 +39,7 @@ The forced upgrade reads its minimum from a constant in `src/beacon.ts`, 120, wh
 - a build below the minimum shows the forced upgrade, and its button opens the store;
 - on iOS the same button opens the App Store page of the app, which the test stubs the lookup for;
 - a build at the minimum runs the app;
-- Expo Go, where updates are disabled and the binary is another app, says nothing.
+- Expo Go, where updates are disabled and the binary is another app, says nothing;
+- in a web build the Pulse reads the page.
 
 The React Native components render through `react-native-web` in jsdom, so the tests show what the wiring does and nothing about how it looks. `pnpm --filter example-expo build:native` bundles the app for iOS and Android with Metro and compiles it to Hermes bytecode, which shows that the packages' exports resolve in a native bundle. On an iPhone and an Android phone it took [an update](../../docs/verification.md#an-expo-update-on-two-phones), and [checked on return and showed the forced upgrade](../../docs/verification.md#a-return-and-a-forced-upgrade-on-two-phones). [What no device has run](../../docs/react-native.md#what-no-device-has-run) lists the rest.

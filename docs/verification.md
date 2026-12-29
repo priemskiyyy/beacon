@@ -31,7 +31,7 @@ The specification lists 202 required regression scenarios in 14 groups, and the 
 
 ## What the tests are
 
-Every provider SDK, the clock and the network are faked in process. The Expo (Updates and `expo-application`), CodePush, Firebase Remote Config and device info adapters are also typechecked against the real SDK's types, in `*.contracts.ts` files that prove the structural types the adapters use are satisfied by the real modules. The triggers are typechecked against the real `AppState`, NetInfo and Pulse, and run against the real Pulse over its own mock adapter. A contract file is typechecked and never run.
+Every provider SDK, the clock and the network are faked in process. The Expo (Updates and `expo-application`), CodePush, Firebase Remote Config and device info adapters are also typechecked against the real SDK's types, in `*.contracts.ts` files that prove the structural types the adapters use are satisfied by the real modules. The triggers are typechecked against the real NetInfo and Pulse, and run against the real Pulse over its own mock adapter. A contract file is typechecked and never run.
 
 ## What they are not
 

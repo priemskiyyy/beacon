@@ -192,7 +192,7 @@ skills:
   - name: check-triggers
     slug: check-triggers
     domain: runtime
-    description: "Use when deciding when a Beacon (@priemskiyyy/beacon) checks: checkOn from @priemskiyyy/beacon/triggers with foreground (AppState), reconnect (NetInfo), interval, pulseForeground, reachReconnect, invalidation (push), the browser foreground and reconnect from @priemskiyyy/beacon/triggers/browser, startup checks, minInterval, backoff, whileFresh and onExpiry, and writing a trigger. Covers hand-written AppState and setInterval polling, checking on every AppState change, and calling checkOn per render."
+    description: "Use when deciding when a Beacon (@priemskiyyy/beacon) checks: checkOn from @priemskiyyy/beacon/triggers with foreground (a Pulse), reconnect (NetInfo), interval, reachReconnect, invalidation (push), the browser reconnect from @priemskiyyy/beacon/triggers/browser, startup checks, minInterval, backoff, whileFresh and onExpiry, and writing a trigger. Covers hand-written AppState and setInterval polling, checking on every AppState change, and calling checkOn per render."
     packages:
       - "@priemskiyyy/beacon"
     tasks:

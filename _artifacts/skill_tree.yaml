@@ -101,7 +101,7 @@ skills:
     sources:
       - "src/triggers/checkOn.ts"
       - "src/triggers/foreground.ts"
-      - "src/triggers/browser/foreground.ts"
+      - "src/triggers/browser/reconnect.ts"
       - "priemskiyyy/beacon:docs/triggers.md"
     requires:
       - "beacon-runtime"

@@ -43,16 +43,16 @@ A route has a state in four dimensions that never rewrite each other: the latest
 
 ## What it exports
 
-| Export                                                  | Is                                                                                                               |
-| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `Beacon`                                                | the session, the routes, the running facts, the support state, the journal and the disruptions                   |
-| `targetRoute`, `newerRoute`                             | a route over a release source and an update mechanism: a deployment's target, or a release that is newer         |
-| `minimumBuild`, `supportPolicy`                         | the forced upgrade in one call, and a policy of your own                                                         |
-| `keyValueJournalStorage`, `createBootId`, `BeaconError` | the journal over a key-value store, the boot id Beacon mints for you, and the error that misconfiguration throws |
-| `@priemskiyyy/beacon/triggers`, `/triggers/browser`     | `checkOn` with `foreground`, `reconnect`, `interval` and the gate behind them, for React Native and the web      |
-| `@priemskiyyy/beacon/versions`                          | `semver`, `integer` and `custom`, the version strategies                                                         |
-| `@priemskiyyy/beacon/adapter`                           | what an adapter author writes: `createReleaseSource`, `createUpdateMechanism`, `createReleaseDriver`             |
-| `@priemskiyyy/beacon/mock`, `/testing`                  | the mocks and the conformance suites for your tests (`/testing` needs `vitest`)                                  |
+| Export                                                  | Is                                                                                                                       |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `Beacon`                                                | the session, the routes, the running facts, the support state, the journal and the disruptions                           |
+| `targetRoute`, `newerRoute`                             | a route over a release source and an update mechanism: a deployment's target, or a release that is newer                 |
+| `minimumBuild`, `supportPolicy`                         | the forced upgrade in one call, and a policy of your own                                                                 |
+| `keyValueJournalStorage`, `createBootId`, `BeaconError` | the journal over a key-value store, the boot id Beacon mints for you, and the error that misconfiguration throws         |
+| `@priemskiyyy/beacon/triggers`, `/triggers/browser`     | `checkOn` with `foreground` over a Pulse, `reconnect`, `interval` and the gate behind them, for React Native and the web |
+| `@priemskiyyy/beacon/versions`                          | `semver`, `integer` and `custom`, the version strategies                                                                 |
+| `@priemskiyyy/beacon/adapter`                           | what an adapter author writes: `createReleaseSource`, `createUpdateMechanism`, `createReleaseDriver`                     |
+| `@priemskiyyy/beacon/mock`, `/testing`                  | the mocks and the conformance suites for your tests (`/testing` needs `vitest`)                                          |
 
 ## Learn more
 

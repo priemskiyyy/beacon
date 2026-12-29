@@ -65,15 +65,19 @@ Publish the Beacon once, near the root. The provider starts the session and ends
 
 ```tsx
 // src/main.tsx
-import { checkOn } from "@priemskiyyy/beacon/triggers";
-import { foreground } from "@priemskiyyy/beacon/triggers/browser";
+import { checkOn, foreground } from "@priemskiyyy/beacon/triggers";
 import { BeaconProvider } from "@priemskiyyy/beacon-react";
+import { Pulse } from "@priemskiyyy/pulse";
+import { browser } from "@priemskiyyy/pulse/browser";
 import { createRoot } from "react-dom/client";
 
 import { App } from "src/App";
 import { beacon } from "src/beacon";
 
-checkOn(beacon, { triggers: [foreground()] });
+const pulse = new Pulse({ adapter: browser() });
+
+pulse.start();
+checkOn(beacon, { triggers: [foreground({ source: pulse })] });
 
 const container = document.getElementById("root");
 

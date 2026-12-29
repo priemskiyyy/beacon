@@ -278,12 +278,12 @@ Beacon compares what is running with what an authority wants, per route, and coo
 
 ## Composition Opportunities
 
-| Library                        | Integration points                                | Composition skill needed?              |
-| ------------------------------ | ------------------------------------------------- | -------------------------------------- |
-| TanStack Devtools              | beaconDevtoolsPlugin in a TanStack pane           | no — covered by beacon-devtools        |
-| Expo Updates                   | expoUpdates route, applyUpdate, createFakeUpdates | no — covered by expo-updates           |
-| Workbox, vite-plugin-pwa       | the SKIP_WAITING message and clients.claim        | no — covered by service-worker-updates |
-| React Native AppState, NetInfo | foreground and reconnect triggers                 | no — covered by check-triggers         |
+| Library                  | Integration points                                | Composition skill needed?              |
+| ------------------------ | ------------------------------------------------- | -------------------------------------- |
+| TanStack Devtools        | beaconDevtoolsPlugin in a TanStack pane           | no — covered by beacon-devtools        |
+| Expo Updates             | expoUpdates route, applyUpdate, createFakeUpdates | no — covered by expo-updates           |
+| Workbox, vite-plugin-pwa | the SKIP_WAITING message and clients.claim        | no — covered by service-worker-updates |
+| Pulse, NetInfo           | foreground and reconnect triggers                 | no — covered by check-triggers         |
 
 ## Coverage and batch history
 

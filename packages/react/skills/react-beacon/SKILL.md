@@ -71,15 +71,24 @@ declare module "@priemskiyyy/beacon-react" {
 }
 ```
 
+```ts
+// src/pulse.ts
+import { Pulse } from "@priemskiyyy/pulse";
+import { browser } from "@priemskiyyy/pulse/browser";
+
+export const pulse = new Pulse({ adapter: browser() });
+```
+
 ```tsx
 // src/main.tsx
-import { checkOn } from "@priemskiyyy/beacon/triggers";
-import { foreground } from "@priemskiyyy/beacon/triggers/browser";
+import { checkOn, foreground } from "@priemskiyyy/beacon/triggers";
 import { BeaconProvider } from "@priemskiyyy/beacon-react";
 import { createRoot } from "react-dom/client";
 import { beacon } from "src/beacon";
+import { pulse } from "src/pulse";
 
-checkOn(beacon, { triggers: [foreground()] });
+pulse.start();
+checkOn(beacon, { triggers: [foreground({ source: pulse })] });
 
 const container = document.getElementById("root");
 
@@ -336,12 +345,12 @@ export const RetryFailedCheck = () => {
 Correct:
 
 ```ts
-import { checkOn } from "@priemskiyyy/beacon/triggers";
-import { foreground } from "@priemskiyyy/beacon/triggers/browser";
+import { checkOn, foreground } from "@priemskiyyy/beacon/triggers";
 import { beacon } from "src/beacon";
+import { pulse } from "src/pulse";
 
 checkOn(beacon, {
-  triggers: [foreground()],
+  triggers: [foreground({ source: pulse })],
   backoff: { first: 10_000, max: 15 * 60_000 },
 });
 ```

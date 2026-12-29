@@ -59,13 +59,19 @@ declare module "@priemskiyyy/beacon-react" {
 ```ts
 // src/pulse.ts
 import { Pulse } from "@priemskiyyy/pulse";
+import { browser } from "@priemskiyyy/pulse/browser";
 import { reactNative } from "@priemskiyyy/pulse/react-native";
 import { AppState, Platform } from "react-native";
 
 export const pulse = new Pulse({
-  adapter: reactNative({ appState: AppState, platform: Platform.OS }),
+  adapter:
+    Platform.OS === "web"
+      ? browser()
+      : reactNative({ appState: AppState, platform: Platform.OS }),
 });
 ```
+
+The Pulse of a web build needs `browser()`. `reactNative()` reads iOS and Android only: on the web it stays `unknown`, says nothing about it, and no return is ever checked. An app without a web build can pass `reactNative()` alone.
 
 ```tsx
 // src/App.tsx

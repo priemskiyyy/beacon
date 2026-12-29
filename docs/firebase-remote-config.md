@@ -156,6 +156,8 @@ export const pulse = new Pulse({
 pulse.start();
 ```
 
+In a web build of the app, give the Pulse `browser()` from `@priemskiyyy/pulse/browser`: `reactNative()` stays `unknown` there, and no return is checked.
+
 ```tsx
 // src/App.tsx
 import { BeaconProvider } from "@priemskiyyy/beacon-react";

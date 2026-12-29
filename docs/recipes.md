@@ -202,7 +202,7 @@ import { browser } from "@priemskiyyy/pulse/browser";
 export const pulse = new Pulse({ adapter: browser() });
 ```
 
-In React Native its adapter is `reactNative({ appState: AppState, platform: Platform.OS })` from `@priemskiyyy/pulse/react-native`. The Pulse and NetInfo go into the triggers as they are:
+In React Native its adapter is `reactNative({ appState: AppState, platform: Platform.OS })` from `@priemskiyyy/pulse/react-native`. A web build of that app keeps `browser()`, since `reactNative()` stays `unknown` there and no return is checked. The Pulse and NetInfo go into the triggers as they are:
 
 ```ts
 // src/useNativeChecks.ts

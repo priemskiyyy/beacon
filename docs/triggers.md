@@ -49,7 +49,7 @@ export const stopChecks = checkOn(beacon, {
 
 ## On the web
 
-The Pulse takes another adapter, and `reconnect` comes from the `@priemskiyyy/beacon/triggers/browser` subpath, where it listens to the browser instead of NetInfo:
+The Pulse takes another adapter, also in the web build of a React Native app, where `reactNative()` stays `unknown` and no return is checked. `reconnect` comes from the `@priemskiyyy/beacon/triggers/browser` subpath, where it listens to the browser instead of NetInfo:
 
 ```ts
 // src/checks.web.ts

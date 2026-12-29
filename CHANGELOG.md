@@ -7,11 +7,18 @@
   To change over, install `@priemskiyyy/pulse`, make one Pulse and start it at the entry of the app:
 
   ```ts
-  // React Native: adapter: reactNative({ appState: AppState, platform: Platform.OS })
-  const pulse = new Pulse({ adapter: browser() });
+  // An app that runs only on the web: adapter: browser()
+  const pulse = new Pulse({
+    adapter:
+      Platform.OS === "web"
+        ? browser()
+        : reactNative({ appState: AppState, platform: Platform.OS }),
+  });
 
   pulse.start();
   ```
+
+  Keep `browser()` for the web build of an Expo app, where `foreground({ appState })` worked. `reactNative()` stays `unknown` there without an error, and no return is checked.
 
   Then write `foreground({ source: pulse })` in place of `foreground({ appState: AppState })`, of the browser's `foreground()` and of `pulseForeground({ source: pulse })`.
 

@@ -19,7 +19,7 @@ pnpm add @priemskiyyy/beacon @priemskiyyy/beacon-google-play
 
 ## Open the store page
 
-`playStore({ applicationId, linking })` is a route with one command, `openStore`, and no bridge. It opens `market://details?id=<applicationId>`, which the Play Store app handles, and where nothing handles that link, such as a device without Play services, it opens `https://play.google.com/store/apps/details?id=<applicationId>` in the browser instead. The destination is built from the application id alone, never from a manifest, and an id that is not the dotted name Android gives one throws `INVALID_CONFIGURATION` when the route is made.
+`playStore({ applicationId, linking })` is a route with one command, `openStore`, and no bridge. It opens `https://play.google.com/store/apps/details?id=<applicationId>`, the address [Google documents](https://developer.android.com/distribute/marketing-tools/linking-to-google-play) for a link from an app. Android gives it to the Play Store app, or to the browser where that app is missing or the user switched off that it opens such links. It is no `market://` link, since other stores take those too: a Samsung Galaxy A14 then asked whether to open the Play Store or the Galaxy Store. The destination is built from the application id alone, never from a manifest, and an id that is not the dotted name Android gives one throws `INVALID_CONFIGURATION` when the route is made.
 
 ```ts
 // src/storeBeacon.ts
@@ -62,7 +62,7 @@ if (outcome.status === "unsupported") {
 }
 ```
 
-A resolved call means only that the OS accepted the request: the user can decline or never return, and nothing says an installation began. A link that neither opens is a failed command, `COMMAND_FAILED`, and never an accepted one.
+A resolved call means only that the OS accepted the request: the user can decline or never return, and nothing says an installation began. A link that nothing opens is a failed command, `COMMAND_FAILED`, and never an accepted one.
 
 ### Which distribution
 

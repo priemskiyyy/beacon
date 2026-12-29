@@ -35,7 +35,7 @@ const beacon = new Beacon({
 await beacon.route("store").openStore();
 ```
 
-`openStore` opens `market://details?id=<applicationId>` and, where nothing handles it, the web page of the store. It has the shape the App Store route of [`@priemskiyyy/beacon-app-store`](../app-store) declares, so one route name and one call serve both stores. It answers only for the `google-play` distribution: for a scope that says another it is `unsupported` with the reason `other-distribution` and opens nothing. The route never offers an update, since nobody tells it what the store has.
+`openStore` opens `https://play.google.com/store/apps/details?id=<applicationId>`, in the Play Store app or, where that app does not take the link, in the browser. It has the shape the App Store route of [`@priemskiyyy/beacon-app-store`](../app-store) declares, so one route name and one call serve both stores. It answers only for the `google-play` distribution: for a scope that says another it is `unsupported` with the reason `other-distribution` and opens nothing. The route never offers an update, since nobody tells it what the store has.
 
 ## What it exports
 

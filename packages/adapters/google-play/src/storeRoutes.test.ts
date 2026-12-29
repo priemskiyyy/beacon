@@ -80,7 +80,10 @@ const create = (platform: Platform) => {
 test("a forced upgrade is one call on either platform: the route is named the same, and opens the store of its own", async () => {
   const stores: { platform: Platform; url: string }[] = [
     { platform: "ios", url: "https://apps.apple.com/app/id284882215" },
-    { platform: "android", url: "market://details?id=com.example.notes" },
+    {
+      platform: "android",
+      url: "https://play.google.com/store/apps/details?id=com.example.notes",
+    },
   ];
 
   for (const { platform, url } of stores) {

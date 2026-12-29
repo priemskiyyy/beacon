@@ -8,9 +8,9 @@ import {
   SCOPE,
 } from "src/triggers/checkOn.fixture";
 import {
-  fakeAppState,
   fakeChannel,
   fakeNetInfo,
+  fakePulse,
 } from "src/triggers/fakeSources.fixture";
 import { foreground } from "src/triggers/foreground";
 import { interval } from "src/triggers/interval";
@@ -25,10 +25,10 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-// A React Native app's sources, over fakes that count their listeners, and every trigger made from them.
+// An app's sources, over fakes that count their listeners, and every trigger made from them.
 const create = () => {
   const context = createTestBeacon();
-  const app = fakeAppState();
+  const app = fakePulse();
   const network = fakeNetInfo();
   const channel = fakeChannel();
 
@@ -38,7 +38,7 @@ const create = () => {
     network,
     channel,
     triggers: [
-      foreground({ appState: app.appState }),
+      foreground({ source: app.source }),
       reconnect({ netInfo: network.netInfo }),
       invalidation({ source: channel.source }),
       interval({ every: 60_000 }),
@@ -51,9 +51,9 @@ const create = () => {
   };
 };
 
-const leave = (app: ReturnType<typeof fakeAppState>) => {
-  app.emit("background");
-  app.emit("active");
+const leave = (app: ReturnType<typeof fakePulse>) => {
+  app.enter("background");
+  app.returnToApp(null);
 };
 
 test("TRIG-01 nothing is subscribed or armed before checkOn, nor before the session opens", async () => {
@@ -79,7 +79,7 @@ test("TRIG-01 nothing is subscribed or armed before checkOn, nor before the sess
   beacon.start();
   await settle();
 
-  expect(listeners()).toEqual({ app: 1, network: 1, channel: 1 });
+  expect(listeners()).toEqual({ app: 2, network: 1, channel: 1 });
   expect(mock.stats().reads).toBe(1);
 
   stop();
@@ -96,7 +96,7 @@ test("TRIG-02 stopping leaves no listener and no timer, and a signal after it ch
 
   await settle();
 
-  expect(listeners()).toEqual({ app: 1, network: 1, channel: 1 });
+  expect(listeners()).toEqual({ app: 2, network: 1, channel: 1 });
   expect(clock.pendingTimers()).toBeGreaterThan(0);
 
   stop();
@@ -132,7 +132,7 @@ test("TRIG-03 an effect that runs twice, as in Strict Mode, leaves one set of li
   beacon.start();
   await settle();
 
-  expect(listeners()).toEqual({ app: 1, network: 1, channel: 1 });
+  expect(listeners()).toEqual({ app: 2, network: 1, channel: 1 });
   expect(mock.stats().reads).toBe(1);
 
   stopSecond();
@@ -157,7 +157,7 @@ test("TRIG-04 the triggers follow the session: its end takes them back, and the 
   beacon.start();
   await settle();
 
-  expect(listeners()).toEqual({ app: 1, network: 1, channel: 1 });
+  expect(listeners()).toEqual({ app: 2, network: 1, channel: 1 });
   expect(reasons()).toEqual(["startup", "startup"]);
 
   stop();
@@ -204,7 +204,7 @@ test("TRIG-05 a new scope starts the triggers again with nothing carried over: n
   await settle();
 
   expect(replacement.status).toBe("replaced");
-  expect(listeners()).toEqual({ app: 1, network: 1, channel: 1 });
+  expect(listeners()).toEqual({ app: 2, network: 1, channel: 1 });
   // The new scope is a new authority, so its first check does not wait out the old one's failure.
   expect(mock.stats().reads).toBe(2);
 });
@@ -220,13 +220,13 @@ test("TRIG-06 a trigger that throws on install costs only itself, and its error 
 
   mock.answer({ document: deploy("update-2") });
   checkOn(beacon, {
-    triggers: [broken, foreground({ appState: app.appState })],
+    triggers: [broken, foreground({ source: app.source })],
     minInterval: 1,
   });
   beacon.start();
 
   expect(() => vi.runAllTicks()).toThrow("broken trigger");
-  expect(app.listeners()).toBe(1);
+  expect(app.listeners()).toBe(2);
 
   leave(app);
   await settle();
@@ -244,7 +244,7 @@ test("TRIG-07 a cleanup that throws costs only itself, and its error reaches the
   };
 
   const stop = checkOn(beacon, {
-    triggers: [foreground({ appState: app.appState }), broken],
+    triggers: [foreground({ source: app.source }), broken],
   });
 
   beacon.start();
@@ -350,7 +350,7 @@ test("TRIG-11 signals inside the minimum interval become one later start", async
 
   mock.answer({ document: deploy("update-2") });
   checkOn(beacon, {
-    triggers: [foreground({ appState: app.appState })],
+    triggers: [foreground({ source: app.source })],
   });
   beacon.start();
   await settle();
@@ -380,7 +380,7 @@ test("TRIG-12 a failed check backs off, retries by itself as often as attempts a
   const { beacon, mock, clock, app, reasons } = create();
 
   checkOn(beacon, {
-    triggers: [foreground({ appState: app.appState })],
+    triggers: [foreground({ source: app.source })],
     minInterval: 1_000,
     backoff: { first: 10_000, max: 40_000, jitter: 0, attempts: 1 },
   });
@@ -547,7 +547,7 @@ test("TRIG-14 a reconnect does not wait out a backoff, and a return does, and th
 
   checkOn(beacon, {
     triggers: [
-      foreground({ appState: app.appState }),
+      foreground({ source: app.source }),
       reconnect({ netInfo: network.netInfo }),
     ],
     minInterval: 1_000,
@@ -653,7 +653,7 @@ test("TRIG-16 while every route holds fresh evidence that can expire, a return i
   });
   checkOn(beacon, {
     triggers: [
-      foreground({ appState: app.appState }),
+      foreground({ source: app.source }),
       reconnect({ netInfo: network.netInfo }),
       invalidation({ source: channel.source }),
     ],
@@ -725,7 +725,7 @@ test("TRIG-16 evidence that never expires is not fresh enough to skip a return",
 
   mock.answer({ document: deploy("update-2") });
   checkOn(beacon, {
-    triggers: [foreground({ appState: app.appState })],
+    triggers: [foreground({ source: app.source })],
     whileFresh: "skip",
     minInterval: 1,
   });
@@ -747,10 +747,10 @@ test("TRIG-17 a Beacon without routes has no fresh evidence, so a return still c
   });
 
   const check = vi.spyOn(beacon, "check");
-  const app = fakeAppState();
+  const app = fakePulse();
 
   checkOn(beacon, {
-    triggers: [foreground({ appState: app.appState })],
+    triggers: [foreground({ source: app.source })],
     whileFresh: "skip",
   });
   beacon.start();
@@ -903,15 +903,12 @@ test("TRIG-30 a clock that cannot arm a timer costs the wait it would have made,
 
   const state = { canArm: true };
   const { beacon, mock } = createTestBeacon({ canArm: () => state.canArm });
-  const app = fakeAppState();
+  const app = fakePulse();
 
   mock.answer({ document: deploy("update-2") });
   checkOn(beacon, {
     startup: false,
-    triggers: [
-      foreground({ appState: app.appState }),
-      interval({ every: 60_000 }),
-    ],
+    triggers: [foreground({ source: app.source }), interval({ every: 60_000 })],
     backoff: { first: 10_000, max: 10_000 },
   });
   beacon.start();
@@ -919,10 +916,10 @@ test("TRIG-30 a clock that cannot arm a timer costs the wait it would have made,
   vi.runAllTicks();
 
   state.canArm = false;
-  app.emit("background");
+  app.enter("background");
 
   // The interval cannot arm its timer, nor can the gate arm the minimum interval or the wait of the failed check that follows.
-  expect(() => app.emit("active")).not.toThrow();
+  expect(() => app.returnToApp(null)).not.toThrow();
   await settle();
 
   expect(() => vi.runAllTicks()).toThrow("The clock cannot arm a timer.");
@@ -937,21 +934,21 @@ test("TRIG-30 a clock that cannot arm a timer costs the wait it would have made,
 
 test("a return after the evidence lapsed in a suspended runtime checks, though no timer ran", async () => {
   const { beacon, mock, clock, reasons } = createTestBeacon();
-  const app = fakeAppState();
+  const app = fakePulse();
 
   mock.answer({ document: deploy("update-1"), expiresAt: 1_060_000 });
 
   const stop = checkOn(beacon, {
-    triggers: [foreground({ appState: app.appState })],
+    triggers: [foreground({ source: app.source })],
     whileFresh: "skip",
   });
 
   beacon.start();
   await settle();
   clock.advance(6_000);
-  app.emit("background");
+  app.enter("background");
   clock.suspend(8 * 3_600_000);
-  app.emit("active");
+  app.returnToApp(null);
   await settle();
   // Then the overdue timers run.
   clock.advance(0);

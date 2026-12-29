@@ -1,65 +1,51 @@
-import type { AppStateLike } from "src/triggers/types/AppStateLike";
 import type { BeaconTrigger } from "src/triggers/types/BeaconTrigger";
-import { signalReturn } from "src/triggers/utils/signalReturn";
+import type { ForegroundSourceLike } from "src/triggers/types/ForegroundSourceLike";
 
 /**
- * Checks when the app returns from the background, from React Native's
- * `AppState`. Only a trip through `background` is a return: on iOS a system
- * dialog, the control center or an incoming call takes the app from `active`
- * to `inactive` and back, and that checks nothing. On Android every pause of
- * the activity is a `background`, so a permission dialog is a trip. An app
- * that starts in the background checks when it first becomes active. With
- * `minAway`, a return after less than that many milliseconds is skipped, and
- * one whose departure was not seen never is. It subscribes to `AppState`'s
- * `change` event, and also tells the gate where the app is, so that `interval`
- * pauses in the background.
+ * Checks when a Pulse says the app returned, on the web or in React Native.
+ * With `minAway`, a return after less than that many milliseconds is skipped,
+ * and one whose `observedAway` is `null`, because the departure was not
+ * observed, never is. It subscribes to the source's state and to its
+ * `foreground` event, and tells the gate where the app is, also when it starts
+ * in the background, so that `interval` pauses there. The source has to be
+ * started by the application.
  *
  * @example
  * ```ts
- * import { AppState } from "react-native";
+ * declare const pulse: ForegroundSourceLike;
  *
  * checkOn(beacon, {
- *   triggers: [foreground({ appState: AppState, minAway: 30_000 })],
+ *   triggers: [foreground({ source: pulse, minAway: 30_000 })],
  * });
  * ```
  */
 export const foreground =
   ({
-    appState,
+    source,
     minAway = 0,
   }: {
-    appState: AppStateLike;
+    source: ForegroundSourceLike;
     minAway?: number;
   }): BeaconTrigger =>
   (target) => {
-    let away = appState.currentState === "background";
-    // When the app was seen leaving, or `null` when it started in the background.
-    let leftAt: number | null = null;
+    const followPhase = () => {
+      target.setAway(source.state.get().phase === "background");
+    };
 
-    target.setAway(away);
+    const stopPhases = source.state.subscribe(followPhase);
 
-    const subscription = appState.addEventListener("change", (state) => {
-      if (state === "background") {
-        if (!away) {
-          leftAt = target.clock.now();
-        }
-
-        away = true;
-        target.setAway(true);
-
+    const stopReturns = source.on("foreground", ({ observedAway }) => {
+      if (observedAway !== null && observedAway < minAway) {
         return;
       }
 
-      if (state !== "active" || !away) {
-        return;
-      }
-
-      const observedAway = leftAt === null ? null : target.clock.now() - leftAt;
-
-      away = false;
-      leftAt = null;
-      signalReturn(target, observedAway, minAway);
+      target.signal("foreground");
     });
 
-    return () => subscription.remove();
+    followPhase();
+
+    return () => {
+      stopReturns();
+      stopPhases();
+    };
   };

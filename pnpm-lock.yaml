@@ -31,8 +31,8 @@ importers:
         specifier: 1.63.0
         version: 1.63.0
       '@priemskiyyy/pulse':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: 0.1.1
+        version: 0.1.1
       '@react-native-async-storage/async-storage':
         specifier: 3.1.1
         version: 3.1.1(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.8))(react@19.2.8)
@@ -210,6 +210,9 @@ importers:
       '@priemskiyyy/beacon-react':
         specifier: workspace:*
         version: link:../../packages/react
+      '@priemskiyyy/pulse':
+        specifier: 0.1.1
+        version: 0.1.1
       expo:
         specifier: 57.0.24
         version: 57.0.24(@babel/core@7.29.7)(@expo/dom-webview@57.0.1)(@expo/metro-runtime@57.0.16)(react-dom@19.2.3(react@19.2.3))(react-native-web@0.21.2(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)(typescript@6.0.3)
@@ -259,6 +262,9 @@ importers:
       '@priemskiyyy/beacon-react':
         specifier: workspace:*
         version: link:../../packages/react
+      '@priemskiyyy/pulse':
+        specifier: 0.1.1
+        version: 0.1.1
       example-shared:
         specifier: workspace:*
         version: link:../shared
@@ -357,6 +363,9 @@ importers:
       '@priemskiyyy/beacon-react':
         specifier: workspace:*
         version: link:../../packages/react
+      '@priemskiyyy/pulse':
+        specifier: 0.1.1
+        version: 0.1.1
       react:
         specifier: 19.2.8
         version: 19.2.8
@@ -2187,8 +2196,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  '@priemskiyyy/pulse@0.1.0':
-    resolution: {integrity: sha512-zhKShzQiXd7xUe36rxDSg1MfsS9sa0Po0FCMcFUJxcvpxjs4eNHRez5/SDt9lyctAPxWSfSLY5Wu+R8t3kzFUA==}
+  '@priemskiyyy/pulse@0.1.1':
+    resolution: {integrity: sha512-352ABN7oMxeBoQK8DoaRo1xPjiv78+PZDuKwRZF2GHLwCEMe5RHIy0IQRZBFTOjbofBLHzhOCyCER6MypI61tg==}
 
   '@protobufjs/aspromise@1.1.2':
     resolution: {integrity: sha512-j+gKExEuLmKwvz3OgROXtrJ2UG2x8Ch2YZUxahh+s1F2HZ+wAceUNLkvy6zKCPVRkU++ZWQrdxsUeQXmcg4uoQ==}
@@ -8935,7 +8944,7 @@ snapshots:
     dependencies:
       playwright: 1.63.0
 
-  '@priemskiyyy/pulse@0.1.0': {}
+  '@priemskiyyy/pulse@0.1.1': {}
 
   '@protobufjs/aspromise@1.1.2': {}
 

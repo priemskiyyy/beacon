@@ -193,7 +193,7 @@ const boundaries = [
     "no-restricted-imports",
     ADAPTER,
   ],
-  // The triggers take AppState, NetInfo, a Pulse and a Reach condition as structural types, and never import them.
+  // The triggers take NetInfo, a Pulse and a Reach condition as structural types, and never import them.
   [
     'import NetInfo from "@react-native-community/netinfo";',
     "no-restricted-imports",

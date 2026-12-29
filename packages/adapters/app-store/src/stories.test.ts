@@ -6,7 +6,8 @@ import {
   settle,
 } from "@priemskiyyy/beacon/mock";
 import { checkOn, foreground } from "@priemskiyyy/beacon/triggers";
-import type { AppStateLike } from "@priemskiyyy/beacon/triggers";
+import { Pulse } from "@priemskiyyy/pulse";
+import { createMockAdapter } from "@priemskiyyy/pulse/testing";
 import { appStore } from "src/appStore";
 import {
   APP_ID,
@@ -18,34 +19,6 @@ import {
 import { expect, test } from "vitest";
 
 // The stories play the specification's end-to-end cases with the public API of the core and this package: a store lookup, a link opener and the foreground of the app, each a fake the test drives.
-
-const createAppState = () => {
-  const listeners = new Set<(state: string) => void>();
-
-  const appState: AppStateLike = {
-    currentState: "active",
-    addEventListener: (_type, listener) => {
-      listeners.add(listener);
-
-      return {
-        remove: () => {
-          listeners.delete(listener);
-        },
-      };
-    },
-  };
-
-  return {
-    appState,
-    emit: (state: string) => {
-      appState.currentState = state;
-
-      for (const listener of [...listeners]) {
-        listener(state);
-      }
-    },
-  };
-};
 
 // One boot of an iOS app on build 412 (marketing version 3.2.0) under a minimum build of 500.
 const boot = (id: string) => {
@@ -94,15 +67,21 @@ const boot = (id: string) => {
 
 test("Story I the store opens and nothing is installed: the handoff is evidence of a request, the return checks, and the requirement stays unmet", async () => {
   const first = boot("boot-1");
-  const app = createAppState();
+
+  const app = createMockAdapter({
+    initial: { phase: "foreground", interaction: "available" },
+  });
+
+  const pulse = new Pulse({ adapter: app.adapter });
   const events: BeaconDiagnosticEvent[] = [];
 
   first.beacon.diagnostics.events.subscribe((event) => events.push(event));
   checkOn(first.beacon, {
     startup: false,
-    triggers: [foreground({ appState: app.appState })],
+    triggers: [foreground({ source: pulse })],
     minInterval: 1,
   });
+  pulse.start();
   first.beacon.start();
   await first.beacon.check({ reason: "startup" });
 
@@ -135,8 +114,8 @@ test("Story I the store opens and nothing is installed: the handoff is evidence 
   // The app goes to the background, the user comes back without installing, and the return checks the store and the minimum again.
   const readsBefore = first.store.reads();
 
-  app.emit("background");
-  app.emit("active");
+  app.emit({ phase: "background", interaction: "unavailable" });
+  app.emit({ phase: "foreground", interaction: "available" });
   await settle();
 
   expect(first.store.reads()).toBeGreaterThan(readsBefore);

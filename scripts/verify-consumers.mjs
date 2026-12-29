@@ -200,6 +200,7 @@ const webConsumer = async ({ name, packages, react, files }) => {
       dependencies: {
         react: react.react,
         "react-dom": react.react,
+        "@priemskiyyy/pulse": pin("@priemskiyyy/pulse"),
         "@types/react": react.types,
         "@types/react-dom": react.domTypes,
         vite: pin("vite"),
@@ -329,6 +330,7 @@ const consumers = {
             "expo-updates": pin("expo-updates"),
             "expo-application": pin("expo-application"),
             react: pin("react"),
+            "@priemskiyyy/pulse": pin("@priemskiyyy/pulse"),
             "react-native": pin("react-native"),
             "@types/react": pin("@types/react"),
             ...TYPESCRIPTS,

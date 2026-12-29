@@ -19,20 +19,20 @@
       "evidence": ["packages/adapters/browser/skills/web-reload/SKILL.md"]
     },
     "skill:packages/adapters/expo/skills/expo-updates/SKILL.md": {
-      "fingerprint": "058c601e89d2a5f58696dcd271c9e3e906fe7b6a00b25eac114cba7759d1d427",
+      "fingerprint": "0dc045c9dc7ea6671285dc7e9fc3c2566c339e9036d272d88d308cf88f7d66e7",
       "snapshot": {
         "docs/expo.md": "7c7e0d988df916c689f23a6777bd7c34fa3ebfc1e993e50bae1f140b02ee9737",
-        "docs/react-native.md": "1760266a67cdd71ba029f8b62dc66f2c848bb311f31769e20dfc7c402d2d9f91",
+        "docs/react-native.md": "5b4aeeeb9a79a37e08972c96cc0e8160378dfc300bd4f4b826f68558c1bbaba1",
         "packages/adapters/expo/skills/expo-updates/SKILL.md": "9eec5cdaf2a077442c2d3226826b24ea6da54a8f0f5e86f82478c6b7b639e5c2",
         "packages/adapters/expo/src/applyUpdate.ts": "ac8f969ff971df36c4e9ca9b8bcb7e6edff98242b58072074c3ad32a871b8040",
         "packages/adapters/expo/src/expoApplication.ts": "c96b4431bb79080fbcda25d015ae7d70dd05d95ef09033b8baad25c8d24600d0",
         "packages/adapters/expo/src/expoUpdates.ts": "453f2493e544b1253bb31226723bce349d7c1e970715afdfba5c98c0f88570f3",
         "packages/adapters/expo/src/mock.ts": "84489d73cd9f4ee04a08a9fc4b94cda24edeec4e4e0b4a7833cbf2fc65ba8fdd"
       },
-      "head": "c072ca19c08c6ef7cd993b84483125202307d94b",
-      "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
-      "evidence": ["packages/adapters/expo/skills/expo-updates/SKILL.md"]
+      "head": "8548b2aa95c8e89b6143af10aa3a91e68120d18f",
+      "outcome": "no-change",
+      "reason": "It says nothing about what changed in these files.",
+      "evidence": ["docs/react-native.md"]
     },
     "skill:packages/adapters/http/skills/release-manifest/SKILL.md": {
       "fingerprint": "2649e632c789cb4896d6d6ad50f1fd1ea411e5aa766c232ac54c512e7437ad1c",
@@ -83,18 +83,21 @@
       ]
     },
     "skill:packages/core/skills/check-triggers/SKILL.md": {
-      "fingerprint": "14d5bf8e89f8b9ad83db877536e2d4976a16476f02aa85ed15f67a0a231d13cf",
+      "fingerprint": "9cc41254cf9eb0010680df5af75e04719bbe66b9f0c538555e0a086d0c727ef1",
       "snapshot": {
-        "docs/triggers.md": "21ad53e7b963fbc464bd215a41fd23d81d9a9c0d93465575da351286e780433e",
-        "packages/core/skills/check-triggers/SKILL.md": "adfa52d68f7cf469e7f229ed1168208b63d84855a710f6062a9469772e153c35",
+        "docs/triggers.md": "538dbde1f09cce3c2753e46fba972b571545abce34159fe373e32b4bf34b295a",
+        "packages/core/skills/check-triggers/SKILL.md": "86513c4a4f929f421f14398cc2715359bf9c1616afab8ea2f3331dfa5ee75185",
         "packages/core/src/triggers/browser/reconnect.ts": "2a8827b028916e28794d872a660c2e22887b862c19662a98519da6e549d9d4f2",
         "packages/core/src/triggers/checkOn.ts": "5d49dcf95ca599b1af1fb1e12a5637eb6a38412dabe1b1b418cda36427b3c562",
         "packages/core/src/triggers/foreground.ts": "5e0dfbacd1670c194f010860e3b15c2f07e12a2a426efc339d4c55c0ad3d4faf"
       },
-      "head": "c072ca19c08c6ef7cd993b84483125202307d94b",
+      "head": "8548b2aa95c8e89b6143af10aa3a91e68120d18f",
       "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
-      "evidence": ["packages/core/skills/check-triggers/SKILL.md"]
+      "reason": "Says that the Pulse of a web build needs browser(), and what an interval and an update did on two phones.",
+      "evidence": [
+        "docs/triggers.md",
+        "packages/core/skills/check-triggers/SKILL.md"
+      ]
     },
     "skill:packages/core/skills/declare-beacon/SKILL.md": {
       "fingerprint": "975cbbe30cb63ffa687d919977696e56e59cf8cee70fbe04a77c74e4f0dbb67f",
@@ -136,20 +139,20 @@
       ]
     },
     "skill:packages/core/skills/support-policy/SKILL.md": {
-      "fingerprint": "dfe1c2116352b8d255ced43c7bc4c08abf93c377216f83186c2ecfd0f0451044",
+      "fingerprint": "e04c8f0fa6e6eb5bbfa31f0d79420ee007962672804f27709fc239c7965c7159",
       "snapshot": {
-        "docs/react-native.md": "1760266a67cdd71ba029f8b62dc66f2c848bb311f31769e20dfc7c402d2d9f91",
-        "docs/recipes.md": "a4d3246e29287ff601aba9a5f7f961798a5713e83b2e4e4efbd72455ec9e7786",
+        "docs/react-native.md": "5b4aeeeb9a79a37e08972c96cc0e8160378dfc300bd4f4b826f68558c1bbaba1",
+        "docs/recipes.md": "9b545bbb4f1ca8fb32fe8787cd7cc8643ac476ad8903726987733ba5752337bb",
         "docs/support.md": "d8f4b64799eeaf477209e802526ad381a64519d2655ed4075c6dd167050ec3c1",
         "packages/core/skills/support-policy/SKILL.md": "894ae21cabeee4e24872c8493d9e4b1ff4c594edb09a2c347c5afae3e37e14ca",
         "packages/core/src/utils/minimumBuild.ts": "2b40cb0c630dcef4f1e08aad0016456adf39a34f6106168fa4873567267c1bc0",
         "packages/core/src/utils/supportPolicy.ts": "6bee36f05a096cf3cee0a47062b20f49828d30571d4ad9244d9736b2db78dc46",
         "packages/core/src/versions.ts": "ce518519acd6683f1a21cf42b7f3906529ea9ee2d59bff9e38a18d644b01c6d7"
       },
-      "head": "c072ca19c08c6ef7cd993b84483125202307d94b",
-      "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
-      "evidence": ["packages/core/skills/support-policy/SKILL.md"]
+      "head": "8548b2aa95c8e89b6143af10aa3a91e68120d18f",
+      "outcome": "no-change",
+      "reason": "It says nothing about what changed in these files.",
+      "evidence": ["docs/react-native.md", "docs/recipes.md"]
     },
     "skill:packages/core/skills/test-beacon/SKILL.md": {
       "fingerprint": "192010115942fae6e9c94c1192888fcbd979bcabb2392dd78ce4f867594a0342",
@@ -269,7 +272,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "ca924ceb0bd0e1b84824ba148aab4737629300038b9fbbefbfc6453ff87aaa60",
+      "fingerprint": "3fddd9cc7cbdfa7c06bbd46cea7c79e55e621451c0c4744ba2e49c93b76dca1c",
       "snapshot": {
         "CONTRIBUTING.md": "6e62fc755c5f89467c74bceb594ef192405ecd8cf5f4bee256ace1dbd3e50b20",
         "_artifacts/domain_map.yaml": "a65caaae8c24a0268acf676ab5fc06e2267fdb06ae3e1879e08a48cb302b6c23",
@@ -285,9 +288,9 @@
         "docs/http.md": "5cd0e822a40a953a470f254b5d1df63a23849f6e4b28b7589362f51555af1bfa",
         "docs/journal.md": "8943c1ca0cfedaa5a88cafbed9e6e7c4992ce10b8cf561102cbf94c1b0cb7bb5",
         "docs/mental-model.md": "55824a591b2ae9182a2d14fd7ef01e5c37cb3f3273021047feaa8cbd3e45fce9",
-        "docs/react-native.md": "1760266a67cdd71ba029f8b62dc66f2c848bb311f31769e20dfc7c402d2d9f91",
+        "docs/react-native.md": "5b4aeeeb9a79a37e08972c96cc0e8160378dfc300bd4f4b826f68558c1bbaba1",
         "docs/react.md": "404403ace13f2f365762cc704f0932c5e1f3a90fa914ddffb8a095ef8932fd22",
-        "docs/recipes.md": "a4d3246e29287ff601aba9a5f7f961798a5713e83b2e4e4efbd72455ec9e7786",
+        "docs/recipes.md": "9b545bbb4f1ca8fb32fe8787cd7cc8643ac476ad8903726987733ba5752337bb",
         "docs/routes.md": "2cfb3e7ade52a095fa6eea237adb976c8bb56e8326e186a1301a0bd91c1462c9",
         "docs/scopes.md": "9eefd83a8de2351dd2fdcd0914e4da88108d4dfb92922c72a04e1c19f749a6ae",
         "docs/service-worker.md": "4932e47fa3daff137443b3ba354d48441c35efc8b615c12739b3e3abee099415",
@@ -296,7 +299,7 @@
         "docs/support.md": "d8f4b64799eeaf477209e802526ad381a64519d2655ed4075c6dd167050ec3c1",
         "docs/svelte.md": "b6a6bdbd52f64b6331449a08ca731d6c5bf510db229f3654cfebade2fa96a77e",
         "docs/testing.md": "4d10a5795e93bd5645f782ad5afd52d99d4e816b6f289832cb8be3df37f7bef3",
-        "docs/triggers.md": "21ad53e7b963fbc464bd215a41fd23d81d9a9c0d93465575da351286e780433e",
+        "docs/triggers.md": "538dbde1f09cce3c2753e46fba972b571545abce34159fe373e32b4bf34b295a",
         "docs/troubleshooting.md": "fe51cb2d354a3c9d6b511c86f0a1e482de3225051171a74e2874a04c8a9c8893",
         "docs/vue.md": "9d6eef531c2934fc37fd61d8538db0cd7f0fda1a19fb8c73362b3b35d1e14083",
         "packages/adapters/browser/skills/web-reload/SKILL.md": "550d3efa197fcc6c8467a1671db26aab83e170d8d1ff1785ad4ca8989915cc26",
@@ -316,7 +319,7 @@
         "packages/adapters/service-worker/skills/service-worker-updates/SKILL.md": "1ada4ae12942eee15702ebd07bf2c9b2d19acd33c0d391477a37cfbd33b04fa9",
         "packages/adapters/service-worker/src/serviceWorker.ts": "1dc5d3ce55d401b66858cdf096e2b1e3a59c7e9208f7bfe219fe1f5c7a9aff42",
         "packages/core/skills/beacon-runtime/SKILL.md": "6b96fa63580c76c8075d1bc10b0db47bb2eb0f9e94366d1ad91c6120f3a7911e",
-        "packages/core/skills/check-triggers/SKILL.md": "adfa52d68f7cf469e7f229ed1168208b63d84855a710f6062a9469772e153c35",
+        "packages/core/skills/check-triggers/SKILL.md": "86513c4a4f929f421f14398cc2715359bf9c1616afab8ea2f3331dfa5ee75185",
         "packages/core/skills/declare-beacon/SKILL.md": "7765317f52ba53354830e050f44574bfe6d0ef9a7b284c4b5e5d08e0a21cf16f",
         "packages/core/skills/declare-beacon/references/newer-route.md": "c0ebb2e544160dbe6f214a062683b29719a44ee829c87a0162c64c65ed1bb17a",
         "packages/core/skills/route-commands/SKILL.md": "be5b7295cb55686cf9f50a5307f53b81f595eb7c050e6747fc484588c960f08b",
@@ -360,27 +363,14 @@
         "packages/vue/skills/vue-beacon/SKILL.md": "0fdcbe17836d74dc8d2415bb64c829d0fac5ee6c05768d066a9d68bcd4725df3",
         "packages/vue/src/index.ts": "eebf43922f35f7676dfb7e068b9db4318933ca8dd80ab281376b3750c2babd47"
       },
-      "head": "c072ca19c08c6ef7cd993b84483125202307d94b",
+      "head": "8548b2aa95c8e89b6143af10aa3a91e68120d18f",
       "outcome": "no-change",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
+      "reason": "It says nothing about what changed in these files.",
       "evidence": [
-        "packages/adapters/browser/skills/web-reload/SKILL.md",
-        "packages/adapters/expo/skills/expo-updates/SKILL.md",
-        "packages/adapters/http/skills/release-manifest/SKILL.md",
-        "packages/adapters/service-worker/skills/service-worker-updates/SKILL.md",
-        "packages/core/skills/beacon-runtime/SKILL.md",
-        "packages/core/skills/check-triggers/SKILL.md",
-        "packages/core/skills/declare-beacon/SKILL.md",
-        "packages/core/skills/route-commands/SKILL.md",
-        "packages/core/skills/support-policy/SKILL.md",
-        "packages/core/skills/test-beacon/SKILL.md",
-        "packages/core/skills/transition-journal/SKILL.md",
-        "packages/core/skills/write-adapter/SKILL.md",
-        "packages/devtools/skills/beacon-devtools/SKILL.md",
-        "packages/react/skills/react-beacon/SKILL.md",
-        "packages/solid/skills/solid-beacon/SKILL.md",
-        "packages/svelte/skills/svelte-beacon/SKILL.md",
-        "packages/vue/skills/vue-beacon/SKILL.md"
+        "docs/react-native.md",
+        "docs/recipes.md",
+        "docs/triggers.md",
+        "packages/core/skills/check-triggers/SKILL.md"
       ]
     },
     "source:scripts/verify-packages.mjs": {
@@ -444,13 +434,13 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "de901c62541ecdeda0adc70414a989a70bfbfa38ec3dfcc1995089792181e338",
+      "fingerprint": "333f40fdc17de5c6b7df509568238d278ea8e678ed36e2b3d53a77de42417bc7",
       "snapshot": {
-        "CHANGELOG.md": "ed315d5d6bd83e52ed5d1aa404978cf2bd10b8d30e2db432b8d8c8825fdc65b5"
+        "CHANGELOG.md": "07419ca683adf9243c7e92377e74a59ec3770943e2c5f6cb543aa2a0991121b3"
       },
-      "head": "c072ca19c08c6ef7cd993b84483125202307d94b",
+      "head": "8548b2aa95c8e89b6143af10aa3a91e68120d18f",
       "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
+      "reason": "Says that the Pulse of a web build needs browser(), and what an interval and an update did on two phones.",
       "evidence": ["CHANGELOG.md"]
     },
     "source:SECURITY.md": {
@@ -7998,13 +7988,13 @@
       "evidence": ["docs/decisions.md"]
     },
     "source:docs/verification.md": {
-      "fingerprint": "8f4c9d4074bbef97b276410704fbaa327ecdfab770bb9f92657e8d9e9fcf3bca",
+      "fingerprint": "e9ba3909354d4fb8c1dfcd0b3932154ee495e2bfa5d02d63624a32ffb9ecf6fd",
       "snapshot": {
-        "docs/verification.md": "f2c278dbb8e0c54b5458135d90ee93f720b1a8f8344e27b05381340a21a83f8d"
+        "docs/verification.md": "f6b90393264abbff53ec3d367763672ab6d886d37a2e7f4690d8d713aeae2868"
       },
-      "head": "c072ca19c08c6ef7cd993b84483125202307d94b",
+      "head": "8548b2aa95c8e89b6143af10aa3a91e68120d18f",
       "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
+      "reason": "Says that the Pulse of a web build needs browser(), and what an interval and an update did on two phones.",
       "evidence": ["docs/verification.md"]
     },
     "source:evals/README.md": {
@@ -8364,13 +8354,13 @@
       "evidence": ["docs/api.md"]
     },
     "source:docs/firebase-remote-config.md": {
-      "fingerprint": "95849da4a19977b773245b8c5814819529771fc4f49932cdf8ad9647e5edcb8b",
+      "fingerprint": "43c940824bca3b9fb8f059e52cc2dd977a508cbc739202d99368b0c3a2613721",
       "snapshot": {
-        "docs/firebase-remote-config.md": "e3ed9f9ea6481d30d001d2f343ee3c2099dfd2a9d184a41b3afe8f2448a12b47"
+        "docs/firebase-remote-config.md": "a0d81dc722b604c830d90912447b28df3ea3c99370a45dbe19fd2bd2f24cd4c3"
       },
-      "head": "6802758c4ffe53ab517650269953a0f1754bc30d",
+      "head": "8548b2aa95c8e89b6143af10aa3a91e68120d18f",
       "outcome": "updated",
-      "reason": "foreground takes a Pulse, on the web and in React Native. The skills that show it are updated.",
+      "reason": "Says that the Pulse of a web build needs browser(), and what an interval and an update did on two phones.",
       "evidence": ["docs/firebase-remote-config.md"]
     },
     "source:docs/limits.md": {
@@ -8414,13 +8404,13 @@
       "evidence": ["examples/expo-lab/src/lab/sdk.contracts.ts"]
     },
     "source:examples/expo/README.md": {
-      "fingerprint": "2cfdc70b879247a5e3e2dd1dec891d686257547d0f3433e81b762a3f1aeaab4b",
+      "fingerprint": "c21c660e3d28aaa001bfa5d42ac6c2aa07eaba1e4bddb21724552de64d958548",
       "snapshot": {
-        "examples/expo/README.md": "9c494f4bd070130c74ee27b625b1e165bf9dbbd9e16ddae2d614bae1c526c822"
+        "examples/expo/README.md": "e8f8743bf4c72119cef460785fa4e3ec22da206a3122834e59f83ecb9bdc5125"
       },
-      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
+      "head": "8548b2aa95c8e89b6143af10aa3a91e68120d18f",
       "outcome": "updated",
-      "reason": "Says what openStore opens now, and what the example app did on two phones on 29 December 2026.",
+      "reason": "Says that the Pulse of a web build needs browser(), and what an interval and an update did on two phones.",
       "evidence": ["examples/expo/README.md"]
     },
     "source:examples/expo/src/App.tsx": {
@@ -8434,13 +8424,13 @@
       "evidence": ["examples/expo/src/App.tsx"]
     },
     "source:examples/expo/src/pulse.ts": {
-      "fingerprint": "56246e6d19aea65c95af70dd556866956248a925594ebb207290e494404f3223",
+      "fingerprint": "103dd65b5e52d40d504c87fe64a16f219918595dc45bf6d2cb62088d938d066e",
       "snapshot": {
-        "examples/expo/src/pulse.ts": "b51f2b16036a8cbdcc4e7d31f2c17228a0daabfaa75903979d1e4b89e5a5d9b5"
+        "examples/expo/src/pulse.ts": "7fe819cb0a10bc3dd7e7b05176a4165a152051af1d876ea82035490d1e15b48f"
       },
-      "head": "6802758c4ffe53ab517650269953a0f1754bc30d",
+      "head": "8548b2aa95c8e89b6143af10aa3a91e68120d18f",
       "outcome": "updated",
-      "reason": "foreground takes a Pulse, on the web and in React Native. The skills that show it are updated.",
+      "reason": "Says that the Pulse of a web build needs browser(), and what an interval and an update did on two phones.",
       "evidence": ["examples/expo/src/pulse.ts"]
     },
     "source:examples/react-minimal/README.md": {
@@ -8656,13 +8646,13 @@
       "evidence": ["docs/index.md"]
     },
     "source:examples/expo/src/App.test.tsx": {
-      "fingerprint": "da20b99ea14767836c4a01da93703f9db2f5cde9f4317809825ee81dd33a9778",
+      "fingerprint": "2dec959cf9caf89a99478aa34584efc8b4554ad1d7e7df9b79be53611219d0ab",
       "snapshot": {
-        "examples/expo/src/App.test.tsx": "a8a6fb2a050866f0384342752a6d197bf4d7030a330128d01baffafd49b18733"
+        "examples/expo/src/App.test.tsx": "07af8fcb03a7e97941accdae3c45683a12c401fa54c562ecbfe7e8b86ce838ac"
       },
-      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
+      "head": "8548b2aa95c8e89b6143af10aa3a91e68120d18f",
       "outcome": "updated",
-      "reason": "Says what openStore opens now, and what the example app did on two phones on 29 December 2026.",
+      "reason": "Says that the Pulse of a web build needs browser(), and what an interval and an update did on two phones.",
       "evidence": ["examples/expo/src/App.test.tsx"]
     },
     "source:packages/adapters/google-play/src/utils/constants/store.ts": {

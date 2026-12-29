@@ -9,7 +9,7 @@ Release awareness and update coordination for React and React Native apps.
 [Get started on the web](getting-started.md) · [Get started in React Native](react-native.md) · [The mental model](mental-model.md) · [View on GitHub](https://github.com/priemskiyyy/beacon)
 
 ::: info Verification
-Everything is tested in process against fakes. The minimal React app, the release labs and the browser package's storage and build reader also run in Chromium, the minimal Expo app against fake modules, and nothing has run on a device yet. See [verification](verification.md) and [limits](limits.md).
+Everything is tested in process against fakes. The minimal React app, the release labs and the browser package's storage and build reader also run in Chromium, the minimal Expo app against fake modules and, by hand, on an iPhone and an Android phone. See [verification](verification.md) and [limits](limits.md).
 :::
 
 ## The problem

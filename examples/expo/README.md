@@ -26,7 +26,7 @@ The packages are linked from the workspace, so build them first. In an applicati
 
 ## Seeing it
 
-In development (`__DEV__`) the `ota` route runs on `createFakeUpdates({ available: true })` from `@priemskiyyy/beacon-expo/mock`, which offers one update, so the banner shows in Expo Go and in a development build, where `expo-updates` is disabled. The fake is about a kilobyte in the bundle, and a release build uses the real `expo-updates` module. The update server of a release build is yours: `npx eas update:configure` adds the update URL and the runtime version.
+In development (`__DEV__`) the `ota` route runs on `createFakeUpdates({ available: true })` from `@priemskiyyy/beacon-expo/mock`, which offers one update, so the banner shows in Expo Go and in a development build, where `expo-updates` is disabled. The fake is about a kilobyte in the bundle, and a release build uses the real `expo-updates` module. The update server of a release build is yours: `npx eas update:configure` adds the update URL and the runtime version. If a local release build for Android runs out of Metaspace, raise `MaxMetaspaceSize` in `android/gradle.properties`: 512 MB from Expo's template was too little here, and 1536 MB was enough.
 
 The forced upgrade reads its minimum from a constant in `src/beacon.ts`, 120, which is the build number in `app.json`. Raise it above that and the next check shows the screen on a build of this app. In Expo Go the binary is another application's, which Beacon reads as unknown, never as too old, so Expo Go never shows it.
 
@@ -41,4 +41,4 @@ The forced upgrade reads its minimum from a constant in `src/beacon.ts`, 120, wh
 - a build at the minimum runs the app;
 - Expo Go, where updates are disabled and the binary is another app, says nothing.
 
-The React Native components render through `react-native-web` in jsdom, so the tests show what the wiring does and nothing about how it looks. `pnpm --filter example-expo build:native` bundles the app for iOS and Android with Metro and compiles it to Hermes bytecode, which shows that the packages' exports resolve in a native bundle. Nothing here has run on a device: [what no device has run](../../docs/react-native.md#what-no-device-has-run) lists what a device still has to show.
+The React Native components render through `react-native-web` in jsdom, so the tests show what the wiring does and nothing about how it looks. `pnpm --filter example-expo build:native` bundles the app for iOS and Android with Metro and compiles it to Hermes bytecode, which shows that the packages' exports resolve in a native bundle. On an iPhone and an Android phone it took [an update](../../docs/verification.md#an-expo-update-on-two-phones), and [checked on return and showed the forced upgrade](../../docs/verification.md#a-return-and-a-forced-upgrade-on-two-phones). [What no device has run](../../docs/react-native.md#what-no-device-has-run) lists the rest.

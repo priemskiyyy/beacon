@@ -47,7 +47,7 @@ A version that turns out to be wrong is deprecated with `npm deprecate`, and a f
 
 ## What the release checks do not cover
 
-No adapter runs on a device. In a real browser only Chromium runs, under Playwright in continuous integration: the example apps over a scripted release lab, and the browser package's storage and build reader. Metro bundles the Expo example for iOS and Android, and a device still has to run it. [The decision record](docs/decisions.md) lists what that leaves unverified. Before a stable release of an adapter, run it once by hand in a real application on each platform it maps, and say in the release notes what you ran.
+No check runs an adapter on a device. In a real browser only Chromium runs, under Playwright in continuous integration: the example apps over a scripted release lab, and the browser package's storage and build reader. Metro bundles the Expo example for iOS and Android, and running it on a phone is done by hand ([verification](docs/verification.md#a-return-and-a-forced-upgrade-on-two-phones)). [The decision record](docs/decisions.md) lists what that leaves unverified. Before a stable release of an adapter, run it once by hand in a real application on each platform it maps, and say in the release notes what you ran.
 
 ## npm trusted publishers
 

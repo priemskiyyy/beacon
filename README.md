@@ -58,7 +58,7 @@ export const UpdateBanner = () => {
 };
 ```
 
-Put the banner under `<BeaconProvider beacon={beacon}>` and check on return with `checkOn(beacon, { triggers: [foreground({ appState: AppState })] })`. [The React Native guide](docs/react-native.md) adds the guard for unsaved input, a forced-upgrade screen, Expo Go and Jest. Without Expo, [CodePush](docs/code-push.md) and [device info](docs/device-info.md) take the place of `beacon-expo`.
+Put the banner under `<BeaconProvider beacon={beacon}>` and check on return with `checkOn(beacon, { triggers: [foreground({ source: pulse })] })`, where `pulse` is a [Pulse](https://github.com/priemskiyyy/pulse) that says where the app is. [The React Native guide](docs/react-native.md) adds the guard for unsaved input, a forced-upgrade screen, Expo Go and Jest. Without Expo, [CodePush](docs/code-push.md) and [device info](docs/device-info.md) take the place of `beacon-expo`.
 
 ## Web
 

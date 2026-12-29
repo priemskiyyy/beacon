@@ -143,20 +143,34 @@ export const SupportGate = ({ children }: { children: ReactNode }) => {
 };
 ```
 
+```ts
+// src/pulse.ts
+import { Pulse } from "@priemskiyyy/pulse";
+import { reactNative } from "@priemskiyyy/pulse/react-native";
+import { AppState, Platform } from "react-native";
+
+export const pulse = new Pulse({
+  adapter: reactNative({ appState: AppState, platform: Platform.OS }),
+});
+
+pulse.start();
+```
+
 ```tsx
 // src/App.tsx
 import { BeaconProvider } from "@priemskiyyy/beacon-react";
 import { checkOn, foreground } from "@priemskiyyy/beacon/triggers";
 import { useEffect } from "react";
-import { AppState, Text } from "react-native";
+import { Text } from "react-native";
 
 import { beacon } from "src/beacon";
+import { pulse } from "src/pulse";
 import { SupportGate } from "src/SupportGate";
 
 export const App = () => {
   // One check when the session opens, and another each time the app comes back from the background.
   useEffect(
-    () => checkOn(beacon, { triggers: [foreground({ appState: AppState })] }),
+    () => checkOn(beacon, { triggers: [foreground({ source: pulse })] }),
     [],
   );
 

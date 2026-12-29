@@ -7,10 +7,10 @@ description: "Ship a safe update banner in an Expo app: Expo Updates as a route,
 This page takes an Expo app to a banner that offers an update and never restarts over unsaved input, and to a screen that stops a build that is too old. The steps are small files, and everything after [Next](#next) is optional.
 
 ::: tip Which packages do I install?
-An Expo app takes three of ours and two SDKs. `expo-application` is only for [the forced upgrade](#stop-a-build-that-is-too-old) that follows.
+An Expo app takes three packages of Beacon, [Pulse](https://github.com/priemskiyyy/pulse), which says whether the app is in the foreground, and two SDKs. `expo-application` is only for [the forced upgrade](#stop-a-build-that-is-too-old) that follows.
 
 ```sh
-pnpm add @priemskiyyy/beacon @priemskiyyy/beacon-react @priemskiyyy/beacon-expo
+pnpm add @priemskiyyy/beacon @priemskiyyy/beacon-react @priemskiyyy/beacon-expo @priemskiyyy/pulse
 npx expo install expo-updates expo-application
 ```
 
@@ -56,21 +56,33 @@ declare module "@priemskiyyy/beacon-react" {
 
 ## Start it and check
 
+```ts
+// src/pulse.ts
+import { Pulse } from "@priemskiyyy/pulse";
+import { reactNative } from "@priemskiyyy/pulse/react-native";
+import { AppState, Platform } from "react-native";
+
+export const pulse = new Pulse({
+  adapter: reactNative({ appState: AppState, platform: Platform.OS }),
+});
+```
+
 ```tsx
 // src/App.tsx
 import { checkOn, foreground } from "@priemskiyyy/beacon/triggers";
 import { BeaconProvider } from "@priemskiyyy/beacon-react";
 import { useEffect } from "react";
-import { AppState, View } from "react-native";
+import { View } from "react-native";
 
 import { beacon } from "./beacon";
 import { DraftForm } from "./DraftForm";
+import { pulse } from "./pulse";
 import { UpdateBanner } from "./UpdateBanner";
 
 export const App = () => {
   // Checks when the app starts and each time it returns from the background.
   useEffect(
-    () => checkOn(beacon, { triggers: [foreground({ appState: AppState })] }),
+    () => checkOn(beacon, { triggers: [foreground({ source: pulse })] }),
     [],
   );
 
@@ -85,7 +97,7 @@ export const App = () => {
 };
 ```
 
-The provider starts the session while it is mounted and ends it when it unmounts, and nothing is read before that. `checkOn` installs its triggers only while a session is open, so it checks once when the provider has started one, and the order of the provider and the effect does not matter. It answers its stop, which is what the effect returns. `foreground` knows that an iOS system dialog, which takes the app to `inactive` and back, is not a return. `index.ts` registers the app with `registerRootComponent(App)`.
+The provider starts the session while it is mounted and ends it when it unmounts, and nothing is read before that. `checkOn` installs its triggers only while a session is open, so it checks once when the provider has started one, and the order of the provider and the effect does not matter. It answers its stop, which is what the effect returns. The Pulse knows that an iOS system dialog, which takes the app to `inactive` and back, is not a return. `index.ts` starts it and registers the app: `pulse.start()`, then `registerRootComponent(App)`.
 
 ## Show the update
 
@@ -291,17 +303,18 @@ Then `App.tsx` wraps the banner and the form in it, and is the whole app:
 import { checkOn, foreground } from "@priemskiyyy/beacon/triggers";
 import { BeaconProvider } from "@priemskiyyy/beacon-react";
 import { useEffect } from "react";
-import { AppState, View } from "react-native";
+import { View } from "react-native";
 
 import { beacon } from "./beacon";
 import { DraftForm } from "./DraftForm";
 import { ForcedUpgrade } from "./ForcedUpgrade";
+import { pulse } from "./pulse";
 import { UpdateBanner } from "./UpdateBanner";
 
 export const App = () => {
   // Checks when the app starts and each time it returns from the background.
   useEffect(
-    () => checkOn(beacon, { triggers: [foreground({ appState: AppState })] }),
+    () => checkOn(beacon, { triggers: [foreground({ source: pulse })] }),
     [],
   );
 
@@ -374,7 +387,7 @@ A selector that builds a new object needs an `isEqual`, as on the web ([React](r
 
 ### When to check
 
-Check when the app starts, each time it returns from the background, when the network comes back and now and then. On iOS a system dialog, the control center or an incoming call takes the app from `active` to `inactive` and back, and only a trip through `background` is a return. On Android there is no `inactive`, and every pause of the activity is a `background`, including a permission dialog. `foreground` keeps that rule so your code does not.
+Check when the app starts, each time it returns from the background, when the network comes back and now and then. On iOS a system dialog, the control center or an incoming call takes the app from `active` to `inactive` and back, and only a trip through `background` is a return. On Android every pause of the activity is a `background`, including a permission dialog. The Pulse keeps that rule so your code does not.
 
 ```sh
 npx expo install @react-native-community/netinfo
@@ -390,16 +403,16 @@ import {
 } from "@priemskiyyy/beacon/triggers";
 import NetInfo from "@react-native-community/netinfo";
 import { useEffect } from "react";
-import { AppState } from "react-native";
 
 import { beacon } from "./beacon";
+import { pulse } from "./pulse";
 
 export const useChecks = () => {
   useEffect(
     () =>
       checkOn(beacon, {
         triggers: [
-          foreground({ appState: AppState, minAway: 30_000 }),
+          foreground({ source: pulse, minAway: 30_000 }),
           reconnect({ netInfo: NetInfo }),
           interval({ every: 30 * 60_000, jitter: 0.2 }),
         ],
@@ -410,7 +423,7 @@ export const useChecks = () => {
 };
 ```
 
-Call `useChecks()` in `App` in place of its effect. `foreground` listens to `AppState`'s `change` event, `reconnect` to NetInfo's state, and `interval` arms one timer that pauses while the app is in the background. NetInfo tells a new listener the state it knows at once, which is not a reconnect, so nothing is checked because of it. Several signals at once cost one read, signals inside `minInterval` (5 seconds) become one later start, and `backoff` holds the next check off after a failure, so an update server that rate limits is not asked faster than you say. `minAway` skips a return after less than that many milliseconds. [Triggers](triggers.md) has the timing of each, what it does not do and what a device still has to show.
+Call `useChecks()` in `App` in place of its effect. `foreground` listens to the Pulse, `reconnect` to NetInfo's state, and `interval` arms one timer that pauses while the app is in the background. NetInfo tells a new listener the state it knows at once, which is not a reconnect, so nothing is checked because of it. Several signals at once cost one read, signals inside `minInterval` (5 seconds) become one later start, and `backoff` holds the next check off after a failure, so an update server that rate limits is not asked faster than you say. `minAway` skips a return after less than that many milliseconds. [Triggers](triggers.md) has the timing of each, what it does not do and what a device still has to show.
 
 ### What a reload keeps
 
@@ -497,7 +510,7 @@ Everything here is tested in process, and the packages were also run on the two 
 
 - The boot after an Expo update reading the journal. Without a journal, [an update ran on two phones](verification.md#an-expo-update-on-two-phones).
 - What an `AppState` listener does as `Updates.reloadAsync()` replaces the runtime.
-- `AppState` on a device: a system dialog taking iOS to `inactive` and back, and any pause taking Android to `background`. The check on return follows what React Native documents, not what a device was seen to send.
+- A check from a Pulse on a device: a system dialog taking iOS to `inactive` and back, which checks nothing, and any pause taking Android to `background`.
 - NetInfo on a device: the state it reports as soon as it is subscribed to, and across a real change of network, which `reconnect` reads as a reconnect only when it saw the network lost first.
 - Timers while the app is in the background: iOS suspending JavaScript, Android throttling it, and an `interval` that resumes at the return.
 - What `expo-application` gives in Expo Go, in a development build and in a release build, in particular that Expo Go answers with its own application id, and that `nativeBuildVersion` is the version code on Android and the build number on iOS for each flavor, and what `react-native-device-info` gives on a device.

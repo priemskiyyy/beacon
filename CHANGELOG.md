@@ -1,5 +1,24 @@
 # Changelog
 
+## @priemskiyyy/beacon - Unreleased
+
+- **Breaking:** `foreground` of `@priemskiyyy/beacon/triggers` takes a [Pulse](https://github.com/priemskiyyy/pulse), on the web and in React Native: `foreground({ source: pulse, minAway })`. `foreground({ appState })`, the `foreground` of `@priemskiyyy/beacon/triggers/browser`, `pulseForeground` and the types `AppStateLike` and `ForegroundWindowLike` are removed. `reconnect` stays as it is.
+
+  To change over, install `@priemskiyyy/pulse`, make one Pulse and start it at the entry of the app:
+
+  ```ts
+  // React Native: adapter: reactNative({ appState: AppState, platform: Platform.OS })
+  const pulse = new Pulse({ adapter: browser() });
+
+  pulse.start();
+  ```
+
+  Then write `foreground({ source: pulse })` in place of `foreground({ appState: AppState })`, of the browser's `foreground()` and of `pulseForeground({ source: pulse })`.
+
+- On iOS the check on return starts a moment earlier, when the app is `inactive` on its way back, and is still one check. A system dialog is no return, as before.
+- A Pulse that says `background` when the session opens holds `interval`, as `foreground({ appState })` did and `pulseForeground` did not. One that goes from `background` to `unknown` lets `interval` run again, where `pulseForeground` held it for good.
+- What `foreground` takes as its `source` needs a `state` with `get` and `subscribe` beside `on`. A Pulse has it.
+
 ## @priemskiyyy/beacon 0.1.2 - 2026-12-29
 
 - A support verdict that is kept beside a policy that cannot be evaluated becomes `unknown` when its own evidence lapses, instead of staying in force.

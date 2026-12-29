@@ -7,10 +7,10 @@ description: "Check a Beacon at startup, on a return from the background or a ta
 Beacon has no timer and subscribes to nothing, so when to check is yours. `@priemskiyyy/beacon/triggers` is the part every application writes the same way: a check at startup, another when the app returns from the background or the network comes back, one now and then, and one when a push says so. Each moment is a trigger, and one gate behind them shares reads, holds a burst to one start, backs off after a failure and stops when you say so.
 
 ```sh
-pnpm add @priemskiyyy/beacon
+pnpm add @priemskiyyy/beacon @priemskiyyy/pulse
 ```
 
-It is a subpath of the core package, so there is nothing else to install, and an app that never imports it bundles none of it. It imports no SDK. You pass React Native's `AppState`, NetInfo, a Pulse or a source of your own in, and what each needs of it is a structural type, so a test passes a fake and a server render loads nothing.
+It is a subpath of the core package, and an app that never imports it bundles none of it. Whether the app is in the foreground comes from [Pulse](https://github.com/priemskiyyy/pulse), a small package of its own for the web and React Native, and only `foreground` needs it. Beacon imports no SDK, nor Pulse: you pass a Pulse, NetInfo or a source of your own in, and what each needs of it is a structural type, so a test passes a fake and a server render loads nothing.
 
 ## React Native
 
@@ -22,12 +22,20 @@ import {
   interval,
   reconnect,
 } from "@priemskiyyy/beacon/triggers";
+import { Pulse } from "@priemskiyyy/pulse";
+import { reactNative } from "@priemskiyyy/pulse/react-native";
 import NetInfo from "@react-native-community/netinfo";
-import { AppState } from "react-native";
+import { AppState, Platform } from "react-native";
+
+const pulse = new Pulse({
+  adapter: reactNative({ appState: AppState, platform: Platform.OS }),
+});
+
+pulse.start();
 
 export const stopChecks = checkOn(beacon, {
   triggers: [
-    foreground({ appState: AppState, minAway: 30_000 }),
+    foreground({ source: pulse, minAway: 30_000 }),
     reconnect({ netInfo: NetInfo }),
     interval({ every: 30 * 60_000, jitter: 0.2 }),
   ],
@@ -35,67 +43,72 @@ export const stopChecks = checkOn(beacon, {
 });
 ```
 
-`checkOn` checks once each time a session opens, with no trigger to list for it, and then on the moments its triggers name. `foreground` alone is the smallest useful set: `checkOn(beacon, { triggers: [foreground({ appState: AppState })] })`.
+`checkOn` checks once each time a session opens, with no trigger to list for it, and then on the moments its triggers name. `foreground` alone is the smallest useful set: `checkOn(beacon, { triggers: [foreground({ source: pulse })] })`.
 
 `checkOn` installs its triggers only while a session is open, and takes them back when it ends, so it may run before the provider mounts or after. Checking belongs to the whole app, not to a component, so call it once at the app entry, outside React: in a component it would run once per mounted copy and stop checking when that copy unmounts. It answers its stop, for a test or a teardown of your own. [React Native](react-native.md#when-to-check) has the wiring of the whole app, and `@react-native-community/netinfo` is yours to install if you use `reconnect`.
 
 ## On the web
 
-The `@priemskiyyy/beacon/triggers/browser` subpath has the same two triggers over the page's own events, under the same names and with the same reasons, so nothing has to be written by hand:
+The Pulse takes another adapter, and `reconnect` comes from the `@priemskiyyy/beacon/triggers/browser` subpath, where it listens to the browser instead of NetInfo:
 
 ```ts
 // src/checks.web.ts
-import { checkOn, interval } from "@priemskiyyy/beacon/triggers";
-import { foreground, reconnect } from "@priemskiyyy/beacon/triggers/browser";
+import { checkOn, foreground, interval } from "@priemskiyyy/beacon/triggers";
+import { reconnect } from "@priemskiyyy/beacon/triggers/browser";
+import { Pulse } from "@priemskiyyy/pulse";
+import { browser } from "@priemskiyyy/pulse/browser";
+
+const pulse = new Pulse({ adapter: browser() });
+
+pulse.start();
 
 export const stopChecks = checkOn(beacon, {
-  triggers: [foreground(), reconnect(), interval({ every: 10 * 60_000 })],
+  triggers: [
+    foreground({ source: pulse }),
+    reconnect(),
+    interval({ every: 10 * 60_000 }),
+  ],
 });
 ```
 
-`foreground({ target?, minAway? })` listens to the document's `visibilitychange` and the window's `pageshow`. A tab that is hidden and shown again is a return, a page the browser restores from the back-forward cache is one too, and a page that was never hidden is not. It also tells the gate where the page is, so `interval` pauses while the tab is hidden, where a browser throttles its timers, and waits its full delay again after the return. `reconnect({ target? })` listens to the window's `online` event, which fires only on a change, so a page that loads online is not a reconnect and nothing is checked at startup.
+A tab that is hidden and shown again is a return, a page the browser restores from the back-forward cache is one too, and a page that was never hidden is not. `interval` pauses while the tab is hidden, where a browser throttles its timers, and waits its full delay again after the return. `reconnect({ target? })` listens to the window's `online` event, which fires only on a change, so a page that loads online is not a reconnect and nothing is checked at startup.
 
-Both listen to the global `window`, reached when a session opens and never when the trigger is made, or to a `target` you pass, such as another frame's window or a fake in a test. Where there is no window, as in a server render, or where `window` is not a browser's, as React Native's global object is not, they install nothing and cost nothing. The `minAway` of `foreground` is the same throttle as in React Native. Safari, Firefox and the back-forward cache are not run against a real browser: see [what no device has run](#what-it-does-not-do).
+`reconnect` listens to the global `window`, reached when a session opens and never when the trigger is made, or to a `target` you pass, such as another frame's window or a fake in a test. Where there is no window, as in a server render, or where `window` is not a browser's, as React Native's global object is not, it installs nothing and costs nothing. Safari and Firefox are not run: see [what no device has run](#what-it-does-not-do).
 
 ## The triggers
 
 `checkOn(beacon, { triggers })` subscribes to the Beacon's `status`, with [`onExpiry`](#advanced) to each route's state, and to nothing else. Nothing is subscribed or armed before you call it, and none of it while no session is open: each time a session opens, the triggers are installed, and each time it ends, they are taken back. Every trigger only offers a reason, and the gate decides.
 
-| Trigger                                 | Subscribes to                             | Offers a check when                                                | Reason         |
-| --------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------ | -------------- |
-| `foreground({ appState, minAway? })`    | `AppState`'s `change` event, one listener | the app comes back after a trip through `background`               | `foreground`   |
-| `foreground({ target?, minAway? })`     | `visibilitychange` and `pageshow`         | a hidden tab is shown, or the page comes back from the cache       | `foreground`   |
-| `reconnect({ netInfo })`                | NetInfo's state, one listener             | NetInfo was seen not connected, and now is connected               | `reconnect`    |
-| `reconnect({ target? })`                | the window's `online` event               | the browser says the network came back                             | `reconnect`    |
-| `interval({ every, jitter? })`          | nothing: one timer on the Beacon's clock  | `every` milliseconds after the last check the gate started settled | `interval`     |
-| `pulseForeground({ source, minAway? })` | a Pulse's `foreground` and `background`   | the Pulse says the app returned                                    | `foreground`   |
-| `reachReconnect({ condition })`         | a Reach condition                         | the condition was unmet, and now is met                            | `reconnect`    |
-| `invalidation({ source })`              | anything with `subscribe(listener)`       | it says so; its payload is never read                              | `invalidation` |
+| Trigger                            | Subscribes to                                 | Offers a check when                                                | Reason         |
+| ---------------------------------- | --------------------------------------------- | ------------------------------------------------------------------ | -------------- |
+| `foreground({ source, minAway? })` | a Pulse: its state and its `foreground` event | the Pulse says the app returned from the background                | `foreground`   |
+| `reconnect({ netInfo })`           | NetInfo's state, one listener                 | NetInfo was seen not connected, and now is connected               | `reconnect`    |
+| `reconnect({ target? })`           | the window's `online` event                   | the browser says the network came back                             | `reconnect`    |
+| `interval({ every, jitter? })`     | nothing: one timer on the Beacon's clock      | `every` milliseconds after the last check the gate started settled | `interval`     |
+| `reachReconnect({ condition })`    | a Reach condition                             | the condition was unmet, and now is met                            | `reconnect`    |
+| `invalidation({ source })`         | anything with `subscribe(listener)`           | it says so; its payload is never read                              | `invalidation` |
 
-The first two pairs of rows are two imports: the React Native ones come from `@priemskiyyy/beacon/triggers` and the browser ones from `@priemskiyyy/beacon/triggers/browser`. The check at startup is not a trigger: each time a session opens, including the one `replaceScope` starts for a new scope, the gate checks once with the reason `startup`. Pass `startup: false` to `checkOn` where the first check belongs to something else. A check after a failure is labelled `retry`, and one because evidence expired `expiry`, so the diagnostics tell them from the timer's `interval`.
+The two `reconnect` are two imports: the one over NetInfo comes from `@priemskiyyy/beacon/triggers` and the browser's from `@priemskiyyy/beacon/triggers/browser`. The check at startup is not a trigger: each time a session opens, including the one `replaceScope` starts for a new scope, the gate checks once with the reason `startup`. Pass `startup: false` to `checkOn` where the first check belongs to something else. A check after a failure is labelled `retry`, and one because evidence expired `expiry`, so the diagnostics tell them from the timer's `interval`.
 
 ### foreground
 
 React Native's `AppState` is not a return signal by itself, and the trap is in what it says:
 
 - On iOS a system dialog, the control center or an incoming call takes the app from `active` to `inactive` and back. Only a trip through `background` is a return.
-- On Android there is no `inactive`, and every pause of the activity is a `background`, a permission dialog included.
+- On Android every pause of the activity is a `background`, a permission dialog included.
 
-`foreground` keeps that rule, so your code does not. It remembers whether the app went to the background, and only the next `active` after that checks:
+A Pulse keeps that rule, and the page's events on the web, so neither your code nor Beacon does. `foreground({ source: pulse })` follows its state and checks on its `foreground` event:
 
-| `AppState` says                                 | `foreground` does                                            |
-| ----------------------------------------------- | ------------------------------------------------------------ |
-| `background`, then `active`                     | offers a check                                               |
-| `background`, `inactive`, `active`              | offers one check: the iOS way back passes through `inactive` |
-| `inactive`, then `active`                       | nothing: a dialog is not a trip                              |
-| `active`, `inactive`, `active` after a return   | nothing more: the trip is over                               |
-| `active` when the app started in the background | offers a check, since it is the first way back               |
+| The Pulse says                                                       | `foreground` does                                                            |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `background`, then `foreground`                                      | offers a check                                                               |
+| `foreground` with another `interaction`, as behind a system dialog   | nothing: a dialog is not a trip                                              |
+| `background` when the session opens, as in an app that started there | holds `interval`, and offers a check on the first `foreground`               |
+| `unknown`, before or after anything else                             | nothing, and `interval` runs: nobody knows that the app is in the background |
 
-With `minAway`, a return after less than that many milliseconds is skipped. The time is the Beacon's clock from the `background` report to the `active` one, so it is an estimate, and a return whose departure was not seen, such as the first `active` of an app that started in the background, is never skipped. It only throttles, and a skipped return still ends the absence.
+Start the Pulse yourself, before the Beacon or after it: one that was never started says nothing. On iOS the way back passes through `inactive`, which a Pulse calls the foreground already, so the check starts there, and it is still one.
 
-### pulseForeground
-
-A Pulse says the same thing with more care, on the web and in React Native. `pulseForeground({ source: pulse })` listens to its `foreground` event, which carries `observedAway`, and to `background`. With `minAway`, a return whose `observedAway` is lower is skipped, and `null`, which means the departure was not observed, never is. Start the Pulse yourself: one that was never started says nothing.
+With `minAway`, a return after less than that many milliseconds is skipped. The time is the event's `observedAway`, which is an estimate, and `null` where the departure was not observed or the clock was set back: such a return is never skipped. It only throttles, and a skipped return still ends the absence.
 
 ### reconnect and reachReconnect
 
@@ -107,7 +120,7 @@ NetInfo calls a new listener with the state it knows as soon as it subscribes, a
 
 `interval({ every, jitter })` arms one timer on the Beacon's clock. When a check the gate started settles, whichever trigger started it, the timer starts again from its full delay, so a return that just checked does not check again a moment later. `jitter` adds up to that share of the delay at random, so a fleet does not check in step. A tick that the gate drops or delays does not end the cadence. `every` is a positive whole number of milliseconds and `jitter` a finite number of at least zero, and `interval` throws `INVALID_CONFIGURATION` when it is made with anything else, since a delay that is none would arm the timer again at once, for ever. A delay beyond what a host timer holds is clamped to the longest it holds.
 
-While a trigger says the app is in the background, which `foreground` and `pulseForeground` do and a trigger of your own can with `target.setAway(true)`, the timer is cancelled, and it waits its full delay again after the return. Without one, it never pauses.
+While a trigger says the app is in the background, which `foreground` does and a trigger of your own can with `target.setAway(true)`, the timer is cancelled, and it waits its full delay again after the return. Without one, it never pauses.
 
 ### invalidation
 
@@ -203,7 +216,7 @@ export const stop = checkOn(beacon, {
 ## What it does not do
 
 - **It makes no runtime run.** A timer of a backgrounded app or tab may be throttled, suspended or never fire: iOS suspends JavaScript soon after the app leaves, Android may keep it a while, and a hidden tab's timers are throttled. Keep `foreground` beside `interval`.
-- **The away time is an estimate.** A Pulse's `observedAway` and the time `foreground` measures only throttle a check, and neither is a stopwatch.
+- **The away time is an estimate.** A Pulse's `observedAway` only throttles a check, and it is no stopwatch.
 - **A reconnect does not prove the authority is reachable.** NetInfo, the browser's `online` and a condition say the device has a connection. A captive portal or a blocked host still fails the check.
 - **The gate is per JavaScript runtime.** N tabs are N gates and N reads, and nothing here coordinates them.
 - **`Retry-After` is not read.** A `429` fails the read like any failure, and the backoff is yours to configure.
@@ -211,25 +224,25 @@ export const stop = checkOn(beacon, {
 - **It stores nothing.** A launch has no memory of the last check, so the check at startup runs every time.
 - **A check is a read of the authority.** A trigger that fires often asks often: pick `minInterval`, `backoff` and `whileFresh` for the authority you have.
 
-What no device has run, and stays unverified: `AppState` on a device (a system dialog taking iOS to `inactive` and back, every Android pause being `background`), what NetInfo reports on a real change of network and when, and the behavior of timers while the app is in the background. On the web, Chromium has run the `online` event through a real change of the network, and nothing has run `visibilitychange` on a real hidden tab, the `pageshow` of the back-forward cache, Safari or Firefox: the tests drive the browser triggers over a fake page. The tests run the triggers over fakes of each source, the real Pulse over its own mock adapter, and the real Beacon and its test clock. [React Native](react-native.md#what-no-device-has-run) lists the rest.
+What no device has run with Beacon, and stays unverified: a Pulse over `AppState` (a system dialog taking iOS to `inactive` and back, every Android pause being `background`), what NetInfo reports on a real change of network and when, and the behavior of timers while the app is in the background. On the web, Chromium has run the `online` event through a real change of the network, and nothing here has run a real hidden tab, the back-forward cache, Safari or Firefox. The tests run the triggers over fakes of each source, the real Pulse over its own mock adapter, and the real Beacon and its test clock. [React Native](react-native.md#what-no-device-has-run) lists the rest.
 
 ## Verification
 
-| Claim                                                                                                                                                         | Proven by                                                                                         | State          |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | -------------- |
-| Nothing is subscribed or armed before `checkOn`, `stop` leaves no listener and no timer, a session's end takes the triggers                                   | scenarios over the real core, the test clock and fakes (`TRIG-01` to `08`)                        | tested         |
-| One read per moment, a reconnect reads after the current one, a burst is one start, backoff, jitter, freshness, expiry and a clock that cannot arm a timer    | the same, with the mock source (`TRIG-09` to `19`, `TRIG-30`)                                     | tested         |
-| The return rule of `AppState`, `minAway`, NetInfo's first call, a condition, a push                                                                           | the same over fakes of each source (`TRIG-20` to `29`)                                            | tested         |
-| A session checks at startup by itself, and `startup: false` leaves the first check to the triggers                                                            | the same, and a real Chromium (`examples/triggers-browser.spec.ts`)                               | tested         |
-| The browser triggers: a hidden tab shown again, the back-forward cache, `minAway`, the interval pausing, no window and a window that is React Native's global | scenarios over a fake page (`TRIG-01`, `TRIG-20` to `23`), also under the Hermes-like environment | tested         |
-| The `online` event of a real browser is a reconnect, never at startup, and stopping removes the listener                                                      | a real Chromium going offline and back, by `examples/triggers-browser.spec.ts`                    | tested         |
-| The real `window` satisfies the structural types of the browser triggers                                                                                      | `packages/core/src/triggers/browser.contracts.ts`, typechecked                                    | tested         |
-| A hidden tab and a page restored from the back-forward cache in a real browser, Safari and Firefox                                                            | nothing: a headless page cannot be hidden                                                         | **UNVERIFIED** |
-| A Pulse's events and `observedAway` decide the check                                                                                                          | the real Pulse 0.1.0 over its own mock adapter (`TRIG-27`)                                        | tested         |
-| The real `AppState` of React Native 0.86.3, NetInfo 12.0.1 and Pulse 0.1.0 satisfy the structural types                                                       | `packages/core/src/triggers/checkOn.contracts.ts`, typechecked                                    | tested         |
-| A Reach 0.1.0 condition, React Native 0.87.1 and the strict API of 0.86.3 satisfy them                                                                        | typechecked once in a scratch directory: Reach 0.1.0 is unpublished                               | not in CI      |
-| `AppState` on a device: a system dialog taking iOS to `inactive` and back, every Android pause being `background`                                             | nothing                                                                                           | **UNVERIFIED** |
-| NetInfo on a device: its first call, its state across a real change of network                                                                                | nothing                                                                                           | **UNVERIFIED** |
-| Background timers: iOS suspending JavaScript, Android throttling it, a hidden tab throttling a timer                                                          | nothing                                                                                           | **UNVERIFIED** |
-| An `interval` that resumes at the return, and a check that is in flight when the app is suspended                                                             | nothing                                                                                           | **UNVERIFIED** |
-| The triggers under Hermes                                                                                                                                     | the same scenarios in the Hermes-like environment, not a device                                   | tested         |
+| Claim                                                                                                                                                      | Proven by                                                                                 | State          |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | -------------- |
+| Nothing is subscribed or armed before `checkOn`, `stop` leaves no listener and no timer, a session's end takes the triggers                                | scenarios over the real core, the test clock and fakes (`TRIG-01` to `08`)                | tested         |
+| One read per moment, a reconnect reads after the current one, a burst is one start, backoff, jitter, freshness, expiry and a clock that cannot arm a timer | the same, with the mock source (`TRIG-09` to `19`, `TRIG-30`)                             | tested         |
+| A return of a Pulse, an app that starts in the background, `minAway`, NetInfo's first call, a condition, a push                                            | the same over the real Pulse and fakes of the other sources (`TRIG-20` to `29`)           | tested         |
+| A session checks at startup by itself, and `startup: false` leaves the first check to the triggers                                                         | the same, and a real Chromium (`examples/triggers-browser.spec.ts`)                       | tested         |
+| The browser's `reconnect`: a page online at startup, no window and a window that is React Native's global                                                  | scenarios over a fake page (`TRIG-01`, `TRIG-23`), also under the Hermes-like environment | tested         |
+| The `online` event of a real browser is a reconnect, never at startup, and stopping removes the listener                                                   | a real Chromium going offline and back, by `examples/triggers-browser.spec.ts`            | tested         |
+| The real `window` satisfies the structural type of the browser's `reconnect`                                                                               | `packages/core/src/triggers/browser.contracts.ts`, typechecked                            | tested         |
+| A hidden tab and a page restored from the back-forward cache in a real browser, Safari and Firefox                                                         | nothing: a headless page cannot be hidden                                                 | **UNVERIFIED** |
+| A Pulse over React Native's `AppState`: a system dialog on iOS checks nothing, a trip through the background once                                          | the real Pulse 0.1.1 and its React Native adapter over a fake `AppState` (`TRIG-20`)      | tested         |
+| The real NetInfo 12.0.1 and Pulse 0.1.1 satisfy the structural types                                                                                       | `packages/core/src/triggers/checkOn.contracts.ts`, typechecked                            | tested         |
+| A Reach 0.1.0 condition satisfies them                                                                                                                     | typechecked once in a scratch directory                                                   | not in CI      |
+| A Pulse on a device: a system dialog taking iOS to `inactive` and back, every Android pause being `background`                                             | nothing in this repository                                                                | **UNVERIFIED** |
+| NetInfo on a device: its first call, its state across a real change of network                                                                             | nothing                                                                                   | **UNVERIFIED** |
+| Background timers: iOS suspending JavaScript, Android throttling it, a hidden tab throttling a timer                                                       | nothing                                                                                   | **UNVERIFIED** |
+| An `interval` that resumes at the return, and a check that is in flight when the app is suspended                                                          | nothing                                                                                   | **UNVERIFIED** |
+| The triggers under Hermes                                                                                                                                  | the same scenarios in the Hermes-like environment, not a device                           | tested         |

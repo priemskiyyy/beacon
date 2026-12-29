@@ -9,7 +9,7 @@ metadata:
 sources:
   - src/triggers/checkOn.ts
   - src/triggers/foreground.ts
-  - src/triggers/browser/foreground.ts
+  - src/triggers/browser/reconnect.ts
   - priemskiyyy/beacon:docs/triggers.md
 requires:
   - beacon-runtime
@@ -17,13 +17,14 @@ requires:
 
 # Check on the right moments
 
-This skill builds on beacon-runtime. Beacon has no timer and subscribes to nothing, so when to check is the application's call. `checkOn` from `@priemskiyyy/beacon/triggers` is the scheduler: it checks once when each session opens, then whenever a trigger offers a reason. Every check goes through one gate that joins, throttles and backs off. It imports no SDK: you pass `AppState`, NetInfo or a source in.
+This skill builds on beacon-runtime. Beacon has no timer and subscribes to nothing, so when to check is the application's call. `checkOn` from `@priemskiyyy/beacon/triggers` is the scheduler: it checks once when each session opens, then whenever a trigger offers a reason. Every check goes through one gate that joins, throttles and backs off. It imports no SDK: you pass a Pulse, NetInfo or a source in. A Pulse, from `@priemskiyyy/pulse`, says whether the app or the page is in the foreground.
 
 ## Rules
 
 - Call `checkOn` once at the app entry, outside any component (Setup).
-- On the web, import `foreground` and `reconnect` from `@priemskiyyy/beacon/triggers/browser` (Setup).
-- On React Native, pass `AppState` and NetInfo to the triggers of `@priemskiyyy/beacon/triggers` (Check on foreground, reconnect and a timer in React Native).
+- Pass a Pulse to `foreground`, and start it once at the app entry with `pulse.start()` (Setup).
+- On the web, import `reconnect` from `@priemskiyyy/beacon/triggers/browser` (Setup).
+- On React Native, pass NetInfo to the `reconnect` of `@priemskiyyy/beacon/triggers` (Check on foreground, reconnect and a timer in React Native).
 - Never call `beacon.check()` from an event listener or a timer: pass the matching trigger (Common Mistakes).
 - Keep `foreground` beside `interval`, because the timers of a backgrounded app or hidden tab are throttled.
 - Tune timing on the gate, never inside a trigger, and let `checkOn` make the startup check (Tune the gate, not the triggers).
@@ -32,12 +33,27 @@ This skill builds on beacon-runtime. Beacon has no timer and subscribes to nothi
 ## Setup
 
 ```ts
-import { checkOn, interval } from "@priemskiyyy/beacon/triggers";
-import { foreground, reconnect } from "@priemskiyyy/beacon/triggers/browser";
+// src/pulse.ts
+import { Pulse } from "@priemskiyyy/pulse";
+import { browser } from "@priemskiyyy/pulse/browser";
+
+export const pulse = new Pulse({ adapter: browser() });
+```
+
+```ts
+import { checkOn, foreground, interval } from "@priemskiyyy/beacon/triggers";
+import { reconnect } from "@priemskiyyy/beacon/triggers/browser";
 import { beacon } from "src/beacon";
+import { pulse } from "src/pulse";
+
+pulse.start();
 
 export const stopChecks = checkOn(beacon, {
-  triggers: [foreground(), reconnect(), interval({ every: 10 * 60_000 })],
+  triggers: [
+    foreground({ source: pulse }),
+    reconnect(),
+    interval({ every: 10 * 60_000 }),
+  ],
 });
 ```
 
@@ -48,22 +64,31 @@ export const stopChecks = checkOn(beacon, {
 
 Every trigger, and the reason its checks carry:
 
-| Trigger                                     | Checks when                                                               | Reason         |
-| ------------------------------------------- | ------------------------------------------------------------------------- | -------------- |
-| `foreground({ appState, minAway? })`        | the app returns after a trip through `background`                         | `foreground`   |
-| `reconnect({ netInfo })`                    | NetInfo was seen not connected and now is                                 | `reconnect`    |
-| `interval({ every, jitter? })`              | `every` milliseconds after the last check of the gate settled             | `interval`     |
-| `pulseForeground({ source, minAway? })`     | a started Pulse reports a return                                          | `foreground`   |
-| `reachReconnect({ condition })`             | a Reach condition goes from unmet to met                                  | `reconnect`    |
-| `invalidation({ source })`                  | anything with `subscribe(listener)` calls back; the payload is never read | `invalidation` |
-| browser `foreground({ target?, minAway? })` | a hidden tab is shown, or the page comes back from the back-forward cache | `foreground`   |
-| browser `reconnect({ target? })`            | the window fires its `online` event                                       | `reconnect`    |
+| Trigger                            | Checks when                                                               | Reason         |
+| ---------------------------------- | ------------------------------------------------------------------------- | -------------- |
+| `foreground({ source, minAway? })` | a started Pulse says the app returned from the background                 | `foreground`   |
+| `reconnect({ netInfo })`           | NetInfo was seen not connected and now is                                 | `reconnect`    |
+| `interval({ every, jitter? })`     | `every` milliseconds after the last check of the gate settled             | `interval`     |
+| `reachReconnect({ condition })`    | a Reach condition goes from unmet to met                                  | `reconnect`    |
+| `invalidation({ source })`         | anything with `subscribe(listener)` calls back; the payload is never read | `invalidation` |
+| browser `reconnect({ target? })`   | the window fires its `online` event                                       | `reconnect`    |
 
 ## Core Patterns
 
 ### Check on foreground, reconnect and a timer in React Native
 
-Use this in a native app, where the triggers take the SDK objects you pass in.
+Use this in a native app, where the Pulse reads `AppState` and `reconnect` takes NetInfo.
+
+```ts
+// src/pulse.ts
+import { Pulse } from "@priemskiyyy/pulse";
+import { reactNative } from "@priemskiyyy/pulse/react-native";
+import { AppState, Platform } from "react-native";
+
+export const pulse = new Pulse({
+  adapter: reactNative({ appState: AppState, platform: Platform.OS }),
+});
+```
 
 ```ts
 import {
@@ -73,12 +98,14 @@ import {
   reconnect,
 } from "@priemskiyyy/beacon/triggers";
 import NetInfo from "@react-native-community/netinfo";
-import { AppState } from "react-native";
 import { beacon } from "src/beacon";
+import { pulse } from "src/pulse";
+
+pulse.start();
 
 export const stopChecks = checkOn(beacon, {
   triggers: [
-    foreground({ appState: AppState, minAway: 30_000 }),
+    foreground({ source: pulse, minAway: 30_000 }),
     reconnect({ netInfo: NetInfo }),
     interval({ every: 30 * 60_000, jitter: 0.2 }),
   ],
@@ -86,7 +113,7 @@ export const stopChecks = checkOn(beacon, {
 });
 ```
 
-- `foreground` already handles the `AppState` traps: an iOS dialog (`inactive` and back) is not a return.
+- The Pulse already handles the `AppState` traps: an iOS dialog (`inactive` and back) is not a return.
 - Each Android pause is `background`, so each return from it counts.
 - `reconnect` ignores NetInfo's first call, so a launch while online is not a reconnect.
 - `@react-native-community/netinfo` is the app's own dependency.
@@ -114,12 +141,12 @@ export const stop = checkOn(beacon, {
 Use this to throttle, back off or skip checks for every trigger at once.
 
 ```ts
-import { checkOn, interval } from "@priemskiyyy/beacon/triggers";
-import { foreground } from "@priemskiyyy/beacon/triggers/browser";
+import { checkOn, foreground, interval } from "@priemskiyyy/beacon/triggers";
 import { beacon } from "src/beacon";
+import { pulse } from "src/pulse";
 
 export const stopChecks = checkOn(beacon, {
-  triggers: [foreground(), interval({ every: 30 * 60_000 })],
+  triggers: [foreground({ source: pulse }), interval({ every: 30 * 60_000 })],
   minInterval: 5_000,
   backoff: { first: 10_000, max: 15 * 60_000 },
   whileFresh: "skip",
@@ -138,7 +165,7 @@ export const stopChecks = checkOn(beacon, {
 
 - Signals in one moment share one read.
 - A `reconnect` checks with `mode: "after-current"`. It skips the backoff wait, but not `minInterval`.
-- While `foreground` or `pulseForeground` reports the app away, `interval` is paused, and after the return it waits its full delay again.
+- While `foreground` reports the app away, also in an app that started in the background, `interval` is paused, and after the return it waits its full delay again.
 - `interval` throws `INVALID_CONFIGURATION` for an `every` that is not a positive whole number.
 
 ### Write a trigger
@@ -190,11 +217,11 @@ Correct:
 
 ```ts
 import { checkOn, foreground } from "@priemskiyyy/beacon/triggers";
-import { AppState } from "react-native";
 import { beacon } from "src/beacon";
+import { pulse } from "src/pulse";
 
 export const stop = checkOn(beacon, {
-  triggers: [foreground({ appState: AppState })],
+  triggers: [foreground({ source: pulse })],
 });
 ```
 
@@ -215,12 +242,12 @@ setInterval(() => {
 Correct:
 
 ```ts
-import { checkOn, interval } from "@priemskiyyy/beacon/triggers";
-import { foreground } from "@priemskiyyy/beacon/triggers/browser";
+import { checkOn, foreground, interval } from "@priemskiyyy/beacon/triggers";
 import { beacon } from "src/beacon";
+import { pulse } from "src/pulse";
 
 export const stopChecks = checkOn(beacon, {
-  triggers: [foreground(), interval({ every: 10 * 60_000 })],
+  triggers: [foreground({ source: pulse }), interval({ every: 10 * 60_000 })],
 });
 ```
 
@@ -231,13 +258,16 @@ A raw timer keeps firing while the app is backgrounded or no session is open, ne
 Wrong:
 
 ```tsx
-import { checkOn } from "@priemskiyyy/beacon/triggers";
-import { foreground } from "@priemskiyyy/beacon/triggers/browser";
+import { checkOn, foreground } from "@priemskiyyy/beacon/triggers";
 import { useEffect } from "react";
 import { beacon } from "src/beacon";
+import { pulse } from "src/pulse";
 
 export const UpdateBanner = () => {
-  useEffect(() => checkOn(beacon, { triggers: [foreground()] }), []);
+  useEffect(
+    () => checkOn(beacon, { triggers: [foreground({ source: pulse })] }),
+    [],
+  );
 
   return null;
 };
@@ -246,11 +276,13 @@ export const UpdateBanner = () => {
 Correct:
 
 ```ts
-import { checkOn } from "@priemskiyyy/beacon/triggers";
-import { foreground } from "@priemskiyyy/beacon/triggers/browser";
+import { checkOn, foreground } from "@priemskiyyy/beacon/triggers";
 import { beacon } from "src/beacon";
+import { pulse } from "src/pulse";
 
-export const stopChecks = checkOn(beacon, { triggers: [foreground()] });
+export const stopChecks = checkOn(beacon, {
+  triggers: [foreground({ source: pulse })],
+});
 ```
 
 In an effect it runs once per mounted copy and stops checking when that component unmounts. Inside a render it installs another gate each time, and the earlier gates keep their listeners and timers and start their own checks. Call it once at the app entry, outside React, and keep its stop. Source: docs/triggers.md#stopping.
@@ -271,5 +303,6 @@ A `429` fails like any read, and the gate never reads `Retry-After`: set `backof
 
 - `grep -rn "checkOn(" src` finds one call per Beacon, in the app entry outside any component, with its stop kept at module scope. If a call sits in a component or appears twice, move one call to the entry and delete the rest.
 - Run `grep -rnE "addEventListener|setInterval" src`: no match calls `beacon.check` directly. If an app state, visibility or online listener or a timer does, delete it and pass the matching trigger.
-- A native app passes `foreground`, and usually `reconnect`, from `@priemskiyyy/beacon/triggers`. A web app imports both from `@priemskiyyy/beacon/triggers/browser`. If a React Native app imports the browser ones, they install nothing: switch the import.
-- Log `type` and `reason` from `beacon.diagnostics.events.subscribe` in development. Hiding and showing the tab, or backgrounding and reopening the app for longer than `minAway`, logs `check-started` with reason `foreground`. If nothing is logged, make sure `checkOn` runs and a session is open.
+- `foreground` comes from `@priemskiyyy/beacon/triggers` everywhere. `reconnect` comes from there in a native app and from `@priemskiyyy/beacon/triggers/browser` in a web app. If a React Native app imports the browser one, it installs nothing: switch the import.
+- `grep -rn "pulse.start()" src` finds one call at the app entry. If there is none, `foreground` never checks and `interval` never pauses.
+- Log `type` and `reason` from `beacon.diagnostics.events.subscribe` in development. Hiding and showing the tab, or backgrounding and reopening the app for longer than `minAway`, logs `check-started` with reason `foreground`. If nothing is logged, make sure `checkOn` runs, a session is open and the Pulse is started.

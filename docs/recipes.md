@@ -192,7 +192,17 @@ export const SupportGate = ({ children }: { children: ReactNode }) => {
 
 Beacon has no timer of its own. [`@priemskiyyy/beacon/triggers`](triggers.md) calls `check` from the signals your application already has, and checks that overlap join one read, so several signals at once cost one request. The `reason` only labels the diagnostics. A `checkOn` in an effect is enough, and the effect may sit above the provider: it installs its triggers while a session is open, which a `BeaconProvider` holds.
 
-In React Native, `AppState` and NetInfo go in as they are, and the package keeps the rule that only a trip through the background is a return:
+Where the app is comes from a [Pulse](https://github.com/priemskiyyy/pulse), which you start once at the entry of the app with `pulse.start()`. This is the one of a web page:
+
+```ts
+// src/pulse.ts
+import { Pulse } from "@priemskiyyy/pulse";
+import { browser } from "@priemskiyyy/pulse/browser";
+
+export const pulse = new Pulse({ adapter: browser() });
+```
+
+In React Native its adapter is `reactNative({ appState: AppState, platform: Platform.OS })` from `@priemskiyyy/pulse/react-native`. The Pulse and NetInfo go into the triggers as they are:
 
 ```ts
 // src/useNativeChecks.ts
@@ -204,16 +214,16 @@ import {
 } from "@priemskiyyy/beacon/triggers";
 import NetInfo from "@react-native-community/netinfo";
 import { useEffect } from "react";
-import { AppState } from "react-native";
 
 import { native } from "src/native";
+import { pulse } from "src/pulse";
 
 export const useNativeChecks = () => {
   useEffect(
     () =>
       checkOn(native, {
         triggers: [
-          foreground({ appState: AppState, minAway: 30_000 }),
+          foreground({ source: pulse, minAway: 30_000 }),
           reconnect({ netInfo: NetInfo }),
           interval({ every: 30 * 60_000, jitter: 0.2 }),
         ],
@@ -224,22 +234,23 @@ export const useNativeChecks = () => {
 };
 ```
 
-On the web, the `/browser` subpath of the package has the same two triggers over the page's own events: `foreground` listens to `visibilitychange` and `pageshow`, and pauses an interval while the tab is hidden, and `reconnect` listens to `online`. The check at startup is `checkOn`'s own.
+On the web, `reconnect` comes from the `/browser` subpath of the package and listens to `online`, and an interval pauses while the Pulse says the tab is hidden. The check at startup is `checkOn`'s own.
 
 ```ts
 // src/useWebChecks.ts
-import { checkOn, interval } from "@priemskiyyy/beacon/triggers";
-import { foreground, reconnect } from "@priemskiyyy/beacon/triggers/browser";
+import { checkOn, foreground, interval } from "@priemskiyyy/beacon/triggers";
+import { reconnect } from "@priemskiyyy/beacon/triggers/browser";
 import { useEffect } from "react";
 
 import { beacon } from "src/beacon";
+import { pulse } from "src/pulse";
 
 export const useWebChecks = () => {
   useEffect(
     () =>
       checkOn(beacon, {
         triggers: [
-          foreground(),
+          foreground({ source: pulse }),
           reconnect(),
           interval({ every: 600_000, jitter: 0.2 }),
         ],

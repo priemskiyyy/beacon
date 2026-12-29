@@ -7,10 +7,10 @@ description: "Ship a safe update banner on the web: a static manifest, one Beaco
 This page takes a React app on Vite and a static host to an update banner that never reloads over unsaved input. The Vue, Solid and Svelte bindings work the same way (install `@priemskiyyy/beacon-vue`, `-solid` or `-svelte` in place of the React package), and [React Native](react-native.md) is the same path for an app on a device. Everything after [Next](#next) is optional.
 
 ::: tip Which packages do I install?
-A web app takes four of ours.
+A web app takes four packages of Beacon and [Pulse](https://github.com/priemskiyyy/pulse), which says whether the tab is shown.
 
 ```sh
-pnpm add @priemskiyyy/beacon @priemskiyyy/beacon-react @priemskiyyy/beacon-http @priemskiyyy/beacon-browser
+pnpm add @priemskiyyy/beacon @priemskiyyy/beacon-react @priemskiyyy/beacon-http @priemskiyyy/beacon-browser @priemskiyyy/pulse
 ```
 
 :::
@@ -85,21 +85,33 @@ declare module "@priemskiyyy/beacon-react" {
 
 ## Start it and check
 
+```ts
+// src/pulse.ts
+import { Pulse } from "@priemskiyyy/pulse";
+import { browser } from "@priemskiyyy/pulse/browser";
+
+export const pulse = new Pulse({ adapter: browser() });
+```
+
 ```tsx
 // src/App.tsx
-import { checkOn } from "@priemskiyyy/beacon/triggers";
-import { foreground, reconnect } from "@priemskiyyy/beacon/triggers/browser";
+import { checkOn, foreground } from "@priemskiyyy/beacon/triggers";
+import { reconnect } from "@priemskiyyy/beacon/triggers/browser";
 import { BeaconProvider } from "@priemskiyyy/beacon-react";
 import { useEffect } from "react";
 
 import { beacon } from "./beacon";
 import { DraftForm } from "./DraftForm";
+import { pulse } from "./pulse";
 import { UpdateBanner } from "./UpdateBanner";
 
 export const App = () => {
   // Checks when the page loads, when its tab is shown again and when the network comes back.
   useEffect(
-    () => checkOn(beacon, { triggers: [foreground(), reconnect()] }),
+    () =>
+      checkOn(beacon, {
+        triggers: [foreground({ source: pulse }), reconnect()],
+      }),
     [],
   );
 
@@ -120,6 +132,9 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import { App } from "./App";
+import { pulse } from "./pulse";
+
+pulse.start();
 
 const root = document.getElementById("root");
 
@@ -132,7 +147,7 @@ if (root !== null) {
 }
 ```
 
-The provider starts the session while it is mounted and ends it when it unmounts, and nothing is fetched before that. `checkOn` installs its triggers only while a session is open, so it checks once when the provider has started one, and the order of the provider and the effect does not matter. It answers its stop, which is what the effect returns. `foreground` also covers a page the browser restores from its back-forward cache, and `main.tsx` only mounts the app.
+The provider starts the session while it is mounted and ends it when it unmounts, and nothing is fetched before that. `checkOn` installs its triggers only while a session is open, so it checks once when the provider has started one, and the order of the provider and the effect does not matter. It answers its stop, which is what the effect returns. `foreground` also covers a page the browser restores from its back-forward cache, and `main.tsx` starts the Pulse and mounts the app.
 
 ## Show the update
 

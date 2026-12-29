@@ -19,20 +19,24 @@
       "evidence": ["packages/adapters/browser/skills/web-reload/SKILL.md"]
     },
     "skill:packages/adapters/expo/skills/expo-updates/SKILL.md": {
-      "fingerprint": "0dc045c9dc7ea6671285dc7e9fc3c2566c339e9036d272d88d308cf88f7d66e7",
+      "fingerprint": "c2a705641235cb30d3c60e037248118352437da9d8be3d0e964667c626f13724",
       "snapshot": {
-        "docs/expo.md": "7c7e0d988df916c689f23a6777bd7c34fa3ebfc1e993e50bae1f140b02ee9737",
-        "docs/react-native.md": "5b4aeeeb9a79a37e08972c96cc0e8160378dfc300bd4f4b826f68558c1bbaba1",
-        "packages/adapters/expo/skills/expo-updates/SKILL.md": "9eec5cdaf2a077442c2d3226826b24ea6da54a8f0f5e86f82478c6b7b639e5c2",
+        "docs/expo.md": "351481d29edfb9c153fa4e4fe2abdd257361af465e7a7e9e9e1f41b07a29ff92",
+        "docs/react-native.md": "1b4f9d4685f1230d1193b9a531e47f0a1cdde7134a0a727d330455a9cc1daa42",
+        "packages/adapters/expo/skills/expo-updates/SKILL.md": "ad57740d323c67249a671c0f7db0dddd0fbf279efc7a42d3ff723ca929b9878c",
         "packages/adapters/expo/src/applyUpdate.ts": "ac8f969ff971df36c4e9ca9b8bcb7e6edff98242b58072074c3ad32a871b8040",
         "packages/adapters/expo/src/expoApplication.ts": "c96b4431bb79080fbcda25d015ae7d70dd05d95ef09033b8baad25c8d24600d0",
         "packages/adapters/expo/src/expoUpdates.ts": "453f2493e544b1253bb31226723bce349d7c1e970715afdfba5c98c0f88570f3",
         "packages/adapters/expo/src/mock.ts": "84489d73cd9f4ee04a08a9fc4b94cda24edeec4e4e0b4a7833cbf2fc65ba8fdd"
       },
-      "head": "8548b2aa95c8e89b6143af10aa3a91e68120d18f",
-      "outcome": "no-change",
-      "reason": "It says nothing about what changed in these files.",
-      "evidence": ["docs/react-native.md"]
+      "head": "b29a4dd4f5192acc2e1b27217da81d995eb1f9e8",
+      "outcome": "updated",
+      "reason": "It says what a silent update server does on iOS, or what two phones showed.",
+      "evidence": [
+        "docs/expo.md",
+        "docs/react-native.md",
+        "packages/adapters/expo/skills/expo-updates/SKILL.md"
+      ]
     },
     "skill:packages/adapters/http/skills/release-manifest/SKILL.md": {
       "fingerprint": "2649e632c789cb4896d6d6ad50f1fd1ea411e5aa766c232ac54c512e7437ad1c",
@@ -83,21 +87,18 @@
       ]
     },
     "skill:packages/core/skills/check-triggers/SKILL.md": {
-      "fingerprint": "9cc41254cf9eb0010680df5af75e04719bbe66b9f0c538555e0a086d0c727ef1",
+      "fingerprint": "86660bb0483994a58226bae97d06c7453130b3c9d916c76a757a2f31759597f1",
       "snapshot": {
-        "docs/triggers.md": "538dbde1f09cce3c2753e46fba972b571545abce34159fe373e32b4bf34b295a",
+        "docs/triggers.md": "5812fb8d6d5243d63e3b36a0524d67a213a4a1b009de9506e3df95669d699f77",
         "packages/core/skills/check-triggers/SKILL.md": "86513c4a4f929f421f14398cc2715359bf9c1616afab8ea2f3331dfa5ee75185",
         "packages/core/src/triggers/browser/reconnect.ts": "2a8827b028916e28794d872a660c2e22887b862c19662a98519da6e549d9d4f2",
         "packages/core/src/triggers/checkOn.ts": "5d49dcf95ca599b1af1fb1e12a5637eb6a38412dabe1b1b418cda36427b3c562",
         "packages/core/src/triggers/foreground.ts": "5e0dfbacd1670c194f010860e3b15c2f07e12a2a426efc339d4c55c0ad3d4faf"
       },
-      "head": "8548b2aa95c8e89b6143af10aa3a91e68120d18f",
-      "outcome": "updated",
-      "reason": "Says that the Pulse of a web build needs browser(), and what an interval and an update did on two phones.",
-      "evidence": [
-        "docs/triggers.md",
-        "packages/core/skills/check-triggers/SKILL.md"
-      ]
+      "head": "b29a4dd4f5192acc2e1b27217da81d995eb1f9e8",
+      "outcome": "no-change",
+      "reason": "It says nothing about what changed in these files.",
+      "evidence": ["docs/triggers.md"]
     },
     "skill:packages/core/skills/declare-beacon/SKILL.md": {
       "fingerprint": "975cbbe30cb63ffa687d919977696e56e59cf8cee70fbe04a77c74e4f0dbb67f",
@@ -139,9 +140,9 @@
       ]
     },
     "skill:packages/core/skills/support-policy/SKILL.md": {
-      "fingerprint": "e04c8f0fa6e6eb5bbfa31f0d79420ee007962672804f27709fc239c7965c7159",
+      "fingerprint": "3690b57fc022ad50b7ecf4a11c731f212a1e6fcc17eadb6d50cdc28074c6fc94",
       "snapshot": {
-        "docs/react-native.md": "5b4aeeeb9a79a37e08972c96cc0e8160378dfc300bd4f4b826f68558c1bbaba1",
+        "docs/react-native.md": "1b4f9d4685f1230d1193b9a531e47f0a1cdde7134a0a727d330455a9cc1daa42",
         "docs/recipes.md": "9b545bbb4f1ca8fb32fe8787cd7cc8643ac476ad8903726987733ba5752337bb",
         "docs/support.md": "d8f4b64799eeaf477209e802526ad381a64519d2655ed4075c6dd167050ec3c1",
         "packages/core/skills/support-policy/SKILL.md": "894ae21cabeee4e24872c8493d9e4b1ff4c594edb09a2c347c5afae3e37e14ca",
@@ -149,10 +150,10 @@
         "packages/core/src/utils/supportPolicy.ts": "6bee36f05a096cf3cee0a47062b20f49828d30571d4ad9244d9736b2db78dc46",
         "packages/core/src/versions.ts": "ce518519acd6683f1a21cf42b7f3906529ea9ee2d59bff9e38a18d644b01c6d7"
       },
-      "head": "8548b2aa95c8e89b6143af10aa3a91e68120d18f",
+      "head": "b29a4dd4f5192acc2e1b27217da81d995eb1f9e8",
       "outcome": "no-change",
       "reason": "It says nothing about what changed in these files.",
-      "evidence": ["docs/react-native.md", "docs/recipes.md"]
+      "evidence": ["docs/react-native.md"]
     },
     "skill:packages/core/skills/test-beacon/SKILL.md": {
       "fingerprint": "192010115942fae6e9c94c1192888fcbd979bcabb2392dd78ce4f867594a0342",
@@ -272,7 +273,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "3fddd9cc7cbdfa7c06bbd46cea7c79e55e621451c0c4744ba2e49c93b76dca1c",
+      "fingerprint": "c290791875a78e2879c84df32bab60efb62bd93302c5ff2a45133438dd317713",
       "snapshot": {
         "CONTRIBUTING.md": "6e62fc755c5f89467c74bceb594ef192405ecd8cf5f4bee256ace1dbd3e50b20",
         "_artifacts/domain_map.yaml": "a65caaae8c24a0268acf676ab5fc06e2267fdb06ae3e1879e08a48cb302b6c23",
@@ -283,12 +284,12 @@
         "docs/custom-adapters.md": "de97585eb3b88eb8d1548417df8795b855b0f5c9e536b9fa0f6e4f61f7964712",
         "docs/devtools.md": "1e70e5a0fe6a770da2d81b3c4f7037eaa4f3399c0980704aa7e9d2ea021bdf51",
         "docs/disruptions.md": "4e118186901a0bfdf2752532cadcb7d8149216e4127ddfc05c2c3721972f6959",
-        "docs/expo.md": "7c7e0d988df916c689f23a6777bd7c34fa3ebfc1e993e50bae1f140b02ee9737",
+        "docs/expo.md": "351481d29edfb9c153fa4e4fe2abdd257361af465e7a7e9e9e1f41b07a29ff92",
         "docs/getting-started.md": "46d8528e1535166f2629b8e8f672202765b8837107e3e373bacfe27e98bef0dd",
         "docs/http.md": "5cd0e822a40a953a470f254b5d1df63a23849f6e4b28b7589362f51555af1bfa",
         "docs/journal.md": "8943c1ca0cfedaa5a88cafbed9e6e7c4992ce10b8cf561102cbf94c1b0cb7bb5",
         "docs/mental-model.md": "55824a591b2ae9182a2d14fd7ef01e5c37cb3f3273021047feaa8cbd3e45fce9",
-        "docs/react-native.md": "5b4aeeeb9a79a37e08972c96cc0e8160378dfc300bd4f4b826f68558c1bbaba1",
+        "docs/react-native.md": "1b4f9d4685f1230d1193b9a531e47f0a1cdde7134a0a727d330455a9cc1daa42",
         "docs/react.md": "404403ace13f2f365762cc704f0932c5e1f3a90fa914ddffb8a095ef8932fd22",
         "docs/recipes.md": "9b545bbb4f1ca8fb32fe8787cd7cc8643ac476ad8903726987733ba5752337bb",
         "docs/routes.md": "2cfb3e7ade52a095fa6eea237adb976c8bb56e8326e186a1301a0bd91c1462c9",
@@ -299,15 +300,15 @@
         "docs/support.md": "d8f4b64799eeaf477209e802526ad381a64519d2655ed4075c6dd167050ec3c1",
         "docs/svelte.md": "b6a6bdbd52f64b6331449a08ca731d6c5bf510db229f3654cfebade2fa96a77e",
         "docs/testing.md": "4d10a5795e93bd5645f782ad5afd52d99d4e816b6f289832cb8be3df37f7bef3",
-        "docs/triggers.md": "538dbde1f09cce3c2753e46fba972b571545abce34159fe373e32b4bf34b295a",
-        "docs/troubleshooting.md": "fe51cb2d354a3c9d6b511c86f0a1e482de3225051171a74e2874a04c8a9c8893",
+        "docs/triggers.md": "5812fb8d6d5243d63e3b36a0524d67a213a4a1b009de9506e3df95669d699f77",
+        "docs/troubleshooting.md": "4f9422c344c0ea309df7a3d54712c64cd2c04f98d4ae5f2fc5cd8c6cae3c7758",
         "docs/vue.md": "9d6eef531c2934fc37fd61d8538db0cd7f0fda1a19fb8c73362b3b35d1e14083",
         "packages/adapters/browser/skills/web-reload/SKILL.md": "550d3efa197fcc6c8467a1671db26aab83e170d8d1ff1785ad4ca8989915cc26",
         "packages/adapters/browser/src/browserReload.ts": "40aeef9cc3c79c883a481863929699a0156feca3010497105541bf65e0f6deb3",
         "packages/adapters/browser/src/browserStorage.ts": "d8c08c5a272d9b64658ed94791d91c14af95040d8ed39669f630689faebe453d",
         "packages/adapters/browser/src/webBuild.ts": "6789ae17b2e057f01c3e86d65a8bca5710a7d7e3629a6c5f1a21871eab50cd7a",
         "packages/adapters/browser/src/webRelease.ts": "7c7fff9cf0bebb03868a912e88ded8443e16b06a3cbbbeff69ced0f1b006bd8b",
-        "packages/adapters/expo/skills/expo-updates/SKILL.md": "9eec5cdaf2a077442c2d3226826b24ea6da54a8f0f5e86f82478c6b7b639e5c2",
+        "packages/adapters/expo/skills/expo-updates/SKILL.md": "ad57740d323c67249a671c0f7db0dddd0fbf279efc7a42d3ff723ca929b9878c",
         "packages/adapters/expo/src/applyUpdate.ts": "ac8f969ff971df36c4e9ca9b8bcb7e6edff98242b58072074c3ad32a871b8040",
         "packages/adapters/expo/src/expoApplication.ts": "c96b4431bb79080fbcda25d015ae7d70dd05d95ef09033b8baad25c8d24600d0",
         "packages/adapters/expo/src/expoUpdates.ts": "453f2493e544b1253bb31226723bce349d7c1e970715afdfba5c98c0f88570f3",
@@ -363,14 +364,15 @@
         "packages/vue/skills/vue-beacon/SKILL.md": "0fdcbe17836d74dc8d2415bb64c829d0fac5ee6c05768d066a9d68bcd4725df3",
         "packages/vue/src/index.ts": "eebf43922f35f7676dfb7e068b9db4318933ca8dd80ab281376b3750c2babd47"
       },
-      "head": "8548b2aa95c8e89b6143af10aa3a91e68120d18f",
+      "head": "b29a4dd4f5192acc2e1b27217da81d995eb1f9e8",
       "outcome": "no-change",
       "reason": "It says nothing about what changed in these files.",
       "evidence": [
+        "docs/expo.md",
         "docs/react-native.md",
-        "docs/recipes.md",
         "docs/triggers.md",
-        "packages/core/skills/check-triggers/SKILL.md"
+        "docs/troubleshooting.md",
+        "packages/adapters/expo/skills/expo-updates/SKILL.md"
       ]
     },
     "source:scripts/verify-packages.mjs": {
@@ -7978,23 +7980,23 @@
       ]
     },
     "source:docs/decisions.md": {
-      "fingerprint": "6d7c0adc922d98b683ec672801fbde0fd6eb2384faf5c637b64e038bd3068c93",
+      "fingerprint": "dac7bdb1f564b577850f600f34a75bd4dff7b7f1251b2ce4f5d20897bbf796d4",
       "snapshot": {
-        "docs/decisions.md": "416c425a8f7b08ceeaf09447f2326a1a88cfdb629e3b7d4a87ae71c1eff4cd95"
+        "docs/decisions.md": "2a879255c18006829787e19df0821ce4f3422e2a5de32d9e14ec230d59f15736"
       },
-      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
+      "head": "b29a4dd4f5192acc2e1b27217da81d995eb1f9e8",
       "outcome": "updated",
-      "reason": "Says what openStore opens now, and what the example app did on two phones on 29 December 2026.",
+      "reason": "It says what a silent update server does on iOS, or what two phones showed.",
       "evidence": ["docs/decisions.md"]
     },
     "source:docs/verification.md": {
-      "fingerprint": "e9ba3909354d4fb8c1dfcd0b3932154ee495e2bfa5d02d63624a32ffb9ecf6fd",
+      "fingerprint": "d2d14b17632a2910a49010d12dc5d938d342d9a51f223e98eb5d576cb7ca5594",
       "snapshot": {
-        "docs/verification.md": "f6b90393264abbff53ec3d367763672ab6d886d37a2e7f4690d8d713aeae2868"
+        "docs/verification.md": "b93a0bd059c06da1c24dc3a184e7a039fbfc895068949a056c732d7cc5573fc2"
       },
-      "head": "8548b2aa95c8e89b6143af10aa3a91e68120d18f",
+      "head": "b29a4dd4f5192acc2e1b27217da81d995eb1f9e8",
       "outcome": "updated",
-      "reason": "Says that the Pulse of a web build needs browser(), and what an interval and an update did on two phones.",
+      "reason": "It says what a silent update server does on iOS, or what two phones showed.",
       "evidence": ["docs/verification.md"]
     },
     "source:evals/README.md": {
@@ -8334,13 +8336,13 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "8ae29e0965691ae7f54d3faf9eca808bc0b17c63ee6090d3061b6df5c4a1f31a",
+      "fingerprint": "b5c859132ee4093d2028b46da1eaf9e449660a3f3cbe86398cc55a0b1acad0ca",
       "snapshot": {
-        "README.md": "fb8922474c7175e7247369cb5b80783e0ade6d4d30456e7acc0163a8a3e33c2b"
+        "README.md": "48b1a52630dc1f84622486c84447f8c896c554dcfed3860c004e62104e545155"
       },
-      "head": "c072ca19c08c6ef7cd993b84483125202307d94b",
+      "head": "b29a4dd4f5192acc2e1b27217da81d995eb1f9e8",
       "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
+      "reason": "It says what a silent update server does on iOS, or what two phones showed.",
       "evidence": ["README.md"]
     },
     "source:docs/api.md": {

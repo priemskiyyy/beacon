@@ -66,15 +66,23 @@ declare module "@priemskiyyy/beacon-react" {
 
   "src/updates.ts": `import { checkOn, foreground } from "@priemskiyyy/beacon/triggers";
 import { applyUpdate } from "@priemskiyyy/beacon-expo";
-import { AppState } from "react-native";
+import { Pulse } from "@priemskiyyy/pulse";
+import { reactNative } from "@priemskiyyy/pulse/react-native";
+import { AppState, Platform } from "react-native";
 
 import { beacon } from "./beacon";
+
+const pulse = new Pulse({
+  adapter: reactNative({ appState: AppState, platform: Platform.OS }),
+});
 
 export const startUpdates = () => {
   const stop = beacon.start();
 
+  pulse.start();
+
   const stopChecking = checkOn(beacon, {
-    triggers: [foreground({ appState: AppState })],
+    triggers: [foreground({ source: pulse })],
   });
 
   return () => {

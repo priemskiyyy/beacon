@@ -117,17 +117,26 @@ export const Inspector = () => {
 `,
 
   "src/App.tsx": `import { useBeacon } from "@priemskiyyy/beacon-react";
-import { checkOn } from "@priemskiyyy/beacon/triggers";
-import { foreground, reconnect } from "@priemskiyyy/beacon/triggers/browser";
+import { checkOn, foreground } from "@priemskiyyy/beacon/triggers";
+import { reconnect } from "@priemskiyyy/beacon/triggers/browser";
+import { Pulse } from "@priemskiyyy/pulse";
+import { browser } from "@priemskiyyy/pulse/browser";
 import { useEffect } from "react";
 
 import { UpdateBanner } from "./UpdateBanner.js";
+
+const pulse = new Pulse({ adapter: browser() });
+
+pulse.start();
 
 export const App = () => {
   const beacon = useBeacon();
 
   useEffect(
-    () => checkOn(beacon, { triggers: [foreground(), reconnect()] }),
+    () =>
+      checkOn(beacon, {
+        triggers: [foreground({ source: pulse }), reconnect()],
+      }),
     [beacon],
   );
 

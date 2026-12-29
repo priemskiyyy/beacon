@@ -1,6 +1,6 @@
 # Notes, Beacon in a React web app
 
-The smallest React and Vite app that does what [Getting started](../../docs/getting-started.md) teaches: it shows a banner when a deploy has put a newer build on the server, never reloads over a note that is not saved, and checks again when the tab comes back or the network returns. Five source files and a nine-line manifest, with no shared code. Copy it. The [release lab](../react/README.md) next to it is the app the tests use to script a whole world, not the way to start.
+The smallest React and Vite app that does what [Getting started](../../docs/getting-started.md) teaches: it shows a banner when a deploy has put a newer build on the server, never reloads over a note that is not saved, and checks again when the tab comes back or the network returns. Six source files and a nine-line manifest, with no shared code. Copy it. The [release lab](../react/README.md) next to it is the app the tests use to script a whole world, not the way to start.
 
 ```sh
 pnpm install
@@ -8,17 +8,18 @@ pnpm build
 pnpm --filter example-react-minimal dev
 ```
 
-The packages are linked from the workspace, so build them first. In an application of your own: `pnpm add @priemskiyyy/beacon @priemskiyyy/beacon-react @priemskiyyy/beacon-http @priemskiyyy/beacon-browser`.
+The packages are linked from the workspace, so build them first. In an application of your own: `pnpm add @priemskiyyy/beacon @priemskiyyy/beacon-react @priemskiyyy/beacon-http @priemskiyyy/beacon-browser @priemskiyyy/pulse`.
 
 ## The files
 
 | File                   | What it does                                                                                                                                                                                                        |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src/beacon.ts`        | The Beacon: the scope, `webBuild` for the build that runs, `standardManifestSource` for what `/releases.json` names, `targetRoute` with `browserReload`, `browserStorage` for the journal, and the `Register` line. |
-| `src/App.tsx`          | `BeaconProvider`, which starts the session, and `checkOn` with `foreground()` and `reconnect()` from `@priemskiyyy/beacon/triggers/browser`. It also checks when the page loads.                                    |
+| `src/App.tsx`          | `BeaconProvider`, which starts the session, and `checkOn` with `foreground({ source: pulse })` and the browser's `reconnect()`. It also checks when the page loads.                                                 |
+| `src/pulse.ts`         | The Pulse, which reads from the page's events whether its tab is shown.                                                                                                                                             |
 | `src/UpdateBanner.tsx` | `useRoute("web")` and `reload({ offer })`: the banner shows while a newer build is on offer, and says why when the reload is blocked.                                                                               |
 | `src/DraftForm.tsx`    | The guard: `useDisruption` answers `blocked` while the note is not saved, so a reload cannot reach it.                                                                                                              |
-| `src/main.tsx`         | Mounts the app.                                                                                                                                                                                                     |
+| `src/main.tsx`         | Starts the Pulse and mounts the app.                                                                                                                                                                                |
 | `public/releases.json` | What a deploy writes: the build the visitors should run.                                                                                                                                                            |
 
 [Getting started](../../docs/getting-started.md) explains these files one after another, and its code is these files. When the page and a file disagree, the file is right: it is compiled, built and run in Chromium.

@@ -16,6 +16,7 @@
     "@priemskiyyy/beacon": "workspace:*",
     "@priemskiyyy/beacon-expo": "workspace:*",
     "@priemskiyyy/beacon-react": "workspace:*",
+    "@priemskiyyy/pulse": "0.1.1",
     "example-shared": "workspace:*",
     "expo": "57.0.24",
     "expo-application": "57.0.3",

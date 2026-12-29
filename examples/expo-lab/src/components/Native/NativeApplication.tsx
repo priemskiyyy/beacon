@@ -3,10 +3,11 @@ import { checkOn, foreground } from "@priemskiyyy/beacon/triggers";
 import type { EventLog } from "example-shared/types/EventLog";
 import type React from "react";
 import { useEffect } from "react";
-import { AppState, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { NativeStatusPanel } from "src/components/Native/NativeStatusPanel";
 import { NativeTimelinePanel } from "src/components/Native/NativeTimelinePanel";
 import { NativeUpdatePanel } from "src/components/Native/NativeUpdatePanel";
+import { pulse } from "src/lab/pulse";
 import type { NativeBeacon } from "src/lab/types/NativeBeacon";
 
 type NativeApplicationProps = {
@@ -22,9 +23,10 @@ export const NativeApplication: React.FunctionComponent<
   useEffect(() => {
     const stop = beacon.start();
 
-    // Only a trip through the background is a return: on iOS a system dialog is inactive and back to active.
+    pulse.start();
+
     const stopChecking = checkOn(beacon, {
-      triggers: [foreground({ appState: AppState })],
+      triggers: [foreground({ source: pulse })],
     });
 
     return () => {

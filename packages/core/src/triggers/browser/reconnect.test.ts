@@ -48,18 +48,18 @@ test("TRIG-01 it listens for online only while a session is open, with one liste
     triggers: [reconnect({ target: page.target })],
   });
 
-  expect(page.listeners().online).toBe(0);
+  expect(page.listeners()).toBe(0);
 
   context.beacon.start();
   await settle();
-  expect(page.listeners()).toEqual({ visibility: 0, pageshow: 0, online: 1 });
+  expect(page.listeners()).toBe(1);
 
   context.beacon.stop();
-  expect(page.listeners().online).toBe(0);
+  expect(page.listeners()).toBe(0);
 
   context.beacon.start();
   stop();
-  expect(page.listeners().online).toBe(0);
+  expect(page.listeners()).toBe(0);
 });
 
 test("TRIG-23 a reconnect does not wait out the backoff of a failure, and its read begins after the one that met the dead network", async () => {
@@ -150,7 +150,7 @@ test("without a target it listens to the global window, reached when a session o
 
   const stop = checkOn(context.beacon, { startup: false, triggers: [trigger] });
 
-  vi.stubGlobal("window", page.target);
+  vi.stubGlobal("window", { ...page.target, document: {} });
   context.beacon.start();
   await settle();
 
@@ -159,5 +159,5 @@ test("without a target it listens to the global window, reached when a session o
 
   expect(context.reasons()).toEqual(["reconnect"]);
   stop();
-  expect(page.listeners().online).toBe(0);
+  expect(page.listeners()).toBe(0);
 });

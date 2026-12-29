@@ -13,6 +13,7 @@
     "@priemskiyyy/beacon-browser": "workspace:*",
     "@priemskiyyy/beacon-http": "workspace:*",
     "@priemskiyyy/beacon-react": "workspace:*",
+    "@priemskiyyy/pulse": "0.1.1",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },

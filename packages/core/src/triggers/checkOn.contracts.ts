@@ -1,23 +1,20 @@
-// Typechecked, never run: the real `AppState` of React Native, the real NetInfo
-// and the real Pulse satisfy the structural types the triggers take, so the
-// package imports none of them at runtime, and a source that does not fit, or
-// an option that cannot work, does not compile.
+// Typechecked, never run: the real NetInfo and the real Pulse satisfy the
+// structural types the triggers take, so the package imports none of them at
+// runtime, and a source that does not fit, or an option that cannot work, does
+// not compile.
 import NetInfo from "@react-native-community/netinfo";
 import * as NetInfoModule from "@react-native-community/netinfo";
 import type { Pulse } from "@priemskiyyy/pulse";
 import type { Beacon } from "src/utils/Beacon";
 import { AppState } from "react-native";
-import type { AppStateStatus } from "react-native";
 import { expectTypeOf } from "vitest";
 
 import { checkOn } from "src/triggers/checkOn";
 import { foreground } from "src/triggers/foreground";
 import { interval } from "src/triggers/interval";
 import { invalidation } from "src/triggers/invalidation";
-import { pulseForeground } from "src/triggers/pulseForeground";
 import { reachReconnect } from "src/triggers/reachReconnect";
 import { reconnect } from "src/triggers/reconnect";
-import type { AppStateLike } from "src/triggers/types/AppStateLike";
 import type { BeaconTrigger } from "src/triggers/types/BeaconTrigger";
 import type { ConditionLike } from "src/triggers/types/ConditionLike";
 import type { ForegroundSourceLike } from "src/triggers/types/ForegroundSourceLike";
@@ -31,20 +28,15 @@ declare const beacon: Beacon;
 
 declare const pulse: Pulse;
 
-expectTypeOf<IsAny<typeof AppState>>().toEqualTypeOf<false>();
 expectTypeOf<IsAny<typeof NetInfo>>().toEqualTypeOf<false>();
 expectTypeOf<IsAny<typeof NetInfoModule>>().toEqualTypeOf<false>();
 expectTypeOf<IsAny<Pulse>>().toEqualTypeOf<false>();
-
-// React Native's `AppState`.
-expectTypeOf(AppState.currentState).toEqualTypeOf<AppStateStatus>();
-expectTypeOf(AppState).toExtend<AppStateLike>();
 
 // NetInfo, as the default export and as the module's own functions.
 expectTypeOf(NetInfo).toExtend<NetInfoLike>();
 expectTypeOf(NetInfoModule).toExtend<NetInfoLike>();
 
-// Pulse says a return and a departure, and its state is something to subscribe to.
+// Pulse says a return and where the app is, and its state is something to subscribe to.
 expectTypeOf(pulse).toExtend<ForegroundSourceLike>();
 expectTypeOf(pulse.state).toExtend<Subscribable>();
 
@@ -53,7 +45,7 @@ expectTypeOf(beacon.running).toExtend<Subscribable>();
 
 export const stop = checkOn(beacon, {
   triggers: [
-    foreground({ appState: AppState, minAway: 30_000 }),
+    foreground({ source: pulse, minAway: 30_000 }),
     reconnect({ netInfo: NetInfo }),
     interval({ every: 30 * 60_000, jitter: 0.2 }),
   ],
@@ -69,7 +61,7 @@ expectTypeOf(stop).toEqualTypeOf<() => void>();
 
 export const web = checkOn(beacon, {
   triggers: [
-    pulseForeground({ source: pulse, minAway: 30_000 }),
+    foreground({ source: pulse }),
     invalidation({ source: pulse.state }),
   ],
   backoff: false,
@@ -79,24 +71,25 @@ declare const condition: ConditionLike;
 
 export const condtionTrigger = reachReconnect({ condition });
 
-// @ts-expect-error -- `AppState` has two members the trigger listens through.
-foreground({ appState: { currentState: "active" } });
-
 // @ts-expect-error -- NetInfo is not `AppState`: nothing here would tell it a listener.
 reconnect({ netInfo: AppState });
 
-// @ts-expect-error -- a Pulse has no `addEventListener`: it has its own trigger.
-foreground({ appState: pulse });
+// @ts-expect-error -- `AppState` is what a Pulse reads: the trigger takes the Pulse.
+foreground({ source: AppState });
 
-// @ts-expect-error -- `AppState` has no `on`: its own trigger is `foreground`.
-pulseForeground({ source: AppState });
+// @ts-expect-error -- the state of a Pulse says no return: the trigger takes the Pulse itself.
+foreground({ source: pulse.state });
+
+// @ts-expect-error -- the trigger has nothing to listen to without its source.
+foreground({ minAway: 30_000 });
+
+// @ts-expect-error -- minAway is milliseconds.
+foreground({ source: pulse, minAway: "30s" });
 
 export const wrongEvent: ForegroundSourceLike = {
+  state: pulse.state,
   // @ts-expect-error -- a source whose event has no `observedAway` cannot say how long the app was away.
-  on: (
-    type: "foreground" | "background",
-    listener: (event: { other: number }) => void,
-  ) => {
+  on: (type: "foreground", listener: (event: { other: number }) => void) => {
     listener({ other: type.length });
 
     return () => {};
@@ -132,4 +125,4 @@ export const custom: BeaconTrigger = (target) => {
 export const quiet = checkOn(beacon, { triggers: [], startup: false });
 
 // @ts-expect-error -- the startup check is a boolean, not a trigger to list.
-checkOn(beacon, { triggers: [], startup: foreground({ appState: AppState }) });
+checkOn(beacon, { triggers: [], startup: foreground({ source: pulse }) });

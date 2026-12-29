@@ -1,38 +1,7 @@
-import type { AppStateLike } from "src/triggers/types/AppStateLike";
 import type { ConditionLike } from "src/triggers/types/ConditionLike";
 import type { ForegroundSourceLike } from "src/triggers/types/ForegroundSourceLike";
 import type { NetInfoLike } from "src/triggers/types/NetInfoLike";
 import type { Subscribable } from "src/triggers/types/Subscribable";
-
-// React Native's `AppState`, driven by hand. Like the real one it updates `currentState` before it tells a listener.
-export const fakeAppState = (currentState: string | null = "active") => {
-  const listeners = new Set<(state: string) => void>();
-
-  const appState: AppStateLike = {
-    currentState,
-    addEventListener: (_type, listener) => {
-      listeners.add(listener);
-
-      return {
-        remove: () => {
-          listeners.delete(listener);
-        },
-      };
-    },
-  };
-
-  return {
-    appState,
-    emit: (state: string) => {
-      appState.currentState = state;
-
-      for (const listener of [...listeners]) {
-        listener(state);
-      }
-    },
-    listeners: () => listeners.size,
-  };
-};
 
 // NetInfo, which tells a listener the state it knows as soon as it subscribes, as the real one does.
 export const fakeNetInfo = (isConnected: boolean | null = true) => {
@@ -63,42 +32,53 @@ export const fakeNetInfo = (isConnected: boolean | null = true) => {
   };
 };
 
-// A Pulse: a return, with how long the app was away, and a departure.
-export const fakePulse = () => {
-  const foreground = new Set<
-    (event: { observedAway: number | null }) => void
-  >();
+type Phase = "foreground" | "background" | "unknown";
 
-  const background = new Set<() => void>();
+// A Pulse: its phase, and a return with how long the app was away. Like the real one it changes its state, tells that, and then tells the return.
+export const fakePulse = (initial: Phase = "foreground") => {
+  const current = { phase: initial };
+  const phases = new Set<() => void>();
+  const returns = new Set<(event: { observedAway: number | null }) => void>();
 
   const source: ForegroundSourceLike = {
-    on: (
-      type: "foreground" | "background",
-      listener: (event: { observedAway: number | null }) => void,
-    ) => {
-      const listeners = type === "foreground" ? foreground : background;
+    state: {
+      get: () => ({ ...current }),
+      subscribe: (listener) => {
+        phases.add(listener);
 
-      listeners.add(listener);
+        return () => {
+          phases.delete(listener);
+        };
+      },
+    },
+    on: (_type, listener) => {
+      returns.add(listener);
 
       return () => {
-        listeners.delete(listener);
+        returns.delete(listener);
       };
     },
   };
 
+  const enter = (phase: Phase) => {
+    current.phase = phase;
+
+    for (const listener of [...phases]) {
+      listener();
+    }
+  };
+
   return {
     source,
-    leave: () => {
-      for (const listener of [...background]) {
-        listener();
-      }
-    },
+    enter,
     returnToApp: (observedAway: number | null) => {
-      for (const listener of [...foreground]) {
+      enter("foreground");
+
+      for (const listener of [...returns]) {
         listener({ observedAway });
       }
     },
-    listeners: () => foreground.size + background.size,
+    listeners: () => phases.size + returns.size,
   };
 };
 

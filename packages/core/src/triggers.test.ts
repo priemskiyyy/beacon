@@ -7,7 +7,6 @@ test("the triggers entry exports exactly its supported runtime names", () => {
     "foreground",
     "interval",
     "invalidation",
-    "pulseForeground",
     "reachReconnect",
     "reconnect",
   ]);

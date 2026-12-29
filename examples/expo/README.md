@@ -1,6 +1,6 @@
 # Notes, Beacon in an Expo app
 
-The smallest Expo app that does what [React Native](../../docs/react-native.md) teaches: it offers an OTA update in a banner, never reloads over a note that is not saved, and shows a forced-upgrade screen when the installed build is too old. Five files and an entry point, with no shared code and nothing from `@priemskiyyy/beacon/mock` or `/testing`. Copy it. The [Expo lab](../expo-lab/README.md) next to it is the release lab the tests use, not the way to start.
+The smallest Expo app that does what [React Native](../../docs/react-native.md) teaches: it offers an OTA update in a banner, never reloads over a note that is not saved, and shows a forced-upgrade screen when the installed build is too old. Six files and an entry point, with no shared code and nothing from `@priemskiyyy/beacon/mock` or `/testing`. Copy it. The [Expo lab](../expo-lab/README.md) next to it is the release lab the tests use, not the way to start.
 
 ```sh
 pnpm install
@@ -8,18 +8,19 @@ pnpm build
 pnpm --filter example-expo dev
 ```
 
-The packages are linked from the workspace, so build them first. In an application of your own, install what the page lists: `pnpm add @priemskiyyy/beacon @priemskiyyy/beacon-react @priemskiyyy/beacon-expo @priemskiyyy/beacon-app-store @priemskiyyy/beacon-google-play`, and `npx expo install expo-updates expo-application`. The last two packages are only for the forced upgrade's store button.
+The packages are linked from the workspace, so build them first. In an application of your own, install what the page lists: `pnpm add @priemskiyyy/beacon @priemskiyyy/beacon-react @priemskiyyy/beacon-expo @priemskiyyy/beacon-app-store @priemskiyyy/beacon-google-play @priemskiyyy/pulse`, and `npx expo install expo-updates expo-application`. The last two packages are only for the forced upgrade's store button.
 
 ## The files
 
 | File                    | What it does                                                                                                                                                                                                             |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `src/beacon.ts`         | The Beacon: the scope, the `ota` route from `expoUpdates`, the installed build from `expoApplication`, the `store` route (`appStore` on iOS, `playStore` on Android), the `minimumBuild` policy and the `Register` line. |
-| `src/App.tsx`           | `BeaconProvider`, which starts the session, and `checkOn` with `foreground({ appState })`, which also checks when the app starts.                                                                                        |
+| `src/App.tsx`           | `BeaconProvider`, which starts the session, and `checkOn` with `foreground({ source: pulse })`, which also checks when the app starts.                                                                                   |
+| `src/pulse.ts`          | The Pulse, which reads from `AppState` whether the app is in the foreground.                                                                                                                                             |
 | `src/UpdateBanner.tsx`  | `useRoute("ota")` and `applyUpdate`: the banner shows while an update is on offer, and says why when the update is blocked.                                                                                              |
 | `src/DraftForm.tsx`     | The guard: `useDisruption` answers `blocked` while the note is not saved, so a reload cannot reach it.                                                                                                                   |
 | `src/ForcedUpgrade.tsx` | `useSupport`: below the minimum build it replaces the app with a button that calls `openStore` on the `store` route.                                                                                                     |
-| `index.ts`              | `registerRootComponent`.                                                                                                                                                                                                 |
+| `index.ts`              | Starts the Pulse and registers the app.                                                                                                                                                                                  |
 
 [React Native](../../docs/react-native.md) explains these files one after another, and its code is these files. When the page and a file disagree, the file is right: it is compiled, bundled and tested.
 

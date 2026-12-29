@@ -1,5 +1,2 @@
-/** The link that opens the page of an application in the Play Store app. Where nothing handles it, `Linking.openURL` rejects. */
-export const MARKET_URL = "market://details";
-
-/** The page of an application on the web, which the browser opens where the Play Store app is not there, as on a device without Play services. */
+/** The page of an application on Google Play. A `market://` link is taken by other stores too, so Android asks the user which one to open. */
 export const STORE_URL = "https://play.google.com/store/apps/details";

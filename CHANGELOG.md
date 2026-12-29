@@ -19,6 +19,10 @@
 - A Pulse that says `background` when the session opens holds `interval`, as `foreground({ appState })` did and `pulseForeground` did not. One that goes from `background` to `unknown` lets `interval` run again, where `pulseForeground` held it for good.
 - What `foreground` takes as its `source` needs a `state` with `get` and `subscribe` beside `on`. A Pulse has it.
 
+## @priemskiyyy/beacon-google-play - Unreleased
+
+- `openStore` of `playStore` opens `https://play.google.com/store/apps/details?id=` and no longer `market://details?id=`. The Galaxy Store takes a market link too, so a Samsung phone asked which store to open, and one of the two answers led to a store without the app.
+
 ## @priemskiyyy/beacon 0.1.2 - 2026-12-29
 
 - A support verdict that is kept beside a policy that cannot be evaluated becomes `unknown` when its own evidence lapses, instead of staying in force.

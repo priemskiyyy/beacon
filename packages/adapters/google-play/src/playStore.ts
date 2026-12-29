@@ -11,7 +11,7 @@ import type { PlayStoreReceipt } from "src/types/PlayStoreReceipt";
 import { assertApplicationId } from "src/utils/assertApplicationId";
 import { GOOGLE_PLAY_DISTRIBUTION } from "src/utils/constants/distribution";
 import { NO_LOOKUP, OTHER_DISTRIBUTION } from "src/utils/constants/reasons";
-import { MARKET_URL, STORE_URL } from "src/utils/constants/store";
+import { STORE_URL } from "src/utils/constants/store";
 
 const check = async (): Promise<ObservationDraft<RouteBody>> => ({
   status: "none",
@@ -21,14 +21,15 @@ const check = async (): Promise<ObservationDraft<RouteBody>> => ({
 
 /**
  * Google Play's store page as a route, with no bridge and no native module of
- * your own: its one command, `openStore`, opens the page of the application in
- * the Play Store app, and in the browser where nothing handles the market
- * link. It takes an offer or none, as the App Store's does, so a cross-platform
- * forced upgrade is the same call on both. The destination is built from the
- * application id alone. A resolved call means only that the OS accepted the
- * request: the user can decline or never return, so it is never reported as an
- * installation. The route asks nobody what the store has, so it never offers
- * anything: its check is no offer, which is not proof that no release exists.
+ * your own: its one command, `openStore`, opens the page of the application on
+ * Google Play, which is the Play Store app or, where that app does not take the
+ * link, the browser. It takes an offer or none, as the App Store's does, so a
+ * cross-platform forced upgrade is the same call on both. The destination is
+ * built from the application id alone. A resolved call means only that the OS
+ * accepted the request: the user can decline or never return, so it is never
+ * reported as an installation. The route asks nobody what the store has, so it
+ * never offers anything: its check is no offer, which is not proof that no
+ * release exists.
  * It speaks for the `google-play` distribution only: in a session whose scope says
  * another, `openStore` is unsupported with the reason `other-distribution` and
  * opens nothing. For Play's own in-app flows, which need a native bridge you
@@ -44,9 +45,7 @@ const check = async (): Promise<ObservationDraft<RouteBody>> => ({
 export const playStore = ({ applicationId, linking }: PlayStoreOptions) => {
   assertApplicationId(applicationId);
 
-  const market = `${MARKET_URL}?id=${applicationId}`;
-
-  const web = `${STORE_URL}?id=${applicationId}`;
+  const url = `${STORE_URL}?id=${applicationId}`;
 
   const commands = {
     openStore: {
@@ -61,12 +60,7 @@ export const playStore = ({ applicationId, linking }: PlayStoreOptions) => {
           return { status: "unsupported", reason: OTHER_DISTRIBUTION };
         }
 
-        try {
-          await native.linking.openURL(market);
-        } catch {
-          // Nothing handles the market link where the Play Store app is missing, and the web page is what is left.
-          await native.linking.openURL(web);
-        }
+        await native.linking.openURL(url);
 
         return {
           status: "accepted",

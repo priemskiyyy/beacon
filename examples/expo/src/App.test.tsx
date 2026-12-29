@@ -89,7 +89,7 @@ test("a build below the minimum shows the forced upgrade, and its button opens t
 
   await vi.waitFor(() =>
     expect(openURL).toHaveBeenCalledWith(
-      "market://details?id=com.example.notes",
+      "https://play.google.com/store/apps/details?id=com.example.notes",
     ),
   );
 });

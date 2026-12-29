@@ -1977,10 +1977,10 @@ export const mutants = [
   },
   {
     file: `${googlePlay}/playStore.ts`,
-    find: "await native.linking.openURL(web);",
-    replace: 'return { status: "unsupported", reason: "no-store" };',
+    find: "`${STORE_URL}?id=${applicationId}`",
+    replace: "`market://details?id=${applicationId}`",
     project: "google-play",
-    describes: "a device with no Play Store app left without the web page",
+    describes: "a market link, which another store on the phone takes too",
   },
   {
     file: `${googlePlay}/utils/assertApplicationId.ts`,

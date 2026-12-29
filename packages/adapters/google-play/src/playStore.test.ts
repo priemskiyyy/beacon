@@ -8,8 +8,6 @@ import { expect, test } from "vitest";
 
 const APPLICATION = "com.example.notes";
 
-const MARKET = `market://details?id=${APPLICATION}`;
-
 const WEB = `https://play.google.com/store/apps/details?id=${APPLICATION}`;
 
 const SCOPE: ReleaseScope = {
@@ -45,7 +43,7 @@ test("making the route and the beacon open nothing, and the distribution is the 
   expect(GOOGLE_PLAY_DISTRIBUTION).toBe("google-play");
 });
 
-test("opening the store opens the Play Store app on the page of the application, and is a request and nothing more", async () => {
+test("opening the store asks for the https page of the application, which no other store takes, and is a request and nothing more", async () => {
   const { beacon, store, asked } = create();
 
   beacon.start();
@@ -55,24 +53,12 @@ test("opening the store opens the Play Store app on the page of the application,
     operation: { id: 1 },
     receipt: { kind: "store-handoff-requested" },
   });
-  expect(asked).toEqual([MARKET]);
+  expect(asked).toEqual([WEB]);
   expect(store.state.get().operation).toEqual({ state: "idle" });
 });
 
-test("where nothing handles the market link the web page of the store is opened instead", async () => {
-  const { beacon, store, asked } = create(["market:"]);
-
-  beacon.start();
-
-  await expect(store.openStore()).resolves.toMatchObject({
-    status: "accepted",
-    receipt: { kind: "store-handoff-requested" },
-  });
-  expect(asked).toEqual([MARKET, WEB]);
-});
-
-test("a store that can be opened neither way is a failed command, and is asked twice and no more", async () => {
-  const { beacon, store, asked } = create(["market:", "https:"]);
+test("a store page that nothing opens is a failed command, and is asked for once", async () => {
+  const { beacon, store, asked } = create(["https:"]);
 
   beacon.start();
 
@@ -80,7 +66,7 @@ test("a store that can be opened neither way is a failed command, and is asked t
     status: "failed",
     error: { code: "COMMAND_FAILED" },
   });
-  expect(asked).toEqual([MARKET, WEB]);
+  expect(asked).toEqual([WEB]);
 });
 
 test("STORE-09 a build outside Google Play is unsupported and opens nothing, so it is never sent to the wrong store", async () => {

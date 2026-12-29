@@ -9,6 +9,7 @@ import { StrictMode, createElement } from "react";
 import { createLabBeacon } from "src/beacon.fixture";
 import type { LabBeacon } from "src/beacon.fixture";
 import { getPanelHost, waitForPluginPane } from "src/panelHost.fixture";
+import { prepareShell } from "src/prepareShell.fixture";
 import {
   BeaconDevtools,
   BeaconDevtoolsPanel,
@@ -19,17 +20,7 @@ import type { BeaconDevtoolsPanelProps } from "src/types/BeaconDevtoolsPanelProp
 import type { BeaconDevtoolsProps } from "src/types/BeaconDevtoolsProps";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
-// The TanStack shell measures its panes, which jsdom cannot.
-beforeEach(() => {
-  vi.stubGlobal(
-    "ResizeObserver",
-    class {
-      observe() {}
-      unobserve() {}
-      disconnect() {}
-    },
-  );
-});
+beforeEach(prepareShell);
 
 afterEach(() => {
   cleanup();

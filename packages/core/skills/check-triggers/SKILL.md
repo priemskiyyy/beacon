@@ -82,11 +82,15 @@ Use this in a native app, where the Pulse reads `AppState` and `reconnect` takes
 ```ts
 // src/pulse.ts
 import { Pulse } from "@priemskiyyy/pulse";
+import { browser } from "@priemskiyyy/pulse/browser";
 import { reactNative } from "@priemskiyyy/pulse/react-native";
 import { AppState, Platform } from "react-native";
 
 export const pulse = new Pulse({
-  adapter: reactNative({ appState: AppState, platform: Platform.OS }),
+  adapter:
+    Platform.OS === "web"
+      ? browser()
+      : reactNative({ appState: AppState, platform: Platform.OS }),
 });
 ```
 
@@ -114,7 +118,7 @@ export const stopChecks = checkOn(beacon, {
 ```
 
 - The Pulse already handles the `AppState` traps: an iOS dialog (`inactive` and back) is not a return.
-- If the app has a web build, use `Platform.OS === "web" ? browser() : reactNative(...)`, with `browser` from `@priemskiyyy/pulse/browser`. `reactNative()` stays `unknown` there without an error, and no return is checked.
+- A web build needs `browser()`. `reactNative()` alone stays `unknown` there without an error, and no return is checked.
 - Each Android pause is `background`, so each return from it counts.
 - `reconnect` ignores NetInfo's first call, so a launch while online is not a reconnect.
 - `@react-native-community/netinfo` is the app's own dependency.

@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the one scheduler Beacon offers, so applications check at startup and on meaningful moments through one gate instead of hand-wired timers and AppState listeners."
   type: core
   library: "@priemskiyyy/beacon"
-  library_version: "0.1.2"
+  library_version: "0.2.0"
 sources:
   - src/triggers/checkOn.ts
   - src/triggers/foreground.ts

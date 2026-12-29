@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/beacon-solid",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Solid bindings for Beacon: a provider, and primitives that read route state and what is running without starting anything.",
   "type": "module",
   "license": "MIT",
@@ -39,7 +39,7 @@
     "test:unit": "vitest run --root ../.. --project solid --project solid-ssr --project solid-hydration"
   },
   "peerDependencies": {
-    "@priemskiyyy/beacon": ">=0.1.0 <0.2",
+    "@priemskiyyy/beacon": ">=0.2.0 <0.3",
     "solid-js": ">=1.9.0 <2"
   },
   "devDependencies": {

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/beacon-vue",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Vue bindings for Beacon: a provider, and composables that read route state and what is running without starting anything.",
   "type": "module",
   "license": "MIT",
@@ -39,7 +39,7 @@
     "test:unit": "vitest run --root ../.. --project vue --project vue-ssr"
   },
   "peerDependencies": {
-    "@priemskiyyy/beacon": ">=0.1.0 <0.2",
+    "@priemskiyyy/beacon": ">=0.2.0 <0.3",
     "vue": ">=3.5.0 <4"
   },
   "devDependencies": {

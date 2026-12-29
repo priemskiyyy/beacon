@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/beacon-svelte",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Svelte bindings for Beacon: a provider, and utilities that read route state and what is running without starting anything.",
   "type": "module",
   "license": "MIT",
@@ -41,7 +41,7 @@
     "test:unit": "vitest run --root ../.. --project svelte --project svelte-ssr"
   },
   "peerDependencies": {
-    "@priemskiyyy/beacon": ">=0.1.0 <0.2",
+    "@priemskiyyy/beacon": ">=0.2.0 <0.3",
     "svelte": ">=5.7.0 <6"
   },
   "devDependencies": {

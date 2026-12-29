@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/beacon-expo",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Expo Updates as a Beacon route, and the installed native build as a running reader: checks, downloads and reloads delegated to expo-updates, with results mapped in full and nothing claimed as running until a later boot shows it.",
   "type": "module",
   "license": "MIT",
@@ -45,7 +45,7 @@
     "test:unit": "vitest run --root ../../.. --project expo"
   },
   "peerDependencies": {
-    "@priemskiyyy/beacon": ">=0.1.0 <0.2",
+    "@priemskiyyy/beacon": ">=0.2.0 <0.3",
     "expo-application": ">=5.0.0",
     "expo-updates": ">=0.24.0"
   },

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/beacon-http",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Your own release manifest endpoint as a Beacon release source: your client owns transport, authentication and validation.",
   "type": "module",
   "license": "MIT",
@@ -40,7 +40,7 @@
     "test:unit": "vitest run --root ../../.. --project http"
   },
   "peerDependencies": {
-    "@priemskiyyy/beacon": ">=0.1.0 <0.2"
+    "@priemskiyyy/beacon": ">=0.2.0 <0.3"
   },
   "devDependencies": {
     "@priemskiyyy/beacon": "workspace:*"

@@ -1,6 +1,6 @@
 # Changelog
 
-## @priemskiyyy/beacon - Unreleased
+## @priemskiyyy/beacon 0.2.0 - 2026-12-30
 
 - **Breaking:** `foreground` of `@priemskiyyy/beacon/triggers` takes a [Pulse](https://github.com/priemskiyyy/pulse), on the web and in React Native: `foreground({ source: pulse, minAway })`. `foreground({ appState })`, the `foreground` of `@priemskiyyy/beacon/triggers/browser`, `pulseForeground` and the types `AppStateLike` and `ForegroundWindowLike` are removed. `reconnect` stays as it is.
 
@@ -19,9 +19,61 @@
 - A Pulse that says `background` when the session opens holds `interval`, as `foreground({ appState })` did and `pulseForeground` did not. One that goes from `background` to `unknown` lets `interval` run again, where `pulseForeground` held it for good.
 - What `foreground` takes as its `source` needs a `state` with `get` and `subscribe` beside `on`. A Pulse has it.
 
-## @priemskiyyy/beacon-google-play - Unreleased
+## @priemskiyyy/beacon-google-play 0.2.0 - 2026-12-30
 
 - `openStore` of `playStore` opens `https://play.google.com/store/apps/details?id=` and no longer `market://details?id=`. The Galaxy Store takes a market link too, so a Samsung phone asked which store to open, and one of the two answers led to a store without the app.
+
+## @priemskiyyy/beacon-app-store 0.2.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/beacon` 0.2.
+
+## @priemskiyyy/beacon-browser 0.2.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/beacon` 0.2.
+
+## @priemskiyyy/beacon-code-push 0.2.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/beacon` 0.2.
+
+## @priemskiyyy/beacon-device-info 0.2.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/beacon` 0.2.
+
+## @priemskiyyy/beacon-devtools 0.2.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/beacon` 0.2.
+
+## @priemskiyyy/beacon-expo 0.2.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/beacon` 0.2.
+
+## @priemskiyyy/beacon-firebase-remote-config 0.2.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/beacon` 0.2.
+
+## @priemskiyyy/beacon-http 0.2.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/beacon` 0.2.
+
+## @priemskiyyy/beacon-react 0.2.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/beacon` 0.2.
+
+## @priemskiyyy/beacon-service-worker 0.2.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/beacon` 0.2.
+
+## @priemskiyyy/beacon-solid 0.2.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/beacon` 0.2.
+
+## @priemskiyyy/beacon-svelte 0.2.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/beacon` 0.2.
+
+## @priemskiyyy/beacon-vue 0.2.0 - 2026-12-30
+
+- Nothing changes in what it does. It needs `@priemskiyyy/beacon` 0.2.
 
 ## @priemskiyyy/beacon 0.1.2 - 2026-12-29
 

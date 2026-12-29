@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach support as the application's own verdict on what runs, kept apart from updates, so forced-upgrade screens act on unsupported, never on unknown, and offer only remediation that is usable."
   type: core
   library: "@priemskiyyy/beacon"
-  library_version: "0.1.2"
+  library_version: "0.2.0"
 sources:
   - src/utils/supportPolicy.ts
   - src/utils/minimumBuild.ts

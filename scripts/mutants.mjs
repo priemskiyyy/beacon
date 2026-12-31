@@ -39,6 +39,13 @@ export const mutants = [
     describes: "an equal scope wiping what is known",
   },
   {
+    file: `${core}/internal/common/isPlainObject.ts`,
+    find: "Object.getPrototypeOf(prototype) === null",
+    replace: "prototype === Object.prototype",
+    project: "core",
+    describes: "data of another realm being the same only as itself",
+  },
+  {
     file: `${core}/internal/runtime/BeaconRuntime.ts`,
     find: "    this.#next = null;\n    this.#open(stop);",
     replace: "    this.#next = null;\n    this.#open(() => {});",
@@ -1256,6 +1263,13 @@ export const mutants = [
     replace: "if (false) {",
     project: "devtools",
     describes: "a property named like a secret shown with the raw values",
+  },
+  {
+    file: `${devtools}/utils/inspectValue.ts`,
+    find: "(Object.getPrototypeOf(prototype) === null &&",
+    replace: "(prototype === Object.prototype &&",
+    project: "devtools",
+    describes: "data of another realm shown by its class only",
   },
   {
     file: `${devtools}/utils/EventLog.ts`,

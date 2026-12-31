@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm";
 import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
 import { settle } from "src/mock/settle";
 import type { ReleaseScope } from "src/types/ReleaseScope";
@@ -169,6 +170,13 @@ test("the same scope is left alone", async () => {
   expect(context.beacon.replaceScope({ ...SCOPE })).toEqual({
     status: "unchanged",
   });
+  expect(web.state.get()).toBe(held);
+
+  const foreign: unknown = runInNewContext(`(${JSON.stringify(SCOPE)})`);
+
+  expect(
+    Reflect.apply(context.beacon.replaceScope, undefined, [foreign]),
+  ).toEqual({ status: "unchanged" });
   expect(web.state.get()).toBe(held);
 });
 

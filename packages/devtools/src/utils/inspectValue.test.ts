@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm";
 import { inspectValue } from "src/utils/inspectValue";
 import { expect, test, vi } from "vitest";
 
@@ -174,6 +175,21 @@ test("an object that is not plain is named by its class and never walked", () =>
     error: "[Error]",
     bare: "[object]",
     module: { reload: "[function]", token: "[Redacted]" },
+  });
+});
+
+test("a plain object of another realm is walked, and an instance of it is not", () => {
+  expect(
+    inspectValue(
+      runInNewContext(
+        '({ a: [{ b: 1 }], token: "x", date: new Date(0), mine: new (class Mine {})() })',
+      ),
+    ),
+  ).toEqual({
+    a: [{ b: 1 }],
+    token: "[Redacted]",
+    date: "[Date]",
+    mine: "[Mine]",
   });
 });
 

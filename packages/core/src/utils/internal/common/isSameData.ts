@@ -1,8 +1,4 @@
-const isPlainObject = (value: object) => {
-  const prototype: unknown = Object.getPrototypeOf(value);
-
-  return prototype === Object.prototype || prototype === null;
-};
+import { isPlainObject } from "src/utils/internal/common/isPlainObject";
 
 // Structural equality for the plain data a route publishes, so an event that
 // changes nothing keeps its snapshot. Dates, maps and class instances are not

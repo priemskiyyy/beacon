@@ -3,6 +3,7 @@ import type { ReleaseScope } from "src/types/ReleaseScope";
 import type { RunningReader } from "src/types/RunningReader";
 import type { RunningRelease } from "src/types/RunningRelease";
 import type { RunningSubject } from "src/types/RunningSubject";
+import { isPlainObject } from "src/utils/internal/common/isPlainObject";
 import { describe, expect, test } from "vitest";
 
 const SCOPE: ReleaseScope = {
@@ -55,12 +56,7 @@ const expectRelease = ({ identity, label, raw }: RunningRelease) => {
     "the label is null or a text that is not empty",
   ).toBe(true);
 
-  const prototype: unknown = Object.getPrototypeOf(raw);
-
-  expect(
-    prototype === Object.prototype || prototype === null,
-    "raw is a plain object",
-  ).toBe(true);
+  expect(isPlainObject(raw), "raw is a plain object").toBe(true);
 
   for (const [key, value] of Object.entries(raw)) {
     expect(

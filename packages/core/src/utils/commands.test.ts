@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm";
 import { createMockJournalStorage } from "src/mock/createMockJournalStorage";
 import { createMockSource } from "src/mock/createMockSource";
 import { settle } from "src/mock/settle";
@@ -19,6 +20,7 @@ import {
   takeRun,
 } from "src/utils/commands.fixture";
 import { createReleaseDriver } from "src/utils/createReleaseDriver";
+import { target } from "src/utils/routes.fixture";
 import type { Manifest } from "src/utils/routes.fixture";
 import { targetRoute } from "src/utils/targetRoute";
 import { expect, test, vi } from "vitest";
@@ -877,6 +879,47 @@ test("an offer that a later check replaced is refused as replaced", async () => 
     status: "stale",
     reason: "replaced",
   });
+});
+
+test("an offer whose document came from another realm is still good when a later check finds the same", async () => {
+  const context = createWebCommandBeacon();
+  const web = context.beacon.route("web");
+
+  const sent = JSON.stringify({
+    document: { web: target("web-build-a"), policy: { minimum: "1.0.0" } },
+    revision: { kind: "ordered", domain: "web", epoch: "v1", value: "208" },
+    digest: "a",
+    expiresAt: 601_000,
+  });
+
+  const check = async () => {
+    const checking = web.check();
+
+    await settle();
+    context.mock.resolve(runInNewContext(`(${sent})`));
+    await checking;
+
+    const { observation } = web.state.get();
+
+    if (observation.status !== "available") {
+      throw new Error("The web route has no offer.");
+    }
+
+    return observation.offer.ref;
+  };
+
+  context.beacon.start();
+
+  const offer = await check();
+
+  expect(await check()).toBe(offer);
+
+  const reloading = web.reload({ offer });
+
+  await settle();
+  takeRun(context.runs).settleWith(ACCEPTED_RELOAD);
+
+  await expect(reloading).resolves.toMatchObject({ status: "accepted" });
 });
 
 test("an offer whose evidence lapsed is refused as expired", async () => {

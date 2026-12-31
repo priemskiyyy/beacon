@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm";
 import { listFailed, runCollected } from "src/testing/collectChecks.fixture";
 import { testRunningReader } from "src/testing/testRunningReader";
 import type { RunningReaderFixture } from "src/testing/types/RunningReaderFixture";
@@ -79,6 +80,16 @@ describe("a reader that keeps the contract passes every check", () => {
       create: () => ({ reader: () => RELEASE }),
     });
 
+    const foreign = await runSuite({
+      name: "of another realm",
+      create: () =>
+        createHosted(() => ({
+          ...RELEASE,
+          raw: runInNewContext(`(${JSON.stringify(RELEASE.raw)})`),
+        })),
+    });
+
+    expect(foreign).toEqual(hosted);
     expect(hosted).toEqual({
       [CHECKS.cold]: "passed",
       [CHECKS.wired]: "passed",

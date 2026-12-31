@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm";
 import { isSameData } from "src/utils/internal/common/isSameData";
 import { expect, test } from "vitest";
 
@@ -41,6 +42,17 @@ test("a key named like a prototype is data like any other", () => {
   expect(isSameData(left, left)).toBe(true);
   expect(isSameData(left, right)).toBe(false);
   expect(Reflect.get({}, "polluted")).toBeUndefined();
+});
+
+test("data of another realm is data like any other, and an instance of it is not", () => {
+  const read = (source: string): unknown => runInNewContext(`(${source})`);
+
+  expect(isSameData(read("{ a: [{ b: 1 }] }"), { a: [{ b: 1 }] })).toBe(true);
+  expect(isSameData(read("{ a: 1 }"), read("{ a: 2 }"))).toBe(false);
+  expect(isSameData(read("new Date(1)"), read("new Date(1)"))).toBe(false);
+  expect(
+    isSameData(read("new (class Mine {})()"), read("new (class Mine {})()")),
+  ).toBe(false);
 });
 
 test("an instance that is not plain data is the same only as itself", () => {

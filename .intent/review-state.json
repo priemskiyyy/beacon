@@ -3,277 +3,283 @@
   "baseline": "432093a514a6e5c8f0562d901950954521d7071a",
   "items": {
     "skill:packages/adapters/browser/skills/web-reload/SKILL.md": {
-      "fingerprint": "e99d27f54848e5640a1f334c88e4d3b6d2d1d3ae3a889b4a77369f2bcc93985a",
+      "fingerprint": "15056b183837f85c9cabcfe85e7d2dd703e9f40ec72ee7e8f095ce9acb1c0d86",
       "snapshot": {
         "docs/browser.md": "31d05badf3349e80e7cbc20f7fa3b0e6b0c88d7579f19426d709b78b1a21877f",
         "docs/getting-started.md": "46d8528e1535166f2629b8e8f672202765b8837107e3e373bacfe27e98bef0dd",
-        "packages/adapters/browser/skills/web-reload/SKILL.md": "550d3efa197fcc6c8467a1671db26aab83e170d8d1ff1785ad4ca8989915cc26",
+        "packages/adapters/browser/skills/web-reload/SKILL.md": "b93bf9db613f702f5cb2091df12038a662ea8b191f07f67d40d95bd3ad56248d",
         "packages/adapters/browser/src/browserReload.ts": "40aeef9cc3c79c883a481863929699a0156feca3010497105541bf65e0f6deb3",
         "packages/adapters/browser/src/browserStorage.ts": "d8c08c5a272d9b64658ed94791d91c14af95040d8ed39669f630689faebe453d",
         "packages/adapters/browser/src/webBuild.ts": "6789ae17b2e057f01c3e86d65a8bca5710a7d7e3629a6c5f1a21871eab50cd7a",
         "packages/adapters/browser/src/webRelease.ts": "7c7fff9cf0bebb03868a912e88ded8443e16b06a3cbbbeff69ced0f1b006bd8b"
       },
-      "head": "c072ca19c08c6ef7cd993b84483125202307d94b",
-      "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
-      "evidence": ["packages/adapters/browser/skills/web-reload/SKILL.md"]
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
+      "outcome": "no-change",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
+      "evidence": [
+        "Changed: packages/adapters/browser/skills/web-reload/SKILL.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
+      ]
     },
     "skill:packages/adapters/expo/skills/expo-updates/SKILL.md": {
-      "fingerprint": "c2a705641235cb30d3c60e037248118352437da9d8be3d0e964667c626f13724",
+      "fingerprint": "94393fb0772cd404fcdd10e5cc15e82f88827b200d0b80a574dd80333ec8c28c",
       "snapshot": {
         "docs/expo.md": "351481d29edfb9c153fa4e4fe2abdd257361af465e7a7e9e9e1f41b07a29ff92",
         "docs/react-native.md": "1b4f9d4685f1230d1193b9a531e47f0a1cdde7134a0a727d330455a9cc1daa42",
-        "packages/adapters/expo/skills/expo-updates/SKILL.md": "ad57740d323c67249a671c0f7db0dddd0fbf279efc7a42d3ff723ca929b9878c",
+        "packages/adapters/expo/skills/expo-updates/SKILL.md": "e3357aa550ef5ba4e74ea1f44e578c8bb9606610cf8fb42c5d42b2135a11f28b",
         "packages/adapters/expo/src/applyUpdate.ts": "ac8f969ff971df36c4e9ca9b8bcb7e6edff98242b58072074c3ad32a871b8040",
         "packages/adapters/expo/src/expoApplication.ts": "c96b4431bb79080fbcda25d015ae7d70dd05d95ef09033b8baad25c8d24600d0",
         "packages/adapters/expo/src/expoUpdates.ts": "453f2493e544b1253bb31226723bce349d7c1e970715afdfba5c98c0f88570f3",
         "packages/adapters/expo/src/mock.ts": "84489d73cd9f4ee04a08a9fc4b94cda24edeec4e4e0b4a7833cbf2fc65ba8fdd"
       },
-      "head": "b29a4dd4f5192acc2e1b27217da81d995eb1f9e8",
-      "outcome": "updated",
-      "reason": "It says what a silent update server does on iOS, or what two phones showed.",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
+      "outcome": "no-change",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "docs/expo.md",
-        "docs/react-native.md",
-        "packages/adapters/expo/skills/expo-updates/SKILL.md"
+        "Changed: packages/adapters/expo/skills/expo-updates/SKILL.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "skill:packages/adapters/http/skills/release-manifest/SKILL.md": {
-      "fingerprint": "2649e632c789cb4896d6d6ad50f1fd1ea411e5aa766c232ac54c512e7437ad1c",
+      "fingerprint": "69d070f00f51784685a1485be396f5e30e97449dc8b47fdd9b60b02a84e737bc",
       "snapshot": {
         "docs/http.md": "5cd0e822a40a953a470f254b5d1df63a23849f6e4b28b7589362f51555af1bfa",
-        "packages/adapters/http/skills/release-manifest/SKILL.md": "55ae99ef96d1489e286391c7083164850c89c75f7789f08f915fae681117554e",
+        "packages/adapters/http/skills/release-manifest/SKILL.md": "29b4f632d568e4565d94a8e093ff7ec37233645f7b5451f865442d6c54ae4d5d",
         "packages/adapters/http/src/http.ts": "1e0eeca19c020837dc665ae14d71aef2d3122c8ca0f10f1162caed3d46cfed4b",
         "packages/adapters/http/src/readStandardManifest.ts": "6ac50921c12bc61be8577757c58068842269a6741c45c12006fc88823c822197",
         "packages/adapters/http/src/standardManifestSource.ts": "fe0b70581fb1d0deea2c057583559caf8af18106a5897e8438e45d2de6e12eb5"
       },
-      "head": "dc0266beb3efa8f62dc162fa7e9392ec51103f4d",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Tests, laws, a night workflow and an eval. The manifest source tries a refused header twice, a refused timer is a policy-failed event, and code-push reads the pending package itself: no guidance changes.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: docs/http.md, packages/adapters/http/src/standardManifestSource.ts at dc0266beb3efa8f62dc162fa7e9392ec51103f4d"
+        "Changed: packages/adapters/http/skills/release-manifest/SKILL.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "skill:packages/adapters/service-worker/skills/service-worker-updates/SKILL.md": {
-      "fingerprint": "00c3f66b2bae22f42a8fb41100b3658ebecc3f419633cd4efa75ba46bdad08a6",
+      "fingerprint": "5ef3094eb29ca91571c229b82d8f7777ad5da9b61a0fb1e28f3bce065007333d",
       "snapshot": {
         "docs/service-worker.md": "4932e47fa3daff137443b3ba354d48441c35efc8b615c12739b3e3abee099415",
-        "packages/adapters/service-worker/skills/service-worker-updates/SKILL.md": "ed78bf32612e4307a6f2883c388e87b93e60197ae69c5719feb15a5f10d19098",
+        "packages/adapters/service-worker/skills/service-worker-updates/SKILL.md": "70840d7cc20347d5d65b196484ff74941548142aeeab42f4b51bfbb59f4eed21",
         "packages/adapters/service-worker/src/serviceWorker.ts": "1dc5d3ce55d401b66858cdf096e2b1e3a59c7e9208f7bfe219fe1f5c7a9aff42"
       },
-      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: docs/service-worker.md at 61768abf3c584caed6860b1ab8de59f5a300c362"
+        "Changed: packages/adapters/service-worker/skills/service-worker-updates/SKILL.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "skill:packages/core/skills/beacon-runtime/SKILL.md": {
-      "fingerprint": "34712c0429d2e6d90043a3fcf4e4630e11060af5ec58706d7c271e05feed797a",
+      "fingerprint": "df2b87f7d58b84a51848b296c5bc194fa2341ba9138cfdda4ac93ff8c83c3649",
       "snapshot": {
         "docs/routes.md": "2cfb3e7ade52a095fa6eea237adb976c8bb56e8326e186a1301a0bd91c1462c9",
         "docs/scopes.md": "9eefd83a8de2351dd2fdcd0914e4da88108d4dfb92922c72a04e1c19f749a6ae",
         "docs/sessions.md": "7806c2a359093512991257839fc4cbcc4238aaa5147f34e776913ddd13da4cd2",
-        "docs/troubleshooting.md": "fe51cb2d354a3c9d6b511c86f0a1e482de3225051171a74e2874a04c8a9c8893",
-        "packages/core/skills/beacon-runtime/SKILL.md": "4b1c469bed74ff021915e58c016868a480e4869b3ae7744ee484a66208c31252",
+        "docs/troubleshooting.md": "4f9422c344c0ea309df7a3d54712c64cd2c04f98d4ae5f2fc5cd8c6cae3c7758",
+        "packages/core/skills/beacon-runtime/SKILL.md": "ab3d517f2bb591fb1fd72ec279822700e63fc8edb2147d3e0f38200797b93df9",
         "packages/core/src/types/ObservableValue.ts": "8078314bddc3ad4f5a2364d560505bb58d75b629a1501acc29c4aa67a98a8dba",
         "packages/core/src/utils/Beacon.ts": "ea98671e48fa229707c1212b954e48042f5a286667d443180b0c95d52e33ff6b"
       },
-      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: docs/sessions.md, packages/core/src/utils/Beacon.ts at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
+        "Changed: docs/troubleshooting.md, packages/core/skills/beacon-runtime/SKILL.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "skill:packages/core/skills/check-triggers/SKILL.md": {
-      "fingerprint": "86660bb0483994a58226bae97d06c7453130b3c9d916c76a757a2f31759597f1",
+      "fingerprint": "4daaef38011d29f27d5f3a1d398e18ed9d0bf742321c9630747e464fed2e28cc",
       "snapshot": {
         "docs/triggers.md": "5812fb8d6d5243d63e3b36a0524d67a213a4a1b009de9506e3df95669d699f77",
-        "packages/core/skills/check-triggers/SKILL.md": "86513c4a4f929f421f14398cc2715359bf9c1616afab8ea2f3331dfa5ee75185",
+        "packages/core/skills/check-triggers/SKILL.md": "d0fe7d41e27bae1e561809b0ac9ae1652f9a6ac0e5c3049533b0f1e79a693336",
         "packages/core/src/triggers/browser/reconnect.ts": "2a8827b028916e28794d872a660c2e22887b862c19662a98519da6e549d9d4f2",
         "packages/core/src/triggers/checkOn.ts": "5d49dcf95ca599b1af1fb1e12a5637eb6a38412dabe1b1b418cda36427b3c562",
         "packages/core/src/triggers/foreground.ts": "5e0dfbacd1670c194f010860e3b15c2f07e12a2a426efc339d4c55c0ad3d4faf"
       },
-      "head": "b29a4dd4f5192acc2e1b27217da81d995eb1f9e8",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "It says nothing about what changed in these files.",
-      "evidence": ["docs/triggers.md"]
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
+      "evidence": [
+        "Changed: packages/core/skills/check-triggers/SKILL.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
+      ]
     },
     "skill:packages/core/skills/declare-beacon/SKILL.md": {
-      "fingerprint": "975cbbe30cb63ffa687d919977696e56e59cf8cee70fbe04a77c74e4f0dbb67f",
+      "fingerprint": "97c8e04eba05bc7783a9ad6fa2d7bd334620b0d021f214b2b3af55102e38ca1f",
       "snapshot": {
         "docs/mental-model.md": "55824a591b2ae9182a2d14fd7ef01e5c37cb3f3273021047feaa8cbd3e45fce9",
         "docs/routes.md": "2cfb3e7ade52a095fa6eea237adb976c8bb56e8326e186a1301a0bd91c1462c9",
         "docs/scopes.md": "9eefd83a8de2351dd2fdcd0914e4da88108d4dfb92922c72a04e1c19f749a6ae",
-        "packages/core/skills/declare-beacon/SKILL.md": "6ba56ca30dc3587291eecfa41d2de07d041084f07dae10600ccb0eb4f550c583",
+        "packages/core/skills/declare-beacon/SKILL.md": "a73fe295c17ed2500640deb7e1462d8b6b0cc4c8d28e4b291dc3c815fe550e3d",
         "packages/core/skills/declare-beacon/references/newer-route.md": "c0ebb2e544160dbe6f214a062683b29719a44ee829c87a0162c64c65ed1bb17a",
         "packages/core/src/utils/Beacon.ts": "ea98671e48fa229707c1212b954e48042f5a286667d443180b0c95d52e33ff6b",
         "packages/core/src/utils/createReleaseSource.ts": "6f37ea2afee964999bee2c3e3e82725e1b8a144a9f7641d9c3f51a0f90403a8c",
         "packages/core/src/utils/newerRoute.ts": "3bb31cbb1fa347d0c56b6c7d93a1d6797d1e9bd239e3d1035c8ad29a1afed600",
         "packages/core/src/utils/targetRoute.ts": "4ed2172d379109662d0adf6fd2cb979b4d283feb282bef9447e2824d1f9c99e1"
       },
-      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/core/src/utils/Beacon.ts at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
+        "Changed: packages/core/skills/declare-beacon/SKILL.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "skill:packages/core/skills/route-commands/SKILL.md": {
-      "fingerprint": "2aa0be5d2adede4b0c36b80ac3cc2a3efd3cc6b1e8f3319e404a9ac02745b3a1",
+      "fingerprint": "fdea622fe8d9ef577998548c78decc58ce2ce1944c9b8bc3a3563cbc13e10119",
       "snapshot": {
         "docs/commands.md": "90c2528df730cdc0e9e5520d1f12108fcffa67355c0b0b4f5220ae348a7e4926",
         "docs/disruptions.md": "4e118186901a0bfdf2752532cadcb7d8149216e4127ddfc05c2c3721972f6959",
-        "packages/core/skills/route-commands/SKILL.md": "ba3fcb3629c76c55c2897b65771f7e97866cbc065e53080a6ac9b4ccf7b755ad",
+        "packages/core/skills/route-commands/SKILL.md": "9326779e28bda82d2aeb0d1859f3ac2180385423a3879a0f3afabe28511287df",
         "packages/core/skills/route-commands/references/aborting.md": "e30aaee32be9d0e716d3f36b54218c505d289c43f705dba0dd942a9838d104fa",
         "packages/core/skills/route-commands/references/capabilities.md": "a5330d3e9350f8f48733afdca1a18e7ec2f7240b80eaa1afa823df5d7162da74",
         "packages/core/src/types/CommandOutcome.ts": "198fb35b2bd26bd697d7955b69120dc7c19c7e79ad5e4fdd3b8d68ce21ba8a93",
         "packages/core/src/types/DisruptionParticipant.ts": "e1e3785d16e7a3d6f3d2e071c4893362f8936e118ab29f8d5a9de2097c97b413",
         "packages/core/src/types/RouteHandle.ts": "294c69743d3a463955e0b993cafafafdcb9cf8df99706bfc3ff20ae796430507"
       },
-      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/core/skills/route-commands/SKILL.md at 6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4"
+        "Changed: packages/core/skills/route-commands/SKILL.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "skill:packages/core/skills/support-policy/SKILL.md": {
-      "fingerprint": "3690b57fc022ad50b7ecf4a11c731f212a1e6fcc17eadb6d50cdc28074c6fc94",
+      "fingerprint": "8e427931c6d1d910baa2e9bf264842fcb6c33b35b9ba3f824082e191e9b3962b",
       "snapshot": {
         "docs/react-native.md": "1b4f9d4685f1230d1193b9a531e47f0a1cdde7134a0a727d330455a9cc1daa42",
         "docs/recipes.md": "9b545bbb4f1ca8fb32fe8787cd7cc8643ac476ad8903726987733ba5752337bb",
         "docs/support.md": "d8f4b64799eeaf477209e802526ad381a64519d2655ed4075c6dd167050ec3c1",
-        "packages/core/skills/support-policy/SKILL.md": "894ae21cabeee4e24872c8493d9e4b1ff4c594edb09a2c347c5afae3e37e14ca",
+        "packages/core/skills/support-policy/SKILL.md": "a5fdf428e7efc19a1cc31af2f1ea137e25420b9d7663342d12ed74e164166ca3",
         "packages/core/src/utils/minimumBuild.ts": "2b40cb0c630dcef4f1e08aad0016456adf39a34f6106168fa4873567267c1bc0",
         "packages/core/src/utils/supportPolicy.ts": "6bee36f05a096cf3cee0a47062b20f49828d30571d4ad9244d9736b2db78dc46",
         "packages/core/src/versions.ts": "ce518519acd6683f1a21cf42b7f3906529ea9ee2d59bff9e38a18d644b01c6d7"
       },
-      "head": "b29a4dd4f5192acc2e1b27217da81d995eb1f9e8",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "It says nothing about what changed in these files.",
-      "evidence": ["docs/react-native.md"]
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
+      "evidence": [
+        "Changed: packages/core/skills/support-policy/SKILL.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
+      ]
     },
     "skill:packages/core/skills/test-beacon/SKILL.md": {
-      "fingerprint": "192010115942fae6e9c94c1192888fcbd979bcabb2392dd78ce4f867594a0342",
+      "fingerprint": "26c1ae5b25a0288ec799b7b64cecc4e6afe49df6cb215c86790f0be13d4b207c",
       "snapshot": {
         "docs/testing.md": "4d10a5795e93bd5645f782ad5afd52d99d4e816b6f289832cb8be3df37f7bef3",
-        "packages/core/skills/test-beacon/SKILL.md": "41b7c98badb49bef3471ac738383bee75c89c414d046fea4872b6c17a487a291",
+        "packages/core/skills/test-beacon/SKILL.md": "a63ca606b10fead5f01893e8704171376920e09fed8d3a3f00bd2a8604a17036",
         "packages/core/src/mock.ts": "5e711fab31d2c5779464ec504ead42324433d45e2c08c2a7024f132354d98e8f"
       },
-      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/core/skills/test-beacon/SKILL.md at 6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4"
+        "Changed: packages/core/skills/test-beacon/SKILL.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "skill:packages/core/skills/transition-journal/SKILL.md": {
-      "fingerprint": "2c7577e55b6b0a928da327d0e2f3ae5c95dedef55b9c80ebbb73484c85a3dd9d",
+      "fingerprint": "da5857d50000b231b68e78bf43316aeb06898587b82f58f89f0aa7c9c300deab",
       "snapshot": {
         "docs/journal.md": "8943c1ca0cfedaa5a88cafbed9e6e7c4992ce10b8cf561102cbf94c1b0cb7bb5",
-        "packages/core/skills/transition-journal/SKILL.md": "dfed10989f63c8ad197b2a641b2a2b44d1bf6c8ce8c0a9b63fb691d261f21f4e",
+        "packages/core/skills/transition-journal/SKILL.md": "b526f7b4019b668b7c97cfcee30a95ec81351841fd1500c92d914058e7171cfa",
         "packages/core/src/types/JournalOptions.ts": "c6f01160881e701ccc1c963eae8f964d69b3fd7694597889a84ec6f691aeb892",
         "packages/core/src/types/TransitionState.ts": "e15e9df4083aca706cd0a91af5d2fb95418e5131e597de57d81921f9f4377743",
         "packages/core/src/utils/keyValueJournalStorage.ts": "8c7c6759551653b9267418e30de5ea9bb9a96ab474cb4e0dce554e19849039bd"
       },
-      "head": "8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e",
-      "outcome": "updated",
-      "reason": "It says that the attempts go on when the record lets its oldest transition go, where it said that they stop at 8",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
+      "outcome": "no-change",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: docs/journal.md, packages/core/skills/transition-journal/SKILL.md at 8d72b9f8a661a3b406f3f0c38e5cbea98e3b3b7e"
+        "Changed: packages/core/skills/transition-journal/SKILL.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "7ec954d739e8a6af93c9e0a30eedbec54026726e5109646b2f6973ad76555b2c",
+      "fingerprint": "fbd065715f54f7bb07e7175a18e5a4dbde278a03e84febb05baa695aab16682f",
       "snapshot": {
         "CONTRIBUTING.md": "6e62fc755c5f89467c74bceb594ef192405ecd8cf5f4bee256ace1dbd3e50b20",
         "docs/custom-adapters.md": "de97585eb3b88eb8d1548417df8795b855b0f5c9e536b9fa0f6e4f61f7964712",
-        "packages/core/skills/write-adapter/SKILL.md": "2aed6ed9f9bc557e9374852e1ed7e4b4430b68a876d807c7a2352e3f1b4139e8",
+        "packages/core/skills/write-adapter/SKILL.md": "a69a9a08b0eaa32da2eecfff19468a5b22d6d9675825aef0292643fa4c0386e2",
         "packages/core/src/adapter.ts": "abf09f5138c03ae6f4e83ca5794bdf0fa7ff864e4f3f7e93d817bbf88d8f9b6b",
         "packages/core/src/testing.ts": "91233a7942089f72d5580eec5c4dcc49ee64df5248a4100bd57737c6376410d3"
       },
-      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 61768abf3c584caed6860b1ab8de59f5a300c362"
+        "Changed: packages/core/skills/write-adapter/SKILL.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "skill:packages/devtools/skills/beacon-devtools/SKILL.md": {
-      "fingerprint": "1eebd8d594e12f57ae913fe30d3add3e618bb5a1640d57f296b0aa018da99920",
+      "fingerprint": "a23d88029e94380f80e7bbbd4ed84f77d2319fc6771294ff6e95fbd589e65ee6",
       "snapshot": {
         "docs/devtools.md": "1e70e5a0fe6a770da2d81b3c4f7037eaa4f3399c0980704aa7e9d2ea021bdf51",
-        "packages/devtools/skills/beacon-devtools/SKILL.md": "35419d5e55564eda9d1566065463ed6dd08ea05b0b36f62bb86e0e377fe1bf86",
+        "packages/devtools/skills/beacon-devtools/SKILL.md": "05a048773b93e3310a8bca9dc9a9621e61fd6c48e3f3414bb3f1975f3d512cd1",
         "packages/devtools/src/index.ts": "e7495dfb3f28ee8776cd9a023ad53a8aa8593dea4502f024ea65238c012e3c7e",
         "packages/devtools/src/react.ts": "3048031bcfda42623ca3c04a716ce7e04a8d6a54bcd25b5c8d1eb7469d5fefac"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
+      "outcome": "no-change",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/devtools/src/react.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/devtools/skills/beacon-devtools/SKILL.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "skill:packages/react/skills/react-beacon/SKILL.md": {
-      "fingerprint": "c15184dae27fe7e82ddbdfc546ca363de92d380f2d7c1f094948e001087212a2",
+      "fingerprint": "32484fc786576dc8b8394763c222c515d392dc69cac608c8d5f06035ade7517a",
       "snapshot": {
         "docs/react.md": "404403ace13f2f365762cc704f0932c5e1f3a90fa914ddffb8a095ef8932fd22",
-        "packages/react/skills/react-beacon/SKILL.md": "7082275b97e34d1397580402091d51d143bb233f28f21cfd81607be5bdcb9511",
+        "packages/react/skills/react-beacon/SKILL.md": "1296139ed30f2aacb27361c3bb4b72d9dbe57343deeb2330afc6d2c83dba110c",
         "packages/react/src/context/BeaconProvider.tsx": "ceecf9f51f8c32fff19c0168bb0a697ae8ab718144b0d2c07de9d66fb6d72a0c",
         "packages/react/src/hooks/useRoute.ts": "dbb16ab762144006eb653e62e6c89c69246a2eaaefeb8d6144cafdc38a95fbb8",
         "packages/react/src/index.ts": "167b6bb91c74a5be0933fb38992b55332848c0197b97ed1f0008eed63d0bcbfb"
       },
-      "head": "c072ca19c08c6ef7cd993b84483125202307d94b",
-      "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
-      "evidence": ["packages/react/skills/react-beacon/SKILL.md"]
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
+      "outcome": "no-change",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
+      "evidence": [
+        "Changed: packages/react/skills/react-beacon/SKILL.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
+      ]
     },
     "skill:packages/solid/skills/solid-beacon/SKILL.md": {
-      "fingerprint": "efc2ee53f6073e203978be8b64d7b6e4e2f8bc2a1d335b4e1c13544af3bb7c8a",
+      "fingerprint": "e1cfc296f83c14dbc5b08e9f74a589f3e7b9a9775295e43a69d99b135904f02a",
       "snapshot": {
         "docs/solid.md": "5427a100cc5796d8e70cbd866bea13320c1ec4f91f951e53f0637ae9002e938e",
-        "packages/solid/skills/solid-beacon/SKILL.md": "e47788bee5db16b3bca6b981562cd6cfefcba046580b5f2eea953ab04b0f6992",
+        "packages/solid/skills/solid-beacon/SKILL.md": "5a790fbbae7782fd6af5a7fd071849d120e050e729a1727a755beb4530f5da19",
         "packages/solid/src/index.ts": "c8ee5b925a176ef3b4f30dde889f29d72d5cc95e47160c43b7c94be96782de84"
       },
-      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/solid/skills/solid-beacon/SKILL.md at 6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4"
+        "Changed: packages/solid/skills/solid-beacon/SKILL.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "skill:packages/svelte/skills/svelte-beacon/SKILL.md": {
-      "fingerprint": "917728cf85be09f65494364ce192df24c40b22da0c7447e4ad2e19006162b36e",
+      "fingerprint": "b34dcd9e5441af14e7d3936b98fe30ce9ebd73a73be3b454056af9a435d6cc54",
       "snapshot": {
         "docs/svelte.md": "b6a6bdbd52f64b6331449a08ca731d6c5bf510db229f3654cfebade2fa96a77e",
-        "packages/svelte/skills/svelte-beacon/SKILL.md": "8cf5117d149dc61419a6b8f6b894c423fa8f25184f5965adf0a6bb4c8a4ed61c",
+        "packages/svelte/skills/svelte-beacon/SKILL.md": "7d287131338ee3644c450aa283d938de1ed699256f3b2f11d5d3b5d3c866042d",
         "packages/svelte/src/index.ts": "7512545a2e02af0239cfb6c83f160dfe67ea01a057cd9e6bc155f36fc6cf0463"
       },
-      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/svelte/skills/svelte-beacon/SKILL.md at 6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4"
+        "Changed: packages/svelte/skills/svelte-beacon/SKILL.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "skill:packages/vue/skills/vue-beacon/SKILL.md": {
-      "fingerprint": "3ea2ad4d7ba1f70ed2c4a43a24f18a7fff553c5c04a36c9c49b7d162b5b0830e",
+      "fingerprint": "30fdac20aa1e336ace1631a349a8399bd349e6bf7df172b1b84cb99bbdb16b51",
       "snapshot": {
         "docs/vue.md": "9d6eef531c2934fc37fd61d8538db0cd7f0fda1a19fb8c73362b3b35d1e14083",
-        "packages/vue/skills/vue-beacon/SKILL.md": "8496654380cb39014d5c6b57db20041358612571f2c7c0ec5294fe0135ccc487",
+        "packages/vue/skills/vue-beacon/SKILL.md": "a1bb0e03ea368e89fd2ee3cd735780b0f70bde1772b9483aec5d9b0785e1a1af",
         "packages/vue/src/index.ts": "eebf43922f35f7676dfb7e068b9db4318933ca8dd80ab281376b3750c2babd47"
       },
-      "head": "0b5d28b4602610803df38b835690ed6ce88e48ae",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/vue/skills/vue-beacon/SKILL.md at 6b9cff2bbbeb9d5475b09fd7a4d118a307807bf4"
+        "Changed: packages/vue/skills/vue-beacon/SKILL.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "c290791875a78e2879c84df32bab60efb62bd93302c5ff2a45133438dd317713",
+      "fingerprint": "edc136e7c3feaa18f1aeb81bf44a759b42131be8f6d9841032564c2122e697de",
       "snapshot": {
         "CONTRIBUTING.md": "6e62fc755c5f89467c74bceb594ef192405ecd8cf5f4bee256ace1dbd3e50b20",
         "_artifacts/domain_map.yaml": "a65caaae8c24a0268acf676ab5fc06e2267fdb06ae3e1879e08a48cb302b6c23",
@@ -303,33 +309,33 @@
         "docs/triggers.md": "5812fb8d6d5243d63e3b36a0524d67a213a4a1b009de9506e3df95669d699f77",
         "docs/troubleshooting.md": "4f9422c344c0ea309df7a3d54712c64cd2c04f98d4ae5f2fc5cd8c6cae3c7758",
         "docs/vue.md": "9d6eef531c2934fc37fd61d8538db0cd7f0fda1a19fb8c73362b3b35d1e14083",
-        "packages/adapters/browser/skills/web-reload/SKILL.md": "550d3efa197fcc6c8467a1671db26aab83e170d8d1ff1785ad4ca8989915cc26",
+        "packages/adapters/browser/skills/web-reload/SKILL.md": "b93bf9db613f702f5cb2091df12038a662ea8b191f07f67d40d95bd3ad56248d",
         "packages/adapters/browser/src/browserReload.ts": "40aeef9cc3c79c883a481863929699a0156feca3010497105541bf65e0f6deb3",
         "packages/adapters/browser/src/browserStorage.ts": "d8c08c5a272d9b64658ed94791d91c14af95040d8ed39669f630689faebe453d",
         "packages/adapters/browser/src/webBuild.ts": "6789ae17b2e057f01c3e86d65a8bca5710a7d7e3629a6c5f1a21871eab50cd7a",
         "packages/adapters/browser/src/webRelease.ts": "7c7fff9cf0bebb03868a912e88ded8443e16b06a3cbbbeff69ced0f1b006bd8b",
-        "packages/adapters/expo/skills/expo-updates/SKILL.md": "ad57740d323c67249a671c0f7db0dddd0fbf279efc7a42d3ff723ca929b9878c",
+        "packages/adapters/expo/skills/expo-updates/SKILL.md": "e3357aa550ef5ba4e74ea1f44e578c8bb9606610cf8fb42c5d42b2135a11f28b",
         "packages/adapters/expo/src/applyUpdate.ts": "ac8f969ff971df36c4e9ca9b8bcb7e6edff98242b58072074c3ad32a871b8040",
         "packages/adapters/expo/src/expoApplication.ts": "c96b4431bb79080fbcda25d015ae7d70dd05d95ef09033b8baad25c8d24600d0",
         "packages/adapters/expo/src/expoUpdates.ts": "453f2493e544b1253bb31226723bce349d7c1e970715afdfba5c98c0f88570f3",
         "packages/adapters/expo/src/mock.ts": "84489d73cd9f4ee04a08a9fc4b94cda24edeec4e4e0b4a7833cbf2fc65ba8fdd",
-        "packages/adapters/http/skills/release-manifest/SKILL.md": "492275980dadce1a52d6a2d6980018160e14ad14341d41c79aabcc3178891b1f",
+        "packages/adapters/http/skills/release-manifest/SKILL.md": "29b4f632d568e4565d94a8e093ff7ec37233645f7b5451f865442d6c54ae4d5d",
         "packages/adapters/http/src/http.ts": "1e0eeca19c020837dc665ae14d71aef2d3122c8ca0f10f1162caed3d46cfed4b",
         "packages/adapters/http/src/readStandardManifest.ts": "6ac50921c12bc61be8577757c58068842269a6741c45c12006fc88823c822197",
         "packages/adapters/http/src/standardManifestSource.ts": "fe0b70581fb1d0deea2c057583559caf8af18106a5897e8438e45d2de6e12eb5",
-        "packages/adapters/service-worker/skills/service-worker-updates/SKILL.md": "1ada4ae12942eee15702ebd07bf2c9b2d19acd33c0d391477a37cfbd33b04fa9",
+        "packages/adapters/service-worker/skills/service-worker-updates/SKILL.md": "70840d7cc20347d5d65b196484ff74941548142aeeab42f4b51bfbb59f4eed21",
         "packages/adapters/service-worker/src/serviceWorker.ts": "1dc5d3ce55d401b66858cdf096e2b1e3a59c7e9208f7bfe219fe1f5c7a9aff42",
-        "packages/core/skills/beacon-runtime/SKILL.md": "6b96fa63580c76c8075d1bc10b0db47bb2eb0f9e94366d1ad91c6120f3a7911e",
-        "packages/core/skills/check-triggers/SKILL.md": "86513c4a4f929f421f14398cc2715359bf9c1616afab8ea2f3331dfa5ee75185",
-        "packages/core/skills/declare-beacon/SKILL.md": "7765317f52ba53354830e050f44574bfe6d0ef9a7b284c4b5e5d08e0a21cf16f",
+        "packages/core/skills/beacon-runtime/SKILL.md": "ab3d517f2bb591fb1fd72ec279822700e63fc8edb2147d3e0f38200797b93df9",
+        "packages/core/skills/check-triggers/SKILL.md": "d0fe7d41e27bae1e561809b0ac9ae1652f9a6ac0e5c3049533b0f1e79a693336",
+        "packages/core/skills/declare-beacon/SKILL.md": "a73fe295c17ed2500640deb7e1462d8b6b0cc4c8d28e4b291dc3c815fe550e3d",
         "packages/core/skills/declare-beacon/references/newer-route.md": "c0ebb2e544160dbe6f214a062683b29719a44ee829c87a0162c64c65ed1bb17a",
-        "packages/core/skills/route-commands/SKILL.md": "be5b7295cb55686cf9f50a5307f53b81f595eb7c050e6747fc484588c960f08b",
+        "packages/core/skills/route-commands/SKILL.md": "9326779e28bda82d2aeb0d1859f3ac2180385423a3879a0f3afabe28511287df",
         "packages/core/skills/route-commands/references/aborting.md": "e30aaee32be9d0e716d3f36b54218c505d289c43f705dba0dd942a9838d104fa",
         "packages/core/skills/route-commands/references/capabilities.md": "a5330d3e9350f8f48733afdca1a18e7ec2f7240b80eaa1afa823df5d7162da74",
-        "packages/core/skills/support-policy/SKILL.md": "894ae21cabeee4e24872c8493d9e4b1ff4c594edb09a2c347c5afae3e37e14ca",
-        "packages/core/skills/test-beacon/SKILL.md": "e91adf2939f81799d10603efbd68c17bebde490fa19cbde4ee704a77c0406432",
-        "packages/core/skills/transition-journal/SKILL.md": "02671d4f61698677083b0a0ccfe011a5446836f9da1e904a77b75cabf5d47714",
-        "packages/core/skills/write-adapter/SKILL.md": "496b9d63cab73a5012e810b0aef2d7e4e7cdd7abc6c066cc678a767526389330",
+        "packages/core/skills/support-policy/SKILL.md": "a5fdf428e7efc19a1cc31af2f1ea137e25420b9d7663342d12ed74e164166ca3",
+        "packages/core/skills/test-beacon/SKILL.md": "a63ca606b10fead5f01893e8704171376920e09fed8d3a3f00bd2a8604a17036",
+        "packages/core/skills/transition-journal/SKILL.md": "b526f7b4019b668b7c97cfcee30a95ec81351841fd1500c92d914058e7171cfa",
+        "packages/core/skills/write-adapter/SKILL.md": "a69a9a08b0eaa32da2eecfff19468a5b22d6d9675825aef0292643fa4c0386e2",
         "packages/core/src/adapter.ts": "abf09f5138c03ae6f4e83ca5794bdf0fa7ff864e4f3f7e93d817bbf88d8f9b6b",
         "packages/core/src/mock.ts": "5e711fab31d2c5779464ec504ead42324433d45e2c08c2a7024f132354d98e8f",
         "packages/core/src/testing.ts": "91233a7942089f72d5580eec5c4dcc49ee64df5248a4100bd57737c6376410d3",
@@ -350,29 +356,25 @@
         "packages/core/src/utils/supportPolicy.ts": "6bee36f05a096cf3cee0a47062b20f49828d30571d4ad9244d9736b2db78dc46",
         "packages/core/src/utils/targetRoute.ts": "4ed2172d379109662d0adf6fd2cb979b4d283feb282bef9447e2824d1f9c99e1",
         "packages/core/src/versions.ts": "ce518519acd6683f1a21cf42b7f3906529ea9ee2d59bff9e38a18d644b01c6d7",
-        "packages/devtools/skills/beacon-devtools/SKILL.md": "4cba2570c4ed0050244abe28d483168d68c1af373ed10758dab21dcd4c7e9722",
+        "packages/devtools/skills/beacon-devtools/SKILL.md": "05a048773b93e3310a8bca9dc9a9621e61fd6c48e3f3414bb3f1975f3d512cd1",
         "packages/devtools/src/index.ts": "e7495dfb3f28ee8776cd9a023ad53a8aa8593dea4502f024ea65238c012e3c7e",
         "packages/devtools/src/react.ts": "3048031bcfda42623ca3c04a716ce7e04a8d6a54bcd25b5c8d1eb7469d5fefac",
-        "packages/react/skills/react-beacon/SKILL.md": "7082275b97e34d1397580402091d51d143bb233f28f21cfd81607be5bdcb9511",
+        "packages/react/skills/react-beacon/SKILL.md": "1296139ed30f2aacb27361c3bb4b72d9dbe57343deeb2330afc6d2c83dba110c",
         "packages/react/src/context/BeaconProvider.tsx": "ceecf9f51f8c32fff19c0168bb0a697ae8ab718144b0d2c07de9d66fb6d72a0c",
         "packages/react/src/hooks/useRoute.ts": "dbb16ab762144006eb653e62e6c89c69246a2eaaefeb8d6144cafdc38a95fbb8",
         "packages/react/src/index.ts": "167b6bb91c74a5be0933fb38992b55332848c0197b97ed1f0008eed63d0bcbfb",
-        "packages/solid/skills/solid-beacon/SKILL.md": "5b03ac5eadab1d4badef1faae44f2a56edd05be3556be2dab1a6d376e9ed3ded",
+        "packages/solid/skills/solid-beacon/SKILL.md": "5a790fbbae7782fd6af5a7fd071849d120e050e729a1727a755beb4530f5da19",
         "packages/solid/src/index.ts": "c8ee5b925a176ef3b4f30dde889f29d72d5cc95e47160c43b7c94be96782de84",
-        "packages/svelte/skills/svelte-beacon/SKILL.md": "15c1c72048954b9b64ac3de3fa8803a32d6654ee81b27efc5c5a6575483efe27",
+        "packages/svelte/skills/svelte-beacon/SKILL.md": "7d287131338ee3644c450aa283d938de1ed699256f3b2f11d5d3b5d3c866042d",
         "packages/svelte/src/index.ts": "7512545a2e02af0239cfb6c83f160dfe67ea01a057cd9e6bc155f36fc6cf0463",
-        "packages/vue/skills/vue-beacon/SKILL.md": "0fdcbe17836d74dc8d2415bb64c829d0fac5ee6c05768d066a9d68bcd4725df3",
+        "packages/vue/skills/vue-beacon/SKILL.md": "a1bb0e03ea368e89fd2ee3cd735780b0f70bde1772b9483aec5d9b0785e1a1af",
         "packages/vue/src/index.ts": "eebf43922f35f7676dfb7e068b9db4318933ca8dd80ab281376b3750c2babd47"
       },
-      "head": "b29a4dd4f5192acc2e1b27217da81d995eb1f9e8",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "It says nothing about what changed in these files.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "docs/expo.md",
-        "docs/react-native.md",
-        "docs/triggers.md",
-        "docs/troubleshooting.md",
-        "packages/adapters/expo/skills/expo-updates/SKILL.md"
+        "Changed: packages/adapters/browser/skills/web-reload/SKILL.md, packages/adapters/expo/skills/expo-updates/SKILL.md, packages/adapters/http/skills/release-manifest/SKILL.md, packages/adapters/service-worker/skills/service-worker-updates/SKILL.md, packages/core/skills/beacon-runtime/SKILL.md, packages/core/skills/check-triggers/SKILL.md, packages/core/skills/declare-beacon/SKILL.md, packages/core/skills/route-commands/SKILL.md, packages/core/skills/support-policy/SKILL.md, packages/core/skills/test-beacon/SKILL.md, packages/core/skills/transition-journal/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/devtools/skills/beacon-devtools/SKILL.md, packages/react/skills/react-beacon/SKILL.md, packages/solid/skills/solid-beacon/SKILL.md, packages/svelte/skills/svelte-beacon/SKILL.md, packages/vue/skills/vue-beacon/SKILL.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:scripts/verify-packages.mjs": {
@@ -436,213 +438,219 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "333f40fdc17de5c6b7df509568238d278ea8e678ed36e2b3d53a77de42417bc7",
+      "fingerprint": "b3635bde5a4eb2ce27a979edfbce691217d97c9a9987f4598de779c1f803cdee",
       "snapshot": {
-        "CHANGELOG.md": "07419ca683adf9243c7e92377e74a59ec3770943e2c5f6cb543aa2a0991121b3"
+        "CHANGELOG.md": "a215c78f7c6a00afb3d6219b6698d1b72a34e76f7232c342b6141be2d9df6c0b"
       },
-      "head": "8548b2aa95c8e89b6143af10aa3a91e68120d18f",
-      "outcome": "updated",
-      "reason": "Says that the Pulse of a web build needs browser(), and what an interval and an update did on two phones.",
-      "evidence": ["CHANGELOG.md"]
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
+      "outcome": "no-change",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
+      "evidence": [
+        "Changed: CHANGELOG.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
+      ]
     },
     "source:SECURITY.md": {
-      "fingerprint": "b6445ad68b730006499ef676bba4eb607aa4a994864a10ff5a02086bbc412b31",
+      "fingerprint": "7d6f0909bdc3a1ddc19b99b3b8e0ec324d73320d1cb6807432ce10265dbe636a",
       "snapshot": {
-        "SECURITY.md": "bc57b725f0626089e89ac7441b5eac47c13e90181f1c506e140f0d64c3a76070"
+        "SECURITY.md": "33bbbb16c6c755dc32d6b349dbcbee5986821c861abcb72db0dc448f15d05666"
       },
-      "head": "d861e121d58a045a0f22286b87a57cf94e4c505b",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: SECURITY.md at d861e121d58a045a0f22286b87a57cf94e4c505b"
+        "Changed: SECURITY.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/adapters/app-store/README.md": {
-      "fingerprint": "dc5cf2891bf077c5cbc9baf1b439a6385eb586187507d5330b7f8c486af44ee8",
+      "fingerprint": "67659bf4c9f3efe28a43af2b2fbe039df21fce3fe56a42d938faa99661dc9c48",
       "snapshot": {
-        "packages/adapters/app-store/README.md": "273b2f830b27f806630c41a41120e3aaafd635cef82e16c27469fe735d5fac87"
+        "packages/adapters/app-store/README.md": "7e481b70df33f72bbe13a3a92ae35f4f2056d4ad2eda53b57fd9b142f5910e20"
       },
-      "head": "d861e121d58a045a0f22286b87a57cf94e4c505b",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/adapters/app-store/README.md at d861e121d58a045a0f22286b87a57cf94e4c505b"
+        "Changed: packages/adapters/app-store/README.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/adapters/browser/README.md": {
-      "fingerprint": "4afbfdbffe5260e123a5c4e8276f57bad088ac442e9731d8af653e44d55c64c5",
+      "fingerprint": "90673ebf40626a440df67afc89c09693e33741dcbb65abe2f34bc757b3809038",
       "snapshot": {
-        "packages/adapters/browser/README.md": "be89da3c9a43f417d501450e2b5486427f91c443b81fa4246aed1093de24b3ec"
+        "packages/adapters/browser/README.md": "3f4faf2e0788f16846c31f332082b63e35295afa3d5ab620cfc88ea119bbbd31"
       },
-      "head": "d861e121d58a045a0f22286b87a57cf94e4c505b",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/adapters/browser/README.md at d861e121d58a045a0f22286b87a57cf94e4c505b"
+        "Changed: packages/adapters/browser/README.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/adapters/code-push/README.md": {
-      "fingerprint": "be6634e346f4da0a3dc8b364ed710abcac596a013d9b554324fd0fe8358e526d",
+      "fingerprint": "f04e0ab962b81f81bf1105f347ee217cd4f55e7bc40744c49e6853fd548ce65d",
       "snapshot": {
-        "packages/adapters/code-push/README.md": "c2ba4bafeaaee3e57a798a8c93a81c423ba55cb36821877c6cf7b20fccdd6d58"
+        "packages/adapters/code-push/README.md": "be506afbd59de05b5a9c83bf8128109586c4c069ee30c5d771b200d91abb1e19"
       },
-      "head": "d861e121d58a045a0f22286b87a57cf94e4c505b",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/adapters/code-push/README.md at d861e121d58a045a0f22286b87a57cf94e4c505b"
+        "Changed: packages/adapters/code-push/README.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/adapters/device-info/README.md": {
-      "fingerprint": "d6cc829834d6232fda07d90fe1fb051dff92a42e77fa42f997ee92dc4d098cc2",
+      "fingerprint": "1b795a3c2479f7aecc100bc6889d0e99ef6ddb554cbe8284039e181e6900b72a",
       "snapshot": {
-        "packages/adapters/device-info/README.md": "261b38b5d1a9b026d9ff5b034f8587a77c46df643ce5ac815492546c55057279"
+        "packages/adapters/device-info/README.md": "17bed553a550d7d53ae61d65410a06b8025bc5580c51753fa88d8095fcfd9c46"
       },
-      "head": "d861e121d58a045a0f22286b87a57cf94e4c505b",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/adapters/device-info/README.md at d861e121d58a045a0f22286b87a57cf94e4c505b"
+        "Changed: packages/adapters/device-info/README.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/adapters/expo/README.md": {
-      "fingerprint": "19fea3c97adbff47e9eb3654aaa9c13daff9ecac2cacafdaa0da407150da7d77",
+      "fingerprint": "9e3ac8ffabedc55b70961e8e2e9ace85c2d4dc020976e9d7fca0e87cecab924a",
       "snapshot": {
-        "packages/adapters/expo/README.md": "498f18aee8c9b4841975c12147a6a1cf30af0244b455360a1ab32a3f1ae6220e"
+        "packages/adapters/expo/README.md": "6de3b1403cf08000b6a5dbfc2ae149388471214ee1da1f220023c6e6f7e6feda"
       },
-      "head": "d861e121d58a045a0f22286b87a57cf94e4c505b",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/adapters/expo/README.md at d861e121d58a045a0f22286b87a57cf94e4c505b"
+        "Changed: packages/adapters/expo/README.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/adapters/firebase-remote-config/README.md": {
-      "fingerprint": "dc864db5d8e42906be2b7b8343bc594061631051f36965663cf1ac599b360546",
+      "fingerprint": "02e9f38eeaa63d6400097624fb61b98865f0f358159dce132e36bc668bfa0aa5",
       "snapshot": {
-        "packages/adapters/firebase-remote-config/README.md": "7300cb115c3e7141c034bfb12bf0777e189c50738cf27fd36272853dee57e1a8"
+        "packages/adapters/firebase-remote-config/README.md": "493d172313a7216fff73e7dd87dd8ea2503beddeab14132a761d57463316c4bb"
       },
-      "head": "d861e121d58a045a0f22286b87a57cf94e4c505b",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/adapters/firebase-remote-config/README.md at d861e121d58a045a0f22286b87a57cf94e4c505b"
+        "Changed: packages/adapters/firebase-remote-config/README.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/adapters/google-play/README.md": {
-      "fingerprint": "0c2a68a17acc1ffd93a36b81599cec9dcc1e27512510c148a9cc157c1ab24cf8",
+      "fingerprint": "0cd715595d4aa4e9d209d888f9fc58470fde2736b0d26b80b6141c7bbcc398d0",
       "snapshot": {
-        "packages/adapters/google-play/README.md": "76646011c7bf906bfe4836cbec4b21c554e9e10d87f22b1947e0c620eb7d752f"
+        "packages/adapters/google-play/README.md": "5bf85d32491041cd508ade37167eeef5aef4143e3ec8bea0d04655b88d1d6765"
       },
-      "head": "c072ca19c08c6ef7cd993b84483125202307d94b",
-      "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
-      "evidence": ["packages/adapters/google-play/README.md"]
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
+      "outcome": "no-change",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
+      "evidence": [
+        "Changed: packages/adapters/google-play/README.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
+      ]
     },
     "source:packages/adapters/http/README.md": {
-      "fingerprint": "96743f0fd0108b9f6a09e1aaebbe1a0c691d4186ad3841f660918c9546717d9c",
+      "fingerprint": "b0341c732536e209bbe6ad99891543598a93a652fb5e562e384b83cd54d8b9c8",
       "snapshot": {
-        "packages/adapters/http/README.md": "29e51167fe1c0ead5948cc0621368c26c8122e7534e8b2f44f96db0449128e23"
+        "packages/adapters/http/README.md": "3a639d400c8b29885b2d4a52b4b6cde017ab37c0574d26725cf025b450ad1971"
       },
-      "head": "d861e121d58a045a0f22286b87a57cf94e4c505b",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/adapters/http/README.md at d861e121d58a045a0f22286b87a57cf94e4c505b"
+        "Changed: packages/adapters/http/README.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/adapters/service-worker/README.md": {
-      "fingerprint": "e6ecf1090f6ec5fcbdafe0f88463bb2e204111acc0bde8d00f65d9fd343f6e50",
+      "fingerprint": "f79ab0d16946a3159c3aa035d4eb8eea596cebcb1f5a4d687d86591d540bd7f0",
       "snapshot": {
-        "packages/adapters/service-worker/README.md": "89729eef657bc34ae65b409c0e13e2f75640e3dba9f5fe40425326bd4dbd0380"
+        "packages/adapters/service-worker/README.md": "f9dd1ea62f88bfe937151aa720c45652c72d86dcfe6dcee633113cf2c1818f94"
       },
-      "head": "d861e121d58a045a0f22286b87a57cf94e4c505b",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/adapters/service-worker/README.md at d861e121d58a045a0f22286b87a57cf94e4c505b"
+        "Changed: packages/adapters/service-worker/README.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/core/README.md": {
-      "fingerprint": "58c489d91e49845ffd860363fbabf0af82d62ee550baed6f627da875287b0aa4",
+      "fingerprint": "2e987f15918490eb6f666ba90de14b72316081db5f20759b9a2e2eb65eb7e87a",
       "snapshot": {
-        "packages/core/README.md": "8da722d4bc7c27944d2ad3e196c9e4096fb01625bd400685d0b78a723a78a81c"
+        "packages/core/README.md": "85f5aa225a9b2687848ca12d8699f9d0adb34fbde3deefee4797521895c4a7e1"
       },
-      "head": "c072ca19c08c6ef7cd993b84483125202307d94b",
-      "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
-      "evidence": ["packages/core/README.md"]
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
+      "outcome": "no-change",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
+      "evidence": [
+        "Changed: packages/core/README.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
+      ]
     },
     "source:packages/devtools/README.md": {
-      "fingerprint": "163e49d203bdb2ebb698de921c8c731b0c42e9e452e9cee02cbc73b2e7b5ee58",
+      "fingerprint": "1ea5d642acddc43e7a1459d5cf8471800dbc155d266ed08626c6adb89071759f",
       "snapshot": {
-        "packages/devtools/README.md": "620594c4576acd2a492e49c4c9bc6301bab69dfe0e8fd21be501efbbf377e342"
+        "packages/devtools/README.md": "2cbe775c913dfc595af749c551690d1f3613dc89b6c00296918653688472bd38"
       },
-      "head": "d861e121d58a045a0f22286b87a57cf94e4c505b",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/devtools/README.md at d861e121d58a045a0f22286b87a57cf94e4c505b"
+        "Changed: packages/devtools/README.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/react/README.md": {
-      "fingerprint": "50504ad7ed7915048724b954fc520ebaaceef6957be08fa5aeaae467b3befe89",
+      "fingerprint": "58cd68b23abf7273bad8703dbcfd1ad6ff972eca274f1082d3c261bc608dabbc",
       "snapshot": {
-        "packages/react/README.md": "c2a43ea0be885596673bafff9b14f4229eeee0409e61162a99f9eb65fe25953d"
+        "packages/react/README.md": "ba719f0f18d1fd7e6e636af6d27a61889ec05bdc62c459415a459fa2c72fd02a"
       },
-      "head": "d861e121d58a045a0f22286b87a57cf94e4c505b",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/react/README.md at d861e121d58a045a0f22286b87a57cf94e4c505b"
+        "Changed: packages/react/README.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/solid/README.md": {
-      "fingerprint": "b134294423572b57e3fded01529181f72d3220bc6a0cd2430f342f1b333436b0",
+      "fingerprint": "a6a3800ca9da99fb8d958b3d43f30783a11200deb4a15a915d9c922cfdf5a033",
       "snapshot": {
-        "packages/solid/README.md": "8024f40fc626695c211b22cc3ec9c8953430c5bd548f56f842359d1cdd9ab65a"
+        "packages/solid/README.md": "c7633fa4a117bb00d62592e44d9a6a17b71e2536f3e068bdbcf948c5489d9422"
       },
-      "head": "d861e121d58a045a0f22286b87a57cf94e4c505b",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/solid/README.md at d861e121d58a045a0f22286b87a57cf94e4c505b"
+        "Changed: packages/solid/README.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/svelte/README.md": {
-      "fingerprint": "bb3815f863f6dc07a1b88caf8cbe08a5bbad3e156fdd36a36cba3c74eb39791a",
+      "fingerprint": "897cf72b11a275352c494b2a10e69b1831f568cea9d58478cbedd52dd1fb54d3",
       "snapshot": {
-        "packages/svelte/README.md": "e74d218c0861e689e8a5fe780896ae8fdc08ef37512fc042d1df6de8f0d9fcda"
+        "packages/svelte/README.md": "b77289dacf3d785ac452f64145493409d2f7b7652b0053c80e4702173e1d59e8"
       },
-      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/svelte/README.md at aac98339d60e74e476d2c54bae02439216ad1586"
+        "Changed: packages/svelte/README.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/vue/README.md": {
-      "fingerprint": "507ff9e18160ac2d7cd49d528128df44eab5ada165bbd13a47329890a441dd0f",
+      "fingerprint": "7bdf745b925a6e6eb30fa307218b1ae694e33f3125c8306df4b79ee9c31f5faf",
       "snapshot": {
-        "packages/vue/README.md": "897e61676d6a0ffb15740f23a6afb7b7b1c69824fe03fcfd7e577f3d09c65741"
+        "packages/vue/README.md": "078b5aa22c272b072ef4eebf79b4e72de6eda14c817aaeef5c57faf69ab8294a"
       },
-      "head": "d861e121d58a045a0f22286b87a57cf94e4c505b",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Only the preview wording changed: version 0.1.1 is a preview. No skill states the package version.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/vue/README.md at d861e121d58a045a0f22286b87a57cf94e4c505b"
+        "Changed: packages/vue/README.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:pnpm-workspace.yaml": {
-      "fingerprint": "bc7a6221231b10426c1026e635e3f958e211577e544272bfad6b9422142f576e",
+      "fingerprint": "fd756bd707a949dec3ffd32dff329b1432803b20620ae4740faed6d7bd619bfc",
       "snapshot": {
-        "pnpm-workspace.yaml": "600fe39dc3a2b82e0cb9ce51d2917c01500ca87d554c1362b67c594569dd28ae"
+        "pnpm-workspace.yaml": "ded8048b973c6eb92ffcad02f02c51d97236a94b912b2c540d63ac4669d98ec5"
       },
-      "head": "aac98339d60e74e476d2c54bae02439216ad1586",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "New development tools and types that say what was inferred before: no public name, answer or behaviour changed, and the skills name none of it.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: pnpm-workspace.yaml at aac98339d60e74e476d2c54bae02439216ad1586"
+        "Changed: pnpm-workspace.yaml at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:.github/workflows/packages.test.yml": {
@@ -920,15 +928,15 @@
       ]
     },
     "source:packages/core/src/testing/testRunningReader.ts": {
-      "fingerprint": "ea146509160ef010311fafba73d008b83b75b83b4e3b2c544eb0168433993392",
+      "fingerprint": "f702ced767bd1783e4e66c474f1aaee1044907e01dc1ac1a7738866f1ed94d67",
       "snapshot": {
-        "packages/core/src/testing/testRunningReader.ts": "7c920e22842baf1f95bddb4111cd6c4c5576a6dbd8cbcdc41c8b22211586a7e6"
+        "packages/core/src/testing/testRunningReader.ts": "b6c8115654346d9a8f3d7f1f60791693395c4cd61dd1efc1a90d98f6772c2164"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
+      "outcome": "no-change",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/core/src/testing/testRunningReader.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/core/src/testing/testRunningReader.ts at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/core/src/triggers/browser/foreground.test.ts": {
@@ -964,15 +972,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/common/isSameData.ts": {
-      "fingerprint": "f144f548a1275e7499e90261babf7a988ba3009262fd679c57b23fd0eb34904f",
+      "fingerprint": "4c0e2141bf016e027df3f3c74bef4016d59eff717f759b70cba6635946e235e3",
       "snapshot": {
-        "packages/core/src/utils/internal/common/isSameData.ts": "f8f4800fe145123a25d81a36308e5ccbac8050d46331214a68fe4577d2aafd1d"
+        "packages/core/src/utils/internal/common/isSameData.ts": "2e00d46a8f1525193a8cbca38fe4f538f0f6840c14aa2d5e7a0d9a3d03c75b20"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
+      "outcome": "no-change",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/common/isSameData.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/core/src/utils/internal/common/isSameData.ts at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/core/src/utils/internal/journal/parseJournal.ts": {
@@ -1036,15 +1044,15 @@
       ]
     },
     "source:packages/devtools/src/utils/inspectValue.ts": {
-      "fingerprint": "1c570f385daa8b0ddace3a0a66a1a1b056aaafebbed1c08bddadd51ec61bf7b5",
+      "fingerprint": "3c56c99cf252bd1c70b0167209d5e8e9aa7c96b1978fca0e5cc003ecddd278c8",
       "snapshot": {
-        "packages/devtools/src/utils/inspectValue.ts": "61c6f4b56794069b60392534dedd62f27a6ef78a9416f35bda87fb020126e7b0"
+        "packages/devtools/src/utils/inspectValue.ts": "eb10ed6436413a54770abf021579c83956e98133ab584196a01febf24f3f092e"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
+      "outcome": "no-change",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/devtools/src/utils/inspectValue.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/devtools/src/utils/inspectValue.ts at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/devtools/src/utils/readData.ts": {
@@ -1156,14 +1164,16 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "49044f9cbc153c3ee3954067e4f1317db54d3c4eb6dfceaf1c8a79a0ce3634be",
+      "fingerprint": "b1a950bdf605edeca2ffffcd11bba9ec9891a4aafc6ffd102e931af7147f1518",
       "snapshot": {
-        "scripts/mutants.mjs": "5634e7026de03b14cdd2b159cef862848890d50f4a8e98e6f3fc76cbc1d8fc43"
+        "scripts/mutants.mjs": "077292ba9cc77e0f36c2f3b6f6ccefabc54f23d552c821e2d1a1b4fa263e4f43"
       },
-      "head": "063baab7b32f18a88b794b17927de075d5b02d7b",
-      "outcome": "updated",
-      "reason": "Says what openStore opens now, and what the example app did on two phones on 29 December 2026.",
-      "evidence": ["scripts/mutants.mjs"]
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
+      "outcome": "no-change",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
+      "evidence": [
+        "Changed: scripts/mutants.mjs at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
+      ]
     },
     "source:scripts/mutate.config.mjs": {
       "fingerprint": "6db889cc260ee3e1ca9e1262c316918fbf07c8a64673738490919ba068321157",
@@ -4764,15 +4774,15 @@
       ]
     },
     "source:packages/core/src/testing/testRunningReader.test.ts": {
-      "fingerprint": "5cfeae0e7906e9f7bc0a13caf58bb6b705bca73b03a7c93b9f0674cd7d3f256f",
+      "fingerprint": "29e52c16cceff032098979a1dbdb24014f8817ffe6ce04896ab4a2c5dcaf1f7d",
       "snapshot": {
-        "packages/core/src/testing/testRunningReader.test.ts": "4735c617c77a0f50fe9a559aaefa904bcadb5338bf6b9efd679ebe7e29b0f010"
+        "packages/core/src/testing/testRunningReader.test.ts": "6ab5a017a6284a4f48f59afd865faf76c74e6e6041fb02900ee53e5d7b07e11a"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
+      "outcome": "no-change",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/core/src/testing/testRunningReader.test.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/core/src/testing/testRunningReader.test.ts at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/core/src/testing/testUpdateMechanism.test.ts": {
@@ -5136,15 +5146,15 @@
       ]
     },
     "source:packages/core/src/utils/commands.test.ts": {
-      "fingerprint": "18da5189dd6948ef0ac0976501a6dc5e767cd67dd802ed3d7e50b53d73e100ec",
+      "fingerprint": "328086c9bedd51f47df1772219731d289a39c556f62d362aa50fdcb2d5ed282a",
       "snapshot": {
-        "packages/core/src/utils/commands.test.ts": "10a6691e89a100f6f12d0a46dbcc7612b58512f0801c62e00b759ee948b6c041"
+        "packages/core/src/utils/commands.test.ts": "97b8864041cd00c76d1db0640e320a9b02255d079787adf11cba464ed98362e6"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
+      "outcome": "no-change",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/core/src/utils/commands.test.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/core/src/utils/commands.test.ts at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/core/src/utils/compareIdentities.test.ts": {
@@ -5328,15 +5338,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/common/isSameData.test.ts": {
-      "fingerprint": "ba73877d01f2dc8540af21dd711f8d27c4e0bad76ef7890d558aba16b7ab9877",
+      "fingerprint": "41fdc500d1ba1502236d9ee5c0b06a200b1a85055b0dc91955e12d3036743914",
       "snapshot": {
-        "packages/core/src/utils/internal/common/isSameData.test.ts": "5e6f72b100185d6fa9b987c103558851cc3b1504f4f1f66822f2521a9afce854"
+        "packages/core/src/utils/internal/common/isSameData.test.ts": "9c37f44be5059a881fdd1f7c4b13b38911fa41f37531738002b575f675eac269"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
+      "outcome": "no-change",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/common/isSameData.test.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/core/src/utils/internal/common/isSameData.test.ts at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/core/src/utils/internal/common/untilAborted.test.ts": {
@@ -5904,15 +5914,15 @@
       ]
     },
     "source:packages/core/src/utils/journal.test.ts": {
-      "fingerprint": "5f6f74f52318dfd15b039190305488306920e5aa272ccd66b0878fba1d070999",
+      "fingerprint": "268c477b7b3ba585c481f133751951c4e7d909f417f861e84c02741fabec9df1",
       "snapshot": {
-        "packages/core/src/utils/journal.test.ts": "a6d50e53311f5cf7b31a20d040bf0a9bf6dafdf4dc5da0a6cffd0c86522468f6"
+        "packages/core/src/utils/journal.test.ts": "1cf876608041a31e245f665a9ef5423fffa831090372e90c9145a5a4da699061"
       },
-      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/core/src/utils/journal.test.ts at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
+        "Changed: packages/core/src/utils/journal.test.ts at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/core/src/utils/keyValueJournalStorage.test.ts": {
@@ -6048,15 +6058,15 @@
       ]
     },
     "source:packages/core/src/utils/scope.test.ts": {
-      "fingerprint": "2d64a26a7a66ea03eb4c0b5d761d85f16c53d75e25732a51a63bd5c6600aedb1",
+      "fingerprint": "0aac4e8cc9627b0987b758324dc42fa44510e1da560bca5c84be69e53e687cac",
       "snapshot": {
-        "packages/core/src/utils/scope.test.ts": "4604e51784d46945dffcb3fd76a20b0a3f1434939842ba9b65bab88a2af49e56"
+        "packages/core/src/utils/scope.test.ts": "3fa59f37bd20c4224ce4a5d779493f8fb436a8e959773592a6cf0d5dc9c72321"
       },
-      "head": "6fe2103fd94173edc0f64ba852d3fde3108dff64",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Internal: failures are told after the whole change, no name, option or type changed, and docs/sessions.md says when a listener hears of one. The skills describe the same events as before.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/core/src/utils/scope.test.ts at 6fe2103fd94173edc0f64ba852d3fde3108dff64"
+        "Changed: packages/core/src/utils/scope.test.ts at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/core/src/utils/security.test.ts": {
@@ -6204,15 +6214,15 @@
       ]
     },
     "source:packages/devtools/src/beaconDevtoolsPlugin.test.ts": {
-      "fingerprint": "3c4c429da5a941316922d50f282ab80cd74f15f3d34c3bf3893dc9263e413a62",
+      "fingerprint": "d0494ed4976072119fffcc015e384e9a66734e4189e00606ef2681b6158b6bc0",
       "snapshot": {
-        "packages/devtools/src/beaconDevtoolsPlugin.test.ts": "c84ca7ef4469657ada902a48471d513cba21d563971cecdfefc2642e59801738"
+        "packages/devtools/src/beaconDevtoolsPlugin.test.ts": "001954db1cc6ae0b1f82e1b4825a7fdfa91fbfa8c56e52282076c1493728b84a"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
+      "outcome": "no-change",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/devtools/src/beaconDevtoolsPlugin.test.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/devtools/src/beaconDevtoolsPlugin.test.ts at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/devtools/src/bundle.test.ts": {
@@ -6720,15 +6730,15 @@
       ]
     },
     "source:packages/devtools/src/react.test.ts": {
-      "fingerprint": "3ce0487b937d6a26b7abe566b66633b3ef7b3b4522e536a9d3a305746b1af7e4",
+      "fingerprint": "d0d40c9c1b9605e36983cdd4062dea1a6cd47f742f9dcc34256a356b51eb4d1b",
       "snapshot": {
-        "packages/devtools/src/react.test.ts": "de3f209f8f9d61a904f8ec470f56081b656e43cec78d9612e6944cfd0bd0ca5e"
+        "packages/devtools/src/react.test.ts": "d7f4848a7791632dccfff303f7c81ab84faa59f93a380941235b800168fa4898"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
+      "outcome": "no-change",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/devtools/src/react.test.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/devtools/src/react.test.ts at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/devtools/src/routes.test.ts": {
@@ -6936,15 +6946,15 @@
       ]
     },
     "source:packages/devtools/src/utils/inspectValue.test.ts": {
-      "fingerprint": "6ec74cb14b72f73737723f486b02b21ab6e6b0f8d55ce7da6f6747f753177f51",
+      "fingerprint": "9b18bca8d9d3fc1f0e46690572b48eb00b2ca86fae4e831d927a786e965cce57",
       "snapshot": {
-        "packages/devtools/src/utils/inspectValue.test.ts": "18e8eb8de0bbb12c169a56803f4f570a32b0448737a7be1304893abaea4ec2f8"
+        "packages/devtools/src/utils/inspectValue.test.ts": "83b529a2af1185a89c5c4e56ea5c93433af0138d53f764cada1baf3787b822db"
       },
-      "head": "95ef0497321994016b1df8d6a72baa8551bd155b",
-      "outcome": "updated",
-      "reason": "The manifest skill names the header a server on another origin has to allow, and the journal skill how far attempts are counted. The other fixes make the code do what the skills say already; Canon and the new checks change no guidance.",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
+      "outcome": "no-change",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: packages/devtools/src/utils/inspectValue.test.ts at 95ef0497321994016b1df8d6a72baa8551bd155b"
+        "Changed: packages/devtools/src/utils/inspectValue.test.ts at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:packages/devtools/src/utils/isFailureEvent.test.ts": {
@@ -7968,15 +7978,15 @@
       ]
     },
     "source:.github/workflows/nightly.yml": {
-      "fingerprint": "5ad64f4d65f97dbdd4a94241f07d9327fb7d4a101e9e9b04347b5bcb974aac6d",
+      "fingerprint": "749d0ee12b050f49cd4dc827962404c98827a7065b996750fa3a0aba9f11f1f9",
       "snapshot": {
-        ".github/workflows/nightly.yml": "039d583921e3892dfd767a7d9ca0808076c4472d1a19ddf7c637cd57fefe96f3"
+        ".github/workflows/nightly.yml": "f7da6e4685cdb81bdefcc889e68b5c53c6084a86776c53cfd6299fcd07bc7748"
       },
-      "head": "61768abf3c584caed6860b1ab8de59f5a300c362",
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
       "outcome": "no-change",
-      "reason": "Tests, laws, a night workflow and an eval; what a browser has run and a list for a phone in the docs. No code of a package changed.",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
       "evidence": [
-        "Changed: .github/workflows/nightly.yml at 61768abf3c584caed6860b1ab8de59f5a300c362"
+        "Changed: .github/workflows/nightly.yml at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
       ]
     },
     "source:docs/decisions.md": {
@@ -8336,14 +8346,16 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "b5c859132ee4093d2028b46da1eaf9e449660a3f3cbe86398cc55a0b1acad0ca",
+      "fingerprint": "fe591bc4505388ecd11e59f3903e0f8fdc9576974f4c92ac1e4a6df8b7828ed1",
       "snapshot": {
-        "README.md": "48b1a52630dc1f84622486c84447f8c896c554dcfed3860c004e62104e545155"
+        "README.md": "44f98e86c10db708c7b88696a1eaad8c68b787ebe5ba100506c99f1095b6f2eb"
       },
-      "head": "b29a4dd4f5192acc2e1b27217da81d995eb1f9e8",
-      "outcome": "updated",
-      "reason": "It says what a silent update server does on iOS, or what two phones showed.",
-      "evidence": ["README.md"]
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
+      "outcome": "no-change",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
+      "evidence": [
+        "Changed: README.md at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
+      ]
     },
     "source:docs/api.md": {
       "fingerprint": "820e8dfd178e7b50f4367c2eaf155c1208ef6ae979d362d93c6a9141c8d89b9a",
@@ -8666,6 +8678,30 @@
       "outcome": "updated",
       "reason": "Says what openStore opens now, and what the example app did on two phones on 29 December 2026.",
       "evidence": ["packages/adapters/google-play/src/utils/constants/store.ts"]
+    },
+    "source:packages/core/src/utils/internal/common/isPlainObject.ts": {
+      "fingerprint": "8a1e12bffdf492da360561026c428e3994ad7d8594b4cc7da7bf9ea122dfb900",
+      "snapshot": {
+        "packages/core/src/utils/internal/common/isPlainObject.ts": "b5e52e28f9291bd2dccb3cfb718d1756a4c2a29748682a916549e1c186ae4fb3"
+      },
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
+      "outcome": "no-change",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/common/isPlainObject.ts at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
+      ]
+    },
+    "source:packages/devtools/src/prepareShell.fixture.ts": {
+      "fingerprint": "41d26b1017d902dcb477c94cf823cd7144711356c717c4e8407344f6b0bc4cf4",
+      "snapshot": {
+        "packages/devtools/src/prepareShell.fixture.ts": "fe52642dde27f949cd62df20996eaaea5f31e2bb9d46ec437f828ea762b0ebe1"
+      },
+      "head": "1f890af2ebd7ff4b20d135cff2869c0b9e8b300d",
+      "outcome": "no-change",
+      "reason": "Data of another JavaScript realm is data now, tests, and the version of the release. No skill says anything about it, and the examples still compile.",
+      "evidence": [
+        "Changed: packages/devtools/src/prepareShell.fixture.ts at 1f890af2ebd7ff4b20d135cff2869c0b9e8b300d"
+      ]
     }
   }
 }

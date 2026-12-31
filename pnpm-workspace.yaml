@@ -14,7 +14,12 @@ minimumReleaseAgeExclude:
 
 # Known holes in what the examples and the tools bring along.
 overrides:
+  "@expo/cli>zod": ^4.6.7
+  "@firebase/firestore>@grpc/grpc-js": ^1.14.7
+  "@types/jsdom>parse5": ^8.1.1
+  babel-plugin-jsx-dom-expressions>parse5: ^8.1.1
   cross-spawn@7: ^7.1.1
+  get-uri>basic-ftp: ^6.2.8
   seroval@1: ^1.6.8
   vite@8: ~8.3.8
   vitepress>vite: 6.4.6

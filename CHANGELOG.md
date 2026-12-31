@@ -1,5 +1,68 @@
 # Changelog
 
+## @priemskiyyy/beacon 0.2.1 - 2026-12-31
+
+- Data of another JavaScript realm is data. A test in Jest runs in a realm of its own, so what `await response.json()` and `structuredClone()` give there comes from another one. A finished app is hardly affected, because it has one realm.
+  - `replaceScope` with such a scope answered `replaced` for the scope that is in force already, and forgot everything that was known. Now it is `unchanged`.
+  - When a check found the same release again in such a document, the route had a new offer. The one that a person saw was `stale`, and a command with it was refused. Now it stays, as for any other document.
+- `testRunningReader` takes a `raw` of another realm.
+
+## @priemskiyyy/beacon-google-play 0.2.1 - 2026-12-31
+
+- Nothing changes in what it does. All packages have one version.
+
+## @priemskiyyy/beacon-app-store 0.2.1 - 2026-12-31
+
+- Nothing changes in what it does. All packages have one version.
+
+## @priemskiyyy/beacon-browser 0.2.1 - 2026-12-31
+
+- Nothing changes in what it does. All packages have one version.
+
+## @priemskiyyy/beacon-code-push 0.2.1 - 2026-12-31
+
+- Nothing changes in what it does. All packages have one version.
+
+## @priemskiyyy/beacon-device-info 0.2.1 - 2026-12-31
+
+- Nothing changes in what it does. All packages have one version.
+
+## @priemskiyyy/beacon-devtools 0.2.1 - 2026-12-31
+
+- The panel shows an object of another JavaScript realm with what is in it, and no longer only as `[Object]`.
+
+## @priemskiyyy/beacon-expo 0.2.1 - 2026-12-31
+
+- Nothing changes in what it does. All packages have one version.
+
+## @priemskiyyy/beacon-firebase-remote-config 0.2.1 - 2026-12-31
+
+- Nothing changes in what it does. All packages have one version.
+
+## @priemskiyyy/beacon-http 0.2.1 - 2026-12-31
+
+- Nothing changes in what it does. All packages have one version.
+
+## @priemskiyyy/beacon-react 0.2.1 - 2026-12-31
+
+- Nothing changes in what it does. All packages have one version.
+
+## @priemskiyyy/beacon-service-worker 0.2.1 - 2026-12-31
+
+- Nothing changes in what it does. All packages have one version.
+
+## @priemskiyyy/beacon-solid 0.2.1 - 2026-12-31
+
+- Nothing changes in what it does. All packages have one version.
+
+## @priemskiyyy/beacon-svelte 0.2.1 - 2026-12-31
+
+- Nothing changes in what it does. All packages have one version.
+
+## @priemskiyyy/beacon-vue 0.2.1 - 2026-12-31
+
+- Nothing changes in what it does. All packages have one version.
+
 ## @priemskiyyy/beacon 0.2.0 - 2026-12-30
 
 - **Breaking:** `foreground` of `@priemskiyyy/beacon/triggers` takes a [Pulse](https://github.com/priemskiyyy/pulse), on the web and in React Native: `foreground({ source: pulse, minAway })`. `foreground({ appState })`, the `foreground` of `@priemskiyyy/beacon/triggers/browser`, `pulseForeground` and the types `AppStateLike` and `ForegroundWindowLike` are removed. `reconnect` stays as it is.
